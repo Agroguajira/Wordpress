@@ -1,0 +1,199 @@
+/*!
+ * mp Slider · Panel de configuración
+ * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
+ */
+
+.mp-admin__header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 16px 0 20px;
+	padding: 18px 22px;
+	border-radius: 12px;
+	background: linear-gradient(120deg, #0f2133, #12406b);
+	color: #e2e8f0;
+}
+
+.mp-admin__header img {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.mp-admin__header h1 {
+	margin: 0 0 4px;
+	padding: 0;
+	color: #fff;
+	font-size: 24px;
+}
+
+.mp-admin__header p {
+	margin: 0;
+	color: #cbd5e1;
+}
+
+.mp-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #e11d2e;
+	color: #fff;
+	font-size: 12px;
+	vertical-align: middle;
+}
+
+.mp-admin__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 420px;
+	gap: 20px;
+	align-items: start;
+}
+
+@media (max-width: 1200px) {
+	.mp-admin__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.mp-card {
+	margin-bottom: 16px;
+	padding: 4px 20px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	background: #fff;
+}
+
+.mp-card h2 {
+	margin: 14px 0 4px;
+	font-size: 16px;
+}
+
+.mp-card .form-table th {
+	width: 230px;
+}
+
+.mp-card--sticky {
+	position: sticky;
+	top: 46px;
+}
+
+.mp-card--sticky .mp-slider {
+	margin: 12px 0;
+	border-radius: 8px;
+}
+
+.mp-unit {
+	color: #646970;
+}
+
+.mp-steps {
+	margin-left: 18px;
+}
+
+/* Interruptor */
+.mp-switch {
+	position: relative;
+	display: inline-block;
+	width: 42px;
+	height: 24px;
+	vertical-align: middle;
+}
+
+.mp-switch input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.mp-switch__slider {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #c3c4c7;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+.mp-switch__slider::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.2s ease;
+}
+
+.mp-switch input:checked + .mp-switch__slider {
+	background: #12406b;
+}
+
+.mp-switch input:checked + .mp-switch__slider::before {
+	transform: translateX(18px);
+}
+
+.mp-switch input:focus-visible + .mp-switch__slider {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+/* Créditos (panel, editor de Elementor) */
+.mp-credits {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 10px 16px;
+	background: #0f2133;
+	color: #e2e8f0;
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.mp-credits--admin {
+	margin-top: 24px;
+	border-radius: 10px;
+}
+
+.mp-credits--editor {
+	flex-direction: column;
+	gap: 6px;
+	border-radius: 6px;
+	font-size: 11px;
+}
+
+.mp-credits__logo {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.mp-credits__text {
+	display: flex;
+	flex-direction: column;
+}
+
+.mp-credits__line {
+	color: #f8fafc;
+	font-weight: 500;
+}
+
+.mp-credits__version {
+	color: #94a3b8;
+	font-size: 12px;
+}
+
+#mp-preview .mp-slide__title {
+	font-size: 26px;
+}
+
+#mp-preview .mp-slide__content {
+	padding: 20px 60px;
+}

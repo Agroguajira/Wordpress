@@ -1,0 +1,55 @@
+=== mp Slider ===
+Contributors: agroguajira
+Tags: slider, elementor, carousel, slides, efectos
+Requires at least: 5.8
+Tested up to: 6.7
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Slider para Elementor con múltiples efectos de transición y panel de configuración global.
+
+== Description ==
+
+mp Slider añade el widget «mp Slider» a Elementor (categoría «mp Plugins»).
+
+Efectos de transición:
+
+* Desvanecer (Fade)
+* Deslizar horizontal y vertical
+* Parallax
+* Zoom de entrada y de salida
+* Voltear (Flip 3D)
+* Cubo 3D
+* Cortina
+* Círculo revelador
+* Desenfoque
+* Ken Burns
+* Aleatorio
+
+Además:
+
+* Panel de configuración global en el menú «mp Slider» con vista previa en vivo.
+* Cada widget puede usar la configuración global o sobrescribirla, y cada diapositiva puede tener su propio efecto.
+* Animaciones del texto (aparecer hacia arriba, abajo, izquierda, derecha o zoom).
+* Reproducción automática, pausa al pasar el ratón, bucle, flechas, puntos, barra de progreso, teclado y deslizamiento táctil.
+* Estilos de Elementor: altura responsive, colores, tipografías, alineación y botón.
+* Sin dependencias externas (JavaScript propio, sin jQuery en el sitio público).
+* Respeta «prefers-reduced-motion».
+
+== Installation ==
+
+1. Sube la carpeta `mp-slider` a `/wp-content/plugins/` o instala el .zip desde Plugins › Añadir nuevo › Subir plugin.
+2. Activa el plugin. Elementor debe estar activo.
+3. Ajusta los valores globales en el menú «mp Slider».
+4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
+
+== Changelog ==
+
+= 1.0.0 =
+* Primera versión.
+
+== Créditos ==
+
+© mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
