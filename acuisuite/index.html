@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2a5e">
+<meta name="description" content="AcuiSuite: suite de herramientas para la gestión acuícola.">
+<title>AcuiSuite</title>
+<script>window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__pedido=e});</script>
+<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="iconos/acuisuite4-32.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="iconos/acuisuite4-192.png?v=4">
+<link rel="apple-touch-icon" href="iconos/acuisuite4-180.png?v=4">
+<link rel="preload" href="fuentes/nunito-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AcuiSuite">
+<style>
+@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(fuentes/nunito-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url(fuentes/nunito-italic.woff2) format('woff2')}
+:root{--fondo:#0b2554;--txt:#fff;--suave:#cfe0f5;--link:#7fdcff}
+:root[data-theme=light]{--fondo:#e6eff9;--txt:#0d2650;--suave:#33465f;--link:#0b5bd3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fondo)}
+body{font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0a2a5e 0,#0c2a60 240px,#0b2554 60%,#0a1f49);color:var(--txt);min-height:100vh;-webkit-tap-highlight-color:transparent}
+:root[data-theme=light] body{background:linear-gradient(180deg,#0a2a5e 0,#0c2a60 121px,var(--fondo) 121px)}
+.hide{display:none!important}
+.olaPie{fill:transparent}:root[data-theme=light] .olaPie{fill:var(--fondo)}:root[data-theme=light] .ins{background:#0c2a60}
+body{display:flex;flex-direction:column}main{flex:1;display:flex;flex-direction:column;width:100%}
+#accesoCaja,#suite{margin-top:auto;margin-bottom:auto}main>footer{margin-top:0}#suite{width:100%}
+.cab{position:relative;height:122px;overflow:hidden;color:#fff}
+.cab .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 24px 10px;display:flex;align-items:center;gap:16px}
+.cab .logo{width:66px;filter:drop-shadow(0 6px 18px rgba(0,160,255,.35))}
+.cab .sep{width:1.5px;height:56px;background:rgba(255,255,255,.35)}
+.cab h1{font-style:italic;font-weight:700;font-size:34px;line-height:1;letter-spacing:-1px;position:relative}
+.cab h1 span{color:#22c6f4}
+.cab h1 svg{position:absolute;left:2px;bottom:-6px;width:152px;height:11px}
+.cab p{font-size:14px;font-weight:600;margin-top:10px;color:#eaf4ff}
+.cab .ola{position:absolute;left:0;right:0;bottom:0;width:100%;height:62px;z-index:1}
+.cab .botones{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));right:18px;display:flex;gap:8px}
+body.entrar .cab .botones{display:none}
+footer{text-align:center;color:var(--suave);font-size:13px;padding:20px 14px 22px}
+/* ---- acceso ---- */
+.caja{max-width:840px;margin:4px auto 0;display:flex;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eaf3fc);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(80,170,255,.3),0 18px 40px rgba(0,0,0,.4);position:relative;z-index:3}
+.il{width:42%;position:relative;flex:none;background:#cfe6f7}.il img{width:100%;height:100%;object-fit:cover;display:block}
+.fm h2 em{font-style:normal;color:#0a55cf}
+.fm{flex:1;padding:26px 30px;color:#0d2650}
+.fm h2{font-size:27px;font-weight:700;letter-spacing:-.5px}
+.fm .h{font-size:14.5px;font-weight:600;color:#1b2c48;line-height:1.35;margin:6px 0 16px}
+.cp{display:flex;align-items:center;border:2px solid #c9dbee;border-radius:11px;background:#fff;height:44px;margin-bottom:12px;overflow:hidden}
+.cp:focus-within{border-color:#1a74f2}
+.cp .ii{width:50px;height:100%;display:grid;place-items:center;background:#e8f1fb;border-right:1.5px solid #d3e2f1;flex:none}
+.cp .ii svg{width:20px;height:20px;fill:#0d2650}
+.cp input{flex:1;min-width:0;border:0;font:inherit;font-size:15.5px;font-weight:600;padding:0 12px;color:#0d2650;background:transparent;outline:0;height:100%}
+.cp input::placeholder{color:#33435c}
+.cp .ojo{width:44px;height:100%;display:grid;place-items:center;border:0;background:none;cursor:pointer;flex:none}.cp .ojo svg{width:21px;height:21px;fill:none;stroke:#35475f;stroke-width:2;stroke-linecap:round}
+.b1,.b2{width:100%;height:44px;border-radius:11px;font:inherit;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.b1{border:0;color:#fff;background:linear-gradient(180deg,#1a74f2,#0a4ccc);box-shadow:0 6px 14px rgba(10,76,204,.35);margin-top:4px}
+.b1:disabled{opacity:.6}
+.b2{margin-top:12px;background:#fff;color:#0d2650;border:2px solid #0d2650}
+.b1 svg,.b2 svg{width:22px;height:22px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.b1 svg{stroke:#fff}.b2 svg{stroke:#0d2650;stroke-width:2.6}
+#accErr{color:#d23a2f;font-size:14px;font-weight:700;margin-top:12px;min-height:1em}
+.ins{max-width:840px;margin:20px auto 0;display:flex;align-items:center;gap:20px;padding:13px 24px;border-radius:16px;background:rgba(10,40,95,.65);border:1.5px solid rgba(70,170,255,.5);color:#fff}
+.ins .dv svg{width:58px;height:43px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;display:block}
+.ins b{display:block;font-size:18px;font-weight:700}.ins small{display:block;font-size:13.5px;font-weight:600;color:#e5eefb;line-height:1.45}.ins small b{display:inline;font-size:inherit;font-weight:700;color:#fff}.ins small code{font:inherit;font-weight:700;background:rgba(255,255,255,.14);padding:0 5px;border-radius:5px}
+.ins .lin{width:1.5px;height:42px;background:rgba(255,255,255,.4);margin-left:auto;flex:none}
+.ins button{border:0;font:inherit;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(180deg,#25c3ff,#079ee6);padding:9px 22px;border-radius:11px;display:flex;align-items:center;gap:8px;cursor:pointer;flex:none}
+.ins button svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+/* ---- inicio ---- */
+.yo{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--suave);font-size:14px;position:relative;z-index:3}
+.yo b{color:var(--txt)}.yo a,.yo button{color:var(--link);font:inherit;font-weight:700;text-decoration:none;margin-left:18px;background:none;border:0;cursor:pointer}
+.grid{max-width:1180px;margin:12px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.t{position:relative;display:flex;min-height:196px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#fff 0%,#f1f7fd 55%,#e2effb 100%);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(80,170,255,.25),0 10px 24px rgba(0,0,0,.3);color:#0d2650;text-decoration:none;transition:transform .15s}
+:root[data-theme=light] .t{box-shadow:0 0 0 1px rgba(80,170,255,.3),0 10px 24px rgba(10,40,90,.16)}
+.t:hover{transform:translateY(-3px)}.t:active{transform:scale(.99)}
+.t .ic{width:36%;display:grid;place-items:center;padding:14px 8px 30px 14px}
+.t .ic img{width:100%;max-width:118px;max-height:104px;object-fit:contain}
+.t .tx{flex:1;padding:16px 16px 54px;border-left:1px solid #dbe7f2;margin:14px 0 0;position:relative;z-index:1}
+.t h2{font-size:27px;font-weight:700;letter-spacing:-.5px;line-height:1.05}
+.t p{font-size:14px;font-weight:600;line-height:1.38;margin-top:6px;color:#1c2e4a}
+.t .ab2{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:inline-flex;gap:8px;align-items:center;background:linear-gradient(180deg,#1a72f0,#0b4fcf);color:#fff;font-weight:700;font-size:15px;padding:7px 28px;border-radius:99px;box-shadow:0 4px 10px rgba(11,79,207,.35);white-space:nowrap}
+.t .ab2 svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.t .ow{position:absolute;left:0;right:0;bottom:0;width:100%;height:40px}
+/* cambiar contraseña */
+#apkBox{position:fixed;inset:0;background:rgba(5,20,35,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#apkBox .ap{background:#fff;color:#0d2650;border-radius:18px;padding:22px;width:100%;max-width:420px}#apkBox h2{font-size:22px;font-weight:700}#apkBox p{font-size:15px;margin:6px 0 14px;color:#33465f}
+#apkBox a.b1{text-decoration:none}#apkBox ol{margin:14px 0 4px 20px;font-size:14.5px;line-height:1.5;color:#1b2c48}#apkBox .b2{margin-top:10px}
+#claveBox{position:fixed;inset:0;background:rgba(5,20,35,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#claveBox form{background:#fff;color:#0d2650;border-radius:18px;padding:22px;width:100%;max-width:400px}
+#claveBox h2{font-size:22px;font-weight:700;margin-bottom:8px}
+#claveBox label{display:block;font-size:14px;font-weight:700;color:#33465f;margin:10px 0 5px}
+#claveBox input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border-radius:11px;border:2px solid #c9dbee;color:#0d2650}
+#claveBox .r{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#claveBox form{max-height:92vh;overflow:auto}
+#claveBox .pf{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+#claveBox .pf .ft{width:76px;height:76px;border-radius:50%;background:#e3effa center/cover no-repeat;display:grid;place-items:center;font-weight:700;font-size:24px;color:#0b3d9c;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px #c9dbee}
+#claveBox .pf div{display:flex;flex-direction:column;gap:6px}
+#claveBox .pf button{padding:7px 12px;font-size:14px}
+#claveBox .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media (max-width:420px){#claveBox .dos{grid-template-columns:1fr}}
+.yoF{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#22c6f4 center/cover no-repeat;color:#0b2554;font-style:normal;font-weight:700;font-size:12px;vertical-align:middle;margin-right:8px}
+.yoF:empty{display:none}
+.olv{display:block;margin:2px 0 12px auto;padding:6px 2px;border:0;background:none;color:#0b4fcf;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#claveBox p.txt{font-size:15px;line-height:1.45;color:#33465f;margin:0 0 6px}#claveBox .cv{position:relative}#claveBox .cv input{padding-right:66px}#claveBox .cv .vr{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:#e8f1fb;padding:7px 12px;font-size:14px;border-radius:8px}#claveBox .ay{font-size:13.5px;color:#4f6370;margin-top:6px}
+#claveBox button{border:2px solid #c9dbee;background:#fff;color:#0d2650;font:inherit;font-weight:700;padding:9px 16px;border-radius:11px;cursor:pointer}
+#claveBox button.p{background:linear-gradient(180deg,#1a74f2,#0a4ccc);color:#fff;border:0}
+#claveErr{font-size:15px;font-weight:700;margin-top:8px}
+
+@media(min-width:861px){body{zoom:.86;min-height:calc(100vh / .86)}}
+/* técnico y empleado abren menos herramientas: las tarjetas van centradas, del mismo tamaño */
+body.pocas .grid{display:flex;flex-wrap:wrap;justify-content:center}body.pocas .grid .t{flex:0 0 calc((100% - 36px)/3)}body.pocas .yo{justify-content:center}
+@media(max-width:1000px){body.pocas .grid .t{flex-basis:calc((100% - 18px)/2)}}@media(max-width:700px){body.pocas .grid .t{flex-basis:100%}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:860px){}
+@media(min-width:1000px) and (min-height:760px){.caja{max-width:980px}.caja .fm{display:flex;flex-direction:column;justify-content:center;padding:28px 34px}.caja .fm h2{font-size:32px}.caja .fm .h{font-size:15.5px}.caja .cp{height:50px}.caja .cp input{font-size:16px}.caja .b1,.caja .b2{height:52px;font-size:18px;width:100%}.caja .olv{align-self:flex-end}}
+@media(max-width:840px){.caja{margin:4px 16px 0}.ins{margin:20px 16px 0}}
+@media(max-width:700px){
+.cab{height:170px}.cab .in{padding:calc(70px + env(safe-area-inset-top)) 16px 0;gap:12px}.cab .logo{width:64px}.cab .sep{height:60px}.cab h1{font-size:38px}.cab h1 svg{width:170px;bottom:-8px}.cab p{font-size:12.5px;margin-top:10px;white-space:nowrap}
+body.entrar .cab{height:190px}body.entrar .cab .in{padding-top:calc(62px + env(safe-area-inset-top))}.cab .botones{top:calc(12px + env(safe-area-inset-top));right:12px;gap:8px}
+.grid{grid-template-columns:1fr;padding:0 14px;gap:14px}.yo{padding:0 16px;font-size:14px;flex-direction:column;align-items:flex-start;gap:6px}.yo a,.yo button{margin:0 16px 0 0;padding:0}
+.t{min-height:190px}.t h2{font-size:30px}.t p{font-size:15.5px}.t .ic{padding:12px 4px 34px 12px;width:36%}.t .tx{padding:14px 14px 58px}.t .ab2{font-size:17px;padding:8px 28px}
+.caja{flex-direction:column;margin:0 14px}.il{width:100%;height:auto}.il img{height:auto;aspect-ratio:658/425;object-position:50% 16%}.fm{padding:22px 18px}.fm h2{font-size:28px}.fm .h{font-size:15.5px}.cp{height:52px}.cp .ii{width:56px}.cp input{font-size:17px}.b1,.b2{font-size:20px;height:54px}.b1 svg,.b2 svg{width:28px;height:28px}
+.ins{margin:18px 14px 0;padding:16px;gap:14px;flex-wrap:wrap}.ins .dv,.ins .lin{display:none}.ins b{font-size:19px}.ins small{font-size:14px}.ins button{font-size:20px;width:100%;justify-content:center}footer{font-size:13px}}
+@media(max-width:360px){.cab h1{font-size:32px}.cab p{font-size:11px}}
+</style>
+<style>#acuiSitio{right:max(5%,calc((100% - 1500px)/2))!important}/* en el menú principal, los íconos van pegados a la derecha */@media screen and (min-width:1001px){#acuiSitio{right:22px!important}body#suiteInicio #acuiMenu{right:20px!important}}/* el encabezado va al 90 %; las tarjetas del menú conservan su tamaño */@media screen and (min-width:1001px){.cab .in{width:min(90%,1500px);max-width:none;padding-left:0;padding-right:0}}</style>
+</head>
+<body id="suiteInicio" class="entrar">
+<div id="abriendo" class="acuiSplash"><div class="in"><img src="iconos/acuisuite4-512.png?v=4" alt="" width="512" height="512"><div class="nm">Acui<span>Suite</span><svg viewBox="0 0 340 22" aria-hidden="true"><path d="M2 16 C 90 2 220 2 336 12" stroke="#2bc9f6" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><div class="bar"><i></i></div></div></div>
+<style>.acuiSplash{position:fixed;inset:0;z-index:2147483600;background:#0b3d9c;color:#fff;display:grid;place-items:center;font-family:Nunito,system-ui,sans-serif;transition:opacity .35s}.acuiSplash.fuera{opacity:0;pointer-events:none}.acuiSplash .in{display:flex;flex-direction:column;align-items:center;gap:2vmin;animation:abrA .5s ease-out both}.acuiSplash img{width:min(32vmin,250px);height:auto}.acuiSplash .nm{position:relative;font-style:italic;font-weight:700;font-size:min(9vmin,72px);letter-spacing:-.02em;line-height:1;padding-bottom:.22em}.acuiSplash .nm span{color:#22c6f4}.acuiSplash .nm svg{position:absolute;left:2%;bottom:0;width:96%;height:.3em}.acuiSplash .bar{width:min(22vmin,160px);height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:3vmin}.acuiSplash .bar i{display:block;width:40%;height:100%;background:#fff;border-radius:4px;animation:abrC 1.2s ease-in-out infinite}@keyframes abrC{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@keyframes abrA{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}</style>
+<script>(function(){var t0=Date.now(),pri=!sessionStorage.getItem('acuisuite:splash');try{sessionStorage.setItem('acuisuite:splash','1')}catch(e){}
+function quitar(){var a=document.getElementById('abriendo');if(!a)return;a.className+=' fuera';setTimeout(function(){a.remove()},400)}
+addEventListener('DOMContentLoaded',function(){setTimeout(quitar,Math.max(0,(pri?1300:0)-(Date.now()-t0)))});setTimeout(quitar,8000)})();</script>
+<header class="cab">
+  <svg class="ola" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#1aa8ec"/><stop offset=".5" stop-color="#36d0ff"/><stop offset="1" stop-color="#1aa8ec"/></linearGradient></defs><path d="M0 22 C 300 40 520 100 820 92 S 1300 30 1600 40 V58 C 1300 50 1110 112 820 112 S 300 62 0 44Z" fill="url(#og)"/><path class="olaPie" d="M0 44 C 300 62 520 112 820 112 S 1300 50 1600 58 V120 H0Z"/></svg>
+  <div class="botones" id="acuiSitio"></div>
+  <div class="in">
+    <img class="logo" src="iconos/suite/acuisuite-logo.png?v=5" alt="AcuiSuite">
+    <span class="sep"></span>
+    <div><h1>Acui<span>Suite</span><svg viewBox="0 0 340 22" aria-hidden="true"><path d="M2 16 C 90 2 220 2 336 12" stroke="#2bc9f6" stroke-width="5" fill="none" stroke-linecap="round"/></svg></h1>
+    <p>Suite de herramientas para la gestión acuícola</p></div>
+  </div>
+</header>
+<main>
+  <div class="caja hide" id="accesoCaja">
+    <div class="il"><img src="iconos/suite/acceso2.jpg?v=1" alt="AcuiSuite · Suite de herramientas para la producción acuícola"></div>
+    <form class="fm" id="acceso" autocomplete="on">
+      <h2>Entrar a <em>AcuiSuite</em></h2>
+      <p class="h">Escribe tu usuario y contraseña. Son los mismos de AcuiVisita.</p>
+      <label class="cp"><span class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></span><input id="accU" name="username" placeholder="Usuario" aria-label="Usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="cp"><span class="ii"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0zM12 14a1.6 1.6 0 0 0-.8 3v2h1.6v-2a1.6 1.6 0 0 0-.8-3z"/></svg></span><input id="accK" name="password" type="password" placeholder="Contraseña" aria-label="Contraseña" autocomplete="current-password" required><button type="button" class="ojo" id="accOjo" aria-label="Mostrar u ocultar la contraseña"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path id="accRaya" d="M4 4l16 16"/></svg></button></label>
+      <button type="button" class="olv" id="accOlv">¿Olvidaste tu usuario o contraseña?</button>
+      <button class="b1" id="accGo" type="submit"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3 12h11M10 8l4 4-4 4"/></svg>Entrar</button>
+      <button class="b2" id="accPanel" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg>Panel de configuración</button>
+      <div id="accErr" role="alert"></div>
+    </form>
+  </div>
+  <div id="suite" class="hide">
+    <div class="yo"><span><i id="yoF" class="yoF"></i>Hola, <b id="yoN"></b> · <span id="yoC"></span></span><span hidden style="display:none"><a class="hide" id="panelCard" href="panel/">Panel de administración</a><button type="button" id="copiaBtn" onclick="window.acuiCopia&&window.acuiCopia()">Copia de seguridad</button><button type="button" id="miClave" class="hide">Mi perfil</button><button type="button" id="salir">Salir</button></span></div>
+    <div class="grid">
+    <a class="t hide" id="tChat" href="panel/?t=prospectos"><div class="ic"><img src="iconos/suite/acuiboot.png?v=1" alt=""></div><div class="tx"><h2>AcuiBoot</h2><p>Atiende a quienes escriben en el chat. Si no sabes algo, pregúntale al equipo.</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    <a class="t" href="acuipresupuesto/"><div class="ic"><img src="iconos/suite/presupuesto.png" alt=""></div><div class="tx"><h2>Presupuesto y Proyección</h2><p>Realiza presupuestos y proyecciones de tus cultivos.</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    <a class="t" href="acuivisita/"><div class="ic"><img src="iconos/suite/visita.png" alt=""></div><div class="tx"><h2>Visita</h2><p>Registra y gestiona las visitas técnicas a las unidades de cultivo.</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    <a class="t" href="acuifeed/"><div class="ic"><img src="iconos/suite/feed.png" alt=""></div><div class="tx"><h2>Feed</h2><p>Formula y calcula el alimento balanceado para tus cultivos.</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    <a class="t" href="acuivol/"><div class="ic"><img src="iconos/suite/volumen.png" alt=""></div><div class="tx"><h2>Volumen</h2><p>Calcula el volumen de agua en estanques circulares, rectangulares y artesanales.</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    <a class="t" href="acuiagua/"><div class="ic"><img src="iconos/suite/agua.png" alt=""></div><div class="tx"><h2>Monitoreo</h2><p>Evalúa la calidad del agua de cada estanque y sigue su evolución en el tiempo.</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    <a class="t" href="acuiform/"><div class="ic"><img src="iconos/suite/formula.png" alt=""></div><div class="tx"><h2>Fórmula</h2><p>Calcula y formula embutidos de pescado (chorizo, salchicha, nuggets, entre otros).</p><span class="ab2">Abrir <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><svg class="ow" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 150 0 300 60 600 22 V60 H0Z" fill="#cfe6fb"/><path d="M0 44 C 200 18 380 66 600 38 V60 H0Z" fill="#9fd0f7" opacity=".7"/></svg></a>
+    </div>
+  </div>
+  <div class="ins hide" id="inst">
+    <span class="dv"><svg viewBox="0 0 90 66"><rect x="3" y="4" width="58" height="40" rx="4"/><path d="M24 44v10M14 56h28"/><rect x="58" y="22" width="28" height="42" rx="5" fill="#0c2a5e"/><path d="M68 58h8"/></svg></span>
+    <div><b>Instálalo en tu celular o PC</b><small id="instTx">Queda como una app más, con su ícono, y abre aunque no haya señal.</small></div>
+    <span class="lin"></span>
+    <button type="button" id="instBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Instalar</button>
+  </div>
+  <footer class="acuiPie"><img src="iconos/suite/agroguajira.png?v=2" alt="Agroguajira" width="30" height="30"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.93</span></span></footer>
+</main>
+<script>
+"use strict";
+// ---------- acceso con usuario y contraseña (mismos usuarios de AcuiVisita) ----------
+const API='api/',KEY='acuisuite:sesion',$=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+let VOLVER=['acuivisita/','acuifeed/','acuiagua/','acuiform/','acuivol/','acuiproyeccion/','acuipresupuesto/','panel/'].includes(qs.get('volver'))?qs.get('volver'):'';
+function sesion(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+async function api(action,data){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',body:JSON.stringify(Object.assign({action},data||{}))});
+  return r.json();
+}
+function verAcceso(msg){setTimeout(()=>{if(window.acuiUsuario)window.acuiUsuario()},0);$('suite').classList.add('hide');$('accesoCaja').classList.remove('hide');document.body.classList.add('entrar');$('accErr').textContent=msg||'';setTimeout(()=>$('accU').focus(),50)}
+const NIV={super:'Super usuario',admin:'Administrador',operador:'Operador',tecnico:'Técnico',empleado:'Empleado',ventas:'Asesor de ventas'};
+function verSuite(s){$('accesoCaja').classList.add('hide');$('suite').classList.remove('hide');document.body.classList.remove('entrar');const u=s.user||{};
+  $('yoN').textContent=u.nombre||(u.usuario==='admin'?'Administrador':u.usuario)||'';
+  {const f=$('yoF'),nm=$('yoN').textContent;if(u.foto){f.style.backgroundImage='url("'+u.foto+'")';f.textContent=' '}else{f.style.backgroundImage='';f.textContent=nm?nm.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase():''}}
+  $('yoC').textContent=(s.cuenta&&s.cuenta.nombre?s.cuenta.nombre+' · ':'')+((+((s.cuenta||{}).id||u.cuenta)||1)>1&&u.rol==='super'?'Administrador':NIV[u.rol]||'');
+  {const r=(+((s.cuenta||{}).id||u.cuenta)||1)>1?u.rol:'',ven=u.rol==='ventas',no=x=>ven||r==='empleado'?ven||x!=='acuiagua/':r==='tecnico'&&/^acui(presupuesto|proyeccion)/.test(x);document.querySelectorAll('.grid a.t').forEach(a=>{const h=a.getAttribute('href');if(a.id==='tChat')a.classList.toggle('hide',!ven);else if(h!=='panel/')a.classList.toggle('hide',no(h))});document.body.classList.toggle('pocas',ven||r==='empleado'||r==='tecnico')}
+  const panel=u.rol==='super'||u.rol==='admin';$('panelCard').classList.toggle('hide',!panel);
+    $('miClave').classList.remove('hide');if(window.acuiUsuario)window.acuiUsuario();if(window.acuiPlanAviso){acuiPlanAviso();acuiChatInicio()}}
+$('miClave').onclick=()=>{
+  const s=sesion();if(!s)return;const u=s.user||{},adm=u.usuario==='admin';
+  // el cargo y la profesión son solo del equipo de trabajo (cuenta principal)
+  const equipo=adm||+((s.cuenta&&s.cuenta.id)||u.cuenta||1)===1;
+  const box=document.createElement('div');box.id='claveBox';
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let foto=u.foto||'';
+  box.innerHTML=`<form><h2>Mi perfil</h2>
+    <div class="pf"><span class="ft" id="pF"></span><div><button type="button" id="pFb">📷 Cambiar foto</button><button type="button" id="pFq">Quitar foto</button></div><input type="file" id="pFi" accept="image/*" hidden></div>
+    <label>Nombre que se muestra</label><input id="pN" maxlength="80" required value="${esc(adm&&!u.nombre?'':u.nombre)}" placeholder="Ej. Marlon Polanco">
+    ${equipo?`<div class="dos"><div><label>Cargo</label><input id="pC" maxlength="80" value="${esc(u.cargo)}" placeholder="Ej. Asistente técnico"></div>
+    <div><label>Profesión</label><input id="pP" maxlength="80" value="${esc(u.profesion)}" placeholder="Ej. Ingeniero acuícola"></div></div>`:''}
+    <label>WhatsApp o celular</label>${window.AcuiTel?AcuiTel.html('whatsapp',u.whatsapp,'pW'):`<input id="pW" maxlength="30" inputmode="tel" value="${esc(u.whatsapp)}" placeholder="Ej. 300 123 4567">`}
+    ${adm?`<label>Usuario para entrar</label><input id="pU" maxlength="120" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(u.entrar||'')}" placeholder="Ej. marlonpolanco, o tu correo"><p style="font-size:12.5px;opacity:.8;margin-top:6px">Entras con este usuario y tu misma contraseña. <b>admin</b> también sigue sirviendo. La contraseña se cambia en el archivo config.php del servidor.</p>`:''}${adm?'<p hidden>La contraseña del usuario admin se cambia en el archivo config.php del servidor.</p>':`<label>Correo, para recuperar tu contraseña</label><input id="pE" type="email" maxlength="120" autocomplete="email" value="${esc(u.correo)}" placeholder="Ej. nombre@correo.com">
+    <div id="pK" hidden><label>Tu contraseña actual, para cambiar el correo</label><input type="password" id="c0" autocomplete="current-password"></div>
+    <button type="button" id="pCla" style="margin-top:14px">Cambiar contraseña</button>`}
+    <div id="claveErr"></div><div class="r"><button type="button" id="cX">Cancelar</button><button class="p" type="submit">Guardar</button></div></form>`;
+  document.body.appendChild(box);if(window.AcuiTel)AcuiTel.activar(box);
+  const err=t=>{$('claveErr').style.color=t[0]==='✓'?'#1e9a4a':'#d23a2f';$('claveErr').textContent=t};
+  const pintaF=()=>{const f=$('pF');f.style.backgroundImage=foto?'url("'+foto+'")':'';f.textContent=foto?'':String($('pN').value||u.usuario||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();$('pFq').style.display=foto?'':'none'};
+  pintaF();$('pN').addEventListener('input',pintaF);
+  $('pFb').onclick=()=>$('pFi').click();$('pFq').onclick=()=>{foto='';pintaF()};
+  // la foto se recorta en cuadrado y se reduce a 192 px para que pese poco
+  $('pFi').onchange=function(){const fi=this.files&&this.files[0];this.value='';if(!fi)return;const im=new Image(),ur=URL.createObjectURL(fi);
+    im.onload=()=>{const n=192,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,n,n);
+      x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,n,n);foto=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(ur);pintaF()};
+    im.onerror=()=>{URL.revokeObjectURL(ur);err('No se pudo leer esa imagen')};im.src=ur};
+  $('cX').onclick=()=>box.remove();
+  const otroC=()=>!adm&&$('pE').value.trim().toLowerCase()!==String(u.correo||'').toLowerCase();
+  if(!adm){$('pE').oninput=()=>{$('pK').hidden=!otroC()};$('pCla').onclick=()=>{box.remove();dlgClave()}}
+  box.querySelector('form').onsubmit=async e=>{e.preventDefault();
+    const p={nombre:$('pN').value.trim(),...(equipo?{cargo:$('pC').value.trim(),profesion:$('pP').value.trim()}:{}),whatsapp:window.AcuiTel?AcuiTel.leer(box,'whatsapp').tel:$('pW').value.trim(),foto};if(!p.nombre)return err('Escribe tu nombre');if(adm)p.entrar=$('pU').value.trim().toLowerCase();
+    if(otroC()){if(!$('pE').value.trim())return err('El correo no puede quedar vacío');if(!$('c0').value)return err('Escribe tu contraseña actual para cambiar el correo');p.correo=$('pE').value.trim();p.claveActual=$('c0').value}
+    try{const r=await api('perfil',{token:s.token,perfil:p});if(!r.ok)throw new Error(r.error);
+      if(r.user){s.user=Object.assign({},s.user,r.user);localStorage.setItem(KEY,JSON.stringify(s));verSuite(s);if(window.acuiUsuario)window.acuiUsuario()}
+      err('✓ Perfil guardado');setTimeout(()=>box.remove(),1000)}catch(x){err(x.message==='Failed to fetch'?'Necesitas internet para guardar tu perfil.':x.message)}};
+};
+/* ---------- contraseña: cambiarla, o recuperarla por correo ---------- */
+function cajaClave(html,enviar){document.getElementById('claveBox')?.remove();const b=document.createElement('div');b.id='claveBox';b.innerHTML='<form role="dialog" aria-modal="true" novalidate>'+html+'</form>';document.body.appendChild(b);
+  b.querySelectorAll('.vr').forEach(x=>x.onclick=()=>{const i=x.previousElementSibling,v=i.type==='password';i.type=v?'text':'password';x.textContent=v?'Ocultar':'Ver'});
+  const fin=()=>{b.remove();removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')fin()};addEventListener('keydown',esc);
+  b.querySelectorAll('[data-x]').forEach(x=>x.onclick=fin);const err=(t,ok)=>{const e=b.querySelector('#claveErr');e.style.color=ok?'#157a3a':'#c62f24';e.textContent=t};
+  b.querySelector('form').onsubmit=async e=>{e.preventDefault();const s=b.querySelector('[type=submit]');if(!s||s.disabled)return;s.disabled=true;try{await enviar(b,err,fin)}catch(x){err(/fetch|JSON|NetworkError|Load failed/i.test(x.message)?'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.':x.message)}s.disabled=false};
+  setTimeout(()=>{const i=b.querySelector('input:not([readonly])');i&&i.focus()},60);return b}
+const cv=(id,t,ac)=>`<label for="${id}">${t}</label><div class="cv"><input type="password" id="${id}" autocomplete="${ac}" maxlength="200"><button type="button" class="vr" aria-label="Mostrar u ocultar la contraseña">Ver</button></div>`;
+const buena=(a,b)=>a.length<8||!/\p{L}/u.test(a)||!/\d/.test(a)?'Usa mínimo 8 caracteres, con letras y números.':a!==b?'Las dos contraseñas nuevas no son iguales.':'';
+function dlgClave(){const s=sesion();if(!s)return;const u=s.user||{};
+  if(u.usuario==='admin'){cajaClave('<h2>Cambiar contraseña</h2><p class="txt">La contraseña del usuario <b>admin</b> se cambia en el archivo <b>api/config.php</b> del servidor, en <b>clave_admin</b>.</p><div id="claveErr"></div><div class="r"><button type="button" class="p" data-x>Entendido</button></div>',()=>{});return}
+  cajaClave(`<h2>Cambiar contraseña</h2><input type="text" autocomplete="username" value="${String(u.usuario||'').replace(/[&<>"]/g,'')}" readonly hidden>${cv('k0','Contraseña actual','current-password')}${cv('k1','Contraseña nueva','new-password')}${cv('k2','Repite la contraseña nueva','new-password')}<p class="ay">Mínimo 8 caracteres, con letras y números. Se cierra tu sesión en los demás equipos.</p><div id="claveErr" role="alert"></div><div class="r"><button type="button" data-x>Cancelar</button><button class="p" type="submit">Guardar contraseña</button></div>`,async(b,err,fin)=>{
+    if(!$('k0').value)return err('Escribe tu contraseña actual.');const m=buena($('k1').value,$('k2').value);if(m)return err(m);
+    const r=await api('claveCambiar',{token:s.token,actual:$('k0').value,clave:$('k1').value});if(!r.ok)throw new Error(r.error==='SESION'?'Tu sesión se cerró. Vuelve a entrar.':r.error);err('✓ Contraseña cambiada',true);setTimeout(fin,1300)})}
+function dlgOlvido(){const d=$('accU').value.trim();
+  cajaClave(`<h2>Recuperar tu acceso</h2><p class="txt">Escribe tu usuario o tu correo. Te enviamos un correo con tu usuario y un enlace para crear una contraseña nueva.</p><label for="kO">Usuario o correo</label><input id="kO" autocapitalize="none" spellcheck="false" autocomplete="username" maxlength="120" value="${d.replace(/[&<>"]/g,'')}"><div id="claveErr" role="alert"></div><div class="r"><button type="button" data-x>Cancelar</button><button class="p" type="submit">Enviar correo</button></div>`,async(b,err)=>{
+    const v=$('kO').value.trim();if(v.length<3)return err('Escribe tu usuario o tu correo.');const r=await api('claveOlvido',{dato:v});if(!r.ok)throw new Error(r.error);
+    const f=b.querySelector('form');f.innerHTML='<h2>Revisa tu correo</h2><p class="txt">Si <b></b> tiene acceso a AcuiSuite, en unos minutos llega el correo. El enlace sirve una vez y vence en 1 hora.</p><p class="txt">Si no aparece, mira en <b>Correo no deseado</b>. Si tu usuario no tiene correo registrado, avisamos a tu administrador para que te ponga una contraseña nueva.</p><div class="r"><button type="button" class="p">Entendido</button></div>';f.querySelector('b').textContent=v;f.querySelector('button').onclick=()=>b.remove()})}
+async function dlgRestablecer(t){let r;try{r=await api('claveNueva',{t})}catch(e){r={ok:false,error:'No se pudo conectar. Revisa tu internet y abre otra vez el enlace.'}}
+  if(!r.ok){const b=cajaClave('<h2>No se pudo usar el enlace</h2><p class="txt"></p><div id="claveErr"></div><div class="r"><button type="button" data-x>Cerrar</button><button class="p" type="button" id="kN">Pedir otro correo</button></div>',()=>{});b.querySelector('p').textContent=r.error;$('kN').onclick=dlgOlvido;return}
+  const b=cajaClave(`<h2>Crea tu contraseña nueva</h2><p class="txt">Tu usuario es <b id="kU"></b></p><input type="text" autocomplete="username" id="kUi" readonly hidden>${cv('k1','Contraseña nueva','new-password')}${cv('k2','Repite la contraseña nueva','new-password')}<p class="ay">Mínimo 8 caracteres, con letras y números.</p><div id="claveErr" role="alert"></div><div class="r"><button type="button" data-x>Cancelar</button><button class="p" type="submit">Guardar y entrar</button></div>`,async(x,err,fin)=>{
+    const m=buena($('k1').value,$('k2').value);if(m)return err(m);const k=$('k1').value,q=await api('claveNueva',{t,clave:k});if(!q.ok)throw new Error(q.error);
+    localStorage.removeItem(KEY);fin();verAcceso();$('accU').value=q.usuario;$('accK').value=k;$('acceso').requestSubmit()});$('kU').textContent=$('kUi').value=r.usuario}
+function verEnlace(){const m=/^#restablecer=([a-f0-9]{64})$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);dlgRestablecer(m[1])}
+addEventListener('hashchange',verEnlace);$('accOlv').onclick=dlgOlvido;
+$('acceso').onsubmit=async e=>{
+  e.preventDefault();
+  const usuario=$('accU').value.trim().toLowerCase(),clave=$('accK').value;
+  if(!usuario||!clave)return;
+  if(!navigator.onLine){$('accErr').textContent='Necesitas internet para entrar la primera vez.';return}
+  $('accGo').disabled=true;$('accErr').textContent='';
+  try{
+    const r=await api('login',{usuario,clave});
+    if(!r.ok&&r.error==='DEMO'){if(window.acuiDemoFin)acuiDemoFin(r);return}
+    if(!r.ok)throw new Error(r.error||'No se pudo entrar');
+    const s={token:r.token,user:r.user,cuenta:r.cuenta||null,t:Date.now()};localStorage.setItem(KEY,JSON.stringify(s));if(window.acuiDemoAviso)acuiDemoAviso();$('accK').value='';if(window.acuiGuardar)window.acuiGuardar(true);
+    if(VOLVER){location.href=VOLVER;return}
+    if(paraPanel){if(r.user&&(r.user.rol==='super'||r.user.rol==='admin')){location.href='panel/';return}$('accErr').textContent='Tu usuario no tiene permiso para el panel de configuración.'}
+    history.replaceState(null,'',location.pathname);verSuite(s);
+  }catch(err){$('accErr').textContent=err.message==='Failed to fetch'?'No se pudo conectar con el servidor.':err.message}
+  finally{$('accGo').disabled=false}
+};
+let paraPanel=false;
+$('accOjo').onclick=()=>{const k=$('accK'),ver=k.type==='password';k.type=ver?'text':'password';$('accRaya').style.display=ver?'none':''};
+$('accPanel').onclick=()=>{const s=sesion();if(s&&s.user&&(s.user.rol==='super'||s.user.rol==='admin')){location.href='panel/';return}
+  paraPanel=true;if($('accU').value.trim()&&$('accK').value){$('acceso').requestSubmit();return}
+  $('accErr').textContent='Entra con tu usuario de administrador para abrir el panel de configuración.';$('accU').focus()};
+/* al salir, este equipo deja de recibir los avisos de esa persona */
+async function quitarAvisos(token){try{if(window.AcuiApp&&typeof AcuiApp.avisos==='function')AcuiApp.avisos('')}catch(e){}
+  try{if(!('serviceWorker' in navigator)||!('PushManager' in window))return;const w=await navigator.serviceWorker.getRegistration(),p=w&&await w.pushManager.getSubscription(),e=p?p.endpoint:(localStorage.getItem('acuisuite:avisos')||'').split('|')[2];localStorage.removeItem('acuisuite:avisos');if(e)await api('avisosQuitar',{token,endpoint:e})}catch(e){}}
+$('salir').onclick=async()=>{const s=sesion();try{if(s){await quitarAvisos(s.token);await api('logout',{token:s.token})}}catch(e){}localStorage.removeItem(KEY);try{localStorage.removeItem('acuisuite:guardado');navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({tipo:'borrar'})}catch(e){}verAcceso()};
+(async()=>{
+  let s=sesion();verEnlace();
+  // una herramienta nos mandó aquí porque la sesión del servidor no es válida: hay que entrar de nuevo
+  if(qs.get('entrar')){localStorage.removeItem(KEY);s=null}
+  if(qs.get('salir')){history.replaceState(null,'',location.pathname);try{if(s){await quitarAvisos(s.token);await api('logout',{token:s.token})}}catch(e){}localStorage.removeItem(KEY);s=null}
+  if(!s)return verAcceso();
+  verSuite(s);
+  if(qs.get('clave')){const q=qs.get('clave');history.replaceState(null,'',location.pathname);q==='2'?dlgClave():$('miClave').click()}
+  if(navigator.onLine){try{const r=await api('ping',{token:s.token});
+    if(r.ok){if(r.user){s.user=r.user;s.cuenta=r.cuenta||s.cuenta;localStorage.setItem(KEY,JSON.stringify(s));verSuite(s);if(window.acuiDemoAviso)acuiDemoAviso()}}
+    else if(r.error==='DEMO'){const f=()=>window.acuiDemoFin?acuiDemoFin(r):setTimeout(f,200);f()}
+    else if(r.error==='SESION'||r.error==='Clave incorrecta'){localStorage.removeItem(KEY);verAcceso('Tu sesión se cerró. Vuelve a entrar.')}
+  }catch(e){}}
+})();
+
+// instalar como app (Android / PC con Chrome o Edge; en iPhone: Compartir › Agregar a inicio)
+let pedido=window.__pedido||null;
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const inst=$('inst'),btn=$('instBtn');
+const yaInstalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const enApp=/AcuiSuite(App|PC)/.test(navigator.userAgent);
+if(!yaInstalada&&!enApp)inst.classList.remove('hide');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e});
+window.addEventListener('appinstalled',()=>inst.classList.add('hide'));
+// tablets en modo escritorio se presentan como Linux: si tiene pantalla táctil, es Android
+const esAndroid=/android/i.test(navigator.userAgent)||(navigator.userAgentData&&navigator.userAgentData.platform==='Android')||(/Linux/.test(navigator.userAgent)&&!/CrOS/.test(navigator.userAgent)&&navigator.maxTouchPoints>0);
+function verApk(){
+  const box=document.createElement('div');box.id='apkBox';
+  const ver='1.5.56';   // archivo del instalador (no se muestra: la app siempre abre la versión del sitio)
+  box.innerHTML=`<div class="ap"><h2>Instalar en Android</h2><p>Descarga la app de AcuiSuite para tu celular o tablet Android.</p>
+    <a class="b1" href="descargas/AcuiSuite-${ver}.apk" download="AcuiSuite.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Descargar la app de AcuiSuite</a>
+    <ol><li>Abre el archivo de <b>AcuiSuite</b> cuando termine de descargar.</li><li>Si te pide permiso para <b>instalar apps desconocidas</b>, actívalo para tu navegador.</li><li>Toca <b>Instalar</b>. Queda con su ícono, como cualquier app, y siempre abre la versión más nueva.</li></ol>
+    ${pedido?'<button type="button" class="b2" id="apkWeb">O instalar como app web</button>':''}<button type="button" class="b2" id="apkX">Cerrar</button></div>`;
+  document.body.appendChild(box);
+  $('apkX').onclick=()=>box.remove();box.onclick=e=>{if(e.target===box)box.remove()};
+  if($('apkWeb'))$('apkWeb').onclick=async()=>{box.remove();pedido.prompt();await pedido.userChoice;pedido=null};
+}
+btn.onclick=async()=>{
+  if(esAndroid){verApk();return}
+  if(pedido){pedido.prompt();const c=await pedido.userChoice;pedido=null;if(c&&c.outcome==='accepted')inst.classList.add('hide');return}
+  const nav=navigator.brave?'Brave':/Edg\//.test(navigator.userAgent)?'Edge':'Chrome',menu={Brave:'≡',Edge:'···',Chrome:'⋮'}[nav];
+  $('instTx').innerHTML=esIOS?'En iPhone o iPad (Safari): toca <b>Compartir</b> <span style="font-size:1.1em">⬆︎</span> y luego <b>Agregar a pantalla de inicio</b>.':
+   `Haz clic en el ícono de <b>instalar</b> (pantalla con flecha) al final de la barra de direcciones. Si no está, abre el menú <b>${menu}</b> de ${nav} y busca <b>Instalar AcuiSuite</b> o <b>Instalar página como aplicación</b>.${nav==='Brave'?' Si tampoco aparece, quita la versión anterior en <code>brave://apps</code> y recarga.':''}`};
+// el registro del modo sin internet y las actualizaciones lo hace inicio.js
+</script>
+<script src="comun/paises.js?v=1.5.93" defer></script>
+<script src="inicio.js?v=1.5.93" defer></script>
+<script src="comun/chat.js?v=1.5.93" data-oculto="1" defer></script>
+</body>
+</html>

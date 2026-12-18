@@ -1,0 +1,779 @@
+# conocer | Conocer AcuiSuite | 🐟
+? que-es | ¿Qué es AcuiSuite? | que es esto hace sirve suite programa software aplicacion informacion
+🐟 AcuiSuite reúne en un solo lugar las herramientas de una granja acuícola:
+📋 **Presupuesto y Proyección:** cuánto cuesta el proyecto y cuándo se cosecha.
+📝 **Visita:** informes de visita técnica con fotos y firma.
+💧 **Monitoreo:** calidad del agua y seguimiento de cada estanque.
+🌽 **Feed:** fórmulas de alimento balanceado.
+📐 **Volumen:** m³ de agua y geomembrana.
+🧪 **Fórmula:** ingredientes del chorizo de pescado.
+? para-quien | ¿Para quién es? | quien puede usar productor piscicultor asociacion empresa asesor estudiante
+🐟 Para quien tiene una granja de peces y para quien asesora a otros:
+🏡 **Productores, asociaciones y empresas:** controlan sus estanques, sus costos y sus siembras.
+👨‍🔬 **Asesores, técnicos y formuladores de proyectos:** hacen visitas, informes y presupuestos para sus clientes.
+? que-gano | ¿Qué gano usándola en mi granja? | beneficio ventajas por que usarla mejorar ahorrar
+🌊 Sabes qué estanque necesita atención hoy y qué hacer primero.
+🌽 Sabes cuánto alimento comprar, cuándo y cuánto te cuesta.
+📅 Tienes el historial de cada siembra: supervivencia, kilos, crecimiento y conversión.
+📄 Entregas informes y presupuestos en PDF, listos para el banco, la entidad o el cliente.
+? especies | ¿Con qué especies trabaja? | especies trabaja maneja peces tilapia roja nilotica cachama basa bocachico trucha camaron
+🐟 Con **Tilapia roja, Tilapia nilótica, Cachama y Basa**. Cada una tiene sus rangos de agua y su tabla de crecimiento y alimento.
+🌽 En Feed también encuentras la proteína sugerida para trucha. En Presupuesto puedes armar proyectos de otros tipos: acuapónico, camaronícola, ganadero, avícola, porcícola o agrícola.
+? dificil | ¿Es difícil de usar? | facil complicado aprender no se mucho de tecnologia manejar
+😊 No. Entras con tu usuario, tocas la herramienta y llenas los datos paso a paso. Muchos cálculos salen solos.
+📖 Adentro tienes el **Manual y ayuda**, con buscador y la explicación de cada botón. Lo abres tocando tu nombre, arriba a la derecha.
+? excel | Yo lo llevo en Excel o en cuaderno, ¿qué cambia? | excel cuaderno papel hoja calculo diferencia
+⚡ Los cálculos, las alertas y los informes salen solos, y todo queda guardado en la nube, en el celular y en el computador.
+📊 Si ya tienes tu presupuesto en Excel, lo puedes traer: pegas las filas, abres el archivo o pegas una foto de la tabla.
+? sensores | ¿Se conecta con sensores o equipos? | sensor sensores automatico medidor sonda iot equipos conectar
+✍️ Hoy no. Mides con tus equipos y escribes los valores. AcuiSuite los califica al instante y te dice qué hacer.
+👌 Si no tienes el equipo para un parámetro, lo dejas vacío y no te lo pide.
+? quien-hizo | ¿Quién hizo AcuiSuite? | quien desarrollo empresa creo dueño agroindustriales guajira
+🏢 **Agroindustriales de la Guajira**, en Colombia. La usamos en nuestro propio trabajo técnico y la mejoramos con las sugerencias de los usuarios.
+? ubicados | ¿Dónde están ubicados? | donde quedan ubicados ubicacion direccion oficina ciudad guajira estan
+📍 En **La Guajira, Colombia**. AcuiSuite se usa en línea desde cualquier parte, y aquí mismo te atiende un asesor.
+? informes-pdf | ¿Los informes se pueden descargar e imprimir? | pdf excel imprimir descargar compartir whatsapp correo exportar
+📄 Sí. Salen en **PDF**, con vista previa, en carta o tabloide. El presupuesto y el seguimiento del agua también salen en **Excel**.
+📤 Los descargas o los compartes por WhatsApp, correo o Drive.
+? productos | ¿Venden alevinos, alimento o equipos? | venden venta alevinos concentrado geomembrana geotanque aireador cotizacion comprar productos servicios asesoria tecnica
+🛒 Eso lo atiende directamente un asesor. Toca **Hablar con un asesor** y cuéntale qué necesitas, qué cantidad y en qué municipio estás.
+? herramientas-juntas | ¿Las herramientas se conectan entre sí? | conectan integradas juntas pasan datos entre herramientas
+🔄 Sí:
+🏡 Los clientes, granjas y estanques son los mismos en Visita, Monitoreo y Presupuesto.
+📝 Lo que mides en una visita sale en el seguimiento del agua.
+📋 La Proyección llena el Presupuesto, los costos y el calendario.
+📐 Las medidas de Volumen pasan a los estanques de tu granja.
+? paises | ¿La puedo usar fuera de Colombia? | pais extranjero otro pais venezuela ecuador moneda
+🌎 Sí, se abre en cualquier país con internet y al crear tu cuenta escoges el indicativo. Los precios del presupuesto están en pesos colombianos y la proteína sugerida en Feed viene de alimentos que se venden en Colombia.
+
+# planes | Planes, precios y demo | 💳 | ambos
+? precios | ¿Cuánto cuesta? | precio precios vale cuesta costo valor cuanto mensualidad tarifa caro
+💰 Precios en pesos colombianos:
+{tarifas}
+🎁 **¿Aún no eres cliente de AcuiSoft Fish?** Con la suscripción de **1 año**, Estándar o Premium, la suite AcuiSuite es **gratis, de regalo**.
+ℹ️ Si solo quieres la suite, tu opción es el **Plan Profesional**.
+? precio-estandar | ¿Cuánto vale y qué incluye el Plan Estándar? | estandar precio incluye 6 estanques cuanto vale basico
+🐟 Es el plan de **AcuiSoft Fish** para granjas de hasta **6 estanques**:
+{tarifa:Estándar}
+✅ Incluye el control de raciones, las biometrías, los costos de alimento y los reportes.
+➕ Puedes sumar estanques adicionales.
+🎁 **¿Aún no eres cliente de AcuiSoft Fish?** Compra tu suscripción de **1 año** y la suite AcuiSuite es **gratis, de regalo**, durante todo ese año.
+ℹ️ Si no haces parte de AcuiSoft Fish y solo quieres la suite, tu opción es el **Plan Profesional**.
+? precio-premium | ¿Cuánto vale y qué incluye el Plan Premium? | premium precio incluye 12 estanques cuanto vale
+🐠 Es el plan de **AcuiSoft Fish** para granjas de hasta **12 estanques**:
+{tarifa:Premium}
+✅ Incluye el control avanzado de la alimentación por etapa, estanque y lote, el análisis completo de producción y costos, y atención prioritaria.
+🎁 **¿Aún no eres cliente de AcuiSoft Fish?** Compra tu suscripción de **1 año** y la suite AcuiSuite es **gratis, de regalo**, durante todo ese año.
+ℹ️ Si no haces parte de AcuiSoft Fish y solo quieres la suite, tu opción es el **Plan Profesional**.
+? cual-plan | ¿Qué plan me conviene? | conviene recomiendan escoger elegir mejor plan sirve
+🐟 Tienes una granja con hasta 6 estanques: **Plan Estándar** de AcuiSoft Fish.
+🐠 Tienes hasta 12 estanques: **Plan Premium** de AcuiSoft Fish.
+👨‍🔬 Asesoras, haces visitas o formulas proyectos: **Plan Profesional**, que es solo AcuiSuite.
+➕ En el Estándar y el Premium puedes sumar estanques adicionales.
+? plan-profesional | ¿Cuánto vale y qué incluye el Plan Profesional? | precio cuanto vale incluye profesional asesor tecnico formulador consultor zootecnista ingeniero clientes
+👨‍🔬 Es solo AcuiSuite, para asesores, técnicos y formuladores de proyectos acuícolas:
+🧰 Todas las herramientas.
+🏡 Clientes y granjas sin límite.
+👤 Un usuario.
+💰 Precio:
+{tarifa:Profesional}
+? ya-anual | Ya tengo AcuiSoft Fish de 1 año, ¿qué tengo incluido? | ya tengo anual un año acuisoft incluido acceso obsequio cliente
+🎁 **AcuiSuite completa, sin pagar más, durante todo tu año.** Tienes todas las herramientas para tu granja: presupuesto y proyección, visitas, agua, alimento, volumen y fórmula.
+🏡 Puedes crear tus granjas, configurar tus estanques y darles usuario a tus trabajadores.
+🙋 Los datos para entrar llegan al correo. Si no te han llegado, toca **Hablar con un asesor**.
+? obsequio | ¿AcuiSuite es gratis con AcuiSoft Fish? | gratis obsequio regalo incluida acuisoft bienvenida
+🎁 Sí, con el plan de **1 año**. Si compras el Estándar o el Premium de AcuiSoft Fish por un año, AcuiSuite va de **obsequio** durante todo ese año, para tu propia granja.
+? ahorro | ¿Qué duración sale mejor? | ahorro descuento mejor precio año mensual conviene duracion
+💡 El plan de **1 año** es el que menos cuesta por mes:
+{porMes}
+🎁 Además, con 1 año del Estándar o del Premium recibes AcuiSuite de obsequio.
+? duracion | ¿Por cuánto tiempo son los planes? | duracion tiempo mes meses año mensual anual
+🐟 **Estándar y Premium:** 1 mes, 6 meses o 1 año.
+👨‍🔬 **Profesional:** 6 meses o 1 año.
+? demo | ¿Hay demo de AcuiSuite para probar? | demo prueba probar gratis quiero pedir activar ensayar demostracion tarjeta | suite
+🎉 Sí, AcuiSuite tiene una **demo de hasta 7 días**. No te pedimos tarjeta.
+🙋 Para activarla, toca **Hablar con un asesor** y deja tu nombre, tu correo y tu ciudad. Los datos para entrar te llegan al correo.
+? demo-datos | ¿Pierdo lo que hice en la demo de AcuiSuite? | perder termina vence datos conservan convertir | suite
+💾 No. Cuando la demo termina se cierra la entrada, pero tus datos se conservan. Si compras un plan, sigues con todo lo que ya hiciste.
+? vence | ¿Qué pasa cuando se vence mi plan de AcuiSuite? | vence vencido renovar observador 48 horas cancelar no renuevo | suite
+1️⃣ Las primeras **48 horas** sigues usando todo.
+2️⃣ Después entras como **observador**: ves y exportas todo, pero no haces cambios.
+3️⃣ Al renovar sigues donde ibas.
+🔒 Tu información **no se borra**.
+? como-compro | ¿Cómo compro o renuevo? | comprar pagar pago transferencia nequi tarjeta factura renovar adquirir contratar
+1️⃣ Escoge tu plan y por cuánto tiempo. Los precios están en **¿Cuánto cuesta?**
+2️⃣ Toca **🛒 Quiero comprar un plan** y escógelo.
+3️⃣ Un asesor entra al chat, te confirma la forma de pago y te activa el plan.
+? adicionales | Tengo más de 12 estanques, ¿puedo? | adicionales agregar ampliar mas estanques limite 15 20 30
+➕ Sí. Al Estándar y al Premium les puedes sumar **estanques adicionales**, al comprar o después. Un asesor te dice el valor según cuántos necesites.
+? f-demo | ¿Puedo probar AcuiSoft Fish gratis? | demo prueba probar gratis 7 dias ensayar tarjeta demostracion activar acuisoft fish | fish
+🎉 Sí, **7 días gratis**, con acceso completo, hasta 6 estanques y sin tarjeta.
+🙋 Para activarla, toca **Hablar con un asesor**.
+⚠️ Ten en cuenta: cuando terminan los 7 días, la cuenta de prueba y lo que registraste **se borran**. Si te gusta, compra el plan antes de que termine.
+? f-demo-datos | ¿Pierdo lo que hice en la prueba de AcuiSoft Fish? | perder termina vence datos conservan borra prueba gratis 7 dias acuisoft fish | fish
+⚠️ Si la prueba termina y no compraste, sí: la granja de prueba **se borra** con sus registros.
+✅ Si quieres conservarlos, compra tu plan **antes de que se cumplan los 7 días**. Toca **🛒 Quiero comprar un plan**.
+? f-vence | ¿Qué pasa cuando se vence mi plan de AcuiSoft Fish? | vence vencido renovar no puedo entrar plan vencido pago acuisoft fish | fish
+⏳ Ningún usuario de la granja puede entrar hasta renovar. Por eso conviene renovar unos días antes: tu próximo pago se ve tocando tu foto o tu nombre, en tu perfil.
+🔄 Para renovar o subir de plan, toca **🛒 Quiero comprar un plan**.
+? permanencia | ¿Hay cláusula de permanencia? | permanencia contrato cancelar clausula obligacion automatico cobro
+🤝 No se renueva ni se cobra solo. Pagas el tiempo que escoges y, cuando termina, decides si renuevas.
+
+# acuisoft | La familia AcuiSoft | 🤝 | ambos
+? dos-enlaces | ¿En qué dirección entro a cada uno? | direccion link enlace pagina entrar acuisoft fish acuisuite url web distintos
+🔗 Son dos programas y cada uno tiene su dirección:
+🐠 **AcuiSoft Fish:** app.acuisoft.com
+🧰 **AcuiSuite:** acuisuite.agroguajira.com
+🔑 También tienen usuario aparte. Guarda las dos en tu celular o instálalas con su ícono.
+? familia | ¿Qué es AcuiSoft? | acuisoft familia que es marca empresa productos programas software
+💧 AcuiSoft es nuestra marca de programas para el campo. Su lema: **Produce más, gasta menos**.
+🐠 **AcuiSoft Fish:** el control diario de tu granja de peces.
+🐟 **AcuiSuite:** las herramientas técnicas para visitas, agua, presupuestos, alimento y volumen.
+? nombre | ¿Por qué se llama AcuiSoft? | nombre porque llama significa acui origen historia
+💧 Nació como un software de **acuicultura**. Y "Acui" viene del **agua**, que toda producción animal necesita.
+? acuisoft-que | ¿Qué es AcuiSoft Fish? | acuisoft que es hace
+🐠 Es el software para el día a día de la producción: raciones de alimento según la etapa, biometrías, estanques, calidad del agua y reportes de costos y conversión.
+💳 Tiene plan Estándar, hasta 6 estanques, y Premium, hasta 12.
+? diferencia | ¿En qué se diferencian AcuiSoft Fish y AcuiSuite? | diferencia cual es mejor comparar acuisoft acuisuite
+🐠 **AcuiSoft Fish** lleva el control diario: alimentación, biometrías y costos de cada estanque.
+🧰 **AcuiSuite** te da las herramientas técnicas: visitas, seguimiento del agua, presupuestos, proyección, fórmulas de alimento y volumen.
+🎁 Se complementan. Con 1 año de AcuiSoft Fish tienes las dos.
+? mismo-usuario | ¿Se entra con el mismo usuario? | mismo usuario contraseña entrar dos acuisoft
+🐠 Son dos programas distintos, con su propia dirección y su propio usuario: AcuiSoft Fish en app.acuisoft.com y AcuiSuite en acuisuite.agroguajira.com. Al activarte AcuiSuite te llega un correo con los datos para entrar.
+
+# entrar | Entrar y mi cuenta | 🔑
+? como-entro | ¿Cómo entro por primera vez? | entrar ingresar iniciar sesion acceso primera vez usuario
+1️⃣ Abre AcuiSuite y escribe tu **usuario**, que es tu correo, y tu **contraseña**. Te llegaron al correo de bienvenida.
+2️⃣ Toca **Entrar**.
+3️⃣ Cambia la contraseña: toca tu nombre, arriba a la derecha, y **Cambiar contraseña**.
+? olvide | Olvidé mi usuario o mi contraseña | olvide recuperar clave contraseña usuario no recuerdo perdi
+1️⃣ En la pantalla de entrada toca **¿Olvidaste tu usuario o contraseña?**
+2️⃣ Escribe tu usuario o tu correo.
+3️⃣ Abre el correo que te llega y toca el botón para crear una contraseña nueva.
+⏳ El enlace sirve una vez y vence en 1 hora. Si no llega, mira en **Correo no deseado**. También te la puede cambiar el administrador de tu cuenta.
+? cambiar-clave | ¿Cómo cambio mi contraseña? | cambiar clave contraseña nueva
+🔑 Toca tu nombre, arriba a la derecha, y luego **Cambiar contraseña**. Escribe la actual y dos veces la nueva: mínimo 8 caracteres, con letras y números. Se cierra tu sesión en los demás equipos.
+? foto-perfil | ¿Cómo cambio mi foto y mis datos? | foto perfil nombre correo datos editar
+📷 Toca tu nombre, arriba a la derecha, y luego **Mi perfil**. Ahí cambias la foto, el nombre, el correo y el celular. Revisa que el correo esté bien: ahí llega el enlace si olvidas la contraseña.
+? trabajadores | ¿Mis trabajadores pueden tener su usuario? | trabajadores empleados usuarios equipo crear agregar varias personas socio
+👥 Sí, con el Estándar y el Premium. El administrador de la cuenta los crea:
+1️⃣ Entra al **Panel** › **＋ Nuevo usuario**.
+2️⃣ Escribe el nombre, el correo y el nivel.
+3️⃣ La persona recibe sus datos para entrar.
+👨‍🔬 El Plan Profesional es para un solo usuario.
+? niveles | ¿Qué puede hacer cada trabajador? | roles permisos niveles administrador operador tecnico empleado
+👑 **Administrador:** todo en la cuenta.
+👷 **Operador:** todas las herramientas. Edita lo suyo.
+🧑‍🔬 **Técnico:** Visita, Monitoreo, Feed, Fórmula y Volumen. No ve los presupuestos.
+👷 **Empleado:** solo Monitoreo. Anota muestreos y ve los suyos.
+🔒 Solo el administrador borra y cambia los estanques.
+? varios-equipos | ¿Puedo usarla en el celular y en el computador? | varios equipos dispositivos mismo tiempo celular computador tablet sincronizar
+📱 Sí, con el mismo usuario. Lo que haces en uno aparece en el otro cuando los dos tienen internet. Si no lo ves, toca la flecha circular de **Refrescar**, arriba.
+? usuario-quitar | ¿Cómo le quito el acceso a un trabajador? | quitar acceso trabajador eliminar usuario desactivar se fue
+🚫 El administrador abre al trabajador en el **Panel** y desmarca **Activo**: ya no puede entrar. También lo puede eliminar. Los informes y registros que hizo se conservan.
+? mensajes | ¿Puedo enviarles mensajes a mis trabajadores? | mensajes enviar trabajadores comunicar equipo avisar
+💬 Sí. En el **Panel › Mensajes** escribes el mensaje y escoges a quién. Les sale en la campana y, si activaron los avisos, como notificación. Ves quién lo leyó y cuándo.
+
+# equipos | Celular, internet y avisos | 📱
+? celular | ¿Funciona en mi celular? | celular android iphone ipad tablet telefono computador windows requisitos
+📱 Sí, en Android, iPhone, tablet y computador. Se abre en el navegador y la puedes instalar como una app, con su ícono.
+? instalar | ¿Cómo la instalo? | instalar descargar icono app playstore tienda
+🤖 **Android o computador:** abre AcuiSuite en Chrome y toca **Instalar**, en la página de inicio.
+🍎 **iPhone o iPad:** en Safari toca **Compartir** y luego **Agregar a inicio**.
+✅ Queda con su ícono, como una app más.
+? sin-internet | ¿Funciona sin internet? | internet señal offline conexion datos campo finca sin wifi
+📶 Sí, si antes preparas el equipo:
+1️⃣ Con internet, toca la **nube** de arriba y activa **Modo sin internet**.
+2️⃣ Espera a que llegue al **100 %** y se ponga verde.
+🌾 En la finca trabajas normal. Cuando vuelve la señal, todo se sube solo. No cierres sesión si tienes cosas sin subir.
+? nube | ¿Cómo sé si quedó guardado en la nube? | nube guardado sincronizado verde rojo gris conectado
+☁️ Mira la **nube** de arriba:
+🟢 **Verde:** guardado.
+⚪ **Gris:** sin internet. Queda en tu equipo y se sube después.
+🔴 **Rojo:** no hay conexión con el servidor. Espera un momento y toca la nube.
+? avisos | ¿Cómo recibo avisos en el celular? | notificaciones avisos campana mensajes sonido
+🔔 Toca la **campana** de arriba y luego **Activar avisos**. Cuando el navegador pregunte, toca **Permitir**. Con **Probar** te envías uno de ejemplo.
+🍎 En iPhone primero agrega AcuiSuite a la pantalla de inicio.
+? actualizar | ¿Cómo la actualizo? | actualizar version nueva actualizacion refrescar
+🔄 Se actualiza sola al abrir la página de inicio. Si no ves algo nuevo, toca **Refrescar**, la flecha circular de arriba. Tus datos no se borran con las actualizaciones.
+? oscuro | ¿Tiene modo oscuro? | oscuro noche claro colores pantalla
+🌙 Sí. Toca el **sol o la luna** de arriba. La elección queda para todas las herramientas en ese equipo.
+
+# datos | Seguridad y copias | 🔒
+? seguros | ¿Mis datos están seguros? | seguro seguridad privacidad datos robar quien ve informacion
+🔐 Tu información queda en tu cuenta. Solo entran las personas con usuario en ella, y ninguna otra cuenta ve tus datos.
+💾 El servidor hace una copia completa cada día. Nunca compartas tu contraseña, tampoco por este chat.
+? copia | ¿Puedo sacar una copia de mis datos? | copia respaldo backup descargar guardar drive
+💾 Sí. Toca tu nombre › **Copia de seguridad** › **Crear copia**. Se descarga un archivo, y con **Enviar a mi Drive** lo compartes a Drive, correo o WhatsApp.
+? recuperar | Borré algo por error, ¿lo recupero? | borre recuperar elimine error papelera restaurar deshacer
+📋 **En un presupuesto:** abre **Historial** y toca **Deshacer**.
+📅 **Una siembra cerrada por error:** en el Historial del estanque toca **Volver a abrir**.
+💾 **Otros datos:** toca tu nombre › **Copias automáticas** y recupera una copia anterior. Se une con lo que tienes, sin borrar nada.
+? dejo-usar | Si dejo de usarla, ¿qué pasa con mis datos? | dejar cancelar datos borrar eliminar cuenta
+🔒 Quedan guardados. Entras como observador para verlos y exportarlos. También puedes descargar una copia. Si quieres que se borren, pídeselo a un asesor.
+
+# presupuesto | Presupuesto | 📋
+? pre-funciones | Todas las funciones de Presupuesto | funciones completo todo lo que hace presupuesto caracteristicas detalle
+🗂️ Categorías listas para proyectos acuícolas: infraestructura, adecuaciones, equipos de oficina, maquinaria, materia prima e insumos, transporte y transferencia de conocimiento. Las cambias o agregas las tuyas.
+📊 Traer filas de Excel, de un archivo o de una foto.
+🌽 Alevinos y alimento calculados desde la Proyección.
+📅 Cronograma de inversión mes a mes.
+💰 Costos de insumos por año, por etapa y por estanque.
+📅 Calendario de siembras y cosechas.
+📷 Enlace y foto de cada producto en la tienda.
+👥 Varias personas trabajando a la vez, con historial y deshacer.
+📄 PDF y Excel con fórmulas.
+? pre-empezar | ¿Cómo hago mi primer presupuesto? | empezar crear presupuesto primer paso proyecto nuevo hacer
+1️⃣ En **Presupuesto**, llena el nombre, el tipo de proyecto, la ubicación y la fecha.
+2️⃣ En **Proyección**, escoge la especie, los estanques, la cantidad de peces, la mortalidad y los precios.
+3️⃣ Toca **Pasar al presupuesto**: se llenan los alevinos y los bultos de alimento.
+4️⃣ Escribe las demás compras: estanques, equipos, mano de obra.
+5️⃣ Toca **Guardar** y luego **Exportar**.
+? pre-excel | ¿Puedo traer mi presupuesto de Excel? | excel importar traer pasar copiar pegar archivo xlsx csv subir
+📊 Sí, de tres formas:
+📋 Copia las filas en Excel y pégalas con **Ctrl + V** en la pestaña Presupuesto.
+📁 Toca **Traer de Excel o imagen** y escoge el archivo.
+📷 Pega un pantallazo o una foto de la tabla.
+✅ Antes de agregar ves cada fila, la corriges y se compara el total con el tuyo.
+? pre-foto | ¿Lee un presupuesto desde una foto? | foto imagen pantallazo leer tabla ocr
+📷 Sí. Toca **Traer de Excel o imagen** y escoge la foto, o pégala. Para que lea bien: solo la tabla, de frente y con buena luz. Revisa los números antes de agregar; lo dudoso sale marcado.
+? pre-mes | ¿Para qué es la columna Mes? | mes columna compra cronograma mes 1 mes 2
+📅 Dice en qué mes se compra cada cosa: Mes 1, Mes 2, Mes 3… **Mes 1** es el de la primera compra. Con eso se arma solo el **Cronograma de inversión**. También sale en el PDF y en el Excel.
+? pre-cronograma | ¿Qué es el Cronograma de inversión? | cronograma gantt barras inversion meses calendario compras flujo
+📅 Muestra mes a mes qué se compra y cuánta plata se necesita, con el acumulado. Se arma solo con los ítems del presupuesto.
+✏️ Para cambiar una compra, toca su barra y escoge el mes, el día y cuánto dura. En el computador también puedes arrastrarla.
+? pre-categoria | ¿Cómo agrego ítems y categorías? | agregar item fila categoria nueva mover ordenar borrar
+➕ **＋ Agregar ítem**, dentro de cada categoría.
+➕ **＋ Agregar categoría**, al final.
+↕️ Las flechas **▲ ▼** cambian el orden, que es el mismo del PDF.
+✏️ El lápiz cambia el nombre y la papelera borra, con aviso antes.
+? pre-link | ¿Puedo guardar el enlace de la tienda? | enlace link tienda producto mercado libre foto precio
+🔗 Sí. En cada ítem toca el ícono de **enlace** y pega la página del producto. Queda verde y al tocarlo te lleva a la tienda. Si el mismo producto ya tenía enlace en otro presupuesto, se pone solo.
+? pre-guardar | ¿Se guarda solo? | guardar guardado automatico borrador perder copia duplicar
+💾 La primera vez tocas **Guardar**. Desde ahí cada cambio se guarda solo, y arriba dice **✓ Guardado**. Con **Guardar como nuevo** haces una copia sin tocar el original.
+? pre-blanco | Abro y sale en blanco, ¿dónde está mi presupuesto? | blanco vacio perdido no aparece donde esta guardados
+📋 Es normal: siempre abre en blanco para empezar uno nuevo. El tuyo está en la pestaña **Guardados**. Si no lo habías guardado, búscalo ahí en **Borradores**.
+? pre-juntos | ¿Puedo trabajarlo con otra persona a la vez? | juntos varias personas socio mismo tiempo compartir colaborar simultaneo
+👥 Sí, las personas de tu cuenta pueden abrir el mismo presupuesto al tiempo. Ves quién está adentro y sus cambios aparecen en segundos. Nadie borra lo del otro, y en **Historial** queda quién cambió qué.
+? pre-exportar | ¿Cómo lo paso a PDF o Excel? | exportar pdf excel imprimir descargar hoja tamaño carta
+📋 Toca **Exportar** y escoge:
+📄 **PDF:** carta o tabloide, horizontal o vertical, con vista previa.
+📊 **Excel:** cuatro hojas con fórmulas: Presupuesto, Costos de insumos, Proyección y Cronograma.
+📤 Luego **Descargar** o **Compartir**.
+? pre-tipos | ¿Sirve para proyectos que no son de peces? | ganadero avicola porcicola agricola camaron otro tipo proyecto
+📋 Sí. En **Tipo de proyecto** escoges Piscícola, Acuapónico, Camaronícola, Ganadero, Avícola, Porcícola, Agrícola u Otro. La Proyección de peces es solo para los acuícolas.
+? pre-borrar | ¿Cómo borro un presupuesto? | borrar eliminar presupuesto papelera
+🗑️ En **Guardados** toca la papelera roja de su tarjeta y escribe BORRAR. Solo lo puede hacer el administrador de la cuenta.
+? pre-unir | Me quedó una categoría repetida | categoria repetida duplicada unir dos veces
+📋 Junto a su nombre toca **Unir con la…**. Queda una sola, con sus precios y enlaces. Si un ítem está en las dos con cantidades distintas, escoges cuál se queda.
+? pre-historial | ¿Puedo ver quién cambió algo y deshacerlo? | historial quien cambio deshacer volver atras version
+🕘 Sí. Toca **Historial**: sale quién cambió qué, con la fecha y la hora. **Deshacer** devuelve ese cambio sin tocar los demás.
+👥 Si dos personas cambian el mismo dato, queda el último y te avisa con los dos valores: escoges **Volver a lo mío** o **Dejar así**.
+? pre-inflacion | ¿Puedo proyectar varios años con aumento de precios? | inflacion aumento precios años futuro proyectar
+📈 Sí, de 1 a 15 años. En el plan escribe los **Años a proyectar** y el **Aumento de precios por año**. Los costos de alevinos y alimento de los años siguientes salen con ese aumento.
+? pre-unidades | ¿Qué unidades de medida trae? | unidades medida und bulto jornal global metro kilo
+📋 Und, jornal, día, hora, mes, viaje, global, bulto, rollo, m, m², m³, kg, litro y galón. Escoges la de cada ítem en la lista.
+? pre-filtros | ¿Cómo encuentro un presupuesto guardado? | buscar filtrar ordenar guardados tipo lista tabla
+🔍 En **Guardados** buscas por proyecto, ubicación o fecha, y filtras por tipo de proyecto, guardados o borradores. Los ordenas por fecha, nombre o valor, y los ves en tarjetas, lista o tabla.
+? pre-entidad | ¿Sirve para presentarlo a un banco o a una entidad? | banco credito entidad convocatoria fondo emprender sena adr presentar formular proyecto
+🏦 Sí. Sale en PDF con los datos del proyecto, cada ítem con unidad, cantidad y valor, los subtotales, el resumen por categoría y el cronograma de inversión. En Excel va con fórmulas, para ajustarlo al formato que te pidan.
+⚠️ Revisa siempre los requisitos de la entidad: cada una tiene los suyos.
+
+# proyeccion | Proyección, costos y ciclos | 📈
+? pro-funciones | Todas las funciones de Proyección y costos | funciones completo todo lo que hace proyeccion costos ciclos detalle
+📈 Crecimiento semana a semana de cada especie, hasta el peso de cosecha que escojas.
+🌽 Alimento diario, kilos y bultos por etapa.
+💰 Costo total, ingresos y utilidad con tus precios.
+🐟 Hasta cuatro especies a la vez, con los estanques de cada una.
+🔍 Tabla para comparar especies: cosecha, alimento, conversión y precio.
+📅 Siembras escalonadas, con calendario por estanque.
+🛒 Bultos a comprar cada mes y costo por año y por estanque.
+? pro-que | ¿Qué calcula la Proyección? | proyeccion calcula crecimiento semanas utilidad ganancia
+📈 Semana a semana: el peso de los peces, la biomasa, el alimento diario y la etapa. Con tus precios calcula también el costo, la venta y la utilidad.
+? pro-alimento | ¿Cuánto alimento necesito comprar? | alimento cuanto bultos kilos comida cuanta concentrado comprar necesito
+🌽 Escribe en **Proyección** la especie, la cantidad de peces, el peso de cosecha y la mortalidad. Te da los kilos y los bultos de 40 kg de cada etapa: inicio, levante, pre-engorde y engorde.
+🛒 En **Costos de insumos** ves cuántos bultos comprar cada mes.
+? pro-rentable | ¿Me dice si el proyecto es rentable? | rentable rentabilidad ganancia utilidad negocio plata gano
+💰 Sí. Escribe el precio del alevino, del alimento y el de venta por kilo, más los otros costos. Te muestra el costo total, los ingresos y la utilidad.
+⚠️ Es una estimación con tus datos: si cambia un precio o la mortalidad, cambia el resultado.
+? pro-especies | ¿Puedo sembrar varias especies? | varias especies roja nilotica mezclar estanques distintos
+🐟 Sí, hasta cuatro. Toca **＋ Agregar especie**, escribe cuántos estanques tiene cada una y, abajo, escoge qué siembras en cada estanque. Cada especie tiene su propia proyección.
+? pro-ciclo | ¿Qué es un ciclo? | ciclo ciclos siembra 6 meses
+🔄 Es una siembra de 6 meses, desde que echas los alevinos hasta la cosecha. Si pones 6 ciclos, el presupuesto incluye 6 siembras.
+? pro-escalonar | ¿Cómo organizo las siembras para cosechar todo el año? | escalonar siembras cosechar seguido calendario planear mensual
+📅 En el plan escribe cuántos estanques siembras juntos y cada cuántos meses. Ejemplo: 12 estanques, de 2 en 2, una siembra cada mes.
+🎣 En **Ciclos de Cosecha** ves el calendario: cuándo se siembra y se cosecha cada estanque.
+? pro-precios | ¿Los precios pasan al Presupuesto? | precios pasan presupuesto alevino alimento cambian solos
+📈 Sí, solos. Si en el Presupuesto ya habías escrito otro precio a mano, te pregunta antes de cambiarlo.
+? pro-cuadra | Los bultos no me cuadran | cuadra bultos diferencia total no coincide
+📈 Revisa en **Proyección** que la cantidad de peces sea el total para **todos** los ciclos, y que el número de ciclos esté bien. Cuando todo suma, sale la línea verde **Cuadra con las Proyecciones**.
+? pro-vacio | Costos o Ciclos salen vacíos | vacio costos ciclos no sale nada cero
+📈 Falta la cantidad de alevinos o de alimento. Llena la **Proyección** y toca **Pasar al presupuesto**.
+? pro-etapas | ¿Cuáles son las etapas del cultivo? | etapas semanas inicio levante preengorde engorde dias
+🥚 **Inicio:** semanas 1 a 4.
+🐟 **Levante:** semanas 5 a 10.
+🐠 **Pre-engorde:** semanas 11 a 15.
+🎣 **Engorde:** desde la semana 16.
+📅 La etapa sale sola con la fecha de siembra de cada estanque.
+? pro-tabla | ¿De dónde salen el crecimiento y el alimento? | tabla alimentacion crecimiento de donde salen datos semana
+📈 De una tabla de alimentación por especie, semana a semana: peso esperado y porcentaje de alimento según el peso. La abres con **Tabla de Alimentación**.
+⚠️ Es una guía. Tu resultado real depende del agua, el alimento, la genética y el manejo: compáralo con tus propias pesadas.
+? pro-mortalidad | ¿Qué hace la mortalidad en el cálculo? | mortalidad porcentaje mueren perdida supervivencia
+📉 Es el porcentaje de peces que esperas perder en el ciclo. Baja los kilos que cosechas y también el alimento que se necesita. Si la dejas vacía, se toma como 0 %.
+? pro-bultos-mes | ¿Cuántos bultos compro cada mes? | bultos mes compra mensual lista comprar alimento
+🛒 En **Costos de insumos** está la tabla **Bultos a comprar por mes**: las etapas en filas y los meses en columnas, con el total del año. Al comprar, redondea hacia arriba.
+? pro-comparar | ¿Puedo comparar qué especie me conviene? | comparar especie conviene mejor roja nilotica cachama rentable
+🔍 Sí. Agrega las especies en **Proyección** y llena cada una con tus precios. La tabla comparativa muestra el peso de cosecha, los peces por estanque, el alimento, la cosecha, la conversión y el precio de cada una, lado a lado.
+
+# visita | Visita técnica | 📝
+? vis-funciones | Todas las funciones de Visita | funciones completo todo lo que hace visita detalle
+🏡 Clientes y granjas con sus estanques, medidas y siembras.
+📝 Informe por estanque: parámetros del agua con su color, evaluación visual y etapa del cultivo.
+🩺 Diagnóstico y recomendaciones automáticas que puedes corregir.
+📷 Fotos, firma y ubicación GPS con código QR.
+📄 PDF con vista previa, para compartir por WhatsApp, correo o Drive.
+📑 Duplicar un informe para la siguiente visita.
+📶 Funciona sin señal y se sube solo después.
+💧 Los valores pasan al historial de Monitoreo.
+? vis-que | ¿Para qué sirve Visita? | visita informe tecnico que hace
+📝 Arma el informe de cada visita técnica: datos de la finca, parámetros del agua, evaluación visual, recomendaciones, fotos, ubicación con código QR y firma. Sale en PDF listo para compartir.
+? vis-hacer | ¿Cómo hago un informe? | hacer informe visita nuevo pasos empezar crear
+1️⃣ Toca **＋ Nuevo informe** y escoge el cliente y la finca.
+2️⃣ Escoge el **estanque**: el volumen, la especie y la etapa entran solos si ya está configurado.
+3️⃣ Escribe los parámetros del agua y la evaluación visual.
+4️⃣ Agrega recomendaciones y fotos.
+5️⃣ Firma, **Guardar** y **Exportar**.
+? vis-estanque | ¿Un informe por cada estanque? | varios estanques uno solo por informe otro estanque
+📝 Sí, cada informe es de un estanque. Al guardar sale **Otro estanque de esta finca** y empiezas el siguiente con la misma finca, fecha y hora.
+? vis-gps | ¿Cómo pongo la ubicación? | ubicacion gps coordenadas mapa qr latitud
+📍 Toca **Tomar ubicación GPS**. Llena la latitud, la longitud y la altura, y en el PDF sale un código QR que abre el mapa. Enciende el GPS, dale permiso al navegador y hazlo a cielo abierto.
+? vis-recomendaciones | ¿Escribe las recomendaciones por mí? | recomendaciones automaticas sugerencias diagnostico
+🩺 Te ayuda: **Pasar recomendaciones automáticas** escribe sugerencias según los valores que salieron fuera de rango. Tú las revisas y las corriges antes de firmar.
+? vis-firma | ¿Cómo firmo? | firma firmar dedo imagen responsable
+✍️ Toca **Firmar** y firma con el dedo o el mouse, o carga una foto de tu firma. Si la guardas en **Ajustes de Visita**, después la pones con **Usar mi firma guardada**.
+? vis-fotos | ¿Puedo agregar fotos? | fotos camara galeria imagenes
+📷 Sí, con la cámara o desde la galería. Salen en el PDF y quedan guardadas en la nube.
+? vis-corregir | ¿Puedo corregir un informe guardado? | corregir editar modificar informe guardado cambiar duplicar
+📝 Sí. En **Informes** abre el cliente y toca el informe. Lo cambia quien lo hizo o el administrador. Con **Duplicar como nuevo informe** usas los mismos datos para otra visita.
+? vis-seguimiento | ¿Dónde veo cómo han cambiado los valores? | evolucion historial grafica comparar visitas seguimiento
+📈 En **Monitoreo › Historial**. Los valores de tus visitas aparecen ahí junto con los muestreos, con gráficas por estanque.
+? vis-visual | ¿Qué es la evaluación visual? | evaluacion visual bueno regular malo color agua peces
+👀 Es lo que observas en el estanque: el color del agua, el comportamiento de los peces, cómo comen, el estado del estanque. En cada aspecto marcas **B** (bueno), **R** (regular) o **M** (malo), y lo que esté regular o malo entra al diagnóstico con su recomendación.
+? vis-filtros | ¿Cómo encuentro los informes viejos? | buscar informes viejos anteriores filtrar cliente criticos
+🔍 En **Informes** toca el cliente y salen todos los suyos. Los filtras por granja, los que tienen valores críticos o los que no tienen recomendaciones.
+? vis-quien-ve | ¿Quién puede ver mis informes? | quien ve informes privado cliente tecnico compartir
+👥 Las personas de tu cuenta. Los puede cambiar quien los hizo o el administrador. Para alguien de afuera, compartes el PDF.
+
+# agua | Monitoreo: calidad del agua | 💧
+? agu-funciones | Todas las funciones de Monitoreo | monitoreo seguimiento funciones completo todo lo que hace agua detalle
+🩺 Califica los parámetros por especie y por sistema: convencional o biofloc.
+✅ Diagnóstico con qué hacer para cada valor fuera de rango.
+💧 Historial por granja: estanques que necesitan atención, tareas de hoy, de 24 a 48 horas y de cada semana.
+💯 Nota de 0 a 100 por estanque.
+📈 Medidores y gráficas que muestran si mejoró o empeoró.
+🔮 Estimado a 7 días.
+☣️ Cálculo del amonio tóxico según el pH y la temperatura.
+🎚️ Rangos propios para tu cuenta.
+📄 Informe en PDF y Excel.
+? agu-que | ¿Qué hace la herramienta Monitoreo? | monitoreo seguimiento agua antes que hace calidad parametros evaluar
+💧 Escribes lo que mediste y califica cada parámetro al instante: **verde** bien, **amarillo** cuidado, **rojo** mal. Te da el diagnóstico, qué hacer y guarda el historial de cada estanque.
+? agu-registrar | ¿Cómo registro un muestreo? | registrar muestreo guardar anotar medicion nuevo
+1️⃣ En **Evaluar**, escoge la especie y el sistema: convencional o biofloc.
+2️⃣ Escoge la granja, el estanque, la fecha y la hora.
+3️⃣ Escribe los valores que mediste. Los que no tengas, déjalos vacíos.
+4️⃣ Toca **Guardar registro**.
+? agu-parametros | ¿Qué parámetros debo medir? | parametros medir cuales temperatura oxigeno ph amonio nitrito alcalinidad secchi
+💧 Los más importantes: **oxígeno, temperatura, pH, amonio y nitrito**. También puedes anotar alcalinidad, nitrato, sólidos, conductividad, transparencia con el disco Secchi y, en biofloc, los flóculos.
+? agu-cuando | ¿Cada cuánto y a qué hora mido? | cada cuanto hora medir frecuencia muestreo cuando
+🫧 **Oxígeno:** al amanecer, de 5 a 6 a. m., que es cuando está más bajo, y en la tarde.
+🌡️ **Temperatura y pH:** en la mañana y en la tarde.
+☣️ **Amonio, nitrito y nitrato:** al menos una vez por semana.
+👁️ **Disco Secchi:** al mediodía, con sol.
+📌 Mide siempre a la misma hora y en el mismo punto.
+? agu-tilapia | ¿Cuáles son los valores ideales para tilapia? | rangos ideales optimos tilapia roja nilotica valores normales temperatura ph oxigeno
+💧 En sistema convencional, para **tilapia roja**:
+🌡️ Temperatura: 26 a 30 °C
+🫧 Oxígeno: 5 a 7 mg/L
+⚗️ pH: 6,5 a 8
+🧂 Alcalinidad: 50 a 150 mg/L
+☣️ Amonio: hasta 0,5 mg/L · Nitrito: hasta 0,3 mg/L
+👁️ Secchi: 40 a 50 cm
+🐟 En **tilapia nilótica** cambian el oxígeno, de 5 a 8, y el pH, de 6,5 a 8,5. En biofloc los rangos son otros y la herramienta los cambia sola.
+? agu-cachama | ¿Y para cachama y basa? | rangos cachama basa valores ideales optimos
+💧 En sistema convencional:
+🐟 **Cachama:** 26 a 30 °C · oxígeno de 5 mg/L o más · pH 6,8 a 7,8 · alcalinidad 40 a 150 · amonio hasta 0,5 · nitrito hasta 0,3.
+🐟 **Basa:** 26 a 30 °C · oxígeno de 4 mg/L o más · pH 6,5 a 7,8 · alcalinidad 40 a 150 · amonio hasta 1 · nitrito hasta 0,5.
+? agu-oxigeno | Tengo el oxígeno bajo, ¿qué hago? | oxigeno bajo boqueando superficie asfixia peces ahogan aireador urgente
+🚨 **Actúa ya:**
+1️⃣ Enciende los aireadores.
+2️⃣ Suspende el alimento.
+3️⃣ Haz recambio de agua.
+4️⃣ Cuando se recuperen, revisa la densidad de siembra.
+📝 Vuelve a medir y anota el valor. Si hay mortalidad, busca a un profesional de inmediato.
+? agu-amonio | Tengo amonio o nitrito alto | amonio nitrito alto toxico que hago
+☣️ **Amonio alto:** reduce o suspende el alimento, haz recambio y aumenta la aireación. En biofloc agrega una fuente de carbono, como melaza.
+☣️ **Nitrito alto:** haz recambio parcial, reduce el alimento y revisa el biofiltro.
+⚠️ Con pH alto el amonio hace más daño. En el seguimiento, **Amonio tóxico** te muestra cuánto.
+? agu-ph | Tengo el pH fuera de rango | ph alto bajo acido cal encalar alcalinidad
+⚗️ **pH bajo:** aplica cal agrícola y revisa la alcalinidad. En biofloc usa bicarbonato de sodio.
+⚗️ **pH alto:** haz recambio parcial, controla el exceso de algas y **no encales**.
+⏰ Mide en la mañana y en la tarde: el pH sube con el sol.
+? agu-turbia | El agua está muy verde o muy clara | verde turbia clara transparente algas plancton secchi color
+🟢 **Muy turbia o verde:** hay exceso de plancton o sólidos. Haz recambio y reduce la fertilización y el alimento.
+⚪ **Muy clara:** hay poco alimento natural. Fertiliza de forma moderada.
+👁️ El disco Secchi te dice cuánto: en tilapia lo ideal es de 40 a 50 cm.
+? agu-seguimiento | ¿Qué me muestra el Historial de Monitoreo? | historial monitoreo seguimiento nota grafica estanques alertas que hacer
+💧 Para cada granja: qué estanque necesita atención, qué hacer hoy y en qué orden, la nota de 0 a 100 de cada estanque, cómo ha cambiado cada parámetro y un estimado a 7 días cuando hay suficientes tomas.
+? agu-proyeccion | ¿Cómo funciona el estimado a 7 días? | estimado pronostico 7 dias proyeccion hacia donde va
+🔮 Con 5 tomas o más, en días distintos, calcula hacia dónde va el parámetro. La línea punteada es lo más probable y la franja azul, entre dónde podría quedar. Es una ayuda para estar alerta, no reemplaza la medición.
+? agu-rangos | ¿Puedo cambiar los rangos? | cambiar rangos propios editar personalizar
+🎚️ Sí. En **Mis rangos** toca **✎ Editar rangos**, cambia los números y guarda. Quedan para toda tu cuenta. Puedes volver a los originales cuando quieras.
+? agu-biofloc | ¿Sirve para biofloc? | biofloc bft floculos imhoff ras jaulas acuaponia
+🦠 Sí. Escoge **Biofloc (BFT)** y cambian los rangos. Además puedes anotar el volumen de flóculos, medido con el cono Imhoff. Para estanques, RAS, jaulas y acuaponía escoge **Convencional**.
+? agu-sin-equipo | No tengo todos los equipos de medición | no tengo equipo medidor kit falta parametro vacio
+👌 No hay problema: escribe solo lo que mides. Si nunca anotas un parámetro, AcuiSuite entiende que no tienes el equipo: no sale en el informe ni te lo pide.
+? agu-informe | ¿Cómo saco el informe del agua? | informe pdf excel exportar agua seguimiento
+📄 En **Monitoreo › Historial** abre la granja y toca **Exportar informe**. Escoges PDF, en carta o tabloide, o Excel. Puedes sacarlo de un solo estanque o de todos.
+? agu-nota | ¿Cómo se calcula la nota del estanque? | nota puntaje 100 calificacion promedio
+💯 Cada valor ideal suma 100, uno aceptable 60 y uno crítico 0, y se saca el promedio. Si hay un solo valor crítico, el estanque sale en rojo aunque la nota sea alta.
+? agu-amonio-toxico | ¿Qué es el amonio tóxico? | amonio toxico nh3 ph temperatura porcentaje
+☣️ Del amonio que mides, solo una parte hace daño, y esa parte crece cuando suben el pH y la temperatura. En el seguimiento, **Amonio tóxico** la calcula con tus valores. Mueve la barra para ver qué pasaría con otro pH.
+? agu-alcalinidad | ¿Para qué sirve la alcalinidad? | alcalinidad caco3 cal estabiliza ph baja alta
+🧂 Evita que el pH suba y baje mucho durante el día. Lo ideal en tilapia es de 50 a 150 mg/L. Si está baja, aplica cal agrícola; en biofloc, bicarbonato de sodio. Si está alta, haz recambio parcial y no sigas encalando.
+? agu-temperatura | El agua está muy fría o muy caliente | temperatura fria caliente calor frio peces no comen
+🥶 **Fría:** el pez come y crece menos. Reduce la ración, evita recambios con agua fría y aumenta la profundidad.
+🥵 **Caliente:** baja el oxígeno. Airea, aumenta el recambio o la profundidad, da sombra y alimenta en horas frescas.
+? agu-corregir | ¿Puedo corregir o borrar un muestreo? | corregir borrar editar muestreo registro equivocado
+💧 Sí. En **Monitoreo › Historial › Todos los muestreos**, la flecha de la fila lo abre para corregirlo y la papelera lo borra, con aviso antes. En la cuenta de una granja solo borra el administrador.
+? agu-visitas | ¿Salen también los datos de las visitas? | visita agua juntos mismos clientes datos tecnico
+💧 Sí. Los valores de los informes de **Visita** aparecen en el seguimiento junto con tus muestreos, y los clientes y estanques son los mismos en las dos herramientas.
+
+# estanques | Estanques y siembras | 🌊
+? est-funciones | Todo lo que controlas de un estanque | funciones completo todo lo que hace estanques siembras detalle
+📐 Tipo, medidas, m³, litros y espejo de agua.
+🐟 Especie, peces sembrados, fecha, peso inicial y proveedor.
+📅 Etapa y densidad al día, calculadas solas.
+⚖️ Cosechas parciales, cosecha total, traslados y mortalidad.
+🕘 Historial de todos los ciclos, con supervivencia, kilos, kg por m³, crecimiento y conversión. Te señala el que más rindió.
+? est-configurar | ¿Cómo configuro mis estanques? | configurar estanque medidas tipo largo ancho diametro foto crear creo agregar nuevo estanque
+1️⃣ En **Visita › Clientes** abre tu granja y toca el estanque.
+2️⃣ Escoge el tipo en la lista con fotos: circular, rectangular o artesanal.
+3️⃣ Escribe las medidas: los m³ salen solos.
+4️⃣ Pon la siembra y guarda.
+✅ Se hace una sola vez y sirve para Visita y Monitoreo. Lo hace el administrador de la cuenta.
+? est-sembrar | ¿Cómo registro una siembra? | sembrar siembra alevinos registrar fecha cantidad
+🐟 En el cuadro del estanque toca **Sembrar** y escribe la especie, cuántos peces y la fecha. Desde ahí la etapa y la densidad salen solas.
+? est-densidad | ¿Cómo sé mi densidad de siembra? | densidad peces metro cubico cuantos sembrar caben m3
+🐟 Con las medidas del estanque y los peces sembrados, AcuiSuite calcula los **peces por m³**.
+🙋 Cuántos puedes sembrar depende de tu aireación, tu recambio de agua y el sistema. Para definirlo en tu granja, habla con un asesor.
+? est-cosechar | ¿Cómo registro una cosecha? | cosecha cosechar parcial total kilos finalizar
+⋮ Toca los tres puntos del estanque para ver todas las opciones.
+🎣 **Cosecha o venta parcial:** escribes los kilos y los peces que salieron. El estanque sigue activo.
+📉 **Mortalidad:** descuenta los peces muertos sin contarlos como cosecha.
+🏁 **Finalizar siembra:** cierras el ciclo. Te da la supervivencia, el peso promedio, los kg por m³, el crecimiento y la conversión.
+? est-contar | No conté todos los peces de la cosecha | contar muestra canasta pesar promedio cuantos peces
+⚖️ Usa **Calcular por muestra**: cuenta y pesa una canasta. Ejemplo: 20 peces pesan 8 kg, son 400 g cada uno. Con eso calcula cuántos peces hay en el total de kilos.
+? est-fca | ¿Qué es la conversión o FCA? | fca conversion alimenticia factor alimento kilos
+⚖️ Son los kilos de alimento que gastaste por cada kilo que ganaron los peces. Mientras más bajo, mejor aprovecharon el alimento. Ejemplo: 1,5 quiere decir 1,5 kg de alimento por cada kilo de pez.
+? est-traslado | ¿Puedo pasar peces a otro estanque? | trasladar traslado mover pasar peces otro estanque
+🔄 Sí. Al finalizar la siembra escoge **Traslado** y el estanque disponible. Los peces siguen con su misma edad de cultivo.
+? est-mas | ¿Puedo agregar o quitar estanques? | agregar quitar borrar estanque nuevo numero
+🌊 El administrador de la cuenta los agrega hasta el número de su plan. Para tener más, pide estanques adicionales a un asesor. Al borrar uno, los demás conservan su número y sus informes no se pierden.
+? est-granjas | ¿Puedo crear granjas? | crear granja granjas finca fincas nueva otra agregar varias
+🏡 **Sí.** Entra a **Visita › Clientes**, abre tu ficha y toca **＋ Agregar granja**.
+🎁 Con **AcuiSoft Fish de 1 año** ya tienes este acceso incluido. Creas las granjas que necesites, hasta completar los estanques de tu plan: 6 en el Estándar o 12 en el Premium, más los adicionales.
+👨‍🔬 Con el **Plan Profesional** creas granjas sin límite, para todos tus clientes.
+👑 Lo hace el administrador de la cuenta.
+? est-clientes | ¿Puedo crear clientes? | crear cliente clientes nuevo agregar asesorar productores
+👨‍🔬 Con el **Plan Profesional**, sí, sin límite: en **Visita › Clientes** toca **＋ Nuevo cliente**. Cada uno tiene sus granjas, informes y muestreos.
+🏡 Las cuentas de una granja, como las que vienen con AcuiSoft Fish de 1 año, trabajan con sus propias granjas y sus trabajadores.
+? est-historial | ¿Dónde veo los ciclos anteriores de un estanque? | historial ciclos anteriores pasados resultados estanque reloj
+🕘 En el cuadro del estanque toca **Historial**, el reloj. Salen todas sus siembras con los días de cultivo, la supervivencia, los kilos, los kg por m³ y la conversión, y señala la que más kilos dio por m³.
+? est-tipos | ¿Qué tipos de estanque maneja? | tipos estanque circular rectangular artesanal geomembrana concreto tierra
+🌊 Circulares y rectangulares, en geomembrana o en concreto, y artesanales, en geomembrana, concreto o tierra. Cada uno con su imagen y las medidas que necesita.
+? est-mortalidad | ¿Cómo registro que se murieron peces? | mortalidad murieron muertos peces registrar perdida
+🚨 Si se perdió toda la siembra, toca **Finalizar siembra** y escoge **mortalidad**. Si fue una parte, al cosechar escribe los peces que salieron y la supervivencia queda calculada.
+🚨 Si se están muriendo ahora, mide el oxígeno y el amonio ya, y busca a un profesional.
+? est-corregir | Escribí mal una siembra | corregir siembra equivocada error fecha cantidad quitar
+✏️ Toca **Corregir**, el lápiz, y arregla la especie, la cantidad o la fecha. Si la anotaste por error, ahí mismo está **Quitar esta siembra**. Los informes y muestreos no se borran.
+
+# feed | Feed: alimento balanceado | 🌽
+? fee-funciones | Todas las funciones de Feed | funciones completo todo lo que hace feed detalle
+🧮 Fórmula por proteína, con una o varias materias primas de cada grupo.
+🐟 Proteína sugerida para cada etapa.
+📦 Inventario: cuánto alcanzas a preparar con lo que tienes en bodega.
+🥗 Nutrición estimada de la mezcla.
+📚 Catálogo de materias primas, con las tuyas.
+📄 Exportar por WhatsApp, correo o PDF.
+? fee-que | ¿Qué hace Feed? | feed que hace formular alimento balanceado casero preparar
+🌽 Te dice cuántos kilos poner de cada materia prima para preparar alimento con la proteína que quieres. Usa el método del **Cuadrado de Pearson**.
+? fee-formular | ¿Cómo formulo mi alimento? | formular formula pasos proteina soya maiz mezclar hacer
+1️⃣ Escribe la **proteína** que quieres y los kilos a preparar.
+2️⃣ Escoge una o varias fuentes proteicas, como torta de soya.
+3️⃣ Escoge una o varias fuentes energéticas, como maíz.
+4️⃣ Lee los kilos y el porcentaje de cada ingrediente.
+? fee-proteina | ¿Qué proteína uso en cada etapa? | proteina porcentaje etapa alevinos levante engorde 45 32 24
+🐟 Para tilapia:
+🥚 Alevinos de 5 a 15 g: **45 %**
+🐟 De 15 a 80 g: **38 %**
+🐟 De 80 a 150 g: **34 %**
+🐠 Engorde: **32 o 30 %**
+🎣 Finalización, desde 250 g: **24 %**
+📌 Son los niveles de los alimentos comerciales que se venden en Colombia.
+? fee-noda | Me dice que no se puede formular | no puede formular error proteina meta
+⚠️ La proteína que pides debe quedar **entre** la de la fuente energética y la de la proteica. Ejemplo: con maíz de 8 % y soya de 45 % puedes pedir de 8 a 45 %.
+? fee-materias | ¿Puedo agregar mis propias materias primas? | materias primas agregar propia ingrediente catalogo
+🌽 Sí, con **Crear nueva**: nombre, proteína y si es proteica o energética. El catálogo ya trae las de Agroindustriales de la Guajira y las del manual de la AUNAP. Si tienes análisis de laboratorio, usa esos valores.
+? fee-inventario | ¿Cuánto puedo preparar con lo que tengo? | inventario bodega tengo alcanza cuanto preparar
+📦 En **Inventario** escribe los kilos de cada materia prima. Te dice cuánto alimento alcanzas a preparar y cuál ingrediente se acaba primero.
+? fee-completo | ¿Con eso queda un alimento completo? | completo vitaminas minerales energia reemplaza comercial nutricion
+🥗 El método balancea solo la **proteína**. En **Nutrición** ves una estimación de energía, grasa y fibra, pero debes revisar minerales y vitaminas según la especie y la etapa. Para una dieta completa, consulta a un nutricionista animal.
+? fee-pearson | ¿Qué es el Cuadrado de Pearson? | pearson cuadrado metodo como funciona ejemplo
+🧮 Es un método para mezclar dos ingredientes y llegar a la proteína que quieres.
+💡 Ejemplo: quieres 32 %, con soya de 45 % y maíz de 8 %.
+🫘 Soya: 32 − 8 = 24 partes
+🌽 Maíz: 45 − 32 = 13 partes
+✅ En 100 kg van **64,9 kg de soya y 35,1 kg de maíz**.
+
+# volumen | Volumen de estanques | 📐
+? vol-como | ¿Cómo calculo los m³ de mi estanque? | calcular volumen metros cubicos litros medidas agua
+1️⃣ Escoge la forma: rectangular, circular o artesanal.
+2️⃣ Escoge metros o centímetros.
+3️⃣ Escribe las medidas.
+✅ Te da los m³, los litros, el área, el perímetro y un dibujo en 3D.
+? vol-geomembrana | ¿Cuánta geomembrana necesito? | geomembrana forrar area plastico cuanto
+🧵 Mira **Área total, para geomembrana**: es el fondo más las paredes. Súmale un margen para el anclaje en la corona y los traslapes.
+? vol-artesanal | Mi estanque es en tierra, ¿cómo lo mido? | tierra jaguey artesanal talud inclinado paredes
+🟤 Escoge **Artesanal / Jagüey**. Mide el largo y el ancho de **arriba**, el largo y el ancho del **fondo**, y las alturas. Las medidas del fondo son iguales o menores que las de arriba.
+? vol-error | Dice que la altura de agua no puede superar la total | altura agua supera total error
+⚠️ Revisa las dos alturas: la del agua siempre es igual o menor que la del estanque.
+? vol-para | ¿Para qué me sirve saber el volumen? | para que sirve volumen densidad tratamiento sal cal
+📐 Para saber cuántos peces tienes por m³, calcular la dosis de cal, sal o tratamientos, y planear los recambios de agua.
+? vol-pasar | ¿Puedo pasar las medidas a mi granja? | pasar medidas granja agregar estanques guardar
+🏡 Sí, con **Agregar a una granja**: escoges la granja y qué estanques son así. Quedan listos en Visita y Monitoreo.
+? vol-resultados | ¿Qué resultados me da? | resultados area perimetro litros espejo 3d funciones
+📐 El volumen de agua en m³ y litros, el espejo de agua, el área total para geomembrana, el perímetro y un modelo en 3D que giras con el dedo. Todo lo compartes por WhatsApp o correo.
+
+# formula | Fórmula: chorizo de pescado | 🌭
+? for-que | ¿Qué hace Fórmula? | formula chorizo embutido pescado receta que hace salchicha nuggets
+🌭 Calcula los ingredientes del **chorizo de pescado** según el peso de la pasta de pescado que tengas.
+? for-usar | ¿Cómo se usa? | usar calcular gramos kilos pasta ingredientes
+🌭 Escribe el peso de la pasta de pescado, en gramos o kilos, y lee cuánto va de cada ingrediente. Ejemplo: con 1.000 g de pasta, la mezcla total da 1.355 g.
+? for-ingredientes | ¿Qué ingredientes lleva? | ingredientes lleva condimento cebolla ajo sal porcentaje
+🐟 Por cada **1.000 g** de pasta de pescado:
+🫑 Pimentón verde 30 g
+🧅 Cebolla blanca 30 g
+🌿 Cilantro 50 g
+🌱 Cebollín 50 g
+🌶️ Condimento para chorizo 15 g
+🧂 Sal 20 g
+💧 Agua 30 g
+🎨 Color 10 g
+⚫ Pimienta 5 g
+🌾 Comino 5 g
+🫒 Aceite 50 g
+🍞 Miga de pan 50 g
+🧄 Ajo 10 g
+? for-consejos | ¿Algún consejo para prepararlo? | consejos preparar frio higiene conservar
+❄️ Pesa con báscula, mantén la pasta **fría** todo el tiempo y trabaja con utensilios limpios y desinfectados. Para vender, consulta los requisitos sanitarios del INVIMA.
+? for-compartir | ¿Puedo compartir la receta? | compartir copiar receta enviar
+📤 Sí. **Copiar** deja los ingredientes listos para pegar y **Exportar** la envía por WhatsApp o correo.
+
+# ayuda | Algo no me funciona | 🛠️
+? ayu-noveo | No veo un cambio que hice en otro equipo | no veo no aparece cambio otro equipo sincroniza falta
+1️⃣ Revisa que los dos equipos estén en la **misma cuenta**.
+2️⃣ Mira que la nube de arriba esté en **verde** en los dos.
+3️⃣ Toca **Refrescar**, la flecha circular.
+? ayu-rara | La pantalla se ve rara o no carga | pantalla rara no carga blanco lenta pegada dañada error
+🔄 Toca **Refrescar**, la flecha circular de arriba. Si sigue igual, cierra y abre AcuiSuite. Tus datos no se borran. Si el problema continúa, toca **Hablar con un asesor** y dile qué equipo usas.
+? ayu-noentro | No puedo entrar | no puedo entrar no me deja usuario contraseña incorrecta bloqueado
+1️⃣ Revisa que no haya espacios ni mayúsculas de más.
+2️⃣ Si no recuerdas la contraseña, toca **¿Olvidaste tu usuario o contraseña?**
+3️⃣ Si dice que la cuenta está en pausa o la demo terminó, habla con un asesor.
+? ayu-observador | Dice que estoy como observador | observador no deja guardar cambios bloqueado plan vencido
+⏳ Tu plan se venció hace más de 48 horas. Puedes ver y exportar todo, pero no hacer cambios. Toca **Hablar con un asesor** para renovar: sigues donde ibas.
+? ayu-gps | No toma la ubicación | ubicacion gps no toma permiso mapa
+1️⃣ Enciende el GPS del equipo.
+2️⃣ Dale permiso de ubicación al navegador.
+3️⃣ Sal a cielo abierto y vuelve a intentar.
+? ayu-avisos | No me llegan los avisos | avisos notificaciones no llegan suenan brave
+🔔 Revisa que las notificaciones del navegador estén permitidas y que el celular no esté en **No molestar**. En Brave, activa los servicios de Google para la mensajería push y reinícialo.
+? ayu-nolista | Dice que no está lista sin internet | herramienta no lista sin internet offline
+📶 Conéctate a internet, toca la nube de arriba y espera a que **Modo sin internet** llegue al 100 %. Después ya la puedes usar sin señal.
+? ayu-sugerir | Quiero proponer una mejora o reportar un error | sugerencia mejora reportar error idea proponer
+💡 Toca el **bombillo** de arriba, escoge mejora o error y cuenta qué pasó. El equipo lo revisa y te avisamos cuando cambie de estado.
+? ayu-manual | ¿Dónde está el manual? | manual ayuda necesito ayuda tutorial guia instrucciones aprender video
+📖 Toca tu nombre, arriba a la derecha, y luego **Manual y ayuda**. Tiene buscador y la explicación de cada botón.
+
+# f-conocer | Conocer AcuiSoft Fish | 🐠 | fish
+? f-que | ¿Qué puedo hacer con AcuiSoft Fish? | que hace sirve funciones modulos hacer incluye acuisoft fish herramientas
+🐠 Llevas el control diario de tu granja en un solo lugar:
+🌊 **Estanques y siembras:** peces, biomasa, densidad y edad de cada estanque.
+🌽 **Alimentación:** la ración de cada día, las horas y la conversión.
+💧 **Parámetros de calidad de agua:** por estanque, con alertas.
+📦 **Inventario y tareas:** alimento, insumos, maquinaria y trabajos por hacer.
+💰 **Financiero y preventa:** costos, ventas, rentabilidad y pedidos.
+📊 **Informes** de cada estanque y de toda la granja.
+? f-como-ayuda | ¿Cómo me ayuda a producir más y gastar menos? | producir mas gastar menos ahorrar beneficio ventajas ganar rentable vale la pena
+🌽 **No botas alimento:** te dice la ración de cada día según la edad, el peso y los peces que hay.
+⚖️ **Ves la conversión real:** si un estanque está gastando de más, lo notas a tiempo.
+💰 **Sabes cuánto te cuesta producir un kilo** y con cuántos kilos recuperas la inversión.
+🔔 **No se pasa nada por alto:** avisa la hora de alimentar, las tareas y el agua fuera de rango.
+? f-para-quien | ¿Para quién es AcuiSoft Fish? | quien puede usar productor granja pequeña grande empresa asociacion
+🏡 Para granjas de peces pequeñas, medianas y grandes que quieren llevar su producción en orden: productores, asociaciones y empresas.
+👨‍🔬 Si asesoras a varios productores, mira también **AcuiSuite**, con el Plan Profesional.
+? f-especies | ¿Con qué especies trabaja AcuiSoft Fish? | especies tilapia roja nilotica cachama bocachico yamu basa agregar otra especie
+🐟 Tilapia roja, nilótica, cachama, bocachico, yamú y basa.
+➕ En **Configuración › Especies** puedes agregar otra, con su imagen.
+? f-empezar | ¿Cómo empiezo? | empezar comenzar primeros pasos configurar inicio primera vez
+1️⃣ Entra a **app.acuisoft.com** con el correo y la contraseña que te llegaron.
+2️⃣ En **Unidad Productiva** toca **Crear Estanque** y pon sus medidas.
+3️⃣ Toca **Sembrar Estanque**: especie, peces, peso y fecha.
+4️⃣ Registra tu alimento en **Inventario**.
+✅ Desde ahí la ración, la etapa y la biomasa salen solas.
+
+# f-estanques | Estanques y siembras | 🌊 | fish
+? f-crear | ¿Cómo creo mis estanques? | crear estanque agregar nuevo medidas volumen registrar unidad productiva
+1️⃣ En **Unidad Productiva** toca **Crear Estanque**. Al lado ves cuántos te permite tu plan.
+2️⃣ Escribe cuántos vas a crear y las raciones por día de cada etapa.
+3️⃣ Para cada uno pon el nombre, la forma, el material y las medidas.
+✅ El volumen sale solo.
+? f-sembrar | ¿Cómo registro una siembra? | sembrar siembra alevinos registrar cantidad peso fecha horario
+1️⃣ En **Unidad Productiva** toca **Sembrar Estanque**.
+2️⃣ Escoge el estanque y la especie.
+3️⃣ Pon la cantidad de peces, el peso promedio y la **fecha real** de siembra.
+4️⃣ Define las horas de alimentación.
+📅 Con esa fecha se calculan el día, la semana y la etapa.
+? f-ya-sembrado | Ya tengo peces sembrados, ¿los puedo registrar? | ya tengo peces sembrados existente produccion empezada mitad ciclo
+✅ Sí. Al sembrar escoge **Existente**, que es para los estanques que ya estaban en producción, y pon la fecha real en que sembraste.
+? f-biometria | ¿Cómo registro una biometría? | biometria muestreo pesar peces talla peso crecimiento
+⚖️ Abre el estanque y toca **Biometría**. Escribe el peso y la talla de la muestra.
+📈 Con eso se actualizan el peso promedio, la biomasa y el crecimiento. Queda guardado en su historial.
+? f-mortalidad | ¿Cómo registro los peces muertos? | mortalidad muertos bajas dar de baja murieron
+📉 Abre el estanque y toca **Dar de baja**: escribe la fecha, la cantidad y una observación. También puedes hacerlo desde el tablero, en **Mortalidad**.
+✅ Se descuentan de los peces y cambia la supervivencia.
+? f-transferir | ¿Puedo agregar o pasar peces a un estanque? | transferencia trasladar agregar peces pasar otro estanque
+🔄 Sí. En el estanque, el botón **Transferencias** te deja agregar peces, con la cantidad y una observación.
+? f-limite | Dice que llegué al límite de estanques | limite estanques alcanzado cupo mas estanques ampliar adicionales
+➕ Tu plan tiene un cupo: 6 en el Estándar y 12 en el Premium. Puedes **sumar estanques adicionales** o cambiar de plan. Toca **Hablar con un asesor** y te decimos el valor.
+
+# f-alimento | Alimentación | 🌽 | fish
+? f-racion | ¿Me dice cuánto alimento dar cada día? | racion diaria cuanto alimento dar comida gramos sugerida alimentar
+🌽 Sí. Cada estanque muestra la **ración sugerida** del día, según la especie, la semana, el peso y los peces que hay.
+✍️ Tú registras lo que realmente diste, y con eso sale la conversión real.
+? f-registrar-racion | ¿Cómo registro lo que di de comer? | registrar racion aplicada alimento suministrado descontar inventario
+1️⃣ Abre el estanque y toca **＋** en **Ración sugerida**.
+2️⃣ Deja la cantidad sugerida o pon la que diste.
+3️⃣ Escoge el alimento, si quieres que se **descuente del inventario**.
+4️⃣ Toca **Confirmar**.
+📦 Si no hay suficiente alimento, te avisa.
+? f-alarma | ¿Me avisa a la hora de alimentar? | alarma hora alimentar aviso recordatorio horario suena notificacion
+⏰ Sí. A la hora programada sale un aviso con sonido y el nombre del estanque. Se quita solo cuando alguien registra la ración.
+📱 En la app de **Android** suena aunque la tengas cerrada. En el navegador debe estar abierta.
+? f-tabla | ¿Tiene tabla de alimentación? | tabla alimentacion semanas ciclo proteina bultos tasa biomasa 24
+📋 Sí, la del ciclo completo de **24 semanas** para cada especie: peso, biomasa, tasa, alimento por día y por semana, bultos por etapa y proteína recomendada. Te resalta la semana en que vas.
+? f-fca | ¿Calcula la conversión alimenticia? | fca conversion factor alimenticia
+⚖️ Sí, sola. Compara el alimento que diste con los kilos que ganaron los peces. La ves en cada estanque, en el tablero y en los informes.
+? f-proyeccion | ¿Puedo calcular el alimento antes de sembrar? | proyeccion simulador presupuesto alimento antes sembrar costo bultos cuanto voy a gastar
+📈 Sí, en **Proyección**. Pones la especie, los peces y el precio del bulto de 40 kg de cada etapa, y te da los bultos, los kilos y el costo de todo el ciclo.
+ℹ️ Es un simulador: no cambia tus estanques ni tu inventario.
+📋 ¿Necesitas el presupuesto de todo el proyecto, con obras y equipos? Eso lo hace **AcuiSuite**.
+
+# f-agua | Calidad del agua | 💧 | fish
+? f-parametros | ¿Puedo llevar la calidad del agua en AcuiSoft Fish? | agua parametros calidad ph oxigeno temperatura salinidad registrar medir
+💧 Sí. Escoges qué parámetros vigilar en cada estanque: temperatura, pH, oxígeno disuelto, salinidad y otros. Luego anotas las mediciones.
+🔔 Si un valor se sale del rango, aparece en **Alertas**.
+? f-agua-config | ¿Cómo escojo qué parámetros medir? | configurar parametros agua escoger activar desactivar equipo no tengo
+⚙️ En **Configuración › Parámetros de Agua** escoges un estanque, o todos, y activas solo los que mides. Los demás no te los pide.
+
+# f-costos | Costos, ventas y preventa | 💰 | fish
+? f-costos-kg | ¿Me dice cuánto me cuesta producir un kilo? | costo kilo produccion cuanto cuesta producir rentabilidad ganancia utilidad
+💰 Sí, en **Financiero**, por estanque o de toda la granja: costo por kilo, rentabilidad y **punto de equilibrio**, que son los kilos que debes vender para no perder.
+🌽 El alimento que consumen los peces se suma solo.
+? f-registrar-costo | ¿Cómo registro un gasto? | registrar gasto costo fijo variable alevinos concentrado servicios
+1️⃣ En **Financiero** toca **Nuevo costo**.
+2️⃣ Escoge si es **fijo** (arriendo, administración, servicios) o **variable** (alimento, alevinos, medicamentos).
+3️⃣ Pon el concepto, el valor y la fecha. Si es de un solo estanque, escógelo.
+? f-ventas | ¿Cómo registro una venta? | venta vender ingreso registrar cosecha kilos peces cliente
+1️⃣ En **Financiero** toca **Registrar ingreso**.
+2️⃣ Escoge qué vendes: peces de un estanque, un producto en inventario o un pedido de preventa.
+3️⃣ Escribe la cantidad y el valor.
+✅ Los peces o el producto **se descuentan solos**. Si borras la venta, vuelven.
+? f-preventa | ¿Qué es la preventa? | preventa pedido compromiso cliente reservar separar entrega
+🤝 Son los pedidos que ya acordaste antes de cosechar: cliente, especie, kilos, precio y fecha de entrega.
+📋 Te muestra cuánto tienes comprometido frente a lo que hay. Al marcarla **Entregada**, la venta se registra sola.
+
+# f-inventario | Inventario y tareas | 📦 | fish
+? f-inv | ¿Cómo funciona el inventario? | inventario insumos alimento bodega maquinaria productos existencias stock
+📦 Tiene tres partes: **insumos**, **maquinaria** y **productos**. En cada una tocas **Añadir**.
+🌽 El alimento se descuenta cuando registras una ración. Si le pones el precio por unidad, también sale el costo.
+? f-tareas | ¿Puedo programar tareas? | tareas programar trabajo pendiente recordatorio bitacora actividad
+✅ Sí. En **Tareas** creas la tarea con el estanque, la descripción y la fecha. Cuando llega el día, sale un aviso hasta que la marquen como hecha.
+📓 También llevas una **bitácora** diaria: alimentación, agua, muestreo, mantenimiento y sanidad.
+
+# f-informes | Informes | 📊 | fish
+? f-inf | ¿Qué informes da AcuiSoft Fish? | informe informes reporte indicadores supervivencia crecimiento pdf excel
+📊 Por estanque o de toda la granja: supervivencia, mortalidad, biomasa, crecimiento, conversión, consumo y costo del alimento, y calidad del agua.
+📄 Se exportan en **PDF** y **Excel**, o se imprimen.
+? f-sin-costo | El informe no muestra el costo del alimento | costo alimento no aparece sin precio insumo informe vacio
+💡 Falta el precio. Pon el **precio por unidad** del alimento en **Inventario** antes de registrar la ración, y escoge ese alimento al registrarla.
+? f-rentabilidad-cero | La rentabilidad sale en cero | rentabilidad cero punto de equilibrio no aparece error
+💡 No es un error. Todavía faltan ventas o costos por registrar en **Financiero**.
+
+# f-entrar | Entrar, equipo y celular | 📱 | fish
+? f-entrar1 | ¿Cómo entro a AcuiSoft Fish? | entrar ingresar usuario contraseña direccion acceso app.acuisoft.com
+1️⃣ Abre **app.acuisoft.com** o la app.
+2️⃣ Escribe el correo y la contraseña que te llegaron en el correo de bienvenida.
+3️⃣ Toca **Acceder**. Si es una contraseña temporal, te pide cambiarla.
+? f-olvide | Olvidé mi contraseña de AcuiSoft Fish | olvide recuperar clave contraseña no recuerdo perdi
+👥 Si eres trabajador, pídele al **administrador de tu granja** que te ponga una nueva.
+🙋 Si eres el administrador, toca **Hablar con un asesor** y te damos una temporal. Al entrar, el programa te pide cambiarla.
+🔒 Nunca escribas tu contraseña en este chat.
+? f-noentro | No puedo entrar a AcuiSoft Fish | no puedo entrar contraseña incorrecta usuario no registrado plan vencido
+🔎 Mira qué mensaje te sale:
+📧 **Usuario no registrado:** revisa que el correo esté bien escrito o pregúntale al administrador de tu granja.
+🔑 **Contraseña incorrecta:** revisa las mayúsculas. Si no la recuerdas, pide una nueva al administrador o a un asesor.
+⏳ **Su plan está vencido:** hay que renovarlo. Toca **Hablar con un asesor**.
+? f-equipo | ¿Mis trabajadores pueden usar AcuiSoft Fish? | trabajadores usuarios empleados equipo roles permisos crear usuario operador
+👥 Sí. El administrador los crea en **Configuración › Usuarios**. Cada uno entra con su correo:
+👑 **Administrador:** ve todo.
+👷 **Operador:** estanques, tareas, inventario, preventa y proyección.
+💰 **Financiero:** costos, inventario, preventa y proyección.
+? f-app | ¿Tiene app para celular y computador? | app android iphone celular apk computador windows instalar descargar
+🤖 **Android:** tiene su app, con las alarmas de alimentación.
+💻 **Windows:** tiene un programa para instalar.
+🌐 **Otros equipos, también iPhone:** se abre en el navegador, en app.acuisoft.com.
+🙋 Pídele el instalador a un asesor.
+? f-sininternet | ¿AcuiSoft Fish funciona sin internet? | internet señal offline conexion finca campo sin wifi datos
+📶 Sí. Lo que registras sin señal (raciones, agua, bajas, tareas y costos) queda en el equipo y **se sube solo** cuando vuelve el internet.
+ℹ️ Debes haber entrado antes con internet en ese equipo.
+? f-copias | ¿Puedo sacar copia de mis datos en AcuiSoft Fish? | copia respaldo backup descargar guardar datos seguros
+💾 Sí. El administrador entra a **Configuración › Respaldos** y toca **Generar respaldo**. Solo incluye los datos de tu granja.
+? f-alarma-no | No me suena la alarma de alimentación | alarma no suena aviso no llega celular bateria xiaomi samsung
+🔔 En Android:
+1️⃣ Dale permiso de **notificaciones** a la app.
+2️⃣ Quítala del **ahorro de batería**; en Xiaomi y Samsung es lo más común.
+3️⃣ Ábrela de vez en cuando para que tome los horarios nuevos.
+
+# guia | Ayúdame a escoger | 🤔 | guia
+? g-6 | Tengo una granja con hasta 6 estanques | guia
+✅ Te recomiendo el **Plan Estándar de AcuiSoft Fish**: alimentación, biometrías, costos e informes de tus estanques.
+{tarifa:Estándar}
+🎁 Con la suscripción de **1 año** recibes **AcuiSuite gratis** durante todo ese año.
+? g-12 | Tengo una granja de 7 a 12 estanques | guia
+✅ Te recomiendo el **Plan Premium de AcuiSoft Fish**: hasta 12 estanques, control avanzado de la alimentación y atención prioritaria.
+{tarifa:Premium}
+🎁 Con la suscripción de **1 año** recibes **AcuiSuite gratis** durante todo ese año.
+? g-mas | Tengo una granja con más de 12 estanques | guia
+✅ Te recomiendo el **Plan Premium de AcuiSoft Fish** con **estanques adicionales**. Un asesor te dice el valor según cuántos tengas.
+{tarifa:Premium}
+🎁 Con la suscripción de **1 año** recibes **AcuiSuite gratis** durante todo ese año.
+? g-asesor | Asesoro productores o formulo proyectos | guia
+✅ Te recomiendo el **Plan Profesional de AcuiSuite**: visitas técnicas con informe, calidad del agua, presupuestos y proyección, con clientes y granjas sin límite.
+{tarifa:Profesional}
+? g-nuevo | Apenas voy a empezar | guia
+🌱 Vas bien: primero los números y después los peces.
+1️⃣ **Planea con AcuiSuite:** cuánto cuesta montar la granja, cuánto alimento necesitas y cuándo cosechas.
+2️⃣ **Cuando siembres, AcuiSoft Fish:** la ración de cada día, los costos y las ventas.
+🎁 Con **1 año** de AcuiSoft Fish, Estándar o Premium, tienes los dos.
+🙋 Un asesor te orienta según tu terreno, tu agua y los peces que quieres producir.
