@@ -1,6 +1,6 @@
 [
  {
-  "v": "1.5.94",
+  "v": "1.5.95",
   "fecha": "2026-12-18",
   "notas": [
    "Globo rojo de actualización en el menú y descargas de actualizaciones más seguras."
@@ -25,6 +25,20 @@
     "h": "General",
     "t": "mejora",
     "x": "El repositorio conserva los paquetes de las últimas versiones, para que ningún aviso apunte a un archivo que no existe."
+   }
+  ]
+ },
+ {
+  "v": "1.5.94",
+  "fecha": "2026-12-18",
+  "notas": [
+   "Nuevo logo de la familia de aplicativos de Agroindustriales de la Guajira en los créditos."
+  ],
+  "detalle": [
+   {
+    "h": "General",
+    "t": "mejora",
+    "x": "El pie de créditos de la portada, el Panel y todas las herramientas muestra el nuevo logo de la familia (AG + WordPress)."
    }
   ]
  },

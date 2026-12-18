@@ -49,7 +49,7 @@ function actBaja(string $url, int $tope, ?string $guardar = null, array $cab = [
     return $guardar ? '' : (string)$x;
 }
 
-/* 1.5.94: el mismo archivo por dos caminos (raw.githubusercontent.com y la API de GitHub): si uno falla o
+/* 1.5.95: el mismo archivo por dos caminos (raw.githubusercontent.com y la API de GitHub): si uno falla o
    todavía no tiene el archivo nuevo en su memoria, se usa el otro */
 function actBajaVarias(string $ruta, int $tope, ?string $guardar = null): string {
     $R = actRepo(); $vias = [[$R['raw'] . $ruta, []]];

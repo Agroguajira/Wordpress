@@ -49,9 +49,21 @@ class MP_Slider_Admin {
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render' ),
-			'dashicons-images-alt2',
+			self::menu_icon(),
 			58
 		);
+	}
+
+	/**
+	 * Ícono de la barra lateral: silueta AG de la familia Agroindustriales de la Guajira.
+	 * SVG de una sola tinta que WordPress colorea solo (normal, al pasar el ratón y activo).
+	 *
+	 * @return string
+	 */
+	public static function menu_icon() {
+		$file = MP_SLIDER_PATH . 'assets/images/ag-menu.svg';
+		$svg  = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		return $svg ? 'data:image/svg+xml;base64,' . base64_encode( $svg ) : 'dashicons-images-alt2'; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 	}
 
 	public function register() {
@@ -230,7 +242,7 @@ class MP_Slider_Admin {
 			<?php endif; ?>
 
 			<header class="mp-admin__header">
-				<img src="<?php echo esc_url( MP_SLIDER_URL . 'assets/images/logo-agroguajira.png' ); ?>" alt="<?php echo esc_attr( MP_Slider_Credits::DEVELOPER ); ?>" width="64" height="64" />
+				<img src="<?php echo esc_url( MP_SLIDER_URL . 'assets/images/mp-slider-logo.svg' ); ?>" alt="<?php esc_attr_e( 'mp Slider', 'mp-slider' ); ?>" width="64" height="64" />
 				<div>
 					<h1><?php esc_html_e( 'mp Slider', 'mp-slider' ); ?> <span class="mp-badge"><?php echo esc_html( 'v' . MP_SLIDER_VERSION ); ?></span></h1>
 					<p><?php esc_html_e( 'Configuración global. Cada widget de Elementor puede usar estos valores o sobrescribirlos.', 'mp-slider' ); ?></p>
