@@ -71,5 +71,41 @@
 		$('.mp-admin').on('change input', '[data-mp-key]', function () {
 			refresh($(this));
 		});
+
+		// Pestañas.
+		var $admin = $('.mp-admin');
+		var $tabs = $admin.find('[data-mp-tab]');
+		var KEY = 'mpSliderTab';
+
+		function showTab(id) {
+			if (!$tabs.filter('[data-mp-tab="' + id + '"]').length) {
+				id = $tabs.first().data('mpTab');
+			}
+			$tabs.removeClass('nav-tab-active').attr('aria-selected', 'false')
+				.filter('[data-mp-tab="' + id + '"]').addClass('nav-tab-active').attr('aria-selected', 'true');
+			$admin.find('[data-mp-panel]').each(function () {
+				$(this).toggle($(this).data('mpPanel') === id);
+			});
+			// La pestaña Actualizaciones tiene su propio formulario.
+			$admin.find('.mp-admin__grid').toggle(id !== 'actualizaciones');
+			try { window.sessionStorage.setItem(KEY, id); } catch (e) {}
+		}
+
+		if ($tabs.length) {
+			$admin.addClass('mp-tabs-ready');
+			$tabs.on('click', function (e) {
+				e.preventDefault();
+				var id = $(this).data('mpTab');
+				showTab(id);
+				if (window.history && window.history.replaceState) {
+					window.history.replaceState(null, '', '#' + id);
+				}
+			});
+			var start = (window.location.hash || '').replace('#', '');
+			if (!start) {
+				try { start = window.sessionStorage.getItem(KEY) || ''; } catch (e) {}
+			}
+			showTab(start);
+		}
 	});
 })(jQuery);

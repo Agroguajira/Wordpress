@@ -356,7 +356,7 @@ class MP_Slider_Updater {
 		delete_site_transient( 'update_plugins' );
 		wp_update_plugins();
 
-		wp_safe_redirect( admin_url( 'admin.php?page=' . MP_Slider_Admin::PAGE . '&mp-checked=1#mp-updates' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . MP_Slider_Admin::PAGE . '&mp-checked=1#actualizaciones' ) );
 		exit;
 	}
 

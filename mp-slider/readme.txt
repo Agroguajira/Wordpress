@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.4.0 =
+* Panel de configuración organizado en pestañas: Transiciones, Reproducción, Navegación, Apariencia y Actualizaciones.
 
 = 1.3.0 =
 * Corregido: «Altura», «Color de acento» y «Color de la capa» del widget no se aplicaban porque los valores globales tenían prioridad. Ahora la altura responsive funciona en ordenador, tablet y móvil.

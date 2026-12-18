@@ -206,11 +206,31 @@ class MP_Slider_Admin {
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Se buscaron actualizaciones en GitHub.', 'mp-slider' ); ?></p></div>
 			<?php endif; ?>
 
+			<nav class="nav-tab-wrapper mp-tabs" role="tablist">
+				<?php
+				$tabs = array(
+					'transiciones'    => array( 'dashicons-controls-repeat', __( 'Transiciones', 'mp-slider' ) ),
+					'reproduccion'    => array( 'dashicons-controls-play', __( 'Reproducción', 'mp-slider' ) ),
+					'navegacion'      => array( 'dashicons-leftright', __( 'Navegación', 'mp-slider' ) ),
+					'apariencia'      => array( 'dashicons-admin-appearance', __( 'Apariencia', 'mp-slider' ) ),
+					'actualizaciones' => array( 'dashicons-update', __( 'Actualizaciones', 'mp-slider' ) ),
+				);
+				foreach ( $tabs as $tab_id => $tab ) {
+					printf(
+						'<a href="#%1$s" class="nav-tab" role="tab" data-mp-tab="%1$s"><span class="dashicons %2$s" aria-hidden="true"></span> %3$s</a>',
+						esc_attr( $tab_id ),
+						esc_attr( $tab[0] ),
+						esc_html( $tab[1] )
+					);
+				}
+				?>
+			</nav>
+
 			<div class="mp-admin__grid">
 				<form method="post" action="options.php" class="mp-admin__form">
 					<?php settings_fields( 'mp_slider_group' ); ?>
 
-					<div class="mp-card">
+					<div class="mp-card" data-mp-panel="transiciones">
 						<h2><?php esc_html_e( 'Transiciones', 'mp-slider' ); ?></h2>
 						<table class="form-table" role="presentation">
 							<?php
@@ -221,7 +241,7 @@ class MP_Slider_Admin {
 						</table>
 					</div>
 
-					<div class="mp-card">
+					<div class="mp-card" data-mp-panel="reproduccion">
 						<h2><?php esc_html_e( 'Reproducción', 'mp-slider' ); ?></h2>
 						<table class="form-table" role="presentation">
 							<?php
@@ -233,7 +253,7 @@ class MP_Slider_Admin {
 						</table>
 					</div>
 
-					<div class="mp-card">
+					<div class="mp-card" data-mp-panel="navegacion">
 						<h2><?php esc_html_e( 'Navegación', 'mp-slider' ); ?></h2>
 						<table class="form-table" role="presentation">
 							<?php
@@ -246,7 +266,7 @@ class MP_Slider_Admin {
 						</table>
 					</div>
 
-					<div class="mp-card">
+					<div class="mp-card" data-mp-panel="apariencia">
 						<h2><?php esc_html_e( 'Apariencia', 'mp-slider' ); ?></h2>
 						<table class="form-table" role="presentation">
 							<?php
@@ -279,7 +299,9 @@ class MP_Slider_Admin {
 				</aside>
 			</div>
 
-			<?php MP_Slider_Updater::instance()->render_panel(); ?>
+			<div class="mp-admin__updates" data-mp-panel="actualizaciones">
+				<?php MP_Slider_Updater::instance()->render_panel(); ?>
+			</div>
 
 			<?php echo MP_Slider_Credits::html( 'admin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado internamente. ?>
 		</div>

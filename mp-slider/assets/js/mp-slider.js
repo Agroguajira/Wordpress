@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.3.0
+ * mp Slider v1.4.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 (function (window, document) {
