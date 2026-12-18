@@ -248,7 +248,8 @@ class MP_Slider_Admin {
 							<?php
 							$this->field_number( 'height', __( 'Altura por defecto', 'mp-slider' ), $s['height'], 100, 2000, 10, 'px' );
 							$this->field_color( 'accent_color', __( 'Color de acento', 'mp-slider' ), $s['accent_color'], false, __( 'Flechas, puntos activos, barra de progreso y botones.', 'mp-slider' ) );
-							$this->field_color( 'overlay_color', __( 'Capa sobre la imagen', 'mp-slider' ), $s['overlay_color'], true, __( 'Acepta hex, rgb(), rgba() o transparent.', 'mp-slider' ) );
+							$this->field_toggle( 'overlay', __( 'Capa oscura sobre la imagen', 'mp-slider' ), $s['overlay'], __( 'Apágala para mostrar las imágenes con sus colores originales.', 'mp-slider' ) );
+							$this->field_color( 'overlay_color', __( 'Color de la capa', 'mp-slider' ), $s['overlay_color'], true, __( 'Acepta hex, rgb(), rgba() o transparent.', 'mp-slider' ) );
 							$this->field_toggle( 'show_credits', __( 'Mostrar créditos bajo el slider', 'mp-slider' ), $s['show_credits'], __( 'Muestra la barra de créditos de Agroindustriales de la Guajira en el sitio público.', 'mp-slider' ) );
 							?>
 						</table>
@@ -295,7 +296,7 @@ class MP_Slider_Admin {
 		$config           = MP_Slider_Elementor::js_config( $s );
 		$config['height'] = 220;
 
-		$html  = '<div class="mp-slider" id="mp-preview" data-mp-slider="' . esc_attr( wp_json_encode( $config ) ) . '" style="--mp-height:220px;--mp-accent:' . esc_attr( $s['accent_color'] ) . ';--mp-overlay:' . esc_attr( $s['overlay_color'] ) . ';">';
+		$html  = '<div class="mp-slider' . ( empty( $s['overlay'] ) ? ' mp-no-overlay' : '' ) . '" id="mp-preview" data-mp-slider="' . esc_attr( wp_json_encode( $config ) ) . '" style="--mp-height:220px;--mp-accent:' . esc_attr( $s['accent_color'] ) . ';--mp-overlay:' . esc_attr( $s['overlay_color'] ) . ';">';
 		$html .= '<div class="mp-slider__track">';
 		foreach ( $slides as $i => $slide ) {
 			$html .= '<div class="mp-slide' . ( 0 === $i ? ' is-active' : '' ) . '">';

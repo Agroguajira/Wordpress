@@ -40,6 +40,10 @@
 			el.style.setProperty('--mp-accent', val);
 			return;
 		}
+		if (key === 'overlay') {
+			el.classList.toggle('mp-no-overlay', !val);
+			return;
+		}
 		if (key === 'overlay_color') {
 			el.style.setProperty('--mp-overlay', val);
 			return;

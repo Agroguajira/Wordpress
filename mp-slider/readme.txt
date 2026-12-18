@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.1.0 =
+* Nuevo: interruptores «Mostrar título», «Mostrar descripción» y «Mostrar botón» (Contenido › Contenido visible).
+* Nuevo: opción «Capa oscura sobre la imagen» en el widget (Estilo › Slider) y en el panel global.
+* Nuevo: opción «Toda la diapositiva es enlace».
 
 = 1.0.0 =
 * Primera versión.

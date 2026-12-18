@@ -71,6 +71,7 @@ class MP_Slider_Settings {
 			'swipe'          => 1,
 			'height'         => 500,
 			'accent_color'   => '#e11d2e',
+			'overlay'        => 1,
 			'overlay_color'  => 'rgba(0,0,0,0.35)',
 			'show_credits'   => 0,
 		);
@@ -107,7 +108,7 @@ class MP_Slider_Settings {
 		$out['delay']  = isset( $input['delay'] ) ? min( 60000, max( 1000, absint( $input['delay'] ) ) ) : $defaults['delay'];
 		$out['height'] = isset( $input['height'] ) ? min( 2000, max( 100, absint( $input['height'] ) ) ) : $defaults['height'];
 
-		foreach ( array( 'autoplay', 'pause_on_hover', 'loop', 'arrows', 'dots', 'progress', 'keyboard', 'swipe', 'show_credits' ) as $key ) {
+		foreach ( array( 'autoplay', 'pause_on_hover', 'loop', 'arrows', 'dots', 'progress', 'keyboard', 'swipe', 'overlay', 'show_credits' ) as $key ) {
 			$out[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
 

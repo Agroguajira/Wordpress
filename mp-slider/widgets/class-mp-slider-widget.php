@@ -223,6 +223,39 @@ class MP_Slider_Widget extends Widget_Base {
 
 		$this->end_controls_section();
 
+		/* ---------------- Contenido visible ---------------- */
+		$this->start_controls_section( 'section_visibility', array( 'label' => __( 'Contenido visible', 'mp-slider' ) ) );
+		foreach ( array(
+			'show_title'  => __( 'Mostrar título', 'mp-slider' ),
+			'show_desc'   => __( 'Mostrar descripción', 'mp-slider' ),
+			'show_button' => __( 'Mostrar botón', 'mp-slider' ),
+		) as $key => $label ) {
+			$this->add_control(
+				$key,
+				array(
+					'label'        => $label,
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => __( 'Sí', 'mp-slider' ),
+					'label_off'    => __( 'No', 'mp-slider' ),
+					'return_value' => 'yes',
+					'default'      => 'yes',
+				)
+			);
+		}
+		$this->add_control(
+			'slide_link_whole',
+			array(
+				'label'        => __( 'Toda la diapositiva es enlace', 'mp-slider' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Sí', 'mp-slider' ),
+				'label_off'    => __( 'No', 'mp-slider' ),
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => __( 'Útil cuando ocultas el botón: un clic en la imagen abre el enlace de la diapositiva.', 'mp-slider' ),
+			)
+		);
+		$this->end_controls_section();
+
 		/* ---------------- Créditos (panel del editor) ---------------- */
 		$this->start_controls_section( 'section_credits', array( 'label' => __( 'Créditos', 'mp-slider' ) ) );
 		$this->add_control(
@@ -262,11 +295,21 @@ class MP_Slider_Widget extends Widget_Base {
 			)
 		);
 		$this->add_control(
+			'overlay',
+			array(
+				'label'   => __( 'Capa oscura sobre la imagen', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'global',
+				'options' => $this->tri_options(),
+			)
+		);
+		$this->add_control(
 			'overlay_color',
 			array(
-				'label'     => __( 'Capa sobre la imagen', 'mp-slider' ),
+				'label'     => __( 'Color de la capa', 'mp-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array( '{{WRAPPER}} .mp-slider' => '--mp-overlay: {{VALUE}};' ),
+				'condition' => array( 'overlay!' => 'no' ),
 			)
 		);
 		$this->add_control(
@@ -421,7 +464,7 @@ class MP_Slider_Widget extends Widget_Base {
 		if ( isset( $settings['delay'] ) && '' !== $settings['delay'] && null !== $settings['delay'] ) {
 			$s['delay'] = min( 60000, max( 1000, absint( $settings['delay'] ) ) );
 		}
-		foreach ( array( 'autoplay', 'pause_on_hover', 'loop', 'arrows', 'dots', 'progress', 'keyboard', 'swipe' ) as $key ) {
+		foreach ( array( 'autoplay', 'pause_on_hover', 'loop', 'arrows', 'dots', 'progress', 'keyboard', 'swipe', 'overlay' ) as $key ) {
 			if ( isset( $settings[ $key ] ) && in_array( $settings[ $key ], array( 'yes', 'no' ), true ) ) {
 				$s[ $key ] = 'yes' === $settings[ $key ] ? 1 : 0;
 			}
@@ -451,11 +494,17 @@ class MP_Slider_Widget extends Widget_Base {
 		);
 
 		printf(
-			'<div class="mp-slider" data-mp-slider="%1$s" style="%2$s" role="region" aria-roledescription="carousel" aria-label="%3$s" tabindex="0"><div class="mp-slider__track">',
+			'<div class="mp-slider%4$s" data-mp-slider="%1$s" style="%2$s" role="region" aria-roledescription="carousel" aria-label="%3$s" tabindex="0"><div class="mp-slider__track">',
 			esc_attr( wp_json_encode( $config ) ),
 			esc_attr( $style ),
-			esc_attr( $label )
+			esc_attr( $label ),
+			empty( $s['overlay'] ) ? ' mp-no-overlay' : ''
 		);
+
+		$show_title  = 'yes' === ( $settings['show_title'] ?? 'yes' );
+		$show_desc   = 'yes' === ( $settings['show_desc'] ?? 'yes' );
+		$show_button = 'yes' === ( $settings['show_button'] ?? 'yes' );
+		$whole_link  = 'yes' === ( $settings['slide_link_whole'] ?? '' );
 
 		$total = count( $slides );
 		foreach ( $slides as $i => $slide ) {
@@ -467,6 +516,11 @@ class MP_Slider_Widget extends Widget_Base {
 			if ( $has_link ) {
 				$this->add_link_attributes( $link_key, $slide['link'] );
 				$this->add_render_attribute( $link_key, 'class', 'mp-slide__button' );
+				if ( $whole_link ) {
+					$this->add_link_attributes( $link_key . '_full', $slide['link'] );
+					$this->add_render_attribute( $link_key . '_full', 'class', 'mp-slide__link' );
+					$this->add_render_attribute( $link_key . '_full', 'aria-label', ! empty( $slide['title'] ) ? $slide['title'] : $slide['link']['url'] );
+				}
 			}
 
 			printf(
@@ -481,15 +535,26 @@ class MP_Slider_Widget extends Widget_Base {
 				echo '<div class="mp-slide__bg"></div>';
 			}
 			echo '<div class="mp-slide__overlay"></div>';
+			if ( $has_link && $whole_link ) {
+				echo '<a ' . $this->get_render_attribute_string( $link_key . '_full' ) . '></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+
+			$title_on  = $show_title && ! empty( $slide['title'] );
+			$desc_on   = $show_desc && ! empty( $slide['description'] );
+			$button_on = $show_button && $has_link && ! empty( $slide['button_text'] );
+			if ( ! $title_on && ! $desc_on && ! $button_on ) {
+				echo '</div>';
+				continue;
+			}
 
 			printf( '<div class="mp-slide__content mp-align-%1$s mp-valign-%2$s"><div class="mp-slide__inner">', esc_attr( $align ), esc_attr( $valign ) );
-			if ( ! empty( $slide['title'] ) ) {
+			if ( $title_on ) {
 				echo '<h2 class="mp-slide__title">' . esc_html( $slide['title'] ) . '</h2>';
 			}
-			if ( ! empty( $slide['description'] ) ) {
+			if ( $desc_on ) {
 				echo '<div class="mp-slide__desc">' . wp_kses_post( $slide['description'] ) . '</div>';
 			}
-			if ( $has_link && ! empty( $slide['button_text'] ) ) {
+			if ( $button_on ) {
 				echo '<a ' . $this->get_render_attribute_string( $link_key ) . '>' . esc_html( $slide['button_text'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</div></div></div>';

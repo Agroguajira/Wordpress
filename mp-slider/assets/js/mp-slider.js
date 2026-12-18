@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.0.0
+ * mp Slider v1.1.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 (function (window, document) {
@@ -183,10 +183,11 @@
 		}
 
 		// Deslizar con el dedo o el ratón.
-		var startX = null, startY = null, pid = null;
+		var startX = null, startY = null, pid = null, swiped = false;
 		this.on(this.el, 'pointerdown', function (e) {
 			if (!self.opts.swipe || e.button > 0) { return; }
-			if (e.target.closest && e.target.closest('a,button')) { return; }
+			if (e.target.closest && e.target.closest('button,.mp-slide__button')) { return; }
+			swiped = false;
 			startX = e.clientX;
 			startY = e.clientY;
 			pid = e.pointerId;
@@ -197,9 +198,18 @@
 			var dy = e.clientY - startY;
 			startX = null;
 			if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+				swiped = true;
 				if (dx < 0) { self.next(); } else { self.prev(); }
 			}
 		});
+		// Un deslizamiento no debe abrir el enlace de la diapositiva.
+		this.on(this.el, 'click', function (e) {
+			if (swiped) {
+				swiped = false;
+				e.preventDefault();
+				e.stopPropagation();
+			}
+		}, true);
 		this.on(this.el, 'pointercancel', function () { startX = null; });
 		this.on(this.el, 'dragstart', function (e) { e.preventDefault(); });
 	};

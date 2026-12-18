@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.0.0
+ * mp Slider v1.1.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 
@@ -74,6 +74,16 @@
 	pointer-events: none;
 }
 
+.mp-slider.mp-no-overlay .mp-slide__overlay {
+	display: none;
+}
+
+.mp-slide__link {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
 .mp-slide__content {
 	position: absolute;
 	inset: 0;
@@ -81,6 +91,11 @@
 	padding: 40px 70px;
 	box-sizing: border-box;
 	z-index: 2;
+	pointer-events: none;
+}
+
+.mp-slide__inner {
+	pointer-events: auto;
 }
 
 .mp-align-left   { justify-content: flex-start; text-align: left; }
