@@ -3,7 +3,7 @@
  * Plugin Name:       mp Slider
  * Plugin URI:        https://agroindustrialesdelaguajira.com/
  * Description:       Slider para Elementor con múltiples efectos de transición (fade, slide, zoom, flip, cubo, cortina, círculo, desenfoque, Ken Burns, parallax y aleatorio) y panel de configuración global. Desarrollado por Agroindustriales de la Guajira.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MP_SLIDER_VERSION', '1.6.0' );
+define( 'MP_SLIDER_VERSION', '1.7.0' );
 define( 'MP_SLIDER_FILE', __FILE__ );
 define( 'MP_SLIDER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MP_SLIDER_URL', plugin_dir_url( __FILE__ ) );

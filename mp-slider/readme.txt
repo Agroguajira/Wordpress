@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,13 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.7.0 =
+* Nuevo: cada diapositiva admite dos imágenes: horizontal (PC y tablet horizontal) y vertical (celular y tablet vertical). La vertical es opcional; si falta se usa la horizontal. La altura automática sigue a la imagen que se muestra.
+* Nuevo: sección «Diseño de la navegación» con 6 iconos de flecha, 4 formas, 6 posiciones, mostrar al pasar el ratón y visibilidad por dispositivo.
+* Nuevo: paginación de 5 tipos (puntos, líneas, números, fracción y miniaturas), 5 estilos de puntos, 9 posiciones (incluida debajo del slider) y visibilidad por dispositivo.
+* Nuevo: pestañas de estilo «Flechas», «Paginación» y «Barra de progreso» con tamaños, distancias, separación, bordes y colores normal / al pasar el ratón / activo.
+* Barra de progreso arriba o abajo, con grosor y colores.
 
 = 1.6.0 =
 * Las versiones nuevas se detectan solas al abrir el escritorio, Plugins, Actualizaciones o el panel de mp Slider (como máximo cada 15 minutos), sin pulsar «Buscar actualizaciones ahora».

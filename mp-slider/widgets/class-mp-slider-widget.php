@@ -67,10 +67,21 @@ class MP_Slider_Widget extends Widget_Base {
 		$repeater->add_control(
 			'image',
 			array(
-				'label'   => __( 'Imagen', 'mp-slider' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => array( 'url' => Utils::get_placeholder_image_src() ),
-				'dynamic' => array( 'active' => true ),
+				'label'       => __( 'Imagen horizontal (PC y tablet horizontal)', 'mp-slider' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => array( 'url' => Utils::get_placeholder_image_src() ),
+				'dynamic'     => array( 'active' => true ),
+				'label_block' => true,
+			)
+		);
+		$repeater->add_control(
+			'image_portrait',
+			array(
+				'label'       => __( 'Imagen vertical (celular y tablet vertical)', 'mp-slider' ),
+				'type'        => Controls_Manager::MEDIA,
+				'dynamic'     => array( 'active' => true ),
+				'label_block' => true,
+				'description' => __( 'Opcional. Si la dejas vacía se usa la imagen horizontal.', 'mp-slider' ),
 			)
 		);
 		$repeater->add_control(
@@ -220,6 +231,160 @@ class MP_Slider_Widget extends Widget_Base {
 				)
 			);
 		}
+
+		$this->end_controls_section();
+
+		/* ---------------- Diseño de la navegación ---------------- */
+		$this->start_controls_section( 'section_nav_layout', array( 'label' => __( 'Diseño de la navegación', 'mp-slider' ) ) );
+
+		$this->add_control( 'heading_arrows_layout', array( 'label' => __( 'Flechas', 'mp-slider' ), 'type' => Controls_Manager::HEADING ) );
+		$this->add_control(
+			'arrow_icon',
+			array(
+				'label'   => __( 'Icono', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'chevron',
+				'options' => array(
+					'chevron' => __( 'Chevron', 'mp-slider' ),
+					'thin'    => __( 'Chevron fino', 'mp-slider' ),
+					'arrow'   => __( 'Flecha', 'mp-slider' ),
+					'long'    => __( 'Flecha larga', 'mp-slider' ),
+					'caret'   => __( 'Triángulo', 'mp-slider' ),
+					'double'  => __( 'Doble chevron', 'mp-slider' ),
+				),
+			)
+		);
+		$this->add_control(
+			'arrow_shape',
+			array(
+				'label'   => __( 'Forma', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'circle',
+				'options' => array(
+					'circle'  => __( 'Círculo', 'mp-slider' ),
+					'rounded' => __( 'Cuadrado redondeado', 'mp-slider' ),
+					'square'  => __( 'Cuadrado', 'mp-slider' ),
+					'none'    => __( 'Solo icono', 'mp-slider' ),
+				),
+			)
+		);
+		$this->add_control(
+			'arrow_position',
+			array(
+				'label'   => __( 'Posición', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'sides',
+				'options' => array(
+					'sides'         => __( 'A los lados, centradas', 'mp-slider' ),
+					'sides-bottom'  => __( 'A los lados, abajo', 'mp-slider' ),
+					'bottom-left'   => __( 'Juntas abajo a la izquierda', 'mp-slider' ),
+					'bottom-center' => __( 'Juntas abajo al centro', 'mp-slider' ),
+					'bottom-right'  => __( 'Juntas abajo a la derecha', 'mp-slider' ),
+					'top-right'     => __( 'Juntas arriba a la derecha', 'mp-slider' ),
+				),
+			)
+		);
+		$this->add_control(
+			'arrow_hover',
+			array(
+				'label'        => __( 'Mostrar solo al pasar el ratón', 'mp-slider' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+			)
+		);
+		$this->add_responsive_control(
+			'arrow_display',
+			array(
+				'label'     => __( 'Visibles en este dispositivo', 'mp-slider' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'flex',
+				'options'   => array(
+					'flex' => __( 'Sí', 'mp-slider' ),
+					'none' => __( 'No', 'mp-slider' ),
+				),
+				'selectors' => array( '{{WRAPPER}} .mp-slider__arrow' => 'display: {{VALUE}};' ),
+			)
+		);
+
+		$this->add_control( 'heading_pag_layout', array( 'label' => __( 'Paginación', 'mp-slider' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
+		$this->add_control(
+			'pagination_type',
+			array(
+				'label'   => __( 'Tipo', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'dots',
+				'options' => array(
+					'dots'       => __( 'Puntos', 'mp-slider' ),
+					'lines'      => __( 'Líneas', 'mp-slider' ),
+					'numbers'    => __( 'Números', 'mp-slider' ),
+					'fraction'   => __( 'Fracción (1 / 5)', 'mp-slider' ),
+					'thumbnails' => __( 'Miniaturas', 'mp-slider' ),
+				),
+			)
+		);
+		$this->add_control(
+			'dots_style',
+			array(
+				'label'     => __( 'Estilo de los puntos', 'mp-slider' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'pill',
+				'options'   => array(
+					'pill'   => __( 'Activo alargado', 'mp-slider' ),
+					'circle' => __( 'Círculo relleno', 'mp-slider' ),
+					'ring'   => __( 'Anillo', 'mp-slider' ),
+					'square' => __( 'Cuadrado', 'mp-slider' ),
+					'scale'  => __( 'Activo más grande', 'mp-slider' ),
+				),
+				'condition' => array( 'pagination_type' => 'dots' ),
+			)
+		);
+		$this->add_control(
+			'pagination_position',
+			array(
+				'label'   => __( 'Posición', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'bottom-center',
+				'options' => array(
+					'bottom-center' => __( 'Abajo al centro', 'mp-slider' ),
+					'bottom-left'   => __( 'Abajo a la izquierda', 'mp-slider' ),
+					'bottom-right'  => __( 'Abajo a la derecha', 'mp-slider' ),
+					'top-center'    => __( 'Arriba al centro', 'mp-slider' ),
+					'top-left'      => __( 'Arriba a la izquierda', 'mp-slider' ),
+					'top-right'     => __( 'Arriba a la derecha', 'mp-slider' ),
+					'left'          => __( 'Izquierda (vertical)', 'mp-slider' ),
+					'right'         => __( 'Derecha (vertical)', 'mp-slider' ),
+					'below'         => __( 'Debajo del slider', 'mp-slider' ),
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'pagination_display',
+			array(
+				'label'     => __( 'Visible en este dispositivo', 'mp-slider' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'flex',
+				'options'   => array(
+					'flex' => __( 'Sí', 'mp-slider' ),
+					'none' => __( 'No', 'mp-slider' ),
+				),
+				'selectors' => array( '{{WRAPPER}} .mp-pagination' => 'display: {{VALUE}};' ),
+			)
+		);
+
+		$this->add_control( 'heading_progress_layout', array( 'label' => __( 'Barra de progreso', 'mp-slider' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
+		$this->add_control(
+			'progress_position',
+			array(
+				'label'   => __( 'Posición', 'mp-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'bottom',
+				'options' => array(
+					'bottom' => __( 'Abajo', 'mp-slider' ),
+					'top'    => __( 'Arriba', 'mp-slider' ),
+				),
+			)
+		);
 
 		$this->end_controls_section();
 
@@ -456,6 +621,273 @@ class MP_Slider_Widget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->register_nav_style_controls();
+	}
+
+	/**
+	 * Controles de estilo de flechas, paginación y barra de progreso.
+	 */
+	private function register_nav_style_controls() {
+		/* ---------------- Estilo: flechas ---------------- */
+		$this->start_controls_section( 'style_arrows', array( 'label' => __( 'Flechas', 'mp-slider' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+
+		$this->add_responsive_control(
+			'arrow_size',
+			array(
+				'label'      => __( 'Tamaño del botón', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 20, 'max' => 120 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider' => '--mp-arrow-size: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'arrow_icon_size',
+			array(
+				'label'      => __( 'Tamaño del icono', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 8, 'max' => 80 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider' => '--mp-arrow-icon: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'arrow_offset',
+			array(
+				'label'      => __( 'Distancia al borde', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => -60, 'max' => 200 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider' => '--mp-arrow-offset: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_control(
+			'arrow_gap',
+			array(
+				'label'      => __( 'Separación entre flechas juntas', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider' => '--mp-arrow-gap: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_control(
+			'arrow_stroke',
+			array(
+				'label'     => __( 'Grosor del icono', 'mp-slider' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array( 'px' => array( 'min' => 1, 'max' => 5, 'step' => 0.5 ) ),
+				'selectors' => array( '{{WRAPPER}} .mp-slider__arrow svg' => 'stroke-width: {{SIZE}};' ),
+			)
+		);
+		$this->add_control(
+			'arrow_radius',
+			array(
+				'label'      => __( 'Radio del borde', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider__arrow' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_control(
+			'arrow_border_width',
+			array(
+				'label'     => __( 'Grosor del borde', 'mp-slider' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array( 'px' => array( 'min' => 0, 'max' => 6 ) ),
+				'selectors' => array( '{{WRAPPER}} .mp-slider__arrow' => 'border-style: solid; border-width: {{SIZE}}px;' ),
+			)
+		);
+
+		$this->start_controls_tabs( 'arrow_colors' );
+		foreach ( array(
+			'normal' => array( __( 'Normal', 'mp-slider' ), '{{WRAPPER}} .mp-slider__arrow' ),
+			'hover'  => array( __( 'Al pasar el ratón', 'mp-slider' ), '{{WRAPPER}} .mp-slider__arrow:hover, {{WRAPPER}} .mp-slider__arrow:focus-visible' ),
+		) as $state => $def ) {
+			$this->start_controls_tab( 'arrow_tab_' . $state, array( 'label' => $def[0] ) );
+			$this->add_control(
+				'arrow_color_' . $state,
+				array(
+					'label'     => __( 'Color del icono', 'mp-slider' ),
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => array( $def[1] => 'color: {{VALUE}};' ),
+				)
+			);
+			$this->add_control(
+				'arrow_bg_' . $state,
+				array(
+					'label'     => __( 'Color de fondo', 'mp-slider' ),
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => array( $def[1] => 'background-color: {{VALUE}};' ),
+				)
+			);
+			$this->add_control(
+				'arrow_border_' . $state,
+				array(
+					'label'     => __( 'Color del borde', 'mp-slider' ),
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => array( $def[1] => 'border-color: {{VALUE}};' ),
+				)
+			);
+			$this->end_controls_tab();
+		}
+		$this->end_controls_tabs();
+		$this->end_controls_section();
+
+		/* ---------------- Estilo: paginación ---------------- */
+		$this->start_controls_section( 'style_pagination', array( 'label' => __( 'Paginación', 'mp-slider' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+
+		$this->add_responsive_control(
+			'dot_size',
+			array(
+				'label'      => __( 'Tamaño', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 4, 'max' => 40 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-dot-size: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'pagination_type' => array( 'dots', 'lines', 'numbers' ) ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_active_width',
+			array(
+				'label'      => __( 'Ancho del activo', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 4, 'max' => 120 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-dot-active-w: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'pagination_type' => array( 'dots', 'lines' ) ),
+			)
+		);
+		$this->add_responsive_control(
+			'line_width',
+			array(
+				'label'      => __( 'Largo de cada línea', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 10, 'max' => 160 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-line-w: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'pagination_type' => 'lines' ),
+			)
+		);
+		$this->add_responsive_control(
+			'thumb_width',
+			array(
+				'label'      => __( 'Ancho de las miniaturas', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 30, 'max' => 240 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-thumb-w: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'pagination_type' => 'thumbnails' ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_gap',
+			array(
+				'label'      => __( 'Separación', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-dot-gap: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'pagination_offset',
+			array(
+				'label'      => __( 'Distancia al borde', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 150 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-pag-offset: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'      => 'pagination_typo',
+				'selector'  => '{{WRAPPER}} .mp-pagination--numbers .mp-pagination__item, {{WRAPPER}} .mp-pagination__fraction',
+				'condition' => array( 'pagination_type' => array( 'numbers', 'fraction' ) ),
+			)
+		);
+
+		$this->start_controls_tabs( 'dot_colors' );
+		foreach ( array(
+			'normal' => __( 'Normal', 'mp-slider' ),
+			'hover'  => __( 'Al pasar el ratón', 'mp-slider' ),
+			'active' => __( 'Activo', 'mp-slider' ),
+		) as $state => $label ) {
+			$this->start_controls_tab( 'dot_tab_' . $state, array( 'label' => $label ) );
+			$this->add_control(
+				'dot_color_' . $state,
+				array(
+					'label'     => __( 'Color', 'mp-slider' ),
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-dot-' . $state . ': {{VALUE}};' ),
+				)
+			);
+			if ( 'hover' !== $state ) {
+				$this->add_control(
+					'dot_text_' . $state,
+					array(
+						'label'     => __( 'Color del número / borde', 'mp-slider' ),
+						'type'      => Controls_Manager::COLOR,
+						'selectors' => array( '{{WRAPPER}} .mp-slider, {{WRAPPER}} .mp-pagination' => '--mp-dot-' . $state . '-text: {{VALUE}};' ),
+					)
+				);
+			}
+			$this->end_controls_tab();
+		}
+		$this->end_controls_tabs();
+
+		$this->add_control(
+			'pagination_bg',
+			array(
+				'label'     => __( 'Fondo del contenedor', 'mp-slider' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => array( '{{WRAPPER}} .mp-pagination' => 'background-color: {{VALUE}}; padding: 6px 10px; border-radius: 999px;' ),
+			)
+		);
+		$this->end_controls_section();
+
+		/* ---------------- Estilo: barra de progreso ---------------- */
+		$this->start_controls_section( 'style_progress', array( 'label' => __( 'Barra de progreso', 'mp-slider' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		$this->add_control(
+			'progress_height',
+			array(
+				'label'     => __( 'Grosor', 'mp-slider' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array( 'px' => array( 'min' => 1, 'max' => 20 ) ),
+				'selectors' => array( '{{WRAPPER}} .mp-slider__progress' => 'height: {{SIZE}}px;' ),
+			)
+		);
+		$this->add_control(
+			'progress_color',
+			array(
+				'label'     => __( 'Color', 'mp-slider' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .mp-slider__progress span' => 'background: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'progress_track',
+			array(
+				'label'     => __( 'Color del fondo', 'mp-slider' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .mp-slider__progress' => 'background: {{VALUE}};' ),
+			)
+		);
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Lee una opción de lista y devuelve un valor permitido.
+	 */
+	private function pick( $settings, $key, $allowed, $default ) {
+		$v = isset( $settings[ $key ] ) ? (string) $settings[ $key ] : '';
+		return in_array( $v, $allowed, true ) ? $v : $default;
 	}
 
 	/**
@@ -493,16 +925,16 @@ class MP_Slider_Widget extends Widget_Base {
 	 * @param array $slides Diapositivas.
 	 * @return string
 	 */
-	private function first_image_ratio( $slides ) {
+	private function first_image_ratio( $slides, $key = 'image' ) {
 		foreach ( $slides as $slide ) {
-			$id = ! empty( $slide['image']['id'] ) ? (int) $slide['image']['id'] : 0;
+			$id = ! empty( $slide[ $key ]['id'] ) ? (int) $slide[ $key ]['id'] : 0;
 			if ( $id ) {
 				$src = wp_get_attachment_image_src( $id, 'full' );
 				if ( $src && ! empty( $src[1] ) && ! empty( $src[2] ) ) {
 					return (int) $src[1] . ' / ' . (int) $src[2];
 				}
 			}
-			if ( ! empty( $slide['image']['url'] ) ) {
+			if ( ! empty( $slide[ $key ]['url'] ) ) {
 				return ''; // Sin datos: el JavaScript la calcula al cargar la imagen.
 			}
 		}
@@ -538,7 +970,29 @@ class MP_Slider_Widget extends Widget_Base {
 			if ( $ratio ) {
 				$style .= '--mp-ratio:' . $ratio . ';';
 			}
+			$ratio_p = $this->first_image_ratio( $slides, 'image_portrait' );
+			if ( $ratio_p ) {
+				$style .= '--mp-ratio-p:' . $ratio_p . ';';
+			}
 		}
+
+		// Navegación.
+		$arrow_icon  = $this->pick( $settings, 'arrow_icon', array( 'chevron', 'thin', 'arrow', 'long', 'caret', 'double' ), 'chevron' );
+		$arrow_shape = $this->pick( $settings, 'arrow_shape', array( 'circle', 'rounded', 'square', 'none' ), 'circle' );
+		$arrow_pos   = $this->pick( $settings, 'arrow_position', array( 'sides', 'sides-bottom', 'bottom-left', 'bottom-center', 'bottom-right', 'top-right' ), 'sides' );
+		$pag_type    = $this->pick( $settings, 'pagination_type', array( 'dots', 'lines', 'numbers', 'fraction', 'thumbnails' ), 'dots' );
+		$dots_style  = $this->pick( $settings, 'dots_style', array( 'pill', 'circle', 'ring', 'square', 'scale' ), 'pill' );
+		$pag_pos     = $this->pick( $settings, 'pagination_position', array( 'bottom-center', 'bottom-left', 'bottom-right', 'top-center', 'top-left', 'top-right', 'left', 'right', 'below' ), 'bottom-center' );
+		$prog_pos    = $this->pick( $settings, 'progress_position', array( 'bottom', 'top' ), 'bottom' );
+
+		$classes .= ' mp-arrows--' . $arrow_shape . ' mp-arrows-pos--' . $arrow_pos . ' mp-progress-pos--' . $prog_pos;
+		if ( 'yes' === ( $settings['arrow_hover'] ?? '' ) ) {
+			$classes .= ' mp-arrows-hover';
+		}
+		$config['arrowIcon']          = $arrow_icon;
+		$config['paginationType']     = $pag_type;
+		$config['paginationStyle']    = $dots_style;
+		$config['paginationPosition'] = $pag_pos;
 
 		printf(
 			'<div class="mp-slider%4$s" data-mp-slider="%1$s" style="%2$s" role="region" aria-roledescription="carousel" aria-label="%3$s" tabindex="0"><div class="mp-slider__track">',
@@ -556,6 +1010,7 @@ class MP_Slider_Widget extends Widget_Base {
 		$total = count( $slides );
 		foreach ( $slides as $i => $slide ) {
 			$img       = ! empty( $slide['image']['url'] ) ? $slide['image']['url'] : '';
+			$img_p     = ! empty( $slide['image_portrait']['url'] ) ? $slide['image_portrait']['url'] : '';
 			$effect    = ( ! empty( $slide['slide_effect'] ) && isset( MP_Slider_Settings::effects()[ $slide['slide_effect'] ] ) ) ? $slide['slide_effect'] : '';
 			$has_link  = ! empty( $slide['link']['url'] );
 			$link_key  = 'link_' . $i;
@@ -571,16 +1026,25 @@ class MP_Slider_Widget extends Widget_Base {
 			}
 
 			printf(
-				'<div class="mp-slide%1$s" role="group" aria-roledescription="slide" aria-label="%2$s"%3$s>',
+				'<div class="mp-slide%1$s" role="group" aria-roledescription="slide" aria-label="%2$s"%3$s%4$s>',
 				0 === $i ? ' is-active' : '',
 				esc_attr( sprintf( '%d / %d', $i + 1, $total ) ),
-				$effect ? ' data-mp-effect="' . esc_attr( $effect ) . '"' : ''
+				$effect ? ' data-mp-effect="' . esc_attr( $effect ) . '"' : '',
+				$img ? ' data-mp-thumb="' . esc_url( $img ) . '"' : ''
 			);
+			$bg_style = '';
 			if ( $img ) {
-				printf( '<div class="mp-slide__bg" style="background-image:url(\'%s\');"></div>', esc_url( $img ) );
-			} else {
-				echo '<div class="mp-slide__bg"></div>';
+				$bg_style .= "--mp-bg-l:url('" . esc_url( $img ) . "');";
 			}
+			if ( $img_p ) {
+				$bg_style .= "--mp-bg-p:url('" . esc_url( $img_p ) . "');";
+			}
+			printf(
+				'<div class="mp-slide__bg"%1$s%2$s%3$s></div>',
+				$bg_style ? ' style="' . esc_attr( $bg_style ) . '"' : '',
+				$img ? ' data-mp-l="' . esc_url( $img ) . '"' : '',
+				$img_p ? ' data-mp-p="' . esc_url( $img_p ) . '"' : ''
+			);
 			echo '<div class="mp-slide__overlay"></div>';
 			if ( $has_link && $whole_link ) {
 				echo '<a ' . $this->get_render_attribute_string( $link_key . '_full' ) . '></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

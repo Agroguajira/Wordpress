@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.6.0
+ * mp Slider v1.7.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 (function (window, document) {
@@ -19,11 +19,28 @@
 		dots: true,
 		progress: false,
 		keyboard: true,
-		swipe: true
+		swipe: true,
+		arrowIcon: 'chevron',
+		paginationType: 'dots',
+		paginationStyle: 'pill',
+		paginationPosition: 'bottom-center'
 	};
 
-	var ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
-	var ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+	// Iconos de flecha (apuntando a la derecha; la izquierda se refleja).
+	var ICONS = {
+		chevron: '<path d="M9 6l6 6-6 6"/>',
+		thin: '<path d="M8 3l9 9-9 9" style="stroke-width:1.5"/>',
+		arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		long: '<path d="M2 12h20M16 6l6 6-6 6"/>',
+		caret: '<path class="mp-fill" d="M8 5l9 7-9 7z"/>',
+		double: '<path d="M6 6l6 6-6 6M13 6l6 6-6 6"/>'
+	};
+
+	function icon(name, prev) {
+		var path = ICONS[name] || ICONS.chevron;
+		var flip = prev ? ' transform="matrix(-1 0 0 1 24 0)"' : '';
+		return '<svg viewBox="0 0 24 24" aria-hidden="true"><g' + flip + '>' + path + '</g></svg>';
+	}
 
 	function extend(target) {
 		for (var i = 1; i < arguments.length; i++) {
@@ -96,17 +113,28 @@
 	 */
 	MPSlider.prototype.autoRatio = function () {
 		var el = this.el;
-		if (!el.classList.contains('mp-height-auto') || el.style.getPropertyValue('--mp-ratio')) { return; }
+		if (!el.classList.contains('mp-height-auto')) { return; }
 		var bg = el.querySelector('.mp-slide__bg');
-		var m = bg && /url\(["']?([^"')]+)["']?\)/.exec(bg.style.backgroundImage || '');
-		if (!m) { return; }
-		var img = new Image();
-		img.onload = function () {
-			if (img.naturalWidth && img.naturalHeight) {
-				el.style.setProperty('--mp-ratio', img.naturalWidth + ' / ' + img.naturalHeight);
-			}
-		};
-		img.src = m[1];
+		if (!bg) { return; }
+
+		function measure(url, prop) {
+			if (!url || el.style.getPropertyValue(prop)) { return; }
+			var img = new Image();
+			img.onload = function () {
+				if (img.naturalWidth && img.naturalHeight) {
+					el.style.setProperty(prop, img.naturalWidth + ' / ' + img.naturalHeight);
+				}
+			};
+			img.src = url;
+		}
+
+		var land = bg.getAttribute('data-mp-l');
+		if (!land) {
+			var m = /url\(["']?([^"')]+)["']?\)/.exec(bg.style.backgroundImage || '');
+			land = m ? m[1] : '';
+		}
+		measure(land, '--mp-ratio');
+		measure(bg.getAttribute('data-mp-p'), '--mp-ratio-p');
 	};
 
 	MPSlider.prototype.on = function (target, type, fn, opts) {
@@ -116,44 +144,83 @@
 
 	MPSlider.prototype.buildUI = function () {
 		var self = this;
+		var o = this.opts;
 		this.removeUI();
 		var multi = this.slides.length > 1;
 
-		if (this.opts.arrows && multi) {
+		if (o.arrows && multi) {
+			this.arrowsWrap = document.createElement('div');
+			this.arrowsWrap.className = 'mp-arrows';
+
 			this.prevBtn = document.createElement('button');
 			this.prevBtn.type = 'button';
 			this.prevBtn.className = 'mp-slider__arrow mp-slider__arrow--prev';
 			this.prevBtn.setAttribute('aria-label', 'Anterior');
-			this.prevBtn.innerHTML = ICON_PREV;
+			this.prevBtn.innerHTML = icon(o.arrowIcon, true);
 
 			this.nextBtn = document.createElement('button');
 			this.nextBtn.type = 'button';
 			this.nextBtn.className = 'mp-slider__arrow mp-slider__arrow--next';
 			this.nextBtn.setAttribute('aria-label', 'Siguiente');
-			this.nextBtn.innerHTML = ICON_NEXT;
+			this.nextBtn.innerHTML = icon(o.arrowIcon, false);
 
-			this.el.appendChild(this.prevBtn);
-			this.el.appendChild(this.nextBtn);
+			this.arrowsWrap.appendChild(this.prevBtn);
+			this.arrowsWrap.appendChild(this.nextBtn);
+			this.el.appendChild(this.arrowsWrap);
 			this.prevBtn.addEventListener('click', function () { self.prev(); });
 			this.nextBtn.addEventListener('click', function () { self.next(); });
 		}
 
-		if (this.opts.dots && multi) {
-			this.dotsWrap = document.createElement('div');
-			this.dotsWrap.className = 'mp-slider__dots';
-			this.dots = this.slides.map(function (_, i) {
-				var b = document.createElement('button');
-				b.type = 'button';
-				b.className = 'mp-slider__dot';
-				b.setAttribute('aria-label', 'Ir a la diapositiva ' + (i + 1));
-				b.addEventListener('click', function () { self.goTo(i); });
-				self.dotsWrap.appendChild(b);
-				return b;
-			});
-			this.el.appendChild(this.dotsWrap);
+		if (o.dots && multi) {
+			var type = o.paginationType || 'dots';
+			var pos = o.paginationPosition || 'bottom-center';
+			var wrap = document.createElement('div');
+			wrap.className = 'mp-pagination mp-slider__dots mp-pagination--' + type +
+				' mp-pagination--pos-' + pos +
+				(type === 'dots' ? ' mp-dots--' + (o.paginationStyle || 'pill') : '');
+			this.dotsWrap = wrap;
+			this.dots = [];
+
+			if (type === 'fraction') {
+				this.fraction = document.createElement('span');
+				this.fraction.className = 'mp-pagination__fraction';
+				this.fraction.setAttribute('aria-live', 'polite');
+				wrap.appendChild(this.fraction);
+			} else {
+				this.dots = this.slides.map(function (slide, i) {
+					var b = document.createElement('button');
+					b.type = 'button';
+					b.className = 'mp-pagination__item mp-slider__dot';
+					b.setAttribute('aria-label', 'Ir a la diapositiva ' + (i + 1));
+					if (type === 'numbers') {
+						b.textContent = String(i + 1);
+					}
+					if (type === 'thumbnails') {
+						var thumb = slide.getAttribute('data-mp-thumb');
+						if (thumb) {
+							b.style.backgroundImage = 'url("' + thumb.replace(/"/g, '%22') + '")';
+						}
+					}
+					b.addEventListener('click', function () { self.goTo(i); });
+					wrap.appendChild(b);
+					return b;
+				});
+			}
+
+			if (pos === 'below') {
+				// Fuera del slider: copia los colores para que coincidan.
+				var cs = window.getComputedStyle(this.el);
+				['--mp-accent', '--mp-g-accent'].forEach(function (v) {
+					var val = cs.getPropertyValue(v);
+					if (val && val.trim()) { wrap.style.setProperty(v, val.trim()); }
+				});
+				this.el.parentNode.insertBefore(wrap, this.el.nextSibling);
+			} else {
+				this.el.appendChild(wrap);
+			}
 		}
 
-		if (this.opts.progress && this.opts.autoplay && multi) {
+		if (o.progress && o.autoplay && multi) {
 			this.progressBar = document.createElement('div');
 			this.progressBar.className = 'mp-slider__progress';
 			this.progressBar.innerHTML = '<span></span>';
@@ -162,7 +229,7 @@
 	};
 
 	MPSlider.prototype.removeUI = function () {
-		['prevBtn', 'nextBtn', 'dotsWrap', 'progressBar'].forEach(function (k) {
+		['arrowsWrap', 'prevBtn', 'nextBtn', 'dotsWrap', 'progressBar', 'fraction'].forEach(function (k) {
 			if (this[k] && this[k].parentNode) {
 				this[k].parentNode.removeChild(this[k]);
 			}
@@ -311,6 +378,9 @@
 			d.classList.toggle('is-active', n === i);
 			d.setAttribute('aria-current', n === i ? 'true' : 'false');
 		});
+		if (this.fraction) {
+			this.fraction.innerHTML = '<b>' + (i + 1) + '</b> / ' + this.slides.length;
+		}
 		this.slides.forEach(function (s, n) {
 			s.setAttribute('aria-hidden', n === i ? 'false' : 'true');
 		});
