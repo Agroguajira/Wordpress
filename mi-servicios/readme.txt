@@ -1,0 +1,31 @@
+=== mp Categorías ===
+Contributors: Agroindustriales de la Guajira
+Requires at least: 5.8
+Requires PHP: 7.4
+Requires Plugins: elementor
+Stable tag: 1.1.0
+License: GPLv2 or later
+
+Widget de Elementor "MP Categorías": tarjetas con imagen que cambia al pasar el cursor, enlace "Ver más", y bordes y sombras configurables.
+
+Uso: Elementor > widget "MP Categorías".
+Panel: menú lateral "mp Categorías" (pestañas Inicio y Actualizaciones).
+
+Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-categorias-versión.zip en Plugins > Añadir nuevo > Subir plugin.
+
+== Changelog ==
+
+= 1.1.0 =
+* Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.
+* Panel propio en el menú lateral, organizado en pestañas: Inicio y Actualizaciones.
+* Actualizaciones desde GitHub: se detectan solas (cada 15 minutos al abrir el escritorio, Plugins o el panel) y con el botón "Buscar actualizaciones ahora".
+* Instalación dentro del panel con barra de progreso, sin salir a otras pantallas.
+* Interruptor "Actualizar automáticamente".
+* Globo con el número de actualizaciones en el menú lateral cuando hay una versión nueva.
+* Descarga con respaldo: si una dirección falla prueba otra y, si el aviso era antiguo, baja la última versión publicada.
+
+= 1.0.1 =
+* Versión inicial publicada.
+
+== Créditos ==
+© mp Categorías · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.

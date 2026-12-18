@@ -1,0 +1,290 @@
+/*!
+ * Familia Agroindustriales de la Guajira · Panel y actualizaciones
+ * © Agroindustriales de la Guajira · Todos los derechos reservados
+ */
+
+.agf-cabecera {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 16px 0 20px;
+	padding: 18px 22px;
+	border-radius: 12px;
+	background: linear-gradient(120deg, #0f2133, #12406b);
+	color: #e2e8f0;
+}
+
+.agf-cabecera img {
+	width: 64px;
+	height: 64px;
+	object-fit: contain;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
+}
+
+.agf-cabecera h1 {
+	margin: 0 0 4px;
+	padding: 0;
+	color: #fff;
+	font-size: 24px;
+}
+
+.agf-cabecera p {
+	margin: 0;
+	color: #cbd5e1;
+}
+
+.agf-insignia {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #43a12a;
+	color: #fff;
+	font-size: 12px;
+	vertical-align: middle;
+}
+
+.agf-pestanas {
+	margin-bottom: 16px;
+}
+
+.agf-pestanas .nav-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.agf-pestanas .nav-tab .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.agf-globo {
+	display: inline-block;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: #d63638;
+	color: #fff;
+	font-size: 11px;
+	line-height: 1.6;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.agf-pestanas .nav-tab-active,
+.agf-pestanas .nav-tab-active:hover,
+.agf-pestanas .nav-tab-active:focus {
+	border-bottom-color: #f0f0f1;
+	background: #f0f0f1;
+	color: #12406b;
+}
+
+.agf-panel:not(.agf-listo) .agf-pestanas {
+	display: none;
+}
+
+.agf-tarjeta {
+	margin-bottom: 16px;
+	padding: 4px 20px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	background: #fff;
+}
+
+.agf-tarjeta h2 {
+	margin: 14px 0 6px;
+	font-size: 16px;
+}
+
+.agf-tarjeta h3 {
+	margin: 16px 0 6px;
+	font-size: 14px;
+}
+
+.agf-tarjeta .form-table th {
+	width: 230px;
+}
+
+.agf-tarjeta .notice.inline {
+	margin: 8px 0 10px;
+}
+
+.agf-pasos {
+	margin-left: 18px;
+	list-style: decimal;
+}
+
+.agf-pasos li {
+	margin-bottom: 6px;
+}
+
+.agf-ok { color: #00a32a; }
+.agf-no { color: #b32d2e; }
+
+/* Interruptor */
+.agf-interruptor {
+	position: relative;
+	display: inline-block;
+	width: 42px;
+	height: 24px;
+	vertical-align: middle;
+}
+
+.agf-interruptor input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.agf-interruptor span {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #c3c4c7;
+	cursor: pointer;
+	transition: background .2s ease;
+}
+
+.agf-interruptor span::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform .2s ease;
+}
+
+.agf-interruptor input:checked + span {
+	background: #12406b;
+}
+
+.agf-interruptor input:checked + span::before {
+	transform: translateX(18px);
+}
+
+.agf-interruptor input:focus-visible + span {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+/* Estado de la actualización */
+.agf-estado {
+	margin: 10px 0 4px;
+	padding: 4px 14px;
+	border-left: 4px solid #12406b;
+	background: #f6f7f7;
+}
+
+.agf-estado.is-available {
+	border-left-color: #d63638;
+	background: #fef2f2;
+}
+
+.agf-novedades {
+	margin: 0 0 8px 18px;
+	list-style: disc;
+}
+
+.agf-progreso {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 12px;
+}
+
+.agf-progreso[hidden] {
+	display: none;
+}
+
+.agf-progreso .spinner {
+	float: none;
+	margin: 0;
+}
+
+.agf-progreso__barra {
+	flex: 1 0 100%;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: #dcdcde;
+}
+
+.agf-progreso__barra span {
+	display: block;
+	width: 40%;
+	height: 100%;
+	border-radius: 999px;
+	background: #12406b;
+	animation: agf-indeterminado 1.2s ease-in-out infinite;
+}
+
+.agf-progreso.is-done .agf-progreso__barra span {
+	width: 100%;
+	background: #00a32a;
+	animation: none;
+}
+
+.agf-progreso.is-error {
+	color: #b32d2e;
+}
+
+.agf-progreso.is-error .agf-progreso__barra {
+	display: none;
+}
+
+@keyframes agf-indeterminado {
+	from { transform: translateX(-100%); }
+	to   { transform: translateX(250%); }
+}
+
+/* Créditos */
+.agf-creditos {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 24px;
+	padding: 10px 16px;
+	border-radius: 10px;
+	background: #0f2133;
+	color: #e2e8f0;
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.agf-creditos img {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+}
+
+.agf-creditos div {
+	display: flex;
+	flex-direction: column;
+}
+
+.agf-creditos__linea {
+	color: #f8fafc;
+	font-weight: 500;
+}
+
+.agf-creditos__version {
+	color: #94a3b8;
+	font-size: 12px;
+}
+
+/* Avisos de WordPress fuera de la cabecera */
+.agf-panel .wp-header-end {
+	visibility: hidden;
+	margin: -2px 0 0;
+	border: 0;
+}
