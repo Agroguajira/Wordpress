@@ -389,7 +389,7 @@ final class MPEQ_Familia {
 
 	private function url_raw( $ruta ) {
 		$c = $this->ajustes();
-		return 'https://raw.githubusercontent.com/' . $c['repo'] . '/' . rawurlencode( $c['branch'] ) . '/' . ltrim( $ruta, '/' );
+		return 'https://raw.githubusercontent.com/' . $c['repo'] . '/' . str_replace( '%2F', '/', rawurlencode( $c['branch'] ) ) . '/' . ltrim( $ruta, '/' );
 	}
 
 	private function cabeceras( $raw_api = true ) {
