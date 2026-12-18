@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.2.0
+ * mp Slider v1.3.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 (function (window, document) {
@@ -76,6 +76,7 @@
 		}, this);
 
 		this.applyOptions();
+		this.autoRatio();
 		this.buildUI();
 		this.bind();
 		this.el.classList.add('mp-first-load');
@@ -88,6 +89,24 @@
 		this.el.style.setProperty('--mp-speed', this.opts.speed + 'ms');
 		this.el.style.setProperty('--mp-delay', this.opts.delay + 'ms');
 		this.el.setAttribute('data-mp-text', this.opts.textAnimation || 'none');
+	};
+
+	/**
+	 * Altura automática: toma la proporción de la primera imagen.
+	 */
+	MPSlider.prototype.autoRatio = function () {
+		var el = this.el;
+		if (!el.classList.contains('mp-height-auto') || el.style.getPropertyValue('--mp-ratio')) { return; }
+		var bg = el.querySelector('.mp-slide__bg');
+		var m = bg && /url\(["']?([^"')]+)["']?\)/.exec(bg.style.backgroundImage || '');
+		if (!m) { return; }
+		var img = new Image();
+		img.onload = function () {
+			if (img.naturalWidth && img.naturalHeight) {
+				el.style.setProperty('--mp-ratio', img.naturalWidth + ' / ' + img.naturalHeight);
+			}
+		};
+		img.src = m[1];
 	};
 
 	MPSlider.prototype.on = function (target, type, fn, opts) {

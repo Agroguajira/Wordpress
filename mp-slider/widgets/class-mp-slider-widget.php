@@ -271,14 +271,28 @@ class MP_Slider_Widget extends Widget_Base {
 		/* ---------------- Estilo: slider ---------------- */
 		$this->start_controls_section( 'style_slider', array( 'label' => __( 'Slider', 'mp-slider' ), 'tab' => Controls_Manager::TAB_STYLE ) );
 
+		$this->add_control(
+			'height_mode',
+			array(
+				'label'       => __( 'Altura', 'mp-slider' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'fixed',
+				'options'     => array(
+					'fixed' => __( 'Fija', 'mp-slider' ),
+					'auto'  => __( 'Automática según la imagen', 'mp-slider' ),
+				),
+				'description' => __( 'Automática: el slider toma la proporción de la primera imagen en todos los dispositivos, sin franjas.', 'mp-slider' ),
+			)
+		);
 		$this->add_responsive_control(
 			'height',
 			array(
-				'label'      => __( 'Altura', 'mp-slider' ),
+				'label'      => __( 'Altura fija', 'mp-slider' ),
+				'condition'  => array( 'height_mode' => 'fixed' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'vh' ),
 				'range'      => array(
-					'px' => array( 'min' => 100, 'max' => 1200 ),
+					'px' => array( 'min' => 10, 'max' => 1200 ),
 					'vh' => array( 'min' => 10, 'max' => 100 ),
 				),
 				'selectors'  => array( '{{WRAPPER}} .mp-slider' => '--mp-height: {{SIZE}}{{UNIT}};' ),
@@ -332,6 +346,7 @@ class MP_Slider_Widget extends Widget_Base {
 					'auto'    => __( 'Original', 'mp-slider' ),
 				),
 				'selectors' => array( '{{WRAPPER}} .mp-slide__bg' => 'background-size: {{VALUE}};' ),
+				'condition' => array( 'height_mode' => 'fixed' ),
 			)
 		);
 
@@ -472,6 +487,28 @@ class MP_Slider_Widget extends Widget_Base {
 		return $s;
 	}
 
+	/**
+	 * Proporción «ancho / alto» de la primera imagen, si WordPress la conoce.
+	 *
+	 * @param array $slides Diapositivas.
+	 * @return string
+	 */
+	private function first_image_ratio( $slides ) {
+		foreach ( $slides as $slide ) {
+			$id = ! empty( $slide['image']['id'] ) ? (int) $slide['image']['id'] : 0;
+			if ( $id ) {
+				$src = wp_get_attachment_image_src( $id, 'full' );
+				if ( $src && ! empty( $src[1] ) && ! empty( $src[2] ) ) {
+					return (int) $src[1] . ' / ' . (int) $src[2];
+				}
+			}
+			if ( ! empty( $slide['image']['url'] ) ) {
+				return ''; // Sin datos: el JavaScript la calcula al cargar la imagen.
+			}
+		}
+		return '';
+	}
+
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$slides   = isset( $settings['slides'] ) && is_array( $settings['slides'] ) ? $settings['slides'] : array();
@@ -487,18 +524,28 @@ class MP_Slider_Widget extends Widget_Base {
 		$label  = __( 'Carrusel de imágenes', 'mp-slider' );
 
 		$style = sprintf(
-			'--mp-height:%dpx;--mp-accent:%s;--mp-overlay:%s;',
+			'--mp-g-height:%dpx;--mp-g-accent:%s;--mp-g-overlay:%s;',
 			(int) $s['height'],
 			$s['accent_color'],
 			$s['overlay_color']
 		);
+
+		$auto_height = 'auto' === ( $settings['height_mode'] ?? 'fixed' );
+		$classes     = empty( $s['overlay'] ) ? ' mp-no-overlay' : '';
+		if ( $auto_height ) {
+			$classes .= ' mp-height-auto';
+			$ratio    = $this->first_image_ratio( $slides );
+			if ( $ratio ) {
+				$style .= '--mp-ratio:' . $ratio . ';';
+			}
+		}
 
 		printf(
 			'<div class="mp-slider%4$s" data-mp-slider="%1$s" style="%2$s" role="region" aria-roledescription="carousel" aria-label="%3$s" tabindex="0"><div class="mp-slider__track">',
 			esc_attr( wp_json_encode( $config ) ),
 			esc_attr( $style ),
 			esc_attr( $label ),
-			empty( $s['overlay'] ) ? ' mp-no-overlay' : ''
+			esc_attr( $classes )
 		);
 
 		$show_title  = 'yes' === ( $settings['show_title'] ?? 'yes' );

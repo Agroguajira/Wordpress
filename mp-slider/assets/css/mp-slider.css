@@ -1,18 +1,17 @@
 /*!
- * mp Slider v1.2.0
+ * mp Slider v1.3.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 
 .mp-slider {
-	--mp-height: 500px;
 	--mp-speed: 800ms;
 	--mp-delay: 5000ms;
 	--mp-dir: 1;
-	--mp-accent: #e11d2e;
-	--mp-overlay: rgba(0, 0, 0, 0.35);
 	position: relative;
 	width: 100%;
-	height: var(--mp-height);
+	/* --mp-height / --mp-accent / --mp-overlay los fija Elementor;
+	   --mp-g-* son los valores del panel global (en línea). */
+	height: var(--mp-height, var(--mp-g-height, 500px));
 	overflow: hidden;
 	background: #0f172a;
 	perspective: 1600px;
@@ -23,8 +22,17 @@
 	isolation: isolate;
 }
 
+.mp-slider.mp-height-auto {
+	height: auto;
+	aspect-ratio: var(--mp-ratio, 16 / 9);
+}
+
+.mp-slider.mp-height-auto .mp-slide__bg {
+	background-size: cover;
+}
+
 .mp-slider:focus-visible {
-	box-shadow: 0 0 0 3px var(--mp-accent);
+	box-shadow: 0 0 0 3px var(--mp-accent, var(--mp-g-accent, #e11d2e));
 }
 
 .mp-slider__track {
@@ -70,7 +78,7 @@
 .mp-slide__overlay {
 	position: absolute;
 	inset: 0;
-	background: var(--mp-overlay);
+	background: var(--mp-overlay, var(--mp-g-overlay, rgba(0, 0, 0, 0.35)));
 	pointer-events: none;
 }
 
@@ -133,7 +141,7 @@
 	display: inline-block;
 	padding: 12px 28px;
 	border-radius: 999px;
-	background: var(--mp-accent);
+	background: var(--mp-accent, var(--mp-g-accent, #e11d2e));
 	color: #fff;
 	font-weight: 600;
 	text-decoration: none;
@@ -171,7 +179,7 @@
 
 .mp-slider__arrow:hover,
 .mp-slider__arrow:focus-visible {
-	background: var(--mp-accent);
+	background: var(--mp-accent, var(--mp-g-accent, #e11d2e));
 	outline: none;
 }
 
@@ -221,8 +229,8 @@
 
 .mp-slider__dot.is-active {
 	width: 28px;
-	background: var(--mp-accent);
-	border-color: var(--mp-accent);
+	background: var(--mp-accent, var(--mp-g-accent, #e11d2e));
+	border-color: var(--mp-accent, var(--mp-g-accent, #e11d2e));
 }
 
 .mp-slider__progress {
@@ -239,7 +247,7 @@
 	display: block;
 	height: 100%;
 	width: 100%;
-	background: var(--mp-accent);
+	background: var(--mp-accent, var(--mp-g-accent, #e11d2e));
 	transform-origin: left center;
 	transform: scaleX(0);
 }
