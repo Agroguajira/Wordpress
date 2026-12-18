@@ -248,6 +248,19 @@ class MP_Slider_Widget extends Widget_Base {
 
 		/* ---------------- Contenido visible ---------------- */
 		$this->start_controls_section( 'section_visibility', array( 'label' => __( 'Contenido visible', 'mp-slider' ) ) );
+		$this->add_control(
+			'caption_position',
+			array(
+				'label'       => __( 'Ubicación del texto', 'mp-slider' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'overlay',
+				'options'     => array(
+					'overlay' => __( 'Sobre la imagen', 'mp-slider' ),
+					'below'   => __( 'En una franja debajo de la imagen', 'mp-slider' ),
+				),
+				'description' => __( 'Con la franja, el título, la descripción y el botón no tapan la imagen. Ajusta la franja en Estilo › Franja inferior.', 'mp-slider' ),
+			)
+		);
 		foreach ( array(
 			'show_title'  => __( 'Mostrar título', 'mp-slider' ),
 			'show_desc'   => __( 'Mostrar descripción', 'mp-slider' ),
@@ -373,6 +386,78 @@ class MP_Slider_Widget extends Widget_Base {
 			)
 		);
 
+		$this->end_controls_section();
+
+		/* ---------------- Estilo: franja inferior ---------------- */
+		$this->start_controls_section(
+			'style_band',
+			array(
+				'label'     => __( 'Franja inferior', 'mp-slider' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => array( 'caption_position' => 'below' ),
+			)
+		);
+		$this->add_responsive_control(
+			'band_height',
+			array(
+				'label'      => __( 'Alto de la franja', 'mp-slider' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 30, 'max' => 400 ) ),
+				'selectors'  => array( '{{WRAPPER}} .mp-slider' => '--mp-band-h: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_control(
+			'band_bg',
+			array(
+				'label'     => __( 'Color de fondo', 'mp-slider' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .mp-slider' => '--mp-band-bg: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'band_border_width',
+			array(
+				'label'     => __( 'Borde superior (grosor)', 'mp-slider' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array( 'px' => array( 'min' => 0, 'max' => 20 ) ),
+				'selectors' => array( '{{WRAPPER}} .mp-slider' => '--mp-band-border-w: {{SIZE}}px;' ),
+			)
+		);
+		$this->add_control(
+			'band_border_color',
+			array(
+				'label'     => __( 'Borde superior (color)', 'mp-slider' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .mp-slider' => '--mp-band-border-c: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'band_bottom_border_width',
+			array(
+				'label'     => __( 'Borde inferior (grosor)', 'mp-slider' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array( 'px' => array( 'min' => 0, 'max' => 20 ) ),
+				'selectors' => array( '{{WRAPPER}} .mp-slider' => '--mp-band-bborder-w: {{SIZE}}px;' ),
+			)
+		);
+		$this->add_control(
+			'band_bottom_border_color',
+			array(
+				'label'     => __( 'Borde inferior (color)', 'mp-slider' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .mp-slider' => '--mp-band-bborder-c: {{VALUE}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'band_padding',
+			array(
+				'label'      => __( 'Relleno', 'mp-slider' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array( '{{WRAPPER}} .mp-caption-below .mp-slide__content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+			)
+		);
 		$this->end_controls_section();
 
 		/* ---------------- Estilo: contenido ---------------- */
@@ -741,6 +826,7 @@ class MP_Slider_Widget extends Widget_Base {
 					'top-right'     => __( 'Arriba a la derecha', 'mp-slider' ),
 					'left'          => __( 'Izquierda (vertical)', 'mp-slider' ),
 					'right'         => __( 'Derecha (vertical)', 'mp-slider' ),
+					'band'          => __( 'En la franja inferior (debajo del texto)', 'mp-slider' ),
 					'below'         => __( 'Debajo del slider', 'mp-slider' ),
 				),
 			)
@@ -1262,8 +1348,12 @@ class MP_Slider_Widget extends Widget_Base {
 			$s['overlay_color']
 		);
 
-		$auto_height = 'auto' === ( $settings['height_mode'] ?? 'fixed' );
+		$auto_height   = 'auto' === ( $settings['height_mode'] ?? 'fixed' );
+		$caption_below = 'below' === ( $settings['caption_position'] ?? 'overlay' );
 		$classes     = empty( $s['overlay'] ) ? ' mp-no-overlay' : '';
+		if ( $caption_below ) {
+			$classes .= ' mp-caption-below';
+		}
 		if ( $auto_height ) {
 			$classes .= ' mp-height-auto';
 			$ratio    = $this->first_image_ratio( $slides );
@@ -1282,7 +1372,7 @@ class MP_Slider_Widget extends Widget_Base {
 		$arrow_pos   = $this->pick( $settings, 'arrow_position', array( 'sides', 'sides-bottom', 'bottom-left', 'bottom-center', 'bottom-right', 'top-right' ), 'sides' );
 		$pag_type    = $this->pick( $settings, 'pagination_type', array( 'dots', 'lines', 'numbers', 'fraction', 'thumbnails' ), 'dots' );
 		$dots_style  = $this->pick( $settings, 'dots_style', array( 'pill', 'circle', 'ring', 'square', 'scale' ), 'pill' );
-		$pag_pos     = $this->pick( $settings, 'pagination_position', array( 'bottom-center', 'bottom-left', 'bottom-right', 'top-center', 'top-left', 'top-right', 'left', 'right', 'below' ), 'bottom-center' );
+		$pag_pos     = $this->pick( $settings, 'pagination_position', array( 'bottom-center', 'bottom-left', 'bottom-right', 'top-center', 'top-left', 'top-right', 'left', 'right', 'below', 'band' ), 'bottom-center' );
 		$prog_pos    = $this->pick( $settings, 'progress_position', array( 'bottom', 'top' ), 'bottom' );
 
 		$classes .= ' mp-arrows--' . $arrow_shape . ' mp-arrows-pos--' . $arrow_pos . ' mp-progress-pos--' . $prog_pos;
@@ -1305,11 +1395,12 @@ class MP_Slider_Widget extends Widget_Base {
 		$config['paginationHover']    = $this->pick( $settings, 'pagination_hover', array( 'none', 'grow', 'lift', 'fade' ), 'none' );
 
 		printf(
-			'<div class="mp-slider%4$s" data-mp-slider="%1$s" style="%2$s" role="region" aria-roledescription="carousel" aria-label="%3$s" tabindex="0"><div class="mp-slider__track">',
+			'<div class="mp-slider%4$s" data-mp-slider="%1$s" style="%2$s" role="region" aria-roledescription="carousel" aria-label="%3$s" tabindex="0">%5$s<div class="mp-slider__track">',
 			esc_attr( wp_json_encode( $config ) ),
 			esc_attr( $style ),
 			esc_attr( $label ),
-			esc_attr( $classes )
+			esc_attr( $classes ),
+			$caption_below ? '<div class="mp-slider__sizer" aria-hidden="true"></div>' : ''
 		);
 
 		$show_title  = 'yes' === ( $settings['show_title'] ?? 'yes' );
@@ -1364,6 +1455,9 @@ class MP_Slider_Widget extends Widget_Base {
 			$desc_on   = $show_desc && ! empty( $slide['description'] );
 			$button_on = $show_button && $has_link && ! empty( $slide['button_text'] );
 			if ( ! $title_on && ! $desc_on && ! $button_on ) {
+				if ( $caption_below ) {
+					printf( '<div class="mp-slide__content mp-align-%1$s mp-valign-%2$s"></div>', esc_attr( $align ), esc_attr( $valign ) );
+				}
 				echo '</div>';
 				continue;
 			}

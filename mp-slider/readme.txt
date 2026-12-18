@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.9.0 =
+* Nuevo: «Ubicación del texto» (Contenido › Contenido visible): sobre la imagen o en una franja debajo de la imagen, para que el título, la descripción y el botón no la tapen.
+* Nuevo: sección Estilo › Franja inferior con alto (por dispositivo), color de fondo, borde superior e inferior (grosor y color) y relleno.
+* Nuevo: posición de paginación «En la franja inferior (debajo del texto)».
 
 = 1.8.0 =
 * Todas las opciones de flechas, paginación, barra de progreso y botón pausa / reproducir están ahora juntas en la pestaña Estilo, cada una en su sección.

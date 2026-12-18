@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.8.0
+ * mp Slider v1.9.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 
@@ -486,6 +486,90 @@
 .mp-pagination__item:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: 2px;
+}
+
+/* ---------- Texto en franja inferior ---------- */
+
+.mp-slider.mp-caption-below,
+.mp-slider.mp-height-auto.mp-caption-below {
+	--mp-band-h: 150px;
+	height: auto;
+	aspect-ratio: auto;
+	background: var(--mp-band-bg, #ffffff);
+}
+
+/* Reserva el alto: imagen + franja */
+.mp-slider__sizer {
+	height: var(--mp-height, var(--mp-g-height, 500px));
+	margin-bottom: calc(var(--mp-band-h) + var(--mp-band-border-w, 0px) + var(--mp-band-bborder-w, 0px));
+}
+
+.mp-height-auto .mp-slider__sizer {
+	height: auto;
+	aspect-ratio: var(--mp-ratio, 16 / 9);
+}
+
+@media (orientation: portrait) {
+	.mp-height-auto .mp-slider__sizer {
+		aspect-ratio: var(--mp-ratio-p, var(--mp-ratio, 16 / 9));
+	}
+}
+
+.mp-caption-below .mp-slide__bg,
+.mp-caption-below .mp-slide__overlay,
+.mp-caption-below .mp-slide__link {
+	bottom: calc(var(--mp-band-h) + var(--mp-band-border-w, 0px) + var(--mp-band-bborder-w, 0px));
+}
+
+.mp-caption-below .mp-slide__content {
+	top: auto;
+	height: calc(var(--mp-band-h) + var(--mp-band-border-w, 0px) + var(--mp-band-bborder-w, 0px));
+	padding: 14px 24px;
+	background: var(--mp-band-bg, #ffffff);
+	border-top: var(--mp-band-border-w, 0px) solid var(--mp-band-border-c, var(--mp-accent, var(--mp-g-accent, #e11d2e)));
+	border-bottom: var(--mp-band-bborder-w, 0px) solid var(--mp-band-bborder-c, var(--mp-accent, var(--mp-g-accent, #e11d2e)));
+	overflow: hidden;
+	pointer-events: auto;
+}
+
+.mp-caption-below .mp-slide__inner {
+	max-width: 100%;
+}
+
+.mp-caption-below .mp-slide__title {
+	margin-bottom: 6px;
+	color: #0f172a;
+	font-size: clamp(1.1rem, 2vw, 1.6rem);
+	text-shadow: none;
+}
+
+.mp-caption-below .mp-slide__desc {
+	margin-bottom: 10px;
+	color: #334155;
+	font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+}
+
+.mp-caption-below .mp-slide__desc:last-child {
+	margin-bottom: 0;
+}
+
+/* Flechas centradas en la imagen, no en imagen + franja */
+.mp-caption-below.mp-arrows-pos--sides .mp-slider__arrow {
+	top: calc((100% - var(--mp-band-h)) / 2);
+}
+
+/* Paginación dentro de la franja */
+.mp-pagination--pos-band {
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	--mp-dot-normal: #cbd5e1;
+	--mp-dot-normal-text: #94a3b8;
+	--mp-fraction-color: #1e293b;
+}
+
+.mp-caption-below:has(.mp-pagination--pos-band) .mp-slide__content {
+	padding-bottom: calc(var(--mp-dot-size, 10px) + 26px);
 }
 
 /* ---------- Efectos de la paginación ---------- */
