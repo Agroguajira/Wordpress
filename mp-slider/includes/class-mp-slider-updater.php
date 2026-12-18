@@ -403,32 +403,82 @@ class MP_Slider_Updater {
 		if ( ! function_exists( 'wp_tempnam' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
-		$tmp = wp_tempnam( 'mp-slider.zip' );
-		if ( ! $tmp ) {
-			return new WP_Error( 'mp_slider_tmp', __( 'No se pudo crear un archivo temporal.', 'mp-slider' ) );
+
+		// 1) El paquete anunciado, por la API y por raw.githubusercontent.com.
+		$result = $this->try_download( $this->mirrors( $package ) );
+		if ( is_string( $result ) ) {
+			return $result;
 		}
 
-		$response = wp_safe_remote_get(
-			$package,
-			array(
-				'timeout'  => 120,
-				'stream'   => true,
-				'filename' => $tmp,
-				'headers'  => $this->headers(),
+		// 2) Si no estaba (por ejemplo, el aviso era antiguo), vuelve a consultar
+		//    GitHub y descarga la última versión publicada.
+		$info = $this->remote_info( true );
+		if ( ! is_wp_error( $info ) && ! empty( $info['package'] ) && $info['package'] !== $package ) {
+			$retry = $this->try_download( $this->mirrors( $info['package'] ) );
+			if ( is_string( $retry ) ) {
+				return $retry;
+			}
+		}
+
+		$code = $result->get_error_message();
+		return new WP_Error(
+			'mp_slider_download',
+			sprintf(
+				/* translators: %s: código o mensaje de error */
+				__( 'No se pudo descargar la actualización (%s). Vuelve a intentarlo en unos minutos o instala el .zip desde la carpeta dist/ del repositorio.', 'mp-slider' ),
+				$code
 			)
 		);
+	}
 
-		if ( is_wp_error( $response ) ) {
-			wp_delete_file( $tmp );
-			return $response;
+	/**
+	 * Direcciones alternativas del mismo archivo.
+	 *
+	 * @param string $package URL de la API de contenidos.
+	 * @return array
+	 */
+	private function mirrors( $package ) {
+		$urls = array( $package );
+		$c    = self::get();
+		if ( preg_match( '#/contents/([^?]+)#', $package, $m ) ) {
+			$urls[] = 'https://raw.githubusercontent.com/' . $c['repo'] . '/' . rawurlencode( $c['branch'] ) . '/' . $m[1];
 		}
-		$code = wp_remote_retrieve_response_code( $response );
-		if ( 200 !== $code ) {
+		return $urls;
+	}
+
+	/**
+	 * Intenta descargar desde cada dirección hasta que una funcione.
+	 *
+	 * @param array $urls Direcciones.
+	 * @return string|WP_Error Ruta del archivo o error.
+	 */
+	private function try_download( $urls ) {
+		$last = 0;
+		foreach ( $urls as $url ) {
+			$tmp = wp_tempnam( 'mp-slider.zip' );
+			if ( ! $tmp ) {
+				return new WP_Error( 'mp_slider_tmp', __( 'No se pudo crear un archivo temporal.', 'mp-slider' ) );
+			}
+			$headers = $this->headers();
+			if ( false !== strpos( $url, 'raw.githubusercontent.com' ) ) {
+				unset( $headers['Accept'] );
+			}
+			$response = wp_safe_remote_get(
+				$url,
+				array(
+					'timeout'  => 120,
+					'stream'   => true,
+					'filename' => $tmp,
+					'headers'  => $headers,
+				)
+			);
+			if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) && filesize( $tmp ) > 0 ) {
+				return $tmp;
+			}
+			$last = is_wp_error( $response ) ? $response : (int) wp_remote_retrieve_response_code( $response );
 			wp_delete_file( $tmp );
-			/* translators: %d: código HTTP */
-			return new WP_Error( 'mp_slider_download', sprintf( __( 'No se pudo descargar la actualización (código %d).', 'mp-slider' ), $code ) );
 		}
-		return $tmp;
+		return is_wp_error( $last ) ? $last : new WP_Error( 'mp_slider_http', sprintf( /* translators: %d: código HTTP */ __( 'código %d', 'mp-slider' ), $last ) );
 	}
 
 	/**

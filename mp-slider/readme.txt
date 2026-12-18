@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.9.2 =
+* Actualizaciones más robustas: si GitHub no entrega el paquete por la API, se descarga desde raw.githubusercontent.com; si el aviso de actualización era antiguo, se vuelve a consultar y se descarga la última versión publicada.
+* El repositorio conserva los paquetes de las últimas versiones, para que un aviso antiguo nunca apunte a un archivo inexistente.
 
 = 1.9.1 =
 * El menú «mp Slider» del escritorio muestra el globo naranja de WordPress con un «1» cuando hay una versión nueva, igual que «Plugins».
