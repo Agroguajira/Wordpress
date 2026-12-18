@@ -23,6 +23,7 @@ class MP_Slider_Updater {
 	const OPTION      = 'mp_slider_updater';
 	const CACHE       = 'mp_slider_update_info';
 	const CACHE_TTL   = 6 * HOUR_IN_SECONDS;
+	const RECHECK     = 15 * MINUTE_IN_SECONDS; // Revisión automática al abrir pantallas del admin.
 	const SLUG        = 'mp-slider';
 	const DEFAULT_REPO = 'Agroguajira/wordpress';
 
@@ -49,6 +50,15 @@ class MP_Slider_Updater {
 		add_action( 'upgrader_process_complete', array( $this, 'after_update' ), 10, 2 );
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_post_mp_slider_check_update', array( $this, 'handle_check' ) );
+
+		// Detectar versiones nuevas sin pulsar «Buscar actualizaciones ahora».
+		foreach ( array( 'load-plugins.php', 'load-update-core.php', 'load-index.php', 'load-toplevel_page_' . MP_Slider_Admin::PAGE ) as $screen_hook ) {
+			add_action( $screen_hook, array( $this, 'maybe_refresh' ) );
+		}
+		add_action( 'admin_notices', array( $this, 'dashboard_notice' ) );
+
+		// Actualización automática opcional (usa el sistema de WordPress).
+		add_filter( 'auto_update_plugin', array( $this, 'auto_update' ), 10, 2 );
 	}
 
 	/* ------------------------------------------------------------------
@@ -101,6 +111,10 @@ class MP_Slider_Updater {
 			$out['token'] = $old['token']; // Campo vacío: se conserva el token guardado.
 		} else {
 			$out['token'] = $token;
+		}
+
+		if ( isset( $input['auto'] ) && current_user_can( 'update_plugins' ) ) {
+			$this->set_auto( ! empty( $input['auto'] ) );
 		}
 
 		delete_site_transient( self::CACHE );
@@ -204,6 +218,93 @@ class MP_Slider_Updater {
 		);
 		set_site_transient( self::CACHE, $info, self::CACHE_TTL );
 		return $info;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Detección automática
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Al abrir el escritorio, Plugins, Actualizaciones o el panel de mp Slider,
+	 * vuelve a consultar GitHub si la última consulta tiene más de 15 minutos y
+	 * refresca el aviso de actualización de WordPress.
+	 */
+	public function maybe_refresh() {
+		if ( ! current_user_can( 'update_plugins' ) || empty( self::get()['enabled'] ) ) {
+			return;
+		}
+		$cached = get_site_transient( self::CACHE );
+		if ( is_array( $cached ) && ! empty( $cached['checked'] ) && ( time() - (int) $cached['checked'] ) < self::RECHECK ) {
+			return;
+		}
+
+		$info = $this->remote_info( true );
+		if ( is_wp_error( $info ) ) {
+			return;
+		}
+
+		$updates = get_site_transient( 'update_plugins' );
+		if ( ! is_object( $updates ) ) {
+			$updates = new stdClass();
+		}
+		// set_site_transient pasa por inject_update(), que añade o quita el aviso.
+		set_site_transient( 'update_plugins', $updates );
+	}
+
+	/**
+	 * Aviso en el escritorio cuando hay una versión nueva.
+	 */
+	public function dashboard_notice() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'dashboard' !== $screen->id || ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+		$info = get_site_transient( self::CACHE );
+		if ( ! is_array( $info ) || empty( $info['version'] ) || ! version_compare( $info['version'], MP_SLIDER_VERSION, '>' ) ) {
+			return;
+		}
+		$url = admin_url( 'admin.php?page=' . MP_Slider_Admin::PAGE . '#actualizaciones' );
+		printf(
+			'<div class="notice notice-info"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
+			/* translators: %s: versión */
+			esc_html( sprintf( __( 'Hay una nueva versión de mp Slider (%s).', 'mp-slider' ), $info['version'] ) ),
+			esc_url( $url ),
+			esc_html__( 'Actualizar ahora', 'mp-slider' )
+		);
+	}
+
+	/* ------------------------------------------------------------------
+	 * Actualización automática
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * ¿Está activada la actualización automática de WordPress para mp Slider?
+	 */
+	public function auto_enabled() {
+		$list = (array) get_site_option( 'auto_update_plugins', array() );
+		return in_array( $this->basename, $list, true );
+	}
+
+	/**
+	 * Sincroniza el interruptor del panel con la lista de WordPress, así
+	 * coincide con el enlace «Activar actualizaciones automáticas» de Plugins.
+	 *
+	 * @param bool $on Activar o desactivar.
+	 */
+	private function set_auto( $on ) {
+		$list = (array) get_site_option( 'auto_update_plugins', array() );
+		$list = array_values( array_diff( $list, array( $this->basename ) ) );
+		if ( $on ) {
+			$list[] = $this->basename;
+		}
+		update_site_option( 'auto_update_plugins', $list );
+	}
+
+	public function auto_update( $update, $item ) {
+		if ( is_object( $item ) && isset( $item->plugin ) && $item->plugin === $this->basename ) {
+			return $this->auto_enabled() ? true : $update;
+		}
+		return $update;
 	}
 
 	/* ------------------------------------------------------------------
@@ -424,6 +525,14 @@ class MP_Slider_Updater {
 						<th scope="row"><?php esc_html_e( 'Buscar actualizaciones', 'mp-slider' ); ?></th>
 						<td>
 							<label class="mp-switch"><input type="hidden" name="<?php echo esc_attr( self::OPTION ); ?>[enabled]" value="0" /><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[enabled]" value="1" <?php checked( $c['enabled'], 1 ); ?> /><span class="mp-switch__slider"></span></label>
+							<p class="description"><?php esc_html_e( 'Se revisa solo al abrir el escritorio, Plugins, Actualizaciones o este panel (como máximo cada 15 minutos).', 'mp-slider' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Actualizar automáticamente', 'mp-slider' ); ?></th>
+						<td>
+							<label class="mp-switch"><input type="hidden" name="<?php echo esc_attr( self::OPTION ); ?>[auto]" value="0" /><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[auto]" value="1" <?php checked( $this->auto_enabled() ); ?> /><span class="mp-switch__slider"></span></label>
+							<p class="description"><?php esc_html_e( 'WordPress instalará las versiones nuevas por sí solo, en segundo plano, unas horas después de publicarse.', 'mp-slider' ); ?></p>
 						</td>
 					</tr>
 					<tr>

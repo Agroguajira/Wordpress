@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.6.0 =
+* Las versiones nuevas se detectan solas al abrir el escritorio, Plugins, Actualizaciones o el panel de mp Slider (como máximo cada 15 minutos), sin pulsar «Buscar actualizaciones ahora».
+* Aviso en el escritorio cuando hay una versión nueva.
+* Nuevo interruptor «Actualizar automáticamente» en la pestaña Actualizaciones (usa las actualizaciones automáticas de WordPress).
 
 = 1.5.0 =
 * La actualización se hace dentro del panel de mp Slider, con barra de progreso, sin salir a otras pantallas de WordPress. Al terminar recarga la pestaña Actualizaciones.

@@ -4,7 +4,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.5.0 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.5.0.zip`](dist/mp-slider-1.5.0.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.6.0 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.6.0.zip`](dist/mp-slider-1.6.0.zip) |
 
 ## Instalar un plugin
 
@@ -17,6 +17,10 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 ## Actualizaciones automáticas
 
-Desde la versión 1.2.0, mp Slider busca versiones nuevas en este repositorio y WordPress ofrece **Actualizar ahora** en Plugins y en el panel de mp Slider.
+Estándar para todos los plugins de este repositorio:
+
+- Buscan versiones nuevas aquí solos, al abrir el escritorio, Plugins, Actualizaciones o su panel (como máximo cada 15 minutos). También tienen el botón «Buscar actualizaciones ahora».
+- Se actualizan con un clic dentro de su panel, sin salir a otras pantallas.
+- Tienen el interruptor «Actualizar automáticamente» (actualizaciones automáticas de WordPress).
 
 Para publicar una versión nueva: sube el número en `Version:` de `mp-slider/mp-slider.php` (y en `MP_SLIDER_VERSION`), añade la entrada en el Changelog de `readme.txt` y sube `dist/mp-slider-{versión}.zip`, todo en el mismo commit en `main`.
