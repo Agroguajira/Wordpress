@@ -171,7 +171,7 @@ addEventListener('DOMContentLoaded',function(){setTimeout(quitar,Math.max(0,(pri
     <span class="lin"></span>
     <button type="button" id="instBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Instalar</button>
   </div>
-  <footer class="acuiPie"><img src="iconos/suite/agroguajira.png?v=2" alt="Agroguajira" width="30" height="30"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.93</span></span></footer>
+  <footer class="acuiPie"><img src="iconos/suite/agroguajira.png?v=2" alt="Agroguajira" width="30" height="30"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.94</span></span></footer>
 </main>
 <script>
 "use strict";
@@ -290,7 +290,7 @@ $('salir').onclick=async()=>{const s=sesion();try{if(s){await quitarAvisos(s.tok
   verSuite(s);
   if(qs.get('clave')){const q=qs.get('clave');history.replaceState(null,'',location.pathname);q==='2'?dlgClave():$('miClave').click()}
   if(navigator.onLine){try{const r=await api('ping',{token:s.token});
-    if(r.ok){if(r.user){s.user=r.user;s.cuenta=r.cuenta||s.cuenta;localStorage.setItem(KEY,JSON.stringify(s));verSuite(s);if(window.acuiDemoAviso)acuiDemoAviso()}}
+    if(r.ok){if(r.user){s.user=r.user;s.cuenta=r.cuenta||s.cuenta;localStorage.setItem(KEY,JSON.stringify(s));verSuite(s);if(window.acuiDemoAviso)acuiDemoAviso();try{if(typeof r.actNueva==='string'){if(r.actNueva)localStorage.setItem('acuisuite:actNueva',r.actNueva);else localStorage.removeItem('acuisuite:actNueva')}}catch(e){}if(window.acuiActGlobo)acuiActGlobo()}}
     else if(r.error==='DEMO'){const f=()=>window.acuiDemoFin?acuiDemoFin(r):setTimeout(f,200);f()}
     else if(r.error==='SESION'||r.error==='Clave incorrecta'){localStorage.removeItem(KEY);verAcceso('Tu sesión se cerró. Vuelve a entrar.')}
   }catch(e){}}
@@ -326,8 +326,8 @@ btn.onclick=async()=>{
    `Haz clic en el ícono de <b>instalar</b> (pantalla con flecha) al final de la barra de direcciones. Si no está, abre el menú <b>${menu}</b> de ${nav} y busca <b>Instalar AcuiSuite</b> o <b>Instalar página como aplicación</b>.${nav==='Brave'?' Si tampoco aparece, quita la versión anterior en <code>brave://apps</code> y recarga.':''}`};
 // el registro del modo sin internet y las actualizaciones lo hace inicio.js
 </script>
-<script src="comun/paises.js?v=1.5.93" defer></script>
-<script src="inicio.js?v=1.5.93" defer></script>
-<script src="comun/chat.js?v=1.5.93" data-oculto="1" defer></script>
+<script src="comun/paises.js?v=1.5.94" defer></script>
+<script src="inicio.js?v=1.5.94" defer></script>
+<script src="comun/chat.js?v=1.5.94" data-oculto="1" defer></script>
 </body>
 </html>

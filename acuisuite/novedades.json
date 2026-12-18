@@ -1,5 +1,34 @@
 [
  {
+  "v": "1.5.94",
+  "fecha": "2026-12-18",
+  "notas": [
+   "Globo rojo de actualización en el menú y descargas de actualizaciones más seguras."
+  ],
+  "detalle": [
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "Cuando hay una versión nueva, el dueño ve un globo rojo con un «1» en su botón de perfil, en el menú «Actualizaciones» y en las pestañas Sistema y Actualizaciones del panel, como el aviso «Plugins 1» de WordPress."
+   },
+   {
+    "h": "Panel",
+    "t": "mejora",
+    "x": "Las actualizaciones se descargan por dos caminos de GitHub: si uno falla o todavía no tiene el archivo nuevo, se usa el otro."
+   },
+   {
+    "h": "Panel",
+    "t": "mejora",
+    "x": "Si el aviso de actualización era viejo y esa versión ya no está, AcuiSuite vuelve a consultar el repositorio y descarga la última versión publicada."
+   },
+   {
+    "h": "General",
+    "t": "mejora",
+    "x": "El repositorio conserva los paquetes de las últimas versiones, para que ningún aviso apunte a un archivo que no existe."
+   }
+  ]
+ },
+ {
   "v": "1.5.93",
   "fecha": "2026-12-18",
   "notas": [
