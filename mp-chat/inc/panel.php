@@ -9,7 +9,7 @@ add_action('admin_menu', function () {
 add_action('admin_head', function () { echo '<style>#toplevel_page_mp-chat .wp-menu-image img{width:22px;height:22px;padding:6px 0 0;opacity:1!important;box-sizing:content-box}</style>'; });
 /* la versión junto al nombre en la lista de plugins */
 add_filter('all_plugins', function ($L) { global $pagenow; $k = plugin_basename(MPCHAT_FILE); if ($pagenow === 'plugins.php' && isset($L[$k])) $L[$k]['Name'] .= ' ' . MPCHAT_VER; return $L; });
-add_filter('plugin_action_links_' . plugin_basename(MPCHAT_FILE), function ($l) { array_unshift($l, '<a href="' . esc_url(mpchat_url()) . '">Ajustes</a>', '<a href="' . esc_url(mpchat_url('herramientas')) . '">Actualizar</a>'); return $l; });
+add_filter('plugin_action_links_' . plugin_basename(MPCHAT_FILE), function ($l) { array_unshift($l, '<a href="' . esc_url(mpchat_url()) . '">Ajustes</a>', '<a href="' . esc_url(mpchat_url('actualizaciones')) . '">Actualizaciones</a>'); return $l; });
 add_filter('plugin_row_meta', function ($l, $f) { if ($f === plugin_basename(MPCHAT_FILE)) { $l[] = '<a href="' . esc_url(mpchat_url('insertar')) . '">Cómo insertarlo</a>'; $l[] = '<a href="' . esc_url(mpchat_url('ayuda')) . '">Ayuda</a>'; } return $l; }, 10, 2);
 // la dirección de la versión 1 (Ajustes › mp-Chat) sigue sirviendo
 add_action('admin_init', function () { global $pagenow; if ($pagenow === 'options-general.php' && ($_GET['page'] ?? '') === 'mp-chat') { wp_safe_redirect(mpchat_url()); exit; } }, 1);   // phpcs:ignore WordPress.Security.NonceVerification
@@ -58,17 +58,17 @@ function mpchat_caja($t, $d = '') { echo '<section class="mp-caja"><h3>' . esc_h
 function mpchat_pagina() {
     if (!current_user_can('manage_options')) return;
     $o = mpchat_opciones(); $im = function ($f) { return esc_url(plugins_url('img/' . $f, MPCHAT_FILE)); }; $panel = esc_url(mpchat_base() . 'panel/?t=prospectos'); $host = (string) (wp_parse_url(home_url())['host'] ?? '');
-    $P = array('inicio' => array('Inicio', 'admin-home'), 'apariencia' => array('Apariencia', 'art'), 'mensajes' => array('Mensajes', 'format-chat'), 'programas' => array('Programas', 'screenoptions'), 'cuando' => array('Dónde y cuándo', 'calendar-alt'), 'insertar' => array('Insertar', 'editor-code'), 'herramientas' => array('Herramientas', 'admin-tools'), 'ayuda' => array('Ayuda', 'editor-help'));
+    $P = array('inicio' => array('Inicio', 'admin-home'), 'apariencia' => array('Apariencia', 'art'), 'mensajes' => array('Mensajes', 'format-chat'), 'programas' => array('Programas', 'screenoptions'), 'cuando' => array('Dónde y cuándo', 'calendar-alt'), 'insertar' => array('Insertar', 'editor-code'), 'herramientas' => array('Herramientas', 'admin-tools'), 'actualizaciones' => array('Actualizaciones', 'update'), 'ayuda' => array('Ayuda', 'editor-help'));
     $A = array('guardado' => array('success', 'Cambios guardados. Ya salen en tu página.'), 'restaurado' => array('success', 'Volviste a los ajustes iniciales.'), 'actualizado' => array('success', 'AcuiBoot quedó en la versión ' . MPCHAT_VER . '. Tus ajustes siguen iguales.'), 'importado' => array('success', 'Ajustes importados.'), 'malarchivo' => array('error', 'Ese archivo no es una copia de ajustes de mp-Chat.'));
     $av = sanitize_key($_GET['aviso'] ?? '');   // phpcs:ignore WordPress.Security.NonceVerification
-    $pie = '© AcuiSoft ' . gmdate('Y') . ' · ' . MPCHAT_CREDITOS . ' · Todos los derechos reservados'; ?>
+    $fam = MPCHAT_Familia::yo(); $pie = $fam->creditos_texto(); $logo = esc_url($fam->url('logo-familia-80.png')); $nueva = current_user_can('update_plugins') && $fam->hay_nueva(); ?>
 <div class="wrap mp" id="mpchat"><h1 class="screen-reader-text">AcuiBoot</h1><hr class="wp-header-end">
   <header class="mp-cab"><img src="<?php echo $im('cara.png'); // phpcs:ignore ?>" alt="" width="58" height="58"><div><strong>AcuiBoot</strong><span>mp-Chat AcuiSoft · Versión <?php echo esc_html(MPCHAT_VER); ?></span></div>
     <em id="mp-est" class="mp-chip">Revisando la conexión…</em><a class="button mp-bl" href="<?php echo $panel; // phpcs:ignore ?>" target="_blank" rel="noopener">Contestar los chats</a></header>
   <?php if (isset($A[$av])) echo '<div class="notice notice-' . esc_attr($A[$av][0]) . ' is-dismissible"><p>' . esc_html($A[$av][1]) . '</p></div>'; ?>
-  <nav class="mp-tab" role="tablist"><?php foreach ($P as $k => $x) echo '<button type="button" role="tab" data-p="' . esc_attr($k) . '"><span class="dashicons dashicons-' . esc_attr($x[1]) . '"></span>' . esc_html($x[0]) . '</button>'; ?></nav>
+  <nav class="mp-tab" role="tablist"><?php foreach ($P as $k => $x) echo '<button type="button" role="tab" data-p="' . esc_attr($k) . '"><span class="dashicons dashicons-' . esc_attr($x[1]) . '"></span>' . esc_html($x[0]) . ($k === 'actualizaciones' && $nueva ? ' <span class="agf-globo">1</span>' : '') . '</button>'; ?></nav>
   <div class="mp-cols"><div class="mp-izq">
-  <div data-pag="herramientas" hidden><?php mpchat_tarjeta(); ?></div>
+  <div data-pag="actualizaciones" hidden><?php $fam->tarjeta_actualizaciones(); mpchat_tarjeta(); ?></div>
   <form id="mp-f" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="mpchat_guardar"><input type="hidden" name="pestana" value="inicio"><?php wp_nonce_field('mpchat_guardar'); ?>
 
   <div data-pag="inicio">
@@ -138,15 +138,15 @@ function mpchat_pagina() {
       'No veo el chat en mi página' => 'Revisa que esté encendido en Inicio y que la página no esté excluida en Dónde y cuándo. Si entraste como administrador, mira que esté encendido para quienes entraron con su usuario.',
       'Dice que el sitio no está autorizado' => 'En AcuiSuite entra a Panel › AcuiBoot › Ajustes y agrega ' . $host . ' en Páginas donde puede funcionar.',
       'Cambié una respuesta o un precio y no sale' => 'Llega solo en menos de una hora. Para verlo ya, recarga la página con Ctrl + F5.',
-      '¿Cómo actualizo AcuiBoot?' => 'En Herramientas, sube el zip de la versión nueva en Actualizar AcuiBoot. No tienes que desactivar ni borrar nada.',
+      '¿Cómo actualizo AcuiBoot?' => 'Las versiones nuevas se detectan solas. En Actualizaciones pulsa «Actualizar a la versión…» o activa «Actualizar automáticamente». También puedes subir ahí el zip de la versión nueva. No tienes que desactivar ni borrar nada.',
       'Tapa el botón de WhatsApp' => 'En Apariencia ponlo al otro lado o aumenta la distancia abajo.',
       '¿Dónde contesto los chats?' => 'En AcuiSuite: Panel › AcuiBoot, o tocando a AcuiBoot en la página de inicio. Ahí activas también los avisos del celular.',
       '¿Qué datos guarda el plugin?' => 'Solo estos ajustes. Los chats se guardan en AcuiSuite. En Ajustes › Privacidad de WordPress tienes un texto sugerido para tu política.') as $q => $r) echo '<details><summary>' . esc_html($q) . '</summary><p>' . esc_html($r) . '</p></details>'; ?></section>
-    <?php mpchat_caja('Créditos'); ?><div class="mp-cre"><img src="<?php echo $im('agroguajira.png'); // phpcs:ignore ?>" alt="Agroguajira" width="54" height="54"><div><b>AcuiBoot <?php echo esc_html(MPCHAT_VER); ?> · mp-Chat AcuiSoft</b><p><?php echo esc_html($pie); ?></p></div></div></section></div>
+    <?php mpchat_caja('Créditos'); ?><div class="mp-cre"><img src="<?php echo $logo; // phpcs:ignore ?>" alt="Agroindustriales de la Guajira" width="54" height="54" style="object-fit:contain"><div><b>AcuiBoot <?php echo esc_html(MPCHAT_VER); ?> · mp-Chat AcuiSoft</b><p><?php echo esc_html($pie); ?></p></div></div></section></div>
   </div>
 
   <aside class="mp-vis"><div class="mp-vc"><b>Vista previa</b><div class="mp-seg" data-v="eq"><button type="button" data-x="pc" aria-pressed="false">Computador</button><button type="button" data-x="cel" aria-pressed="false">Celular</button></div><div class="mp-seg" data-v="ab"><button type="button" data-x="0" aria-pressed="false">Cerrado</button><button type="button" data-x="1" aria-pressed="false">Abierto</button></div></div><div class="mp-mar"><div class="mp-tel"><div class="mp-hor"><b>9:41</b><i class="mp-cam"></i><span><svg viewBox="0 0 18 14" width="18" height="14"><path fill="currentColor" d="M1 10h3v4H1zM6 7h3v7H6zM11 4h3v10h-3zM15.500 0h2.500v14h-2.500z"/></svg><em></em></span></div><div class="mp-dir"><span><?php echo esc_html($host); ?></span></div><iframe title="Vista previa del chat" id="mp-if"></iframe><div class="mp-ges"><i></i></div></div></div><small id="mp-mod"></small></aside>
   </div>
-  <footer class="mp-pie"><img src="<?php echo $im('agroguajira.png'); // phpcs:ignore ?>" alt="" width="28" height="28"><span><?php echo esc_html($pie); ?> · Versión <?php echo esc_html(MPCHAT_VER); ?></span></footer>
+  <footer class="mp-pie"><img src="<?php echo $logo; // phpcs:ignore ?>" alt="" width="28" height="28" style="object-fit:contain"><span><?php echo esc_html($pie); ?> · Versión <?php echo esc_html(MPCHAT_VER); ?></span></footer>
 </div><?php
 }

@@ -1,4 +1,10 @@
-=== MP tabla de precios v1.3.0 ===
+=== mp Tabla de Precios ===
+Contributors: Agroindustriales de la Guajira
+Requires at least: 5.8
+Requires PHP: 7.4
+Stable tag: 1.4.0
+License: GPLv2 or later
+
 Requiere: Elementor 3.5+ | PHP 7.4+
 
 Widget de Elementor para crear tablas de precios: planes ilimitados, colores por plan,
@@ -11,10 +17,24 @@ Características: una por línea; empieza con "-" para marcarla como no incluida
 Novedades 1.2.0: borde por plan y general, tipo de relleno (degradado / sólido / sin relleno); si se quitan los colores de un plan ya no se aplican colores predefinidos.
 Novedades 1.2.1: colores del botón independientes por plan (fondo, texto y hover).
 
-Actualizar: Plugins > Actualizar plugins MP (o el enlace "Actualizar" en la lista de plugins). Sube el zip mp-tabla-de-precios-versión.zip.
+Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio y Actualizaciones).
+
+Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.4.0 =
+* Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.
+* Panel propio en el menú lateral, organizado en pestañas: Inicio y Actualizaciones.
+* Actualizaciones desde GitHub: se detectan solas (cada 15 minutos al abrir el escritorio, Plugins o el panel) y con el botón "Buscar actualizaciones ahora".
+* Instalación dentro del panel con barra de progreso, sin salir a otras pantallas.
+* Interruptor "Actualizar automáticamente".
+* Globo con el número de actualizaciones en el menú lateral cuando hay una versión nueva.
+* Descarga con respaldo: si una dirección falla prueba otra y, si el aviso era antiguo, baja la última versión publicada.
 
 = 1.3.0 =
 * Texto bajo el precio, características e insignia propios para semestral y anual. Vacíos usan los del mensual.
 * Panel para instalar las actualizaciones desde WordPress: Plugins > Actualizar plugins MP. Guarda copia y vuelve atrás si algo falla.
+
+== Créditos ==
+© mp Tabla de Precios · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.

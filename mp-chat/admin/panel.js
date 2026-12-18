@@ -3,7 +3,7 @@ jQuery(function ($) {
   'use strict';
   var C = $('#mpchat'), F = $('#mp-f')[0], P = window.mpchatP, V = P.vista, antes, tv = 0, saliendo = false;
   /* pestañas: la dirección recuerda en cuál vas */
-  function ir(p) { if (!C.find('[data-pag="' + p + '"]').length) p = 'inicio'; C.find('[data-pag]').each(function () { this.hidden = this.dataset.pag !== p; }); C.find('.mp-tab button').each(function () { this.setAttribute('aria-selected', this.dataset.p === p); }); F.elements.pestana.value = p; C.find('.mp-gua')[0].hidden = p === 'insertar' || p === 'ayuda'; }
+  function ir(p) { if (!C.find('[data-pag="' + p + '"]').length) p = 'inicio'; C.find('[data-pag]').each(function () { this.hidden = this.dataset.pag !== p; }); C.find('.mp-tab button').each(function () { this.setAttribute('aria-selected', this.dataset.p === p); }); F.elements.pestana.value = p; C.find('.mp-gua')[0].hidden = p === 'insertar' || p === 'ayuda' || p === 'actualizaciones'; }
   C.on('click', '.mp-tab button', function () { history.replaceState(null, '', '#' + this.dataset.p); ir(this.dataset.p); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $(window).on('hashchange', function () { ir(location.hash.slice(1)); }); ir(location.hash.slice(1) || 'inicio');
   /* lo que está en pantalla */

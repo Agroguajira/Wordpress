@@ -70,12 +70,12 @@ add_action('wp_ajax_mpchat_instalar', function () {
         if (is_wp_error($vuelve)) mpchat_no('La actualización falló y no se pudo volver a la versión anterior. Sube el zip por Plugins › Añadir plugin › Subir plugin. Tus ajustes están guardados.');
         $wp_filesystem->delete($cop, true); mpchat_no('La actualización falló y AcuiBoot volvió a la versión ' . MPCHAT_VER . '. No perdiste nada.');
     }
-    $wp_filesystem->delete($cop, true); wp_send_json(array('ok' => true, 'ver' => $r['ver'], 'url' => admin_url('admin.php?page=mp-chat&aviso=actualizado&de=' . MPCHAT_VER) . '#herramientas'));
+    $wp_filesystem->delete($cop, true); wp_send_json(array('ok' => true, 'ver' => $r['ver'], 'url' => admin_url('admin.php?page=mp-chat&aviso=actualizado&de=' . MPCHAT_VER) . '#actualizaciones'));
 });
 
 /* la tarjeta de Herramientas */
 function mpchat_tarjeta() {
-    mpchat_caja('Actualizar AcuiBoot', 'Sube aquí el zip de la versión nueva. Solo recibe el de mp-Chat AcuiSoft. Tus ajustes se conservan.');
+    mpchat_caja('Instalar un zip a mano', 'Si prefieres, sube aquí el zip de la versión nueva. Solo recibe el de mp-Chat AcuiSoft. Guarda copia y vuelve atrás si algo falla. Tus ajustes se conservan.');
     if (!mpchat_puede()) { echo '<p class="mp-d">Tu usuario no tiene permiso para actualizar plugins en este sitio.</p></section>'; return; } ?>
       <div id="mp-act"><label class="mp-sue" id="mp-sue"><input type="file" id="mp-zip" accept=".zip,application/zip"><span class="dashicons dashicons-upload"></span><b>Escoge el archivo o suéltalo aquí</b><small>mp-chat-acuisoft-<i>versión</i>.zip · Tienes la <?php echo esc_html(MPCHAT_VER); ?></small></label>
       <div class="mp-nue" id="mp-nue" hidden><div class="mp-vv"><span><small>Tienes</small><b id="mp-va"></b></span><i aria-hidden="true">→</i><span class="n"><small>Nueva</small><b id="mp-vn"></b></span></div><ul id="mp-not"></ul><div class="mp-bts"><button type="button" class="button button-primary" id="mp-ins">Actualizar ahora</button><button type="button" class="button" id="mp-can">Cancelar</button></div></div>

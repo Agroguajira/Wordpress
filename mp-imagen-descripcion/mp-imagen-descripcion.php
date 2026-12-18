@@ -1,25 +1,46 @@
 <?php
 /**
- * Plugin Name:       MP imagen_descripción v1.1.1
- * Plugin URI:        https://example.com/
+ * Plugin Name:       mp Imagen Descripción
+ * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: agrega imágenes con título y descripción dentro de la imagen (arriba, centro, abajo, izquierda, derecha), con múltiples diseños (mosaico, destacado, cuadrícula, masonry, carrusel), efectos y opciones de estilo.
- * Version:           1.1.1
+ * Version:           1.5.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            MP
+ * Author:            Agroindustriales de la Guajira
+ * Author URI:        https://agroindustrialesdelaguajira.com/
  * Text Domain:       mp-imagen-descripcion
  * Domain Path:       /languages
  * Elementor tested up to: 3.25.0
  * Elementor Pro tested up to: 3.25.0
  * License:           GPL-2.0-or-later
+ * Update URI:        https://github.com/Agroguajira/wordpress
+ *
+ * © mp Imagen Descripción · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPID_VERSION', '1.1.1' );
+define( 'MPID_VERSION', '1.5.0' );
 define( 'MPID_FILE', __FILE__ );
 define( 'MPID_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPID_URL', plugin_dir_url( __FILE__ ) );
+
+/* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */
+require_once MPID_PATH . 'includes/familia.php';
+require_once MPID_PATH . 'includes/panel.php';
+MPID_Familia::iniciar(
+	[
+		'archivo'     => MPID_FILE,
+		'version'     => MPID_VERSION,
+		'nombre'      => 'mp Imagen Descripción',
+		'zip'         => 'mp-imagen-descripcion',
+		'pagina'      => 'mp-imagen-descripcion',
+		'icono'       => 'dashicons-format-image',
+		'posicion'    => 58.4,
+		'descripcion' => 'Imágenes con título y descripción para Elementor: mosaico, destacado, cuadrícula, masonry y carrusel, con efectos y estilos.',
+		'inicio'      => 'mpid_panel_inicio',
+	]
+);
 
 final class MP_Imagen_Descripcion {
 
@@ -89,7 +110,7 @@ final class MP_Imagen_Descripcion {
 			sprintf(
 				/* translators: 1: plugin name, 2: Elementor */
 				esc_html__( '"%1$s" requiere que %2$s esté instalado y activado.', 'mp-imagen-descripcion' ),
-				'<strong>MP imagen_descripción</strong>',
+				'<strong>mp Imagen Descripción</strong>',
 				'<strong>Elementor</strong>'
 			)
 		);
@@ -99,7 +120,7 @@ final class MP_Imagen_Descripcion {
 		$this->notice(
 			sprintf(
 				esc_html__( '"%1$s" requiere Elementor versión %2$s o superior.', 'mp-imagen-descripcion' ),
-				'<strong>MP imagen_descripción</strong>',
+				'<strong>mp Imagen Descripción</strong>',
 				self::MIN_ELEMENTOR
 			)
 		);
@@ -109,7 +130,7 @@ final class MP_Imagen_Descripcion {
 		$this->notice(
 			sprintf(
 				esc_html__( '"%1$s" requiere PHP %2$s o superior.', 'mp-imagen-descripcion' ),
-				'<strong>MP imagen_descripción</strong>',
+				'<strong>mp Imagen Descripción</strong>',
 				self::MIN_PHP
 			)
 		);

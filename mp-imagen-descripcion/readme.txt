@@ -1,8 +1,35 @@
-=== MP imagen_descripción v1.1.1 ===
+=== mp Imagen Descripción ===
+Contributors: Agroindustriales de la Guajira
+Requires at least: 5.8
+Requires PHP: 7.4
+Stable tag: 1.5.0
+License: GPLv2 or later
+
 Requiere: Elementor 3.5+ | PHP 7.4+
 
 Widget de Elementor para mostrar imágenes con título y descripción dentro (o debajo) de la imagen.
 
 Uso: Elementor > categoría "MP Widgets" > "MP imagen_descripción".
+Panel: menú lateral "mp Imagen Descripción" (pestañas Inicio y Actualizaciones).
 
 Vistas: Mosaico (1 grande + 2 pequeños), Destacado, Cuadrícula, Masonry, Carrusel.
+
+Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-imagen-descripcion-versión.zip en Plugins > Añadir nuevo > Subir plugin.
+
+== Changelog ==
+
+= 1.5.0 =
+* Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.
+* Panel propio en el menú lateral, organizado en pestañas: Inicio y Actualizaciones.
+* Actualizaciones desde GitHub: se detectan solas (cada 15 minutos al abrir el escritorio, Plugins o el panel) y con el botón "Buscar actualizaciones ahora".
+* Instalación dentro del panel con barra de progreso, sin salir a otras pantallas.
+* Interruptor "Actualizar automáticamente".
+* Globo con el número de actualizaciones en el menú lateral cuando hay una versión nueva.
+* Descarga con respaldo: si una dirección falla prueba otra y, si el aviso era antiguo, baja la última versión publicada.
+* Número de versión ordenado: el paquete recibido se llamaba 1.4 pero por dentro decía 1.1.1; esta es la 1.5.0.
+
+= 1.1.1 =
+* Versión anterior (paquete mp-imagen-descripcion_1.4.zip).
+
+== Créditos ==
+© mp Imagen Descripción · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.

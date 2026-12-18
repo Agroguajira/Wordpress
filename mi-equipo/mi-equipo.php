@@ -1,18 +1,43 @@
 <?php
 /**
- * Plugin Name: MP Equipo
- * Description: Gestiona y muestra a los miembros de tu equipo de trabajo con un shortcode [equipo] o con el widget "Equipo" de Elementor.
- * Version: 1.6.3
+ * Plugin Name:       mp Equipo
+ * Plugin URI:        https://github.com/Agroguajira/wordpress
+ * Description:       Gestiona y muestra a los miembros de tu equipo de trabajo con un shortcode [equipo] o con el widget "Equipo" de Elementor.
+ * Version:           1.7.0
  * Requires at least: 5.8
- * Requires PHP: 7.4
- * Author: Tu Nombre
- * License: GPL-2.0-or-later
- * Text Domain: mi-equipo
+ * Requires PHP:      7.4
+ * Author:            Agroindustriales de la Guajira
+ * Author URI:        https://agroindustrialesdelaguajira.com/
+ * License:           GPL-2.0-or-later
+ * Text Domain:       mi-equipo
+ * Update URI:        https://github.com/Agroguajira/wordpress
+ *
+ * © mp Equipo · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+define( 'MPEQ_VERSION', '1.7.0' );
+define( 'MPEQ_FILE', __FILE__ );
+
+/* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */
+require_once plugin_dir_path( __FILE__ ) . 'includes/familia.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/panel.php';
+MPEQ_Familia::iniciar(
+	array(
+		'archivo'     => MPEQ_FILE,
+		'version'     => MPEQ_VERSION,
+		'nombre'      => 'mp Equipo',
+		'zip'         => 'mp-equipo',
+		'pagina'      => 'mp-equipo',
+		'padre'       => 'edit.php?post_type=miembro_equipo',
+		'titulo_menu' => 'Ajustes y actualizaciones',
+		'descripcion' => 'Miembros de tu equipo de trabajo con el shortcode [equipo] o el widget «MP Equipo» de Elementor.',
+		'inicio'      => 'mpeq_panel_inicio',
+	)
+);
 
 final class Mi_Equipo {
 

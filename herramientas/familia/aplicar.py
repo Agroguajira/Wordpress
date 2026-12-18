@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Copia la familia (créditos, actualizador y panel en pestañas) a los plugins.
+
+Uso: python3 herramientas/familia/aplicar.py            (todos)
+     python3 herramientas/familia/aplicar.py mp-chat    (uno)
+
+Cada plugin recibe includes/familia.php (con su propio prefijo de clase, para que
+varios plugins de la familia convivan en el mismo sitio aunque tengan versiones
+distintas) y assets/familia/ (css, js y logos).
+"""
+import os, shutil, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+
+# carpeta del plugin: prefijo de clase
+PLUGINS = {
+    'mp-tabla-de-precios': 'MPTP',
+    'mi-servicios': 'MPCAT',
+    'mp-chat': 'MPCHAT',
+    'mi-equipo': 'MPEQ',
+    'mp-imagen-descripcion': 'MPID',
+}
+ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png']
+
+elegidos = sys.argv[1:] or list(PLUGINS)
+plantilla = open(os.path.join(AQUI, 'familia.php'), encoding='utf-8').read()
+for carpeta in elegidos:
+    pfx = PLUGINS[carpeta]
+    base = os.path.join(RAIZ, carpeta)
+    os.makedirs(os.path.join(base, 'includes'), exist_ok=True)
+    os.makedirs(os.path.join(base, 'assets', 'familia'), exist_ok=True)
+    php = plantilla.replace('AGF_PFX', pfx).replace('agf_pfx', pfx.lower())
+    open(os.path.join(base, 'includes', 'familia.php'), 'w', encoding='utf-8').write(php)
+    for a in ASSETS:
+        shutil.copyfile(os.path.join(AQUI, a), os.path.join(base, 'assets', 'familia', a))
+    print(f'{carpeta}: familia aplicada ({pfx}_Familia)')

@@ -1,36 +1,57 @@
 <?php
 /**
- * Plugin Name:       MP tabla de precios v1.3.0
- * Plugin URI:        https://example.com/
+ * Plugin Name:       mp Tabla de Precios
+ * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: tablas de precios con tantas columnas como quieras, colores por plan, selector de periodo (mensual, semestral y anual), efectos y muchas opciones de estilo.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            MP
+ * Author:            Agroindustriales de la Guajira
+ * Author URI:        https://agroindustrialesdelaguajira.com/
  * Text Domain:       mp-tabla-de-precios
  * Elementor tested up to: 3.25.0
  * Elementor Pro tested up to: 3.25.0
  * License:           GPL-2.0-or-later
+ * Update URI:        https://github.com/Agroguajira/wordpress
+ *
+ * © mp Tabla de Precios · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPTP_VERSION', '1.3.0' );
+define( 'MPTP_VERSION', '1.4.0' );
 define( 'MPTP_FILE', __FILE__ );
 define( 'MPTP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPTP_URL', plugin_dir_url( __FILE__ ) );
 
-/* Panel para instalar las actualizaciones: Plugins › Actualizar plugins MP. */
+/* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */
+require_once MPTP_PATH . 'includes/familia.php';
+require_once MPTP_PATH . 'includes/panel.php';
+MPTP_Familia::iniciar(
+	[
+		'archivo'     => MPTP_FILE,
+		'version'     => MPTP_VERSION,
+		'nombre'      => 'mp Tabla de Precios',
+		'zip'         => 'mp-tabla-de-precios',
+		'pagina'      => 'mp-tabla-de-precios',
+		'icono'       => 'dashicons-money-alt',
+		'posicion'    => 58.2,
+		'descripcion' => 'Tablas de precios para Elementor: planes ilimitados, colores por plan, periodos mensual, semestral y anual, efectos y estilos.',
+		'inicio'      => 'mptp_panel_inicio',
+	]
+);
+
+/* Instalar una versión desde un .zip a mano: Plugins › Actualizar plugins MP. */
 if ( is_admin() || wp_doing_ajax() ) {
 	require_once MPTP_PATH . 'includes/mp-actualizar.php';
 	mp_actualizable( [
 		'carpeta'   => 'mp-tabla-de-precios',
 		'archivo'   => MPTP_FILE,
-		'nombre'    => 'MP tabla de precios',
+		'nombre'    => 'mp Tabla de Precios',
 		'version'   => MPTP_VERSION,
 		'constante' => 'MPTP_VERSION',
 		'dominio'   => 'mp-tabla-de-precios',
-		'archivos'  => [ 'readme.txt', 'includes/class-mptp-widget.php', 'includes/mp-actualizar.php', 'assets/css/mp-tabla-precios.css', 'assets/js/mp-tabla-precios.js' ],
+		'archivos'  => [ 'readme.txt', 'includes/class-mptp-widget.php', 'includes/mp-actualizar.php', 'includes/familia.php', 'assets/css/mp-tabla-precios.css', 'assets/js/mp-tabla-precios.js' ],
 	] );
 }
 
@@ -100,7 +121,7 @@ final class MP_Tabla_Precios {
 			sprintf(
 				/* translators: 1: plugin name, 2: Elementor */
 				esc_html__( '"%1$s" requiere que %2$s esté instalado y activado.', 'mp-tabla-de-precios' ),
-				'<strong>MP tabla de precios</strong>',
+				'<strong>mp Tabla de Precios</strong>',
 				'<strong>Elementor</strong>'
 			)
 		);
@@ -110,7 +131,7 @@ final class MP_Tabla_Precios {
 		$this->notice(
 			sprintf(
 				esc_html__( '"%1$s" requiere Elementor versión %2$s o superior.', 'mp-tabla-de-precios' ),
-				'<strong>MP tabla de precios</strong>',
+				'<strong>mp Tabla de Precios</strong>',
 				self::MIN_ELEMENTOR
 			)
 		);
@@ -120,7 +141,7 @@ final class MP_Tabla_Precios {
 		$this->notice(
 			sprintf(
 				esc_html__( '"%1$s" requiere PHP %2$s o superior.', 'mp-tabla-de-precios' ),
-				'<strong>MP tabla de precios</strong>',
+				'<strong>mp Tabla de Precios</strong>',
 				self::MIN_PHP
 			)
 		);

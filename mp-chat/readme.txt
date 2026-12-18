@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 
 AcuiBoot, el asistente de chat de AcuiSoft Fish y AcuiSuite, para WordPress.
@@ -11,10 +11,20 @@ AcuiBoot, el asistente de chat de AcuiSoft Fish y AcuiSuite, para WordPress.
 1. Plugins > Añadir nuevo > Subir plugin: elige el archivo .zip, instala y activa. Si ya lo tenías, elige "Reemplazar el actual con el subido": los ajustes se conservan.
 2. En el menú de la izquierda entra a AcuiBoot. Arriba debe decir "Conectado".
 
-La versión del plugin es la misma del chat. Necesita AcuiSuite 1.5.86 o más nueva.
+La versión del plugin sigue la del chat (la 2.3.2 lleva AcuiBoot 2.3.1 y solo cambia el plugin). Necesita AcuiSuite 1.5.86 o más nueva.
 Las preguntas, las respuestas y los precios llegan solos desde AcuiSuite. El plugin no guarda claves, chats ni datos personales.
 
+== Actualizar ==
+Las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En AcuiBoot > Actualizaciones pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir ahí el zip mp-chat-acuisoft-versión.zip, o usar Plugins > Añadir nuevo > Subir plugin.
+
 == Cambios ==
+= 2.3.2 =
+* Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia, "© mp-Chat AcuiSoft · Desarrollado por Agroindustriales de la Guajira" y la versión.
+* Pestaña nueva Actualizaciones en el panel de AcuiBoot: las versiones nuevas se detectan solas desde GitHub y con el botón "Buscar actualizaciones ahora".
+* Instalación dentro del panel con barra de progreso, sin salir a otras pantallas, e interruptor "Actualizar automáticamente".
+* Globo con el número de actualizaciones en el menú lateral AcuiBoot y en la pestaña Actualizaciones.
+* La subida manual del zip pasa de Herramientas a Actualizaciones.
+
 = 2.3.1 =
 * AcuiBoot llama Monitoreo a la herramienta que antes se llamaba Agua (AcuiSuite 1.5.92).
 
@@ -46,4 +56,4 @@ Nombre y versión a la vista.
 Botón para probar la conexión.
 
 == Créditos ==
-Desarrollado por Agroindustriales de la Guajira. Todos los derechos reservados.
+© mp-Chat AcuiSoft · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
