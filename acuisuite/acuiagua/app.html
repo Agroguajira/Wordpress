@@ -751,7 +751,7 @@ footer b{color:#fff;font-weight:700}
 
 <div class="toast" id="toast"></div>
 
-<script src="../comun/vistas.js?v=1.5.93"></script><script src="../comun/estanques.js?v=1.5.93"></script>
+<script src="../comun/vistas.js?v=1.5.94"></script><script src="../comun/estanques.js?v=1.5.94"></script>
 <script>/* si ese archivo no llegó (señal mala), la página igual abre, sin las fotos de los estanques */
 window.acuiEst||(window.acuiEst={sin:1,img:()=>'',nombre:()=>'',medidas:()=>'',falta:()=>'',medir:()=>null,lista:()=>[],de:()=>null,total:()=>0,grupos:()=>[],siembra:()=>'',etapa:()=>null,cultivo:()=>({}),densidad:()=>0,fichas:()=>'<p class="help">No se cargaron los estanques. Recarga la página.</p>',png:()=>Promise.resolve(null),nf:(v,d)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d==null?1:d}).format(v),abrir:()=>alert('No se cargó esta parte. Recarga la página con internet.'),elegir:()=>alert('No se cargó esta parte. Recarga la página con internet.')});</script>
 <script>
@@ -1879,11 +1879,11 @@ var anSeg = innerWidth; window.addEventListener('resize', function(){ if (innerW
 var jsPdfP = null;
 function cargarScript(src){ return new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = src; s.onload = function(){ ok(); }; s.onerror = function(){ mal(new Error('No se pudo cargar ' + src)); }; document.head.appendChild(s); }); }
 var encP = null;
-function cargarEncabezado(){ if (window.acuiEncabezadoPdf) return Promise.resolve(); if (!encP) encP = cargarScript('../comun/encabezado.js?v=1.5.93').catch(function(e){ encP = null; throw e; }); return encP; }
+function cargarEncabezado(){ if (window.acuiEncabezadoPdf) return Promise.resolve(); if (!encP) encP = cargarScript('../comun/encabezado.js?v=1.5.94').catch(function(e){ encP = null; throw e; }); return encP; }
 function cargarJsPdf(){
   if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
   if (jsPdfP) return jsPdfP;
-  jsPdfP = new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = '../comun/jspdf.js?v=1.5.93'; s.onload = function(){ ok(); }; s.onerror = function(){ jsPdfP = null; mal(new Error('No se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
+  jsPdfP = new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = '../comun/jspdf.js?v=1.5.94'; s.onload = function(){ ok(); }; s.onerror = function(){ jsPdfP = null; mal(new Error('No se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
   return jsPdfP;
 }
 function imgData(url){ return fetch(url).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){ return new Promise(function(ok){ var fr = new FileReader(); fr.onload = function(){ ok(fr.result); }; fr.onerror = function(){ ok(null); }; fr.readAsDataURL(b); }); }).catch(function(){ return null; }); }
@@ -2408,7 +2408,7 @@ document.querySelectorAll('.ver').forEach(function(e){ e.textContent = VERSION; 
 if (empleadoA()){ var stE = document.createElement('style'); stE.textContent = '#bCfg,[data-lock],.rgBloq [data-ed],[data-r],#hClear{display:none!important}'; document.head.appendChild(stE); }
 })();
 </script>
-<script src="../vistaprevia.js?v=1.5.93" defer></script>
-<script src="../inicio.js?v=1.5.93" defer></script>
+<script src="../vistaprevia.js?v=1.5.94" defer></script>
+<script src="../inicio.js?v=1.5.94" defer></script>
 </body>
 </html>
