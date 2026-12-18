@@ -292,3 +292,15 @@
 	from { transform: translateX(-100%); }
 	to   { transform: translateX(250%); }
 }
+
+/* Avisos de WordPress: siempre legibles, aunque otro plugin los mueva a la cabecera */
+.mp-admin .wp-header-end {
+	visibility: hidden;
+	margin: -2px 0 0;
+	border: 0;
+}
+
+.mp-admin__header .notice,
+.mp-admin__header .notice p {
+	color: #1d2327;
+}

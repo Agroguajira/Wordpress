@@ -200,13 +200,9 @@ class MP_Slider_Admin {
 		$s = MP_Slider_Settings::get();
 		?>
 		<div class="wrap mp-admin">
-			<header class="mp-admin__header">
-				<img src="<?php echo esc_url( MP_SLIDER_URL . 'assets/images/logo-agroguajira.png' ); ?>" alt="<?php echo esc_attr( MP_Slider_Credits::DEVELOPER ); ?>" width="64" height="64" />
-				<div>
-					<h1><?php esc_html_e( 'mp Slider', 'mp-slider' ); ?> <span class="mp-badge"><?php echo esc_html( 'v' . MP_SLIDER_VERSION ); ?></span></h1>
-					<p><?php esc_html_e( 'Configuración global. Cada widget de Elementor puede usar estos valores o sobrescribirlos.', 'mp-slider' ); ?></p>
-				</div>
-			</header>
+			<?php /* Los avisos de WordPress y de otros plugins se colocan aquí, fuera de la cabecera. */ ?>
+			<hr class="wp-header-end">
+
 
 			<?php if ( ! did_action( 'elementor/loaded' ) ) : ?>
 				<div class="notice notice-warning inline"><p><?php esc_html_e( 'Elementor no está activo. Instálalo y actívalo para usar el widget mp Slider.', 'mp-slider' ); ?></p></div>
@@ -226,6 +222,14 @@ class MP_Slider_Admin {
 			<?php if ( isset( $_GET['mp-checked'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Se buscaron actualizaciones en GitHub.', 'mp-slider' ); ?></p></div>
 			<?php endif; ?>
+
+			<header class="mp-admin__header">
+				<img src="<?php echo esc_url( MP_SLIDER_URL . 'assets/images/logo-agroguajira.png' ); ?>" alt="<?php echo esc_attr( MP_Slider_Credits::DEVELOPER ); ?>" width="64" height="64" />
+				<div>
+					<h1><?php esc_html_e( 'mp Slider', 'mp-slider' ); ?> <span class="mp-badge"><?php echo esc_html( 'v' . MP_SLIDER_VERSION ); ?></span></h1>
+					<p><?php esc_html_e( 'Configuración global. Cada widget de Elementor puede usar estos valores o sobrescribirlos.', 'mp-slider' ); ?></p>
+				</div>
+			</header>
 
 			<nav class="nav-tab-wrapper mp-tabs" role="tablist">
 				<?php

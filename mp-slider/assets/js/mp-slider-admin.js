@@ -119,6 +119,12 @@
 			}
 		});
 
+		// Quita los parámetros de aviso de la dirección para que no se repitan al recargar.
+		if (window.history && window.history.replaceState && /[?&]mp-(updated|checked)=/.test(window.location.search)) {
+			var clean = window.location.search.replace(/[?&]mp-(updated|checked)=[^&]*/g, '').replace(/^&/, '?');
+			window.history.replaceState(null, '', window.location.pathname + clean + window.location.hash);
+		}
+
 		// Pestañas.
 		var $admin = $('.mp-admin');
 		var $tabs = $admin.find('[data-mp-tab]');

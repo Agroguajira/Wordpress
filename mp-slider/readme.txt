@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.7.1 =
+* Corregido: los avisos de WordPress y de otros plugins aparecían dentro de la cabecera oscura del panel con el texto casi ilegible. Ahora se muestran encima, con su estilo normal.
+* El aviso «se actualizó correctamente» ya no se repite al recargar la página.
 
 = 1.7.0 =
 * Nuevo: cada diapositiva admite dos imágenes: horizontal (PC y tablet horizontal) y vertical (celular y tablet vertical). La vertical es opcional; si falta se usa la horizontal. La altura automática sigue a la imagen que se muestra.
