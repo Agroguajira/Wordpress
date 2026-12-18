@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vista previa de AcuiBoot</title>
+<style>body{margin:0;background:#fff;overflow:hidden}.c{height:58px;background:#eaf0f7;display:flex;align-items:center;gap:12px;padding:0 20px}.c i{height:12px;border-radius:6px;background:#c9d6e6;width:64px}.c i:first-child{width:110px;background:#b4c6dc;margin-right:auto}.m{padding:24px 20px;display:grid;gap:13px}.m i{height:13px;border-radius:7px;background:#e6edf5}.m .f{height:170px;border-radius:14px;background:linear-gradient(135deg,#dbe8f6,#eef4fb)}.m .t{height:24px;width:62%;background:#d3dfed}</style></head>
+<body><div class="c"><i></i><i></i><i></i></div><div class="m"><i class="t"></i><i class="f"></i><i></i><i style="width:92%"></i><i style="width:78%"></i><i class="f" style="height:120px"></i><i></i><i style="width:85%"></i></div>
+<script>
+/* muestra el chat de verdad con lo que está en pantalla en Panel › AcuiBoot › Ajustes; no envía ni guarda nada */
+var o = {}, ab = /[?&]ab=1/.test(location.search); try { o = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+var p = {}; for (var k in o) if (typeof o[k] === 'string' || typeof o[k] === 'number') p[k] = String(o[k]); p.vista = '1'; p.globoseg = '0'; window.mpChat = p;
+var s = document.createElement('script'); s.src = 'chat.js' + location.search; s.onload = function () { if (ab && window.acuiChat) acuiChat.abrir(); }; document.body.appendChild(s);
+</script></body></html>
