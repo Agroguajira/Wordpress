@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,12 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.9.3 =
+* Nueva identidad de la familia de plugins de Agroindustriales de la Guajira.
+* Barra lateral de WordPress: ícono con la silueta AG (WordPress lo colorea solo: normal, al pasar el ratón y activo).
+* Cabecera del panel y pantalla de actualizaciones: logo propio de mp Slider (pieza de plugin con pantalla, flechas y puntos).
+* Créditos (panel, editor y sitio): nuevo logo de la familia (AG + WordPress).
 
 = 1.9.2 =
 * Actualizaciones más robustas: si GitHub no entrega el paquete por la API, se descarga desde raw.githubusercontent.com; si el aviso de actualización era antiguo, se vuelve a consultar y se descarga la última versión publicada.

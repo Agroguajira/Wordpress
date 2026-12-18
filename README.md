@@ -4,8 +4,8 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.2 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.2.zip`](dist/mp-slider-1.9.2.zip) |
-| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.93 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.93.zip`](dist/acuisuite-1.5.93.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.3 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.3.zip`](dist/mp-slider-1.9.3.zip) |
+| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.94 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.94.zip`](dist/acuisuite-1.5.94.zip) |
 
 ## Instalar un plugin
 
@@ -15,6 +15,19 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 ---
 
 © 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
+
+## Identidad visual (logos)
+
+Estándar para todos los plugins y aplicativos de este repositorio. Los archivos están en [`marca/`](marca/):
+
+| Uso | Archivo | Dónde va |
+|---|---|---|
+| Logo de la familia (AG + WordPress) | [`logo-familia.png`](marca/logo-familia.png) (512 px), [`logo-familia-128.png`](marca/logo-familia-128.png), [`logo-familia-80.png`](marca/logo-familia-80.png) | Créditos de cada plugin («© [Plugin] 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados» + versión), mostrado a 40 px con el archivo de 80 px. Sin recorte redondo ni fondo blanco. |
+| Silueta AG para la barra lateral | [`ag-menu.svg`](marca/ag-menu.svg) | Ícono del menú de WordPress: `add_menu_page( …, 'data:image/svg+xml;base64,' . base64_encode( file_get_contents( …/ag-menu.svg ) ), … )`. Es de una sola tinta (`fill="black"`) para que WordPress la coloree sola. No usar trazos (`stroke`). |
+| AG a color | [`ag-color.svg`](marca/ag-color.svg) | Usos libres de marca. |
+| Logo propio de cada plugin | `marca/{plugin}-logo.svg` + PNG de 128 y 256 px | Cabecera del panel del plugin (64 px) e ícono en la pantalla de actualizaciones (`icons` 1x, 2x y svg). Misma pieza de rompecabezas de plugin, con el color y el símbolo de cada plugin. |
+
+Logos de plugin existentes: [mp Slider](marca/mp-slider-logo.svg) (azul, pantalla con flechas y puntos) y [AcuiSuite](marca/acuisuite-logo.svg) (azul marino, pez y agua). Cada plugin copia los archivos que usa a su propia carpeta (por ejemplo `assets/images/`), porque se instala por separado.
 
 ## Actualizaciones automáticas
 
