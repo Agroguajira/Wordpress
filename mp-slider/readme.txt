@@ -4,7 +4,7 @@ Tags: slider, elementor, carousel, slides, efectos
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,15 @@ Además:
 4. En Elementor, arrastra el widget «mp Slider» y añade tus diapositivas.
 
 == Changelog ==
+
+= 1.8.0 =
+* Todas las opciones de flechas, paginación, barra de progreso y botón pausa / reproducir están ahora juntas en la pestaña Estilo, cada una en su sección.
+* Paginación: mover libremente en horizontal y vertical (X / Y, por dispositivo), escala general, opacidad general, de inactivos y del activo en %.
+* Paginación: efectos del activo (se llena con el tiempo, pulso, brillo, rombo, rebote, anillo exterior), efecto al pasar el ratón (crecer, elevar, resaltar) y velocidad de la animación.
+* Flechas: mover en vertical (Y) y opacidad en % (normal y al pasar el ratón).
+* Nuevo botón pausa / reproducir con posición, forma, tamaños, X / Y, colores, opacidad en %, mostrar al pasar el ratón y visibilidad por dispositivo.
+* Barra de progreso: opacidad en %.
+* «Pausar con el cursor encima» explicado en el widget y en el panel: con «No» el banner sigue pasando aunque el cursor esté encima.
 
 = 1.7.1 =
 * Corregido: los avisos de WordPress y de otros plugins aparecían dentro de la cabecera oscura del panel con el texto casi ilegible. Ahora se muestran encima, con su estilo normal.

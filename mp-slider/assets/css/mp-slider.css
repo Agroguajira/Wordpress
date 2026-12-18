@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.7.1
+ * mp Slider v1.8.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 
@@ -196,6 +196,7 @@
 	align-items: center;
 	justify-content: center;
 	transform: translateY(-50%);
+	translate: 0 var(--mp-arrow-y, 0px);
 	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease, transform 0.2s ease;
 	backdrop-filter: blur(4px);
 	-webkit-backdrop-filter: blur(4px);
@@ -311,6 +312,8 @@
 	padding: 0;
 	list-style: none;
 	box-sizing: border-box;
+	translate: var(--mp-pag-x, 0px) var(--mp-pag-y, 0px);
+	scale: var(--mp-pag-scale, 1);
 }
 
 /* Posiciones */
@@ -352,7 +355,14 @@
 	padding: 0;
 	border: 0;
 	cursor: pointer;
-	transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+	opacity: var(--mp-dot-opacity, 1);
+	transition-property: width, height, background-color, border-color, box-shadow, transform, opacity, scale, translate, border-radius;
+	transition-duration: var(--mp-dot-speed, 300ms);
+	transition-timing-function: ease;
+}
+
+.mp-pagination__item.is-active {
+	opacity: var(--mp-dot-active-opacity, 1);
 }
 
 /* Puntos */
@@ -462,14 +472,14 @@
 	background-position: center;
 	background-size: cover;
 	box-shadow: 0 0 0 2px var(--mp-dot-normal, transparent);
-	opacity: 0.6;
+	opacity: var(--mp-dot-opacity, 0.6);
+	overflow: hidden;
 }
 .mp-pagination--thumbnails .mp-pagination__item:hover {
-	opacity: 0.9;
 	box-shadow: 0 0 0 2px var(--mp-dot-hover, rgba(255, 255, 255, 0.6));
 }
 .mp-pagination--thumbnails .mp-pagination__item.is-active {
-	opacity: 1;
+	opacity: var(--mp-dot-active-opacity, 1);
 	box-shadow: 0 0 0 3px var(--mp-dot-active, var(--mp-accent, var(--mp-g-accent, #e11d2e)));
 }
 
@@ -477,6 +487,101 @@
 	outline: 2px solid #fff;
 	outline-offset: 2px;
 }
+
+/* ---------- Efectos de la paginación ---------- */
+
+.mp-pagination {
+	--mp-dot-active-color: var(--mp-dot-active, var(--mp-accent, var(--mp-g-accent, #e11d2e)));
+}
+
+/* Se llena con el tiempo */
+.mp-pag-anim--fill .mp-pagination__item.is-active {
+	background: var(--mp-dot-normal, rgba(255, 255, 255, 0.55));
+	overflow: hidden;
+}
+.mp-pag-anim--fill.mp-pagination--thumbnails .mp-pagination__item.is-active {
+	background-color: #1e293b;
+}
+.mp-pag-anim--fill .mp-pagination__item.is-active::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--mp-dot-active-color);
+	transform-origin: left center;
+	animation: mp-dot-fill var(--mp-delay, 5000ms) linear forwards;
+}
+.mp-pag-anim--fill.mp-pagination--thumbnails .mp-pagination__item.is-active::after {
+	height: 4px;
+	border-radius: 0;
+}
+.mp-pag-anim--fill.mp-pagination--pos-left .mp-pagination__item.is-active::after,
+.mp-pag-anim--fill.mp-pagination--pos-right .mp-pagination__item.is-active::after {
+	transform-origin: center top;
+	animation-name: mp-dot-fill-y;
+}
+.mp-pag-anim--fill.is-static .mp-pagination__item.is-active::after {
+	animation: none;
+}
+.mp-pag-anim--fill.is-paused .mp-pagination__item.is-active::after {
+	animation-play-state: paused;
+}
+@keyframes mp-dot-fill   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mp-dot-fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Pulso */
+.mp-pag-anim--pulse .mp-pagination__item { overflow: visible; }
+.mp-pag-anim--pulse .mp-pagination__item.is-active::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--mp-dot-active-color);
+	animation: mp-dot-pulse 1.6s ease-out infinite;
+	pointer-events: none;
+}
+@keyframes mp-dot-pulse {
+	from { opacity: 0.6; transform: scale(1); }
+	to   { opacity: 0; transform: scale(2.4); }
+}
+
+/* Brillo */
+.mp-pag-anim--glow .mp-pagination__item.is-active {
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-dot-active-color) 35%, transparent), 0 0 14px 2px var(--mp-dot-active-color);
+}
+
+/* Rombo */
+.mp-pag-anim--morph .mp-pagination__item.is-active {
+	width: var(--mp-dot-size);
+	border-radius: 2px;
+	transform: rotate(45deg) scale(1.2);
+}
+
+/* Rebote */
+.mp-pag-anim--bounce .mp-pagination__item.is-active {
+	animation: mp-dot-bounce 0.6s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+@keyframes mp-dot-bounce {
+	0%   { translate: 0 0; }
+	35%  { translate: 0 -8px; }
+	60%  { translate: 0 0; }
+	80%  { translate: 0 -3px; }
+	100% { translate: 0 0; }
+}
+
+/* Anillo exterior */
+.mp-pag-anim--ring .mp-pagination__item.is-active {
+	outline: 2px solid var(--mp-dot-active-color);
+	outline-offset: 3px;
+}
+
+/* Al pasar el ratón */
+.mp-pag-hover--grow .mp-pagination__item:hover { scale: 1.35; }
+.mp-pag-hover--lift .mp-pagination__item:hover { translate: 0 -3px; }
+.mp-pag-hover--fade:hover .mp-pagination__item:not(:hover) { opacity: 0.35; }
 
 /* Evita que la paginación vertical tape las flechas laterales */
 .mp-arrows-pos--sides:has(.mp-pagination--pos-left) .mp-slider__arrow--prev,
@@ -486,6 +591,71 @@
 .mp-arrows-pos--sides:has(.mp-pagination--pos-right) .mp-slider__arrow--next,
 .mp-arrows-pos--sides-bottom:has(.mp-pagination--pos-right) .mp-slider__arrow--next {
 	right: calc(var(--mp-arrow-offset) + 30px);
+}
+
+/* ---------- Botón pausa / reproducir ---------- */
+
+.mp-slider__playpause {
+	--mp-pp-size: 38px;
+	--mp-pp-icon: 16px;
+	--mp-pp-offset: 16px;
+	position: absolute;
+	z-index: 11;
+	top: var(--mp-pp-offset);
+	right: var(--mp-pp-offset);
+	width: var(--mp-pp-size);
+	height: var(--mp-pp-size);
+	padding: 0;
+	border: 0 solid transparent;
+	border-radius: 50%;
+	background: rgba(15, 23, 42, 0.45);
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	translate: var(--mp-pp-x, 0px) var(--mp-pp-y, 0px);
+	transition: background-color 0.2s ease, color 0.2s ease, opacity 0.25s ease;
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+}
+
+.mp-slider__playpause:hover,
+.mp-slider__playpause:focus-visible {
+	background-color: var(--mp-accent, var(--mp-g-accent, #e11d2e));
+	outline: none;
+}
+
+.mp-slider__playpause svg {
+	width: var(--mp-pp-icon);
+	height: var(--mp-pp-icon);
+	fill: currentColor;
+}
+
+.mp-pp-pos--top-left .mp-slider__playpause     { right: auto; left: var(--mp-pp-offset); }
+.mp-pp-pos--bottom-right .mp-slider__playpause { top: auto; bottom: var(--mp-pp-offset); }
+.mp-pp-pos--bottom-left .mp-slider__playpause  { top: auto; bottom: var(--mp-pp-offset); right: auto; left: var(--mp-pp-offset); }
+.mp-pp-pos--bottom-center .mp-slider__playpause {
+	top: auto;
+	right: auto;
+	bottom: var(--mp-pp-offset);
+	left: 50%;
+	margin-left: calc(var(--mp-pp-size) / -2);
+}
+
+.mp-pp--rounded .mp-slider__playpause { border-radius: 8px; }
+.mp-pp--square .mp-slider__playpause  { border-radius: 0; }
+.mp-pp--none .mp-slider__playpause {
+	background: transparent;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+@media (hover: hover) {
+	.mp-pp-hover .mp-slider__playpause { opacity: 0; }
+	.mp-pp-hover:hover .mp-slider__playpause,
+	.mp-pp-hover:focus-within .mp-slider__playpause { opacity: 1; }
 }
 
 /* ---------- Navegación: barra de progreso ---------- */

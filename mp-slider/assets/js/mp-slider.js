@@ -1,5 +1,5 @@
 /*!
- * mp Slider v1.7.1
+ * mp Slider v1.8.0
  * © mp Slider · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados
  */
 (function (window, document) {
@@ -23,7 +23,10 @@
 		arrowIcon: 'chevron',
 		paginationType: 'dots',
 		paginationStyle: 'pill',
-		paginationPosition: 'bottom-center'
+		paginationPosition: 'bottom-center',
+		paginationAnim: 'none',
+		paginationHover: 'none',
+		playPause: false
 	};
 
 	// Iconos de flecha (apuntando a la derecha; la izquierda se refleja).
@@ -177,7 +180,11 @@
 			var wrap = document.createElement('div');
 			wrap.className = 'mp-pagination mp-slider__dots mp-pagination--' + type +
 				' mp-pagination--pos-' + pos +
-				(type === 'dots' ? ' mp-dots--' + (o.paginationStyle || 'pill') : '');
+				(type === 'dots' ? ' mp-dots--' + (o.paginationStyle || 'pill') : '') +
+				' mp-pag-anim--' + (o.paginationAnim || 'none') +
+				' mp-pag-hover--' + (o.paginationHover || 'none') +
+				(o.autoplay ? '' : ' is-static');
+			wrap.style.setProperty('--mp-delay', o.delay + 'ms');
 			this.dotsWrap = wrap;
 			this.dots = [];
 
@@ -210,7 +217,7 @@
 			if (pos === 'below') {
 				// Fuera del slider: copia los colores para que coincidan.
 				var cs = window.getComputedStyle(this.el);
-				['--mp-accent', '--mp-g-accent'].forEach(function (v) {
+				['--mp-accent', '--mp-g-accent', '--mp-dot-active'].forEach(function (v) {
 					var val = cs.getPropertyValue(v);
 					if (val && val.trim()) { wrap.style.setProperty(v, val.trim()); }
 				});
@@ -218,6 +225,19 @@
 			} else {
 				this.el.appendChild(wrap);
 			}
+		}
+
+		if (o.playPause && o.autoplay && multi) {
+			this.ppBtn = document.createElement('button');
+			this.ppBtn.type = 'button';
+			this.ppBtn.className = 'mp-slider__playpause';
+			this.ppBtn.addEventListener('click', function () {
+				self.userPaused = !self.userPaused;
+				self.updatePlayPause();
+				if (self.userPaused) { self.pause(); } else { self.play(); }
+			});
+			this.el.appendChild(this.ppBtn);
+			this.updatePlayPause();
 		}
 
 		if (o.progress && o.autoplay && multi) {
@@ -228,8 +248,19 @@
 		}
 	};
 
+	MPSlider.prototype.updatePlayPause = function () {
+		if (!this.ppBtn) { return; }
+		var paused = !!this.userPaused;
+		this.ppBtn.classList.toggle('is-play', paused);
+		this.ppBtn.setAttribute('aria-label', paused ? 'Reproducir' : 'Pausar');
+		this.ppBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+		this.ppBtn.innerHTML = paused ?
+			'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' :
+			'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+	};
+
 	MPSlider.prototype.removeUI = function () {
-		['arrowsWrap', 'prevBtn', 'nextBtn', 'dotsWrap', 'progressBar', 'fraction'].forEach(function (k) {
+		['ppBtn', 'arrowsWrap', 'prevBtn', 'nextBtn', 'dotsWrap', 'progressBar', 'fraction'].forEach(function (k) {
 			if (this[k] && this[k].parentNode) {
 				this[k].parentNode.removeChild(this[k]);
 			}
@@ -391,7 +422,7 @@
 	};
 
 	MPSlider.prototype.shouldPlay = function () {
-		if (!this.opts.autoplay || this.slides.length < 2 || this.busy) { return false; }
+		if (!this.opts.autoplay || this.slides.length < 2 || this.busy || this.userPaused) { return false; }
 		if (this.opts.pauseOnHover && this.hovered) { return false; }
 		if (document.hidden || !this.visible) { return false; }
 		if (!this.opts.loop && this.index >= this.slides.length - 1) { return false; }
@@ -403,9 +434,11 @@
 		this.stopTimer();
 		if (!this.shouldPlay()) {
 			this.el.classList.add('is-paused');
+			if (this.dotsWrap) { this.dotsWrap.classList.add('is-paused'); }
 			return;
 		}
 		this.el.classList.remove('is-paused');
+		if (this.dotsWrap) { this.dotsWrap.classList.remove('is-paused'); }
 		if (this.progressBar) {
 			this.progressBar.classList.remove('is-running');
 			void this.progressBar.offsetWidth;
@@ -417,6 +450,7 @@
 	MPSlider.prototype.pause = function () {
 		this.stopTimer();
 		this.el.classList.add('is-paused');
+		if (this.dotsWrap) { this.dotsWrap.classList.add('is-paused'); }
 	};
 
 	MPSlider.prototype.stopTimer = function () {

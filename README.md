@@ -4,7 +4,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.7.1 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.7.1.zip`](dist/mp-slider-1.7.1.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.8.0 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.8.0.zip`](dist/mp-slider-1.8.0.zip) |
 | AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.93 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.93.zip`](dist/acuisuite-1.5.93.zip) |
 
 ## Instalar un plugin

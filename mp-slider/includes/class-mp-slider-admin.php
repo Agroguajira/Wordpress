@@ -272,7 +272,7 @@ class MP_Slider_Admin {
 							<?php
 							$this->field_toggle( 'autoplay', __( 'Reproducción automática', 'mp-slider' ), $s['autoplay'] );
 							$this->field_number( 'delay', __( 'Tiempo entre diapositivas', 'mp-slider' ), $s['delay'], 1000, 60000, 500, 'ms' );
-							$this->field_toggle( 'pause_on_hover', __( 'Pausar al pasar el ratón', 'mp-slider' ), $s['pause_on_hover'] );
+							$this->field_toggle( 'pause_on_hover', __( 'Pausar con el cursor encima', 'mp-slider' ), $s['pause_on_hover'], __( 'Apágalo para que el banner siga pasando aunque el cursor esté encima.', 'mp-slider' ) );
 							$this->field_toggle( 'loop', __( 'Repetir en bucle', 'mp-slider' ), $s['loop'] );
 							?>
 						</table>
