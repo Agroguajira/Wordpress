@@ -34,7 +34,6 @@ MPTP_Familia::iniciar(
 		'nombre'      => 'mp Tabla de Precios',
 		'zip'         => 'mp-tabla-de-precios',
 		'pagina'      => 'mp-tabla-de-precios',
-		'icono'       => 'dashicons-money-alt',
 		'posicion'    => 58.2,
 		'descripcion' => 'Tablas de precios para Elementor: planes ilimitados, colores por plan, periodos mensual, semestral y anual, efectos y estilos.',
 		'inicio'      => 'mptp_panel_inicio',

@@ -35,7 +35,6 @@ MPID_Familia::iniciar(
 		'nombre'      => 'mp Imagen Descripción',
 		'zip'         => 'mp-imagen-descripcion',
 		'pagina'      => 'mp-imagen-descripcion',
-		'icono'       => 'dashicons-format-image',
 		'posicion'    => 58.4,
 		'descripcion' => 'Imágenes con título y descripción para Elementor: mosaico, destacado, cuadrícula, masonry y carrusel, con efectos y estilos.',
 		'inicio'      => 'mpid_panel_inicio',

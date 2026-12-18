@@ -33,7 +33,6 @@ MPCAT_Familia::iniciar(
 		'nombre'      => 'mp Categorías',
 		'zip'         => 'mp-categorias',
 		'pagina'      => 'mp-categorias',
-		'icono'       => 'dashicons-screenoptions',
 		'posicion'    => 58.3,
 		'descripcion' => 'Tarjetas de categorías para Elementor: imagen que cambia al pasar el cursor, enlace «Ver más», bordes y sombras configurables.',
 		'inicio'      => 'mpcat_panel_inicio',

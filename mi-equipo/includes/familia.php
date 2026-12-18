@@ -76,7 +76,7 @@ final class MPEQ_Familia {
 				'padre'       => '',
 				'panel'       => true,
 				'titulo_menu' => '',
-				'icono'       => 'dashicons-admin-plugins',
+				'icono'       => '', // Vacío: silueta AG de la familia (marca/ag-menu.svg).
 				'posicion'    => 58,
 				'descripcion' => '',
 				'inicio'      => null,
@@ -92,6 +92,10 @@ final class MPEQ_Familia {
 			$this->c['titulo_menu'] = $this->c['nombre'];
 		}
 		$this->basename = plugin_basename( $this->c['archivo'] );
+		if ( '' === $this->c['icono'] ) {
+			$svg                = dirname( $this->c['archivo'] ) . '/assets/familia/ag-menu.svg';
+			$this->c['icono']   = is_readable( $svg ) ? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $svg ) ) : 'dashicons-admin-plugins'; // phpcs:ignore
+		}
 
 		// Actualizador de WordPress.
 		add_filter( 'pre_set_site_transient_update_plugins', array( $this, 'inyectar' ) );

@@ -21,7 +21,7 @@ PLUGINS = {
     'mi-equipo': 'MPEQ',
     'mp-imagen-descripcion': 'MPID',
 }
-ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png']
+ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png', 'ag-menu.svg']
 
 elegidos = sys.argv[1:] or list(PLUGINS)
 plantilla = open(os.path.join(AQUI, 'familia.php'), encoding='utf-8').read()
