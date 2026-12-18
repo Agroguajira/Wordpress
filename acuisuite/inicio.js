@@ -133,7 +133,7 @@
     'input[list]::-webkit-calendar-picker-indicator{display:none!important}' +
     'html.acuiOscuro .acuiVer,html.acuiOscuro body>footer,html.acuiOscuro body>footer span{color:#fff!important;opacity:1!important}html.acuiOscuro .acuiVer{opacity:.92!important}' +
     '.acuiPie{display:flex!important;align-items:center;justify-content:center;gap:10px;text-align:center!important;font:600 12px/1.5 Nunito,system-ui,sans-serif!important;color:var(--muted,#6b7a90);padding:14px 12px 18px!important;margin:0!important;background:none!important;position:relative;z-index:1}' +
-    '.acuiPie img{width:30px;height:30px;border-radius:50%;flex:none;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}.acuiPie .acuiV{opacity:.8}.acuiPie .tx{flex:0 1 auto!important}' +
+    '.acuiPie img{width:30px;height:30px;flex:none;object-fit:contain}.acuiPie .acuiV{opacity:.8}.acuiPie .tx{flex:0 1 auto!important}' +
     '@media (max-width:520px){.acuiPie{font-size:11px!important}}' +
     'html.acuiOscuro .acuiPie,html.acuiOscuro .acuiPie span{color:#fff!important}' +
     '#acuiAviso{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:2147483600;background:#0b2554;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.35);border-radius:14px;padding:11px 16px;font:700 14px Nunito,system-ui,sans-serif;display:flex;gap:9px;align-items:center;transition:.3s;pointer-events:none;max-width:calc(100vw - 32px)}' +
@@ -240,7 +240,7 @@
   /* ---------- versión abajo en cada herramienta ---------- */
   if (!enInicio && !enPanel && VER) {
     var pie = document.createElement('footer'); pie.className = 'acuiPie';
-    pie.innerHTML = '<img src="' + base + 'iconos/suite/agroguajira.png?v=2" alt="Agroguajira" width="30" height="30"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión ' + esc(VER) + '</span></span>';
+    pie.innerHTML = '<img src="' + base + 'iconos/suite/familia.png?v=1" alt="Agroindustriales de la Guajira" width="30" height="30"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión ' + esc(VER) + '</span></span>';
     document.body.appendChild(pie);
     if (visita) pie.style.paddingBottom = 'calc(96px + env(safe-area-inset-bottom))';
   }

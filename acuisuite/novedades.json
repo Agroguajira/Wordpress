@@ -1,5 +1,19 @@
 [
  {
+  "v": "1.5.94",
+  "fecha": "2026-12-18",
+  "notas": [
+   "Nuevo logo de la familia de aplicativos de Agroindustriales de la Guajira en los créditos."
+  ],
+  "detalle": [
+   {
+    "h": "General",
+    "t": "mejora",
+    "x": "El pie de créditos de la portada, el Panel y todas las herramientas muestra el nuevo logo de la familia (AG + WordPress)."
+   }
+  ]
+ },
+ {
   "v": "1.5.93",
   "fecha": "2026-12-18",
   "notas": [

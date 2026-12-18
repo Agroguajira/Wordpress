@@ -17,8 +17,7 @@
 .mp-admin__header img {
 	width: 64px;
 	height: 64px;
-	border-radius: 50%;
-	background: #fff;
+	object-fit: contain;
 }
 
 .mp-admin__header h1 {
@@ -171,8 +170,7 @@
 	flex: 0 0 auto;
 	width: 40px;
 	height: 40px;
-	border-radius: 50%;
-	background: #fff;
+	object-fit: contain;
 }
 
 .mp-credits__text {

@@ -343,7 +343,11 @@ class MP_Slider_Updater {
 			'package'       => $info['package'],
 			'requires'      => $info['requires'],
 			'requires_php'  => $info['requires_php'],
-			'icons'         => array( '1x' => MP_SLIDER_URL . 'assets/images/logo-agroguajira.png' ),
+			'icons'         => array(
+				'1x'  => MP_SLIDER_URL . 'assets/images/mp-slider-logo-128.png',
+				'2x'  => MP_SLIDER_URL . 'assets/images/mp-slider-logo-256.png',
+				'svg' => MP_SLIDER_URL . 'assets/images/mp-slider-logo.svg',
+			),
 			'tested'        => '',
 		);
 
