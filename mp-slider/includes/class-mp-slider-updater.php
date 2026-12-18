@@ -220,6 +220,19 @@ class MP_Slider_Updater {
 		return $info;
 	}
 
+	/**
+	 * ¿Hay una versión publicada más nueva que la instalada?
+	 * Usa la información ya guardada (no consulta GitHub).
+	 */
+	public function has_update() {
+		$info = get_site_transient( self::CACHE );
+		if ( is_array( $info ) && ! empty( $info['version'] ) ) {
+			return version_compare( $info['version'], MP_SLIDER_VERSION, '>' );
+		}
+		$updates = get_site_transient( 'update_plugins' );
+		return is_object( $updates ) && isset( $updates->response[ $this->basename ] );
+	}
+
 	/* ------------------------------------------------------------------
 	 * Detección automática
 	 * ------------------------------------------------------------------ */

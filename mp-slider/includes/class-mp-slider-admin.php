@@ -37,9 +37,15 @@ class MP_Slider_Admin {
 	}
 
 	public function menu() {
+		// Globo naranja de WordPress cuando hay una versión nueva (como en «Plugins»).
+		$menu_title = __( 'mp Slider', 'mp-slider' );
+		if ( current_user_can( 'update_plugins' ) && MP_Slider_Updater::instance()->has_update() ) {
+			$menu_title .= ' <span class="update-plugins count-1"><span class="plugin-count">1</span></span>';
+		}
+
 		$this->hook = add_menu_page(
 			__( 'mp Slider', 'mp-slider' ),
-			__( 'mp Slider', 'mp-slider' ),
+			$menu_title,
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render' ),
