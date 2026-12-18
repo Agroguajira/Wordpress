@@ -4,7 +4,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.4.0 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.4.0.zip`](dist/mp-slider-1.4.0.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.5.0 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.5.0.zip`](dist/mp-slider-1.5.0.zip) |
 
 ## Instalar un plugin
 

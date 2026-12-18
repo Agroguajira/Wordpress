@@ -238,3 +238,57 @@
 .mp-admin:not(.mp-tabs-ready) .mp-tabs {
 	display: none;
 }
+
+/* Progreso de la actualización */
+.mp-update-progress {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 12px;
+}
+
+.mp-update-progress[hidden] {
+	display: none;
+}
+
+.mp-update-progress .spinner {
+	float: none;
+	margin: 0;
+}
+
+.mp-update-progress__bar {
+	flex: 1 0 100%;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: #dcdcde;
+}
+
+.mp-update-progress__bar span {
+	display: block;
+	width: 40%;
+	height: 100%;
+	border-radius: 999px;
+	background: #12406b;
+	animation: mp-indeterminate 1.2s ease-in-out infinite;
+}
+
+.mp-update-progress.is-done .mp-update-progress__bar span {
+	width: 100%;
+	background: #00a32a;
+	animation: none;
+}
+
+.mp-update-progress.is-error {
+	color: #b32d2e;
+}
+
+.mp-update-progress.is-error .mp-update-progress__bar {
+	display: none;
+}
+
+@keyframes mp-indeterminate {
+	from { transform: translateX(-100%); }
+	to   { transform: translateX(250%); }
+}

@@ -397,15 +397,24 @@ class MP_Slider_Updater {
 						<?php
 						$url = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $this->basename ) ), 'upgrade-plugin_' . $this->basename );
 						?>
-						<a class="button button-primary" href="<?php echo esc_url( $url ); ?>">
+						<a class="button button-primary" id="mp-update-now" href="<?php echo esc_url( $url ); ?>"
+							data-plugin="<?php echo esc_attr( $this->basename ); ?>"
+							data-slug="<?php echo esc_attr( self::SLUG ); ?>"
+							data-nonce="<?php echo esc_attr( wp_create_nonce( 'updates' ) ); ?>"
+							data-done="<?php echo esc_url( admin_url( 'admin.php?page=' . MP_Slider_Admin::PAGE . '&mp-updated=' . rawurlencode( $info['version'] ) . '#actualizaciones' ) ); ?>">
 							<?php
 							/* translators: %s: versión */
 							echo esc_html( sprintf( __( 'Actualizar a la versión %s', 'mp-slider' ), $info['version'] ) );
 							?>
 						</a>
 					<?php endif; ?>
-					<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=mp_slider_check_update' ), 'mp_slider_check_update' ) ); ?>"><?php esc_html_e( 'Buscar actualizaciones ahora', 'mp-slider' ); ?></a>
+					<a class="button" id="mp-check-now" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=mp_slider_check_update' ), 'mp_slider_check_update' ) ); ?>"><?php esc_html_e( 'Buscar actualizaciones ahora', 'mp-slider' ); ?></a>
 				</p>
+				<div id="mp-update-progress" class="mp-update-progress" hidden>
+					<span class="spinner is-active"></span>
+					<span class="mp-update-progress__text"><?php esc_html_e( 'Actualizando mp Slider… no cierres esta página.', 'mp-slider' ); ?></span>
+					<div class="mp-update-progress__bar"><span></span></div>
+				</div>
 			</div>
 
 			<form method="post" action="options.php">

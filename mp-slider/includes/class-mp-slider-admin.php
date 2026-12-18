@@ -74,6 +74,18 @@ class MP_Slider_Admin {
 		wp_enqueue_style( 'mp-slider', MP_SLIDER_URL . 'assets/css/mp-slider.css', array(), MP_SLIDER_VERSION );
 		wp_enqueue_script( 'mp-slider', MP_SLIDER_URL . 'assets/js/mp-slider.js', array(), MP_SLIDER_VERSION, true );
 		wp_enqueue_script( 'mp-slider-admin', MP_SLIDER_URL . 'assets/js/mp-slider-admin.js', array( 'jquery', 'wp-color-picker', 'mp-slider' ), MP_SLIDER_VERSION, true );
+		wp_localize_script(
+			'mp-slider-admin',
+			'mpSliderAdmin',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'i18n'    => array(
+					'done'   => __( 'Actualización completada. Recargando el panel…', 'mp-slider' ),
+					'failed' => __( 'No se pudo actualizar:', 'mp-slider' ),
+					'retry'  => __( 'Puedes intentarlo de nuevo o usar la página de actualizaciones de WordPress.', 'mp-slider' ),
+				),
+			)
+		);
 	}
 
 	public function action_links( $links ) {
@@ -201,6 +213,15 @@ class MP_Slider_Admin {
 			<?php endif; ?>
 
 			<?php settings_errors(); ?>
+
+			<?php if ( isset( $_GET['mp-updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+				<div class="notice notice-success is-dismissible"><p>
+					<?php
+					/* translators: %s: versión */
+					echo esc_html( sprintf( __( 'mp Slider se actualizó correctamente a la versión %s.', 'mp-slider' ), MP_SLIDER_VERSION ) );
+					?>
+				</p></div>
+			<?php endif; ?>
 
 			<?php if ( isset( $_GET['mp-checked'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Se buscaron actualizaciones en GitHub.', 'mp-slider' ); ?></p></div>

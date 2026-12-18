@@ -72,6 +72,53 @@
 			refresh($(this));
 		});
 
+		// Actualizar sin salir del panel.
+		$('#mp-update-now').on('click', function (e) {
+			var $btn = $(this);
+			var cfg = window.mpSliderAdmin || {};
+			var t = cfg.i18n || {};
+			if (!cfg.ajaxUrl) { return; } // Sin datos: se usa el enlace clásico.
+			e.preventDefault();
+			if ($btn.hasClass('disabled')) { return; }
+
+			var $progress = $('#mp-update-progress');
+			var $text = $progress.find('.mp-update-progress__text');
+			$btn.addClass('disabled').attr('aria-disabled', 'true');
+			$('#mp-check-now').addClass('disabled');
+			$progress.removeClass('is-error is-done').prop('hidden', false);
+
+			var leaveGuard = function (ev) { ev.preventDefault(); ev.returnValue = ''; };
+			window.addEventListener('beforeunload', leaveGuard);
+
+			$.post(cfg.ajaxUrl, {
+				action: 'update-plugin',
+				plugin: $btn.data('plugin'),
+				slug: $btn.data('slug'),
+				_ajax_nonce: $btn.data('nonce')
+			}).done(function (res) {
+				window.removeEventListener('beforeunload', leaveGuard);
+				if (res && res.success) {
+					$progress.addClass('is-done').find('.spinner').removeClass('is-active');
+					$text.text(t.done || 'OK');
+					window.setTimeout(function () {
+						window.location.href = $btn.data('done');
+					}, 1200);
+				} else {
+					fail(res && res.data && (res.data.errorMessage || res.data.error) || '');
+				}
+			}).fail(function (xhr) {
+				window.removeEventListener('beforeunload', leaveGuard);
+				fail(xhr && xhr.status ? 'HTTP ' + xhr.status : '');
+			});
+
+			function fail(msg) {
+				$progress.addClass('is-error').find('.spinner').removeClass('is-active');
+				$text.text((t.failed || 'Error') + ' ' + msg + ' ' + (t.retry || ''));
+				$btn.removeClass('disabled').removeAttr('aria-disabled');
+				$('#mp-check-now').removeClass('disabled');
+			}
+		});
+
 		// Pestañas.
 		var $admin = $('.mp-admin');
 		var $tabs = $admin.find('[data-mp-tab]');
