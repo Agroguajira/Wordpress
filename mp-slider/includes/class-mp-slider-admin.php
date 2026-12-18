@@ -202,6 +202,10 @@ class MP_Slider_Admin {
 
 			<?php settings_errors(); ?>
 
+			<?php if ( isset( $_GET['mp-checked'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Se buscaron actualizaciones en GitHub.', 'mp-slider' ); ?></p></div>
+			<?php endif; ?>
+
 			<div class="mp-admin__grid">
 				<form method="post" action="options.php" class="mp-admin__form">
 					<?php settings_fields( 'mp_slider_group' ); ?>
@@ -274,6 +278,8 @@ class MP_Slider_Admin {
 					</div>
 				</aside>
 			</div>
+
+			<?php MP_Slider_Updater::instance()->render_panel(); ?>
 
 			<?php echo MP_Slider_Credits::html( 'admin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado internamente. ?>
 		</div>

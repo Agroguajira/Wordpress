@@ -197,3 +197,15 @@
 #mp-preview .mp-slide__content {
 	padding: 20px 60px;
 }
+
+.mp-update-status {
+	margin: 10px 0 4px;
+	padding: 4px 14px;
+	border-left: 4px solid #12406b;
+	background: #f6f7f7;
+}
+
+.mp-update-status.is-available {
+	border-left-color: #e11d2e;
+	background: #fef2f2;
+}
