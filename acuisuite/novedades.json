@@ -1,5 +1,36 @@
 [
  {
+  "v": "1.5.97",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Monitoreo y Visita: cuadros de parámetros en 4 columnas, completos en cualquier pantalla y con los íconos centrados.",
+   "Visita tiene los mismos parámetros de Monitoreo. Disco Secchi se agrega con un botón cuando el productor lo necesita.",
+   "Panel › Actualizaciones: cada sección se abre y se cierra."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Las fichas ya no se recortan en pantallas anchas: 4 columnas en computador, 3 en ventanas medianas, 2 en tableta y 1 en celular. Íconos centrados."
+   },
+   {
+    "h": "Visita",
+    "t": "mejora",
+    "x": "Parámetros: oxígeno, pH, temperatura, alcalinidad, amonio, nitrito, nitrato y TDS, con sus íconos, en 4 columnas. Salinidad y conductividad salen del cuadro; lo ya guardado se conserva."
+   },
+   {
+    "h": "Disco Secchi",
+    "t": "nuevo",
+    "x": "Ya no sale en la fila. «+ Agregar Disco Secchi» lo muestra y «✕ Quitar» lo esconde; el equipo lo recuerda y sale solo si el registro ya tiene un valor."
+   },
+   {
+    "h": "Panel",
+    "t": "mejora",
+    "x": "En Sistema › Actualizaciones, «Volver a una versión», «Limpiar archivos sin uso» y «Repositorio» se abren y se cierran, y se recuerda cuál dejaste abierta."
+   }
+  ]
+ },
+ {
   "v": "1.5.96",
   "fecha": "2026-12-19",
   "notas": [

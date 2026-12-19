@@ -199,6 +199,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 { id: 'p-versiones', t: 'Actualizaciones: qué cambió en cada versión', k: 'actualizaciones historial versiones cambios novedades buscar', h: `
 <p>En la pestaña <b>Actualizaciones</b> los super usuarios del equipo ven las últimas 10 versiones con cada cambio. <b>Ver anteriores</b> muestra más y el buscador encuentra un cambio por palabra. También se abre desde tu perfil.</p>` },
 { id: 'p-volver', t: 'Volver a una versión o a una fecha', k: 'volver version anterior fecha error instalar otra rollback deshacer', h: `
+<p>Las secciones de abajo (<b>Volver a una versión</b>, <b>Limpiar archivos sin uso</b> y <b>Repositorio</b>) empiezan cerradas: toca su título para abrirlas o cerrarlas. El Panel recuerda cuál dejaste abierta.</p>
 <p>Si la última versión trae un error, en <b>Sistema › Actualizaciones</b> tienes dos caminos:</p>
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
 <tr><td><b>Volver a la X</b></td><td>Pone otra vez la versión que tenías justo antes, con un clic.</td></tr>

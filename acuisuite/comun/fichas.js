@@ -1,4 +1,4 @@
-/* AcuiSuite 1.5.96 · Cuadro de cada parámetro (diseño del usuario): borde azul, franja del título,
+/* AcuiSuite 1.5.97 · Cuadro de cada parámetro (diseño del usuario): borde azul, franja del título,
    ícono a la izquierda, línea, estado → unidad → valor a la derecha, barra rojo-naranja-verde-naranja-rojo
    y leyenda Óptimo / Aceptable. Lo usan Monitoreo (Evaluar, Seguimiento) y Visita.
    © AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados. */
@@ -31,7 +31,7 @@
     '.pc.nv.fichaP .hd2 b{font-size:16px!important;font-weight:700;color:#0b2650}',
     '.pc.nv.fichaP .bd2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px 0!important;align-items:center;padding:10px 14px!important}',
     '.pc.nv.fichaP .cl2{display:contents!important}',
-    '.pc.nv.fichaP .il2{display:grid!important;place-items:center;justify-self:end;margin-right:14px;width:104px!important;height:104px!important;background:none!important;border-radius:0}',
+    '.pc.nv.fichaP .il2{display:grid!important;place-items:center;justify-self:center;margin:0;width:104px!important;height:104px!important;background:none!important;border-radius:0}',
     '.pc.nv.fichaP .il2 img{width:100%;height:100%;object-fit:contain}',
     '.pc.nv.fichaP .il2 svg{width:84px!important;height:84px!important}',
     '.pc.nv.fichaP .r1{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center;justify-self:start;gap:4px!important;width:150px;box-sizing:border-box;padding-left:14px!important;border-left:1.5px solid #b9d7f0;min-height:96px;flex-wrap:nowrap!important}',
@@ -68,13 +68,38 @@
     '[data-theme="dark"] .pc.nv.fichaP .spin .ar{border-color:#2a4e70}[data-theme="dark"] .pc.nv.fichaP .spin .ar button{color:#7cc0ff}',
     '[data-theme="dark"] .pc.nv.fichaP .bdg.na{background:#22333f;color:#b8c7d2}',
     '[data-theme="dark"] .pc.nv.fichaP .r1{border-color:#2a4e70}',
-    '@media(max-width:480px){.pc.nv.fichaP .il2{width:84px!important;height:84px!important;margin-right:10px}.pc.nv.fichaP .r1{width:140px;padding-left:10px!important}}',
+    '@media(max-width:480px){.pc.nv.fichaP .il2{width:84px!important;height:84px!important}.pc.nv.fichaP .r1{width:140px;padding-left:10px!important}}',
+    '.pc.nv.fichaP{container-type:inline-size}',
+    '@container (max-width:340px){.pc.nv.fichaP .bd2{padding:8px 10px!important}.pc.nv.fichaP .il2{width:86px!important;height:86px!important}.pc.nv.fichaP .il2 svg{width:64px!important;height:64px!important}.pc.nv.fichaP .r1{width:124px;padding-left:10px!important;min-height:84px}.pc.nv.fichaP .r1 .bdg{min-width:100px;font-size:13px;padding:3px 10px}.pc.nv.fichaP .bdg svg{width:16px;height:16px}.pc.nv.fichaP .spin{height:38px!important}.pc.nv.fichaP .spin input{width:62px!important;font-size:18px!important}.pc.nv.fichaP .spin .ar{width:24px}.pc.nv.fichaP .hd2{padding:7px 12px!important}.pc.nv.fichaP .hd2 b{font-size:15px!important}.pc.nv.fichaP .lg2{font-size:11.5px;flex-direction:column;align-items:flex-start}.pc.nv.fichaP .tk{font-size:11px}}',
+    '@container (max-width:270px){.pc.nv.fichaP .il2{width:58px!important;height:58px!important}.pc.nv.fichaP .r1{width:112px;padding-left:8px!important}.pc.nv.fichaP .r1 .bdg{min-width:92px;font-size:12px;padding:3px 8px}.pc.nv.fichaP .spin input{width:54px!important}}',
     '@media print{.pc.nv.fichaP .il2{display:none!important}.pc.nv.fichaP .bd2{grid-template-columns:1fr!important}.pc.nv.fichaP .r1{justify-self:center;border:0}}',
     /* Seguimiento: ícono pequeño junto al nombre de cada medidor */
     '.nmP{display:inline-flex;align-items:center;min-width:0}',
-    '.icoP{width:30px;height:30px;object-fit:contain;flex:none;vertical-align:middle;margin-right:6px}'
+    '.icoP{width:30px;height:30px;object-fit:contain;flex:none;vertical-align:middle;margin-right:6px}',
+    /* Parámetros opcionales (Disco Secchi): botón para agregarlos y para quitarlos */
+    '.fichaAdd{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;border:2px dashed #3d91dc;background:#f3f9fe;color:#0b4f96;border-radius:14px;padding:9px 16px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}',
+    '.fichaAdd:hover{background:#e3f1fc}.fichaAdd b{font-size:19px;line-height:1}',
+    '.pc.nv.fichaP .hd2{display:flex;align-items:center;justify-content:space-between;gap:8px}',
+    '.fichaQuit{border:0;background:none;color:#0b4f96;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 4px;border-radius:6px;white-space:nowrap}.fichaQuit:hover{background:#cfe5f8}',
+    '[data-theme="dark"] .fichaAdd{background:#132433;color:#7cc0ff;border-color:#3d6f99}[data-theme="dark"] .fichaQuit{color:#7cc0ff}',
+    '@media print{.fichaAdd,.fichaQuit{display:none!important}}'
   ].join('\n');
   function ponCss(){ if (document.getElementById('acuiFichaCss')) return; var s = document.createElement('style'); s.id = 'acuiFichaCss'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
   ponCss();
-  window.acuiFicha = {icono: icono, img: img, barra: barra, orden: ORDEN};
+  /* Opcionales: no salen en la fila salvo que el productor los agregue (se recuerda en este equipo)
+     o que el registro ya tenga un valor guardado. */
+  var EXTRA = {secchi: 'Disco Secchi'};
+  function llaveX(k){ return 'acuisuite:fichaExtra:' + k; }
+  function pedido(k){ try { return localStorage.getItem(llaveX(k)) === '1'; } catch (e) { return false; } }
+  function tiene(v){ return v != null && v !== '' && !(typeof v === 'number' && isNaN(v)); }
+  function ver(k, v){ return !(k in EXTRA) || tiene(v) || pedido(k); }
+  function quitar(k, v){ return (k in EXTRA) && !tiene(v) ? '<button type="button" class="fichaQuit" data-fquit="' + k + '" title="Quitar ' + EXTRA[k] + ' de la fila">✕ Quitar</button>' : ''; }
+  function agregar(L){ return (L || []).map(function(k){ return '<button type="button" class="fichaAdd" data-fadd="' + k + '"><b>+</b> Agregar ' + EXTRA[k] + '</button>'; }).join(''); }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-fadd],[data-fquit]'); if (!b) return;
+    var k = b.dataset.fadd || b.dataset.fquit;
+    try { if (b.dataset.fadd) localStorage.setItem(llaveX(k), '1'); else localStorage.removeItem(llaveX(k)); } catch (x) {}
+    document.dispatchEvent(new CustomEvent('acuiFichaExtra', {detail: {k: k, ver: !!b.dataset.fadd}}));
+  });
+  window.acuiFicha = {icono: icono, img: img, barra: barra, orden: ORDEN, ver: ver, quitar: quitar, agregar: agregar, extra: EXTRA};
 })();

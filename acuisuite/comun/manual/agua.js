@@ -102,7 +102,8 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td>Unidad y caja</td><td>Escribe el valor o usa las flechas ▲ ▼ para subirlo o bajarlo.</td></tr>
 <tr><td>Barra</td><td>Rojo en los extremos, naranja en lo aceptable y verde en lo óptimo. El punto blanco marca tu valor.</td></tr>
 <tr><td>Abajo</td><td>Los rangos <b>Óptimo</b> y <b>Aceptable</b> de la especie y el sistema que escogiste.</td></tr></table>
-<p>Los cuadros guardan su tamaño aunque escribas valores largos, y se acomodan en 3 columnas en el computador, 2 en la tableta y 1 en el celular.</p>` },
+<p>Los cuadros guardan su tamaño aunque escribas valores largos, y se acomodan en 4 columnas en el computador, 3 en ventanas medianas, 2 en la tableta y 1 en el celular.</p>
+<p><b>Disco Secchi</b> no sale en la fila. Si lo necesitas, toca <b>+ Agregar Disco Secchi</b> debajo de los cuadros; para esconderlo otra vez, toca <b>✕ Quitar</b> en su franja. El equipo recuerda lo que escogiste, y si un registro ya tiene un valor de Secchi, el cuadro sale solo.</p>` },
 { id: 'a-diag', t: 'Diagnóstico y exportar', k: 'diagnostico sugerencias manejo compartir imprimir', h: `<p>El <b>Diagnóstico</b> resume los parámetros fuera de rango y da sugerencias de manejo. <b>Exportar</b> envía el reporte como texto (WhatsApp, correo) o lo imprime y lo guarda en PDF. El cuadro <b>Comparativo de rangos óptimos entre especies</b> muestra los rangos de las cuatro especies juntas.</p>` },
 { id: 'a-muestreo', t: 'Recomendaciones de muestreo', k: 'amanecer hora muestra secchi imhoff', h: `
 <ul><li><b>Oxígeno disuelto</b>: al amanecer (5–6 a. m.), cuando es más bajo, y en la tarde.</li><li><b>Temperatura y pH</b>: en la mañana y en la tarde.</li>
