@@ -1,59 +1,65 @@
 # AcuiSuite · Informe de avances y pendientes
 
-**Última actualización:** 19 de diciembre de 2026 · **Versión revisada:** 1.5.95 (zip entregado por el usuario)
+**Última actualización:** 19 de diciembre de 2026 · **Versión actual:** 1.5.96
 
-> Este archivo vive en `informes/AcuiSuite-avances.md` del repositorio `Agroguajira/wordpress` (fuera de `acuisuite/`, para que no se publique en el sitio).
->
-> Regla: en cada entrega de una versión nueva se actualiza este informe (qué se hizo, qué está pendiente, qué hacer a continuación), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
+> Regla del usuario: en cada entrega de una versión nueva se actualiza este informe en el mismo commit (qué se actualizó, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos. Antes de empezar cualquier trabajo, lee este informe y las reglas de [`reglas-de-trabajo.md`](reglas-de-trabajo.md).
 
-## 1. Cómo se publica hoy
+## 0. Qué se actualizó y qué falta (lee esto primero)
 
-- **Código fuente:** repositorio `Agroguajira/wordpress`, carpeta `acuisuite/` (los archivos van en la raíz del sitio, sin carpeta `acui/`).
-- **Paquete:** `dist/acuisuite-{versión}.zip` (se generan con `python3 herramientas/empaquetar-acuisuite.py`; se conservan los 3 últimos).
-- **Publicar una versión:** subir `AV_VERSION` en `acuisuite/api/index.php` y los `?v=` de los archivos, agregar la entrada en `acuisuite/novedades.json`, empaquetar y subir todo en el mismo commit a `main`.
-- **Instalación en Hostinger:** ya no hace falta subir el zip a mano. Desde **Panel › Sistema › Actualizaciones** (solo el dueño) el sitio busca la versión nueva en `main` cada 15 minutos, la instala con un clic (o sola, con «Actualizar automáticamente»), revisa la huella de cada archivo (`acuisuite.json`) y vuelve sola a la versión anterior si algo falla. Nunca toca `api/config.php`, `api/respaldos/` ni `api/archivos/`.
-- **App de Android:** repositorio `Agroguajira/acuisuite-android` (GitHub Actions publica el APK). Última APK: **1.5.56, versionCode 24** (`descargas/app.json`). Desde la 1.5.61 la suite muestra un solo número de versión.
+**Se actualizó en la 1.5.96** (el usuario dijo «Programa» para los pendientes 10 a 17):
 
-## 2. Estado del repositorio (19 dic)
+| # | Qué | Estado |
+|---|---|---|
+| 10 | Logo de Agroguajira en los créditos (inicio, herramientas y Panel) | ✅ hecho |
+| 11 | Monitoreo › Seguimiento: «Comparar por» toma, día, semana o mes (promedio por estanque y periodo) en pantalla, PDF y Excel | ✅ hecho |
+| 12 | AcuiBoot: si preguntan algo que no es de los software, responde que solo atiende AcuiSoft Fish y AcuiSuite | ✅ hecho |
+| 13 | AcuiBoot: AcuiSoft ahora se llama AcuiSoft Fish; definiciones separadas y responde solo por el que pregunten | ✅ hecho |
+| 14 | Cuadro nuevo de cada parámetro con su ícono (diseño aprobado v5: borde azul, ícono a la izquierda, Óptimo › unidad › casilla a la derecha, barra roja-naranja-verde). Orden: OD, pH, Temp y los demás. En Monitoreo › Evaluar, en Seguimiento (ícono junto al nombre) y en Visita (cuando el informe es de un estanque; con varios estanques sigue la tabla) | ✅ hecho |
+| 15 | Panel › Sistema › Actualizaciones › «Limpiar archivos sin uso»: lista lo que no está en la versión instalada, guarda un zip en `api/respaldos/` antes de borrar y tiene «Deshacer la última limpieza». Nunca toca config, fotos, firmas, respaldos ni el APK actual | ✅ hecho |
+| 16 | Panel › «Volver a una versión o a una fecha»: lista de versiones publicadas (releases y `dist/`) con fecha, botón «Instalar esta» | ✅ hecho |
+| 17 | Repositorio propio privado **`Agroguajira/acuisuite`** con código, `dist/`, informe y reglas. Cada push a `main` publica un *release* `v{versión}` con el zip | ✅ hecho (falta el token, ver abajo) |
 
-| Qué | Estado |
-|---|---|
-| `main` | AcuiSuite **1.5.94** (logo de la familia AG) + 5 plugins de la familia AG (PR 3 y PR 4) |
-| **PR 2 · AcuiSuite 1.5.95** (globo rojo de actualización, descargas con respaldo por la API de GitHub) | Choque del `README.md` resuelto el 19 dic (se unió `main` al PR, sin cambios en `acuisuite/`, así que el zip 1.5.95 sigue válido). **Falta unirlo a `main`**; hasta entonces el Panel de Hostinger ofrece la 1.5.94. |
-| Zip 1.5.95 entregado | Igual al PR 2 (el zip trae además `acuisuite.json`, que genera el empaquetador). |
+**Le toca al usuario:**
+1. Instalar la 1.5.96 desde Panel › Sistema › Actualizaciones (llega desde `wordpress`, que sigue de respaldo).
+2. Crear un token de GitHub *fine-grained* de solo lectura (Repository access: solo `Agroguajira/acuisuite`; Permissions › Contents: Read-only) y pegarlo en Panel › Sistema › Actualizaciones › «Repositorio de AcuiSuite» › Guardar y probar. Desde ahí el sitio busca las versiones en el repositorio nuevo.
+3. Confirmar en pantalla los cuadros de parámetros en Visita y Seguimiento.
 
-## 3. Avances desde la 1.5.56 (resumen de novedades.json)
+**Falta (pendiente):**
+- Cuando el sitio ya lea del repositorio nuevo (paso 2), quitar `acuisuite/` y sus zips del repositorio `wordpress` (que queda solo con los plugins).
+- Íconos propios para Salinidad, Conductividad y Flóculos (hoy usan el dibujo de antes).
+- Los puntos 2 a 7 de la sección 4 (por confirmar en el sitio).
 
-- **1.5.57–1.5.58:** Mensajes dentro de la suite (campana) y Panel › Mensajes; encabezado nuevo (Herramientas, Nube, Refrescar, Mensajes, Sugerencias, Tema y Perfil al final, con Manual y Ajustes dentro del perfil); Panel › Clientes con fichas por granja/estanques/informes; nueva cuenta en una sola ficha; unidad Jornal.
-- **1.5.59–1.5.62:** degradados solo en tarjetas de clientes/equipo; notificaciones push; mensajes leídos se borran a los 7 días; coordenadas de la finca (GPS) que pasan a Visita; Proyección empieza vacía; un solo número de versión; permiso «Acceso total (socio)»; standby y Papelera de clientes.
-- **1.5.63–1.5.68:** Seguimiento de Agua rediseñado; recuperar usuario/contraseña por correo; tipo, material, m³ y foto de cada estanque en todas las herramientas; un informe de Visita por estanque; etapa del cultivo automática por fecha de siembra; especie y cantidad sembrada por estanque; el cliente se abre dentro del Panel.
-- **1.5.69–1.5.74:** pegar filas de Excel o una foto/pantallazo (OCR) para crear ítems del presupuesto; **Cronograma de inversión** (antes Gantt) en pantalla, PDF y Excel; botón único Exportar; niveles Administrador/Operador/Técnico/Empleado; presupuestos guardados por Tipo de proyecto con color y filtro; varias personas editando el mismo presupuesto a la vez, con historial.
-- **1.5.75–1.5.80:** sembrar, cosechar y finalizar siembras con historial por estanque; «Mi granja» para el dueño; vistas cuadrícula/lista/tabla; no cosechar más peces de los que hay; Agua exporta PDF/Excel con gráfica por medidor; valor del alevino en Proyección que pasa al Presupuesto; nueva imagen de entrada.
-- **1.5.81–1.5.91:** **AcuiBoot** (chat de la página de inicio): 168 respuestas, hablar con un asesor, registro de interesados, mapa, respuestas desde **Telegram**, asesor de ventas; planes con fecha (48 h para renovar sin borrar datos); tres puntos por estanque y registro de mortalidad; un solo total de estanques para Proyección y Presupuesto.
-- **1.5.92:** la herramienta **Agua ahora se llama Monitoreo**.
-- **1.5.93:** actualización automática desde el repositorio (Panel › Sistema › Actualizaciones).
-- **1.5.94:** logo de la familia de aplicativos de Agroindustriales de la Guajira en los créditos.
-- **1.5.95:** globo rojo de actualización en el menú y descargas más seguras (PR 2, aún sin unir).
+## 1. Cómo se publica
 
-## 4. Pendientes
+- **Código fuente:** repositorio privado `Agroguajira/acuisuite`, carpeta `acuisuite/` (los archivos van en la raíz del sitio). Hasta que el usuario pegue el token, `Agroguajira/wordpress` tiene una copia igual de respaldo: publica en los dos.
+- **Publicar una versión:** subir `AV_VERSION` en `acuisuite/api/index.php` y los `?v=` de los archivos (y `VERSION` de `sw.js`), agregar la entrada en `acuisuite/novedades.json`, actualizar el manual (`acuisuite/comun/manual/`), ejecutar `python3 herramientas/empaquetar-acuisuite.py`, dejar en `dist/` solo los 3 últimos zips, actualizar este informe y subir todo en un commit a `main`. La acción de GitHub crea el *release* con el zip.
+- **Instalación en Hostinger:** Panel › Sistema › Actualizaciones (solo el dueño). Busca la versión nueva cada 15 minutos, revisa la huella de cada archivo (`acuisuite.json`), guarda copia, instala y vuelve sola a la anterior si algo falla. Nunca toca `api/config.php`, `api/respaldos/` ni `api/archivos/`. Con token lee `Agroguajira/acuisuite`; sin token, `Agroguajira/wordpress`.
+- **App de Android:** repositorio `Agroguajira/acuisuite-android`. Última APK: **1.5.56, versionCode 24**.
 
-**Para publicar ya**
-1. Unir el PR 2 a `main` (el conflicto ya está resuelto), para que el Panel ofrezca la 1.5.95.
+## 2. Historial reciente
 
-**De la lista del usuario (14 dic), estado por confirmar en el sitio**
-2. (A) Convertir los clientes de Visita en cuentas propias: hoy existe «Crearle su cuenta» en el Panel. Falta confirmar si se lleva sus informes, fotos, firmas y registros de Monitoreo (la propuesta 1.5.57 era Copiar o Mover, con «Enviarle lo nuevo») y si detecta clientes duplicados por documento, correo o teléfono para unirlos en vez de crear otra cuenta.
-3. (B) Quitar la imagen de tilapia roja del encabezado del inicio (no la encontré en el código de la 1.5.95; confirmar en pantalla).
-4. (D/17) App de computador (Brave) sin los íconos del navegador: el manifiesto ya usa `window-controls-overlay`; el usuario debe activarlo una vez con la flecha de la barra de título. Confirmar si ya se ve bien.
-5. (E/G) Un cliente de Visita que no salía en el Panel y la lista que solo se refrescaba con F5: confirmar que quedó resuelto.
-6. (H) Registro de actividades con Vista previa en PDF para enviarlo al cliente: no confirmado.
-7. App de Android: sigue en 1.5.56 (versionCode 24). Decidir si se saca una APK nueva (por ejemplo, para que la app muestre el globo de actualización o el nombre Monitoreo) y la publicación en Play Store.
+- **1.5.57–1.5.91:** mensajes, encabezado nuevo, clientes con fichas, Seguimiento rediseñado, informes por estanque, presupuesto con OCR y cronograma, siembras y cosechas, AcuiBoot con Telegram, planes con fecha.
+- **1.5.92:** Agua pasa a llamarse **Monitoreo**. **1.5.93:** actualización automática desde el repositorio. **1.5.94:** logo de la familia AG. **1.5.95:** globo rojo de actualización.
+- **1.5.96:** ver la sección 0.
 
-**Recomendaciones**
-8. El repositorio `Agroguajira/wordpress` es **público**: cualquiera puede ver el código del servidor de AcuiSuite (no tiene `config.php` ni claves, revisado). El actualizador del Panel descarga de `raw.githubusercontent.com` sin clave, así que si se vuelve privado hay que darle al Panel un token de solo lectura de GitHub en `config.php`.
-9. Guardar en `dist/` solo los 3 últimos zips (ya lo hace el empaquetador).
+## 3. Datos técnicos útiles
+
+- Cuadros de parámetros: `acuisuite/comun/fichas.js` (`window.acuiFicha`: `icono`, `img`, `barra`, `orden`), íconos en `acuisuite/iconos/parametros/*.webp`.
+- Seguimiento por periodo: `agruparSeg()` en `acuiagua/app.html`, preferencia en `localStorage['acuiagua:per']`.
+- AcuiBoot: `api/bot.php` (`botDelTema`, `BOT_FUERA`) y respuestas en `api/preguntas.txt`.
+- Actualizador: `api/actualizar.php` (`actRepo`, `actToken`, `actVersiones`, `actPurgaLista`, `actPurga`, `actPurgaDeshace`). El token se guarda en `meta.actToken` o en `$CFG['actualizar_token']` y nunca se envía al navegador.
+
+## 4. Pendientes anteriores (por confirmar en el sitio)
+
+2. (A) Convertir los clientes de Visita en cuentas propias con sus informes, fotos y firmas (Copiar o Mover) y detectar duplicados.
+3. (B) Quitar la imagen de tilapia roja del encabezado del inicio (no está en el código; confirmar en pantalla).
+4. (D) App de computador sin los íconos del navegador (activar una vez la flecha de la barra de título).
+5. (E/G) Cliente de Visita que no salía en el Panel y lista que solo se refrescaba con F5.
+6. (H) Registro de actividades con Vista previa en PDF.
+7. App de Android sigue en 1.5.56: decidir APK nueva y Play Store.
 
 ## 5. Qué hacer a continuación
 
-1. Unir el PR 2 (1.5.95) y actualizar desde Panel › Sistema › Actualizaciones.
-2. Revisar en el sitio los puntos 2 a 6 y decir cuáles siguen pendientes.
-3. En cada versión nueva: actualizar este informe en el mismo commit.
+1. Instalar la 1.5.96 y pegar el token (sección 0).
+2. Quitar AcuiSuite del repositorio `wordpress` cuando el Panel diga que lee de `Agroguajira/acuisuite`.
+3. Revisar los puntos de la sección 4 y decir cuáles siguen.

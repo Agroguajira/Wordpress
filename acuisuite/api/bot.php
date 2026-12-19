@@ -68,6 +68,11 @@ function faqBusca(string $tx, int $max = 4, string $prog = ''): array {
 function chatPidePersona(string $q): bool { $q = chatLlano($q); return (bool)preg_match('/ (hablar|comuni\w+|contactar|llamar|llamen|llamenme|llamame|atiend\w+|pasame|paseme) .*(persona|asesor|alguien|humano|agente|ustedes|vendedor)/', $q) || (bool)preg_match('/^ (un |una )?(asesor|asesora|persona|humano|agente|vendedor)( por favor)? $| (llamenme|llamame|que me llamen) /', $q); }
 
 /* ---------- lo que hace el visitante con el bot. Devuelve null si el mensaje es para una persona ---------- */
+/* 1.5.96: AcuiBoot solo responde sobre AcuiSoft Fish y AcuiSuite */
+const BOT_FUERA = "🤖 Solo puedo ayudarte con temas de **AcuiSoft Fish** y **AcuiSuite**: qué hace cada programa, sus herramientas, cómo se usan, los planes y cómo comprarlos.\n🔎 Escoge un tema, escribe tu pregunta sobre los programas o habla con un asesor.";
+function botDelTema(string $tx): bool {
+    return (bool)preg_match('/ (acui\w*|suite|fish|soft\w*|program\w*|aplicac\w*|app|plan\w*|precio\w*|cuest\w*|vale|pag\w*|compr\w*|suscrip\w*|demo|prueba|gratis|licencia|usuario\w*|contrase\w*|clave|cuenta\w*|entrar|ingres\w*|instal\w*|celular|computador\w*|tablet\w*|android|internet|nube|copia\w*|respaldo\w*|manual|ayuda|asesor\w*|soporte|pez|peces|pescado\w*|estanque\w*|geomembrana|granja\w*|finca\w*|cultivo\w*|tilapia\w*|cachama\w*|basa|trucha|camaron\w*|agua|monitoreo|parametro\w*|oxigeno|ph|amonio|nitrito\w*|nitrato\w*|alcalinidad|temperatura|presupuesto\w*|proyecc\w*|visita\w*|informe\w*|reporte\w*|pdf|excel|feed|alimento\w*|concentrado\w*|formula\w*|volumen|siembra\w*|cosecha\w*|biometria\w*|alevino\w*|mortalidad|costo\w*|herramienta\w*|funcion\w*|sirve|tecnico\w*|piscicultura|acuicultura|acuicola\w*|piscicola\w*|chorizo) /', chatLlano($tx));
+}
 function botAtiende(array $r, array $A, callable $abre): ?array {
     global $P; $tipo = (string)($r['tipo'] ?? ''); if (!$A['bot'] || $tipo === 'asesor') return null;
     $prog = progDe($r); $guarda = function (array $p) use ($prog) { global $P; db()->prepare("UPDATE {$P}prospectos SET prog=IF(CHAR_LENGTH(?)=0,prog,?), ultimo=?, visto=?, escribe=0, atiendeU=IF(estado='cerrado','',atiendeU), atiende=IF(estado='cerrado','',atiende), estado=IF(estado='cerrado','bot',estado) WHERE id=?")->execute([$prog, $prog, ahora(), time(), $p['id']]); };
@@ -97,7 +102,9 @@ function botAtiende(array $r, array $A, callable $abre): ?array {
     // sin programa escogido y con respuesta parecida en los dos: se le muestran ambas para que escoja
     if ($di && $prog === '' && $L[0][0]['g'] !== 'ambos') foreach (array_slice($L, 1) as $o) if ($o[0]['g'] !== 'ambos' && $o[0]['g'] !== $L[0][0]['g'] && $L[0][1] - $o[1] < .3) { $di = false; break; }
     $L = array_values(array_filter($L, fn($x) => $x[1] >= ($di ? .55 : .42)));
-    $re = $hola ? '👋 ¡Hola! Escoge un tema o escribe tu pregunta.' : ($di ? chatVars($L[0][0]['r'], $A) : ($L ? '🔎 Encontré esto. ¿Es alguna de estas?' : '🤔 No encontré una respuesta para eso. Escríbelo con otras palabras, escoge un tema o habla con un asesor.'));
+    // 1.5.96: si no pregunta por los programas, se le dice que solo atiende esos temas (regla del dueño)
+    if (!$hola && !$di && !botDelTema($tx)) $L = [];
+    $re = $hola ? '👋 ¡Hola! Escoge un tema o escribe tu pregunta.' : ($di ? chatVars($L[0][0]['r'], $A) : ($L ? '🔎 Encontré esto. ¿Es alguna de estas?' : BOT_FUERA));
     $p = $abre('bot'); $id = (int)$p['id']; $a = chatPon($id, 'v', $hola ? '' : ($di ? 't:1:' . $L[0][0]['id'] : ($L ? 't:2' : 't:0')), $tx); $b = chatPon($id, 'b', 'bot', $re); $guarda($p);
     return ['llave' => chatLlave($id), 'id' => $a, 'bid' => $b, 'bot' => true, 'r' => $re, 'preg' => $di ? $L[0][0]['id'] : '', 'sug' => array_map(fn($x) => $x[0]['id'], $di ? array_slice($L, 1, 3) : $L), 'hola' => $hola];
 }
