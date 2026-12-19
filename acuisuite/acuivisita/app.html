@@ -3823,8 +3823,9 @@ function vVisita(i){
  {const c0=esCam(i);i._revCam=()=>{if(esCam(i)!==c0&&!i._revT){i.upd=Date.now();save(true);i._revT=setTimeout(()=>{delete i._revT;render()},0)}};$('[name=especie]').addEventListener('change',()=>i._revCam())}
  /* la siembra de los estanques elegidos da la etapa, según los días que llevan a la fecha de la visita. Si la etapa se escribe a mano, se respeta */
  function ponCul(){const g=gra(i.granjaId),L=posDe(g),X=idxE(i);if(multiE(i)||X.length!==1||X[0]>=L.length){i._esA=i._esA||'';return}
-  const c=acuiEst.cultivo(g,L[X[0]],i.fecha),e=Object.assign({},g.est&&g.est[L[X[0]]],{n:0,pa:[]},c),d=acuiEst.densidad(e),es=c.sp||g.especie||'',de=d?acuiEst.nf(d)+' peces/m³':'';
-  if(es&&(!i.especie||i.especie===i._esA||i.especie===g.especie)){i.especie=i._esA=es;$('[name=especie]').value=es;drawEsp();$('[name=especie]').dispatchEvent(new Event('change'))}
+  const c=acuiEst.cultivo(g,L[X[0]],i.fecha),e=Object.assign({},g.est&&g.est[L[X[0]]],{n:0,pa:[]},c),d=acuiEst.densidad(e),es=c.sp||g.especie||'',de=d?acuiEst.nf(d)+(acuiEst.pal?acuiEst.pal(es,' peces/m³'):' peces/m³'):'';
+  /* 1.5.102: si el estanque tiene siembra, la especie del informe siempre sigue a la siembra (antes se quedaba la que ya estaba escrita) */
+  if(es&&i.especie!==es&&(c.sp||!i.especie||i.especie===i._esA||i.especie===g.especie)){i.especie=i._esA=es;$('[name=especie]').value=es;drawEsp();$('[name=especie]').dispatchEvent(new Event('change'))}
   if(!i.densidad||i.densidad===i._deA){i.densidad=i._deA=de;$('[name=densidad]').value=de}}
  function ponEt(){if(!window.acuiEst||SOLO)return;ponCul();const g=gra(i.granjaId),L=posDe(g),X=idxE(i).filter(k=>k<L.length),inS=$('[name=siembra]');
   if(L.length){const S=X.map(k=>acuiEst.siembra(g,L[k],i.fecha)),u=[...new Set(S.filter(Boolean))];i.siembra=u.length===1&&S.every(Boolean)?u[0]:'';inS.value=i.siembra;inS.title=u.length>1?'Los estanques elegidos tienen fechas de siembra distintas':u.length&&!i.siembra?'Algunos estanques no tienen fecha de siembra':''}
