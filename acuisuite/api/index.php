@@ -16,7 +16,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const AV_VERSION = '1.5.98';
+const AV_VERSION = '1.5.99';
 const SUITE_COOKIE = 'acuisuite';
 const ESQUEMA = 'v18';
 

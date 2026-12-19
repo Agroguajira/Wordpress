@@ -1,5 +1,36 @@
 [
  {
+  "v": "1.5.99",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Nueva especie: Camarón (Litopenaeus vannamei) en Monitoreo y Visita, con sus rangos.",
+   "Nuevo parámetro: Sulfuro de hidrógeno (H₂S) con su ícono.",
+   "Meta de 3 tomas al día en el historial («2 de 3 tomas»), con opción de agregar más."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "nuevo",
+    "x": "Camarón con los rangos de la guía técnica (OD, pH, temperatura, alcalinidad, amonio no ionizado NH₃, nitrito, H₂S, SST, Secchi y salinidad). En camarón la salinidad sale siempre."
+   },
+   {
+    "h": "Visita",
+    "t": "nuevo",
+    "x": "Al escoger Camarón en Especie, el informe usa los parámetros y rangos del camarón, con H₂S y salinidad. El diagnóstico y el PDF también."
+   },
+   {
+    "h": "Historial",
+    "t": "mejora",
+    "x": "Cada día muestra cuántas tomas lleva frente a la meta de 3 («1 de 3 tomas», «2 de 3 tomas»). Se pueden agregar todas las que quiera."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Los botones de especie quedan en una sola fila de 5 en computador (3 en pantallas medianas, 2 en celular)."
+   }
+  ]
+ },
+ {
   "v": "1.5.98",
   "fecha": "2026-12-19",
   "notas": [

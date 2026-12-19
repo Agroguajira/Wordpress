@@ -78,7 +78,7 @@ main{max-width:1760px;width:100%;margin:0 auto;padding:6px 10px 20px;flex:1}
 .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
 
 /* ESPECIES */
-.sp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sp4{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:1100px){.sp4{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:720px){.sp4{grid-template-columns:repeat(2,1fr)}}
 .spb{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);background:var(--inset);border-radius:14px;padding:9px 10px;cursor:pointer;transition:border .2s,background .2s}
 .spb .fi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
@@ -568,7 +568,7 @@ footer b{color:#fff;font-weight:700}
 <style>/* contenido al 90 % del ancho en el computador, hasta 1500 px en pantallas grandes */@media screen and (min-width:1001px){main,nav.tabs .in{width:min(90%,1500px);max-width:none}main,nav.tabs{padding-left:0;padding-right:0}nav.tabs .tabs{margin-left:auto;margin-right:auto}}</style>
 <style>.pi1 b.cuB{display:inline;font-size:13.5px}.cfA{color:#0d58b0;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;max-width:170px;line-height:1.3}[data-theme="dark"] .cfA{color:#6db4ff}.sgE .cfA{max-width:none}#pondInf{display:grid;grid-template-columns:minmax(300px,auto) auto minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line,#d3e0ea)}#pondInf[hidden]{display:none}.pi1{display:flex;align-items:center;gap:12px;min-width:0}.pi1 img,.pi1 i{width:92px;height:54px;object-fit:contain;flex:none}.pi1 i{display:grid;place-items:center;border:1.5px dashed #9db3c6;border-radius:10px;font-style:normal;font-weight:700;font-size:20px}.pi1 b{display:block;font-size:16px}.pi1 span{display:block;font-size:13.5px;opacity:.85}.pi1 strong{font-size:20px;white-space:nowrap;margin-left:6px}.piS{display:grid;gap:2px}.piS small{font-weight:700;font-size:13px}.piS input{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--line,#d3e0ea);border-radius:9px;padding:6px 8px;background:transparent;color:inherit;width:165px}.piS span{font-size:13px;opacity:.9}.pi1 .ob{margin-left:4px;flex:none}#pondInf .acM{grid-template-columns:repeat(auto-fill,minmax(58px,70px));justify-content:end}[data-theme="dark"] .pi1 img{background:#fff;border-radius:8px;padding:3px}@media(max-width:860px){#pondInf{grid-template-columns:minmax(0,1fr);padding:10px}#pondInf .acM{grid-template-columns:repeat(6,minmax(0,1fr));justify-content:stretch}.piS{grid-template-columns:auto auto;align-items:center;justify-content:start;gap:2px 10px}.piS small{grid-column:1/-1}.piS input{font-size:16px}.pi1{flex-wrap:wrap;gap:8px 12px}.pi1>div{flex:1;min-width:130px}.pi1 img,.pi1 i{width:72px;height:44px}}</style>
 <style>.sgPer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.sgPer .lb{font-weight:700;font-size:14px;margin-right:2px}.sgPer button{font:inherit;font-weight:700;font-size:13.5px;border:1.5px solid var(--line,#d3e0ea);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}.sgPer button[aria-pressed="true"]{background:#0d4fa8;border-color:#0d4fa8;color:#fff}.sgPer small{font-size:12.5px;opacity:.8}.sgFec label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px}.sgFec input[type=date]{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line,#d3e0ea);border-radius:10px;padding:5px 8px;background:var(--card,#fff);color:inherit}.sgFec small{flex-basis:100%}</style>
-<script src="../comun/fichas.js?v=1.5.98"></script>
+<script src="../comun/fichas.js?v=1.5.99"></script>
 <style>/* 1.5.98: barra fija de abajo, igual a la de Visita */
 #t-eval{padding-bottom:84px}
 .barM{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,50,80,.12);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
@@ -789,7 +789,7 @@ tr.diaD>td{padding:8px 10px 12px!important;background:#f3f9fe}
 
 <div class="toast" id="toast"></div>
 
-<script src="../comun/vistas.js?v=1.5.98"></script><script src="../comun/estanques.js?v=1.5.98"></script>
+<script src="../comun/vistas.js?v=1.5.99"></script><script src="../comun/estanques.js?v=1.5.99"></script>
 <script>/* si ese archivo no llegó (señal mala), la página igual abre, sin las fotos de los estanques */
 window.acuiEst||(window.acuiEst={sin:1,img:()=>'',nombre:()=>'',medidas:()=>'',falta:()=>'',medir:()=>null,lista:()=>[],de:()=>null,total:()=>0,grupos:()=>[],siembra:()=>'',etapa:()=>null,cultivo:()=>({}),densidad:()=>0,fichas:()=>'<p class="help">No se cargaron los estanques. Recarga la página.</p>',png:()=>Promise.resolve(null),nf:(v,d)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d==null?1:d}).format(v),abrir:()=>alert('No se cargó esta parte. Recarga la página con internet.'),elegir:()=>alert('No se cargó esta parte. Recarga la página con internet.')});</script>
 <script>
@@ -810,7 +810,8 @@ var P = {
   floc:   {n:'Volumen de flóculos (cono Imhoff)', s:'Flóculos (Imhoff)', u:'mg/L', i:'🧉', d:0},
   secchi: {n:'Disco Secchi (transparencia)', s:'Disco Secchi', u:'cm', i:'💿', d:0},
   ce:     {n:'Conductividad eléctrica', s:'Conductividad', u:'µS/cm', i:'⚡', d:0},
-  sal:    {n:'Salinidad', s:'Salinidad', u:'ppt', i:'🧂', d:1}
+  sal:    {n:'Salinidad', s:'Salinidad', u:'ppt', i:'🧂', d:1},
+  h2s:    {n:'Sulfuro de hidrógeno (H₂S)', s:'Sulfuro (H₂S)', u:'mg/L', i:'🟡', d:3}
 };
 
 /* ---------- Rangos por especie y sistema ----------
@@ -829,9 +830,16 @@ var SP = [
   {id:'basa', n:'Basa', sci:'Pangasianodon hypophthalmus', c:'#8a6d3b',
    conv:{alc:[20,300,40,150], temp:[24,32,26,30], od:[2.5,null,4,null], ph:[6,8.5,6.5,7.8], amonio:[0,2,0,1], nitrito:[0,1,0,0.5], nitrato:[0,150,0,100], tds:'La basa tolera bien aguas turbias.', secchi:[25,60,30,50], sal:[0,8,0,5]},
    bft:{alc:[75,300,100,200], temp:[24,32,26,30], od:[3.5,null,5,null], ph:[6.5,8.2,6.8,7.8], amonio:[0,2,0,1], nitrito:[0,1,0,0.5], nitrato:[0,150,0,100], tds:[200,800,300,600], secchi:[8,30,10,25], sal:[0,8,0,5]}}
+,
+  {id:'camaron', n:'Camarón', sci:'Litopenaeus vannamei', c:'#e8743b', nom:{amonio:'Amonio no ionizado (NH₃)', tds:'Sólidos suspendidos (SST)'}, fijo:['sal'],
+   conv:{od:[3.5,null,5,8], ph:[7.3,8.6,7.8,8.3], temp:[22,32,26,30], alc:[80,200,100,150], amonio:[0,0.1,0,0.05], nitrito:[0,0.5,0,0.1], h2s:[0,0.01,0,0], tds:[0,100,0,50], secchi:[25,60,30,45], sal:[5,38,15,30]},
+   bft:{od:[3.5,null,5,8], ph:[7.3,8.6,7.8,8.3], temp:[22,32,26,30], alc:[80,200,100,150], amonio:[0,0.1,0,0.05], nitrito:[0,0.5,0,0.1], h2s:[0,0.01,0,0], tds:[0,100,0,50], secchi:[25,60,30,45], sal:[5,38,15,30]}}
 ];
+/* 1.5.99: nombres propios de una especie (camarón: amonio no ionizado y SST) y parámetros que en esa especie salen siempre */
+function nomSp(k){ var x = spc(S.sp); return (x.nom && x.nom[k]) || P[k].n; }
+function fijoSp(k){ var x = spc(S.sp); return !!(x.fijo && x.fijo.indexOf(k) >= 0); }
 var SYS = {conv:'Convencional (estanques, RAS, jaulas, acuaponía)', bft:'Biofloc (BFT)'};
-var ORDER = ['od','ph','temp','alc','amonio','nitrito','nitrato','tds','floc','secchi','ce','sal'];
+var ORDER = ['od','ph','temp','alc','amonio','nitrito','nitrato','h2s','tds','floc','secchi','ce','sal'];
 
 /* ---------- Sugerencias de manejo (orientativas) ---------- */
 var TIP = {
@@ -854,7 +862,9 @@ var TIP = {
           hi:'Agua muy clara: poca productividad natural. Fertilice de forma moderada.'},
   ce:{lo:'Agua muy blanda o pobre en minerales: encale o agregue sal en dosis bajas.',
       hi:'Conductividad alta: haga recambio con agua de menor conductividad.'},
-  sal:{hi:'Salinidad alta: diluya con agua dulce mediante recambios.'}
+  sal:{lo:'Salinidad baja para la especie: evite recambios con agua dulce y vigile nitritos y amonio, que se vuelven más tóxicos.',
+      hi:'Salinidad alta: diluya con agua dulce mediante recambios.'},
+  h2s:{hi:'Sulfuro (H₂S) presente: aumente la aireación de fondo, suspenda el alimento, haga recambio de agua y retire el exceso de lodos.'}
 };
 
 var $ = function(id){return document.getElementById(id)};
@@ -873,6 +883,7 @@ function rng(r, oMode){ // texto de un rango
   var lo = oMode ? r[2] : r[0], hi = oMode ? r[3] : r[1];
   if (lo == null && hi == null) return '—';
   if (hi == null) return '≥ ' + nf(lo,2);
+  if (hi === 0) return '0';
   if (lo == null || lo === 0) return '≤ ' + nf(hi,2);
   return nf(lo,2) + ' – ' + nf(hi,2);
 }
@@ -898,9 +909,9 @@ function scale(k, r){
 }
 
 /* ---------- Selectores ---------- */
-var FOTO_SP = {troja:'roja', tnil:'nilotica', cachama:'cachama', basa:'basa'};
+var FOTO_SP = {troja:'roja', tnil:'nilotica', cachama:'cachama', basa:'basa', camaron:'camaron'};
 // orden pedido: Tilapia roja, Tilapia nilótica, Cachama, Basa
-SP.sort(function(a,b){ var o=['troja','tnil','cachama','basa']; return o.indexOf(a.id) - o.indexOf(b.id); });
+SP.sort(function(a,b){ var o=['troja','tnil','cachama','basa','camaron']; return o.indexOf(a.id) - o.indexOf(b.id); });
 function spButtons(box, cls){
   box.innerHTML = SP.map(function(s){
     return '<button type="button" class="spb" data-sp="'+s.id+'" style="--c:'+s.c+'">'+(FOTO_SP[s.id]?'<span class="fi ph"><img src="../iconos/peces/'+FOTO_SP[s.id]+'.webp" alt=""></span>':'<span class="fi"><svg class="i"><use href="#i-fish"/></svg></span>')+'<span><b>'+s.n+'</b><i>'+s.sci+'</i></span></button>';
@@ -921,14 +932,14 @@ document.addEventListener('click', function(e){
 });
 
 /* ---------- Parámetros medidos: tarjetas ---------- */
-var ICO = {alc:'<b style="font-size:13px">CaCO<sub>3</sub></b>', temp:'<svg class="i" style="stroke-width:2"><use href="#p-temp"/></svg>', od:'<b>O<sub>2</sub></b>', ph:'<b>pH</b>', amonio:'<b>NH<sub>4</sub></b>',
+var ICO = {h2s:'<b>H<sub>2</sub>S</b>', alc:'<b style="font-size:13px">CaCO<sub>3</sub></b>', temp:'<svg class="i" style="stroke-width:2"><use href="#p-temp"/></svg>', od:'<b>O<sub>2</sub></b>', ph:'<b>pH</b>', amonio:'<b>NH<sub>4</sub></b>',
   nitrito:'<b>NO<sub>2</sub></b>', nitrato:'<b>NO<sub>3</sub></b>', tds:'<svg class="i" style="stroke-width:2"><use href="#p-tds"/></svg>', floc:'<svg class="i" style="stroke-width:2"><use href="#p-floc"/></svg>',
   secchi:'<svg class="i" style="stroke-width:2"><use href="#p-secchi"/></svg>', ce:'<svg class="i" style="stroke-width:2"><use href="#p-ce"/></svg>', sal:'<b style="font-size:16px">NaCl</b>'};
-function stepOf(k){ return {temp:.5, od:.1, ph:.1, alc:5, amonio:.05, nitrito:.05, nitrato:5, tds:10, floc:1, secchi:1, ce:50, sal:.5}[k] || 1; }
-function withU(t, u){ return u && t !== '—' ? t + ' ' + u : t; }
+function stepOf(k){ return {temp:.5, od:.1, ph:.1, alc:5, amonio:.05, nitrito:.05, nitrato:5, tds:10, floc:1, secchi:1, ce:50, sal:.5, h2s:.005}[k] || 1; }
+function withU(t, u){ return u && t !== '—' && !/detectable/.test(t) ? t + ' ' + u : t; }
 var BDG = {ok:'<svg><use href="#i-check"/></svg>Óptimo', warn:'<svg><use href="#i-check"/></svg>Aceptable', bad:'<svg><use href="#i-excl"/></svg>Crítico', na:'<svg><use href="#i-check"/></svg>Sin dato'};
 /* dibujos de cada parámetro (tarjetas con franja azul) */
-var IL = {
+var IL = {h2s:"",
 alc:'<svg viewBox="0 0 90 90"><ellipse cx="45" cy="82" rx="30" ry="5" fill="#9fd3f3"/><path d="M34 10h22M38 10v22L22 74a6 6 0 0 0 6 8h34a6 6 0 0 0 6-8L52 32V10" fill="#e8f5fd" stroke="#2f7fb8" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 56h30l8 18a6 6 0 0 1-6 8H28a6 6 0 0 1-6-8z" fill="#7cc2ee"/><g fill="#fff"><circle cx="38" cy="68" r="3"/><circle cx="50" cy="72" r="2.5"/><circle cx="46" cy="62" r="2"/></g><text x="45" y="48" font-size="9" font-weight="700" text-anchor="middle" fill="#1b4f6e">CaCO₃</text></svg>',
 temp:'<svg viewBox="0 0 90 90"><ellipse cx="45" cy="80" rx="30" ry="6" fill="#9fd3f3"/><ellipse cx="45" cy="80" rx="18" ry="3.5" fill="#6dbbea"/><rect x="38" y="8" width="14" height="56" rx="7" fill="#fff" stroke="#8aa9c2" stroke-width="2"/><rect x="42" y="22" width="6" height="44" rx="3" fill="#e53935"/><circle cx="45" cy="68" r="11" fill="#e53935" stroke="#fff" stroke-width="3"/><g stroke="#8aa9c2" stroke-width="2"><path d="M52 18h5M52 26h4M52 34h5M52 42h4M52 50h5"/></g></svg>',
 od:'<svg viewBox="0 0 90 90"><g fill="#bfe6fb" stroke="#3aa0e6" stroke-width="2"><circle cx="30" cy="60" r="11"/><circle cx="55" cy="45" r="14"/><circle cx="35" cy="30" r="8"/><circle cx="62" cy="72" r="7"/><circle cx="68" cy="22" r="6"/><circle cx="20" cy="80" r="5"/></g><g fill="#fff" opacity=".9"><circle cx="26" cy="56" r="3"/><circle cx="50" cy="40" r="4"/><circle cx="32" cy="27" r="2"/></g></svg>',
@@ -949,8 +960,8 @@ function buildParams(){
   var s = spc(S.sp), R = s[S.sys], box = $('params'), h = '', ocultos = [], AF = window.acuiFicha;
   ORDER.forEach(function(k){
     if (!(k in R)) return;
-    if (AF && AF.ver && !AF.ver(k, S.vals[k])){ ocultos.push(k); return; }
-    var p = P[k], r = R[k];
+    if (AF && AF.ver && !fijoSp(k) && !AF.ver(k, S.vals[k])){ ocultos.push(k); return; }
+    var p = Object.assign({}, P[k], {n: nomSp(k)}), r = R[k];
     var ic = '<span class="ic2">'+ICO[k]+'</span>';
     if (typeof r === 'string'){
       h += '<div class="pc nv fichaP info" data-k="'+k+'"><div class="hd2"><b>'+p.n+'</b></div><div class="bd2"><div class="il2">'+(IL[k]||'')+'</div><div class="cl2"><span class="bdg na">'+BDG.na.replace('Sin dato','Sin rango')+'</span>'+
@@ -965,7 +976,7 @@ function buildParams(){
     ticks.forEach(function(t){ var x = pc(t); if (kept.length && Math.abs(kept[kept.length-1]-t) < 1e-9) return; if (x - last >= 9){ kept.push(t); last = x; } });
     var tk = kept.map(function(t){ var x = pc(t); return '<span class="'+(x<4?'l':x>96?'r':'')+'" style="left:'+x+'%">'+nf(t,2)+'</span>'; }).join('');
     var val = S.vals[k] != null ? String(S.vals[k]).replace(/"/g,'&quot;') : '0';
-    h += '<div class="pc nv fichaP" data-k="'+k+'"><div class="hd2"><b>'+p.n+'</b>'+(AF && AF.quitar ? AF.quitar(k, S.vals[k]) : '')+'</div><div class="bd2"><div class="il2">'+(IL[k]||'')+'</div><div class="cl2">'+
+    h += '<div class="pc nv fichaP" data-k="'+k+'"><div class="hd2"><b>'+p.n+'</b>'+(AF && AF.quitar && !fijoSp(k) ? AF.quitar(k, S.vals[k]) : '')+'</div><div class="bd2"><div class="il2">'+(IL[k]||'')+'</div><div class="cl2">'+
       '<div class="r1"><span class="bdg na">'+BDG.na+'</span>'+
       '<div class="vb"><span class="spin"><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" aria-label="'+p.n+'" value="'+val+'">'+
         '<span class="ar"><button type="button" data-d="1" aria-label="Aumentar"><svg class="i"><use href="#i-up"/></svg></button><button type="button" data-d="-1" aria-label="Disminuir"><svg class="i"><use href="#i-down"/></svg></button></span></span>'+
@@ -1027,7 +1038,7 @@ function score(n){ var t=n.ok+n.warn+n.bad; return t ? Math.round((n.ok*100 + n.
 
 function diag(){
   var res = evaluate(), n = counts(res), tot = res.length, box = $('diag');
-  var avail = Object.keys(spc(S.sp)[S.sys]).filter(function(k){return typeof spc(S.sp)[S.sys][k] !== 'string' && (!window.acuiFicha || !acuiFicha.ver || acuiFicha.ver(k, S.vals[k]))}).length;
+  var avail = Object.keys(spc(S.sp)[S.sys]).filter(function(k){return typeof spc(S.sp)[S.sys][k] !== 'string' && (!window.acuiFicha || !acuiFicha.ver || fijoSp(k) || acuiFicha.ver(k, S.vals[k]))}).length;
   $('auxN').textContent = tot + ' de ' + avail + ' medidos';
   $('cntBad').textContent = n.bad ? n.bad : '';
   if (!tot){ box.innerHTML = '<div class="empty">Escriba al menos un valor medido para ver el diagnóstico.</div>'; return; }
@@ -1394,7 +1405,7 @@ $('editBar').addEventListener('click', function(e){
 });
 
 /* ----- muestreos que vienen de los informes de Visita (6 parámetros por estanque) ----- */
-var MAPA_VIS = {ph:'ph', od:'od', temp:'temp', tds:'tds', sal:'sal', ce:'ce'};
+var MAPA_VIS = {ph:'ph', od:'od', temp:'temp', tds:'tds', sal:'sal', ce:'ce', h2s:'h2s'};
 function registrosVisita(){
   if (empleadoA()) return [];
   var L = [];
@@ -1451,7 +1462,7 @@ function filaDia(g){
   var hs = T.map(function(x){ return horaMini(cuando(x)); }), txH = n <= 3 ? hs.join(', ') : hs[0]+' a '+hs[n-1];
   var mas = '<button type="button" class="tomaM" data-a="toma" data-id="'+escA(u.id)+'" title="Agregar otra toma de este día">+ Toma</button>';
   var h = '<tr class="dia'+(ab?' diaAb':'')+'"><td><b>'+escA(fCorta(g.d))+'</b></td><td>'+escA(g.pond||'—')+'</td><td>'+selEtapa(u)+'</td>'+
-    '<td style="text-align:left">'+(n > 1 ? '<button type="button" class="tomaV" data-a="dia" data-k="'+escA(g.k)+'" aria-expanded="'+ab+'"><b>'+n+' tomas</b> · '+escA(txH)+' <span class="fl">▾</span></button>' : '1 toma · '+escA(hs[0])+(u.vis?' · Visita':''))+'</td>'+
+    '<td style="text-align:left">'+(n > 1 ? '<button type="button" class="tomaV" data-a="dia" data-k="'+escA(g.k)+'" aria-expanded="'+ab+'"><b>'+n+(n<3?' de 3':'')+' tomas</b> · '+escA(txH)+' <span class="fl">▾</span></button>' : '<b>1 de 3 tomas</b> · '+escA(hs[0])+(u.vis?' · Visita':''))+'</td>'+
     '<td class="'+cl.c+'">'+(cl.c?PAL[cl.c]+' ('+cl.sc+'/100)'+(n>1?'<small> última</small>':''):'—')+'</td><td style="white-space:normal;text-align:left">'+(fuera.length?escA(fuera.join(', ')):'—')+'</td>'+
     '<td class="acc">'+(n === 1 ? accToma(u) : '<span class="accV" aria-hidden="true"></span><span class="accV" aria-hidden="true"></span>')+mas+'</td></tr>';
   if (n > 1 && ab){
@@ -1574,7 +1585,7 @@ var SG = {E:'', Q:'', nhp:null, D:null};
 /* colores claros para el PDF: en pantalla salen de las variables de .sg2 */
 var SGC = {sN:'#0b2554',sT:'#52667f',sA:'#0d58b0',sL:'#d3e0ea',sP:'#ffffff',sW:'#e9f3fa',g1:'#16803c',g2:'#25a552',g3:'#d9f2e1',g4:'#bfe9cd',a1:'#8a5a00',a2:'#e9ab0e',a3:'#fff0c4',r1:'#b3261e',r2:'#d93a2f',r3:'#fde3e0'};
 var VIV = {ok:'var(--g2)',warn:'var(--a2)',bad:'var(--r2)','':'var(--sT)'}, TXC = {ok:'var(--g1)',warn:'var(--a1)',bad:'var(--r1)','':'var(--sT)'};
-var PAL3 = {temp:['temperatura','baja','alta'], od:['oxígeno','bajo','alto'], ph:['pH','bajo','alto'], alc:['alcalinidad','baja','alta'], amonio:['amonio','bajo','alto'], nitrito:['nitrito','bajo','alto'], nitrato:['nitrato','bajo','alto'], tds:['sólidos','bajos','altos'], floc:['flóculos','bajos','altos'], secchi:['transparencia','baja','alta'], ce:['conductividad','baja','alta'], sal:['salinidad','baja','alta']};
+var PAL3 = {temp:['temperatura','baja','alta'], od:['oxígeno','bajo','alto'], ph:['pH','bajo','alto'], alc:['alcalinidad','baja','alta'], amonio:['amonio','bajo','alto'], nitrito:['nitrito','bajo','alto'], nitrato:['nitrato','bajo','alto'], tds:['sólidos','bajos','altos'], floc:['flóculos','bajos','altos'], secchi:['transparencia','baja','alta'], ce:['conductividad','baja','alta'], sal:['salinidad','baja','alta'], h2s:['sulfuro','bajo','alto']};
 /* tareas cortas por problema */
 var HAC = {
   od:{lo:['Encender aireadores, sobre todo de medianoche a 6 a. m.','Suspender el alimento hasta que suba el oxígeno','Cambiar parte del agua, poco a poco'], hi:['Medir oxígeno al amanecer, que es cuando más baja','Parar la fertilización y revisar que no sobre alimento','Medir transparencia con disco Secchi']},
@@ -1588,7 +1599,8 @@ var HAC = {
   floc:{lo:['Aumentar la fuente de carbono (melaza)'], hi:['Retirar flóculos con sedimentador']},
   secchi:{lo:['Parar la fertilización y revisar que no sobre alimento','Cambiar parte del agua, poco a poco'], hi:['Fertilizar de forma controlada para dar color al agua']},
   ce:{lo:['Medir alcalinidad y minerales'], hi:['Cambiar parte del agua por una de menor conductividad']},
-  sal:{lo:['Revisar la salinidad con el técnico'], hi:['Reponer con agua dulce']}
+  sal:{lo:['Revisar la salinidad con el técnico'], hi:['Reponer con agua dulce']},
+  h2s:{hi:['Aumentar la aireación de fondo','Suspender el alimento y retirar lodos']}
 };
 function corE(e){ return String(e).replace(/^Estanque\s+/i, ''); }
 function nomP(k){ return P[k].n.split(' (')[0].replace(/ disuelto| suspendidos| eléctrica/,''); }
@@ -1640,7 +1652,7 @@ function datosReporte(V, g, est){
   var U = eos.map(function(e){
     var L = porE[e], h = L[L.length-1], Rh = Rde(h), cr = claseRegistro(h), vs = {}, pb = [];
     ks.forEach(function(k){ var r = Rh[k]; if (!r || typeof r === 'string') return; var X = L.map(function(x){ return {v:num(x.vals[k]), h:x}; }).filter(function(x){ return x.v != null; }); if (!X.length) return;
-      var a = X[X.length-1], an = X[X.length-2], c = classify(a.v, r), o = {k:k, r:r, v:a.v, c:c, d:c === 'ok' ? '' : dir(a.v, r), w:cuando(a.h), viejo:a.h !== h, an:an ? an.v : null};
+      var a = X[X.length-1], an = X[X.length-2], c = classify(a.v, r), o = {k:k, r:r, v:a.v, c:c, d:c === 'ok' ? '' : dir(a.v, r), w:cuando(a.h), viejo:a.h !== h, an:an ? an.v : null, sp:a.h.sp};
       vs[k] = o; if (c !== 'ok' && !o.viejo) pb.push(o); });
     pb.sort(function(a,b){ return (a.c==='bad'?0:1)-(b.c==='bad'?0:1); });
     return {e:e, h:h, L:L, vs:vs, pb:pb, c:cr.c || 'ok', sc:cr.sc, sat: vs.temp && vs.od && !vs.temp.viejo && !vs.od.viejo && !(vs.sal && vs.sal.v > 3) ? Math.round(100*vs.od.v/satO2(vs.temp.v, alt)) : null};
@@ -1733,7 +1745,7 @@ function tanque(x){
 var ICO_D = {};
 function icoData(k){ var u = window.acuiFicha ? acuiFicha.icono(k) : ''; if (!u) return Promise.resolve(''); return ICO_D[k] || (ICO_D[k] = imgData(u).then(function(d){ return d || ''; }, function(){ return ''; })); }
 function fichaSVG(o, ico){
-  var k = o.k, p = P[k], r = o.r, sc = scale(k, r), w = sc[1]-sc[0], pc = function(v){ return Math.max(0, Math.min(100, (v - sc[0]) / w * 100)); };
+  var k = o.k, x0 = spc(o.sp), p = Object.assign({}, P[k], x0.nom && x0.nom[k] ? {n:x0.nom[k]} : {}), r = o.r, sc = scale(k, r), w = sc[1]-sc[0], pc = function(v){ return Math.max(0, Math.min(100, (v - sc[0]) / w * 100)); };
   var aL = pc(r[0]==null?sc[0]:r[0]), aR = pc(r[1]==null?sc[1]:r[1]), oL = pc(r[2]==null?sc[0]:r[2]), oR = pc(r[3]==null?sc[1]:r[3]);
   var W = 360, H = 316, bx = 18, bw = W-36, by = 186, u = p.u || 'unid.', e = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
   var st = {ok:['Óptimo','#c9efd5','#0f6b31'], warn:['Aceptable','#ffe27a','#6b4a00'], bad:['Crítico','#e3322b','#ffffff']}[o.c] || ['Sin dato','#e3e9ee','#3d4f5c'];
@@ -1748,7 +1760,7 @@ function fichaSVG(o, ico){
   g += '<line x1="190" y1="58" x2="190" y2="160" stroke="#b9d7f0" stroke-width="1.5"/>';
   g += '<rect x="212" y="60" width="118" height="28" rx="14" fill="'+st[1]+'"/><text x="271" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="'+st[2]+'">'+st[0]+'</text>';
   g += '<text x="271" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2650">'+e(u)+'</text>';
-  g += '<rect x="222" y="120" width="98" height="40" rx="10" fill="#f5f9fd" stroke="#7fb3e0" stroke-width="1.5"/><text x="271" y="148" text-anchor="middle" font-size="21" font-weight="700" fill="#0a2a4a">'+e(nf(o.v,2))+'</text>';
+  g += '<rect x="222" y="120" width="98" height="40" rx="10" fill="#f5f9fd" stroke="#7fb3e0" stroke-width="1.5"/><text x="271" y="148" text-anchor="middle" font-size="21" font-weight="700" fill="#0a2a4a">'+e(nf(o.v,p.d>2?p.d:2))+'</text>';
   g += '<rect x="'+bx+'" y="'+(by-7)+'" width="'+bw+'" height="14" rx="7" fill="url(#gb'+k+')"/>';
   var mx = bx + bw*pc(o.v)/100; g += '<circle cx="'+mx.toFixed(1)+'" cy="'+by+'" r="8.5" fill="#ffffff" stroke="'+({ok:'#1e9a4a',warn:'#e09b00',bad:'#e3322b'}[o.c]||'#6d7f8c')+'" stroke-width="4"/>';
   kept.forEach(function(tk){ var x = pc(tk), xx = bx + bw*x/100; g += '<text x="'+xx.toFixed(1)+'" y="'+(by+24)+'" text-anchor="'+(x<4?'start':x>96?'end':'middle')+'" font-size="12" fill="#1d3445">'+e(nf(tk,2))+'</text>'; });
@@ -1856,7 +1868,7 @@ function barrasDe(x, D, max){ // hasta 4 parámetros: primero lo que está mal, 
 function cambio(o){ if (o.an == null) return 'Primera toma'; var ds = function(v){ return inR(v,o.r[2],o.r[3]) ? 0 : o.r[2] != null && v < o.r[2] ? o.r[2]-v : v-o.r[3]; }, d = ds(o.v)-ds(o.an); return (Math.abs(d) < 1e-9 ? (ds(o.v) ? 'Sigue igual' : 'Sigue bien') : d > 0 ? 'Empeoró' : 'Mejoró')+': antes '+nf(o.an,2)+', ahora '+nf(o.v,2); }
 /* ---------- 1.5.64: resumen de la granja y fichas de estado ---------- */
 var ICP = {temp:'<path d="M10 4a2 2 0 0 1 4 0v9a4.2 4.2 0 1 1-4 0z"/><path d="M12 9v7"/>', alc:'<path d="M9.5 4h5M10.5 4v5.500L6 17.500A1.700 1.700 0 0 0 7.500 20h9a1.700 1.700 0 0 0 1.500-2.500L13.500 9.500V4M8.300 14.500h7.400"/>', secchi:'<circle cx="12" cy="13" r="6.500"/><path d="M12 6.500v13M5.500 13h13M12 3v3.500"/>', tds:'<path d="M4 9c2.700-2 5.300 2 8 0s5.300 2 8 0M4 14c2.700-2 5.300 2 8 0s5.300 2 8 0"/><path d="M8 18.500v.1M12 18.500v.1M16 18.500v.1"/>', floc:'<path d="M6 4h12l-6 15z"/><path d="M9 11.500h6"/>', ce:'<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>', sal:'<path d="M12 4c3 4 5 6.500 5 9.500a5 5 0 0 1-10 0C7 10.500 9 8 12 4z"/>'};
-var TXP = {od:'O₂', ph:'pH', amonio:'NH₃', nitrito:'NO₂', nitrato:'NO₃'};
+var TXP = {h2s:'H₂S', od:'O₂', ph:'pH', amonio:'NH₃', nitrito:'NO₂', nitrato:'NO₃'};
 function icPar(k){ return TXP[k] ? '<i class="ip3 tx">'+TXP[k]+'</i>' : '<i class="ip3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICP[k]||ICP.sal)+'</svg></i>'; }
 var TRZ = {ok:'M7 12.500l3.300 3.300L17 9', warn:'M12 7v6M12 16.600v.1', bad:'M8.500 8.500l7 7M15.500 8.500l-7 7'};
 function icEst(c){ return '<svg viewBox="0 0 24 24" class="ie3 '+c+'" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="'+(TRZ[c]||TRZ.ok)+'"/></svg>'; }
@@ -2006,11 +2018,11 @@ var anSeg = innerWidth; window.addEventListener('resize', function(){ if (innerW
 var jsPdfP = null;
 function cargarScript(src){ return new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = src; s.onload = function(){ ok(); }; s.onerror = function(){ mal(new Error('No se pudo cargar ' + src)); }; document.head.appendChild(s); }); }
 var encP = null;
-function cargarEncabezado(){ if (window.acuiEncabezadoPdf) return Promise.resolve(); if (!encP) encP = cargarScript('../comun/encabezado.js?v=1.5.98').catch(function(e){ encP = null; throw e; }); return encP; }
+function cargarEncabezado(){ if (window.acuiEncabezadoPdf) return Promise.resolve(); if (!encP) encP = cargarScript('../comun/encabezado.js?v=1.5.99').catch(function(e){ encP = null; throw e; }); return encP; }
 function cargarJsPdf(){
   if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
   if (jsPdfP) return jsPdfP;
-  jsPdfP = new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = '../comun/jspdf.js?v=1.5.98'; s.onload = function(){ ok(); }; s.onerror = function(){ jsPdfP = null; mal(new Error('No se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
+  jsPdfP = new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = '../comun/jspdf.js?v=1.5.99'; s.onload = function(){ ok(); }; s.onerror = function(){ jsPdfP = null; mal(new Error('No se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
   return jsPdfP;
 }
 function imgData(url){ return fetch(url).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){ return new Promise(function(ok){ var fr = new FileReader(); fr.onload = function(){ ok(fr.result); }; fr.onerror = function(){ ok(null); }; fr.readAsDataURL(b); }); }).catch(function(){ return null; }); }
@@ -2542,7 +2554,7 @@ document.querySelectorAll('.ver').forEach(function(e){ e.textContent = VERSION; 
 if (empleadoA()){ var stE = document.createElement('style'); stE.textContent = '#bCfg,[data-lock],.rgBloq [data-ed],[data-r],#hClear{display:none!important}'; document.head.appendChild(stE); }
 })();
 </script>
-<script src="../vistaprevia.js?v=1.5.98" defer></script>
-<script src="../inicio.js?v=1.5.98" defer></script>
+<script src="../vistaprevia.js?v=1.5.99" defer></script>
+<script src="../inicio.js?v=1.5.99" defer></script>
 </body>
 </html>
