@@ -30,12 +30,12 @@ function actRaiz(): string { return dirname(__DIR__); }
 function actCarpeta(): string { $d = carpetaRespaldos() . '/actualizacion'; if (!is_dir($d)) @mkdir($d, 0755, true); return $d; }
 
 /* descarga de GitHub; devuelve el contenido o lanza Falla */
-function actBaja(string $url, int $tope, ?string $guardar = null): string {
+function actBaja(string $url, int $tope, ?string $guardar = null, array $cab = []): string {
     if (!function_exists('curl_init')) throw new Falla('A tu hosting le falta la extensión cURL de PHP para buscar actualizaciones.');
     $c = curl_init($url . (str_contains($url, '?') ? '&' : '?') . 't=' . time());
     $fh = $guardar ? fopen($guardar, 'wb') : null;
     $o = [CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 4, CURLOPT_TIMEOUT => $guardar ? 240 : 20, CURLOPT_CONNECTTIMEOUT => 8,
-          CURLOPT_USERAGENT => 'AcuiSuite/' . AV_VERSION, CURLOPT_HTTPHEADER => ['Cache-Control: no-cache'], CURLOPT_NOPROGRESS => false,
+          CURLOPT_USERAGENT => 'AcuiSuite/' . AV_VERSION, CURLOPT_HTTPHEADER => array_merge(['Cache-Control: no-cache'], $cab), CURLOPT_NOPROGRESS => false,
           CURLOPT_PROGRESSFUNCTION => fn($r, $t, $n) => $n > $tope ? 1 : 0];
     if ($fh) $o[CURLOPT_FILE] = $fh; else $o[CURLOPT_RETURNTRANSFER] = true;
     curl_setopt_array($c, $o);
@@ -43,10 +43,20 @@ function actBaja(string $url, int $tope, ?string $guardar = null): string {
     if ($fh) fclose($fh);
     if ($x === false || $h !== 200) {
         if ($guardar) @unlink($guardar);
-        if ($h === 404) throw new Falla('El paquete de la actualización todavía no está en el repositorio. Intenta en unos minutos.');
+        if ($h === 404) throw new Falla('El archivo no está en el repositorio (código 404).', 404);
         throw new Falla('No se pudo conectar con GitHub' . ($e !== '' ? ' (' . $e . ')' : ($h ? ' (código ' . $h . ')' : '')) . '. Revisa la conexión del servidor.');
     }
     return $guardar ? '' : (string)$x;
+}
+
+/* 1.5.95: el mismo archivo por dos caminos (raw.githubusercontent.com y la API de GitHub): si uno falla o
+   todavía no tiene el archivo nuevo en su memoria, se usa el otro */
+function actBajaVarias(string $ruta, int $tope, ?string $guardar = null): string {
+    $R = actRepo(); $vias = [[$R['raw'] . $ruta, []]];
+    if (empty($GLOBALS['CFG']['actualizar_raw'])) $vias[] = ['https://api.github.com/repos/' . $R['repo'] . '/contents/' . $ruta . '?ref=' . rawurlencode($R['rama']), ['Accept: application/vnd.github.raw']];
+    $err = null;
+    foreach ($vias as [$url, $cab]) { try { return actBaja($url, $tope, $guardar, $cab); } catch (Falla $e) { if (!$err || $err->getCode() === 404) $err = $e; } }
+    throw $err;
 }
 
 /* ---------- ¿hay versión nueva? ---------- */
@@ -54,14 +64,14 @@ function actGuardado(): array { $j = json_decode((string)(meta('actRemota', '') 
 function actRemota(bool $forzar = false): array {
     $c = actGuardado();
     if (!$forzar && isset($c['t']) && time() - (int)$c['t'] < ACT_CADA) return $c;
-    $R = actRepo(); $n = ['t' => time(), 'v' => (string)($c['v'] ?? ''), 'notas' => $c['notas'] ?? [], 'error' => ''];
+    $n = ['t' => time(), 'v' => (string)($c['v'] ?? ''), 'notas' => $c['notas'] ?? [], 'error' => ''];
     try {
-        $php = actBaja($R['raw'] . 'acuisuite/api/index.php', 2000000);
+        $php = actBajaVarias('acuisuite/api/index.php', 2000000);
         if (!preg_match("/const AV_VERSION = '(\d+\.\d+\.\d+)'/", $php, $m)) throw new Falla('El repositorio no indica la versión de AcuiSuite.');
         $n['v'] = $m[1]; $n['notas'] = [];
         if (version_compare($n['v'], AV_VERSION, '>')) {
             try {
-                $L = json_decode(actBaja($R['raw'] . 'acuisuite/novedades.json', 3000000), true);
+                $L = json_decode(actBajaVarias('acuisuite/novedades.json', 3000000), true);
                 foreach (is_array($L) ? $L : [] as $x) {
                     $v = (string)($x['v'] ?? ''); if (!preg_match('/^\d+\.\d+\.\d+$/', $v) || !version_compare($v, AV_VERSION, '>') || version_compare($v, $n['v'], '>')) continue;
                     $n['notas'][] = ['v' => $v, 'fecha' => mb_substr((string)($x['fecha'] ?? ''), 0, 10), 'notas' => array_slice(array_map(fn($t) => mb_substr((string)$t, 0, 240), is_array($x['notas'] ?? null) ? $x['notas'] : []), 0, 10)];
@@ -113,7 +123,15 @@ function actPaquete(): string { return actCarpeta() . '/paquete.zip'; }
 function actDescarga(string $ver): array {
     if (!preg_match('/^\d+\.\d+\.\d+$/', $ver) || !version_compare($ver, AV_VERSION, '>')) throw new Falla('Ya tienes la versión más reciente.');
     $f = actPaquete(); @unlink($f); @set_time_limit(300);
-    actBaja(actRepo()['raw'] . 'dist/acuisuite-' . $ver . '.zip', ACT_TOPE, $f);
+    try { actBajaVarias('dist/acuisuite-' . $ver . '.zip', ACT_TOPE, $f); }
+    catch (Falla $e) {
+        /* el aviso era viejo (esa versión ya no está): se vuelve a consultar el repositorio y se baja la última publicada */
+        $c = actRemota(true); $v2 = (string)($c['v'] ?? '');
+        if ($v2 === '' || $v2 === $ver || !version_compare($v2, AV_VERSION, '>')) throw new Falla('No se pudo descargar la actualización ' . $ver . ' (' . $e->getMessage() . '). Intenta en unos minutos o instala el .zip de la carpeta dist/ del repositorio.');
+        $ver = $v2;
+        try { actBajaVarias('dist/acuisuite-' . $ver . '.zip', ACT_TOPE, $f); }
+        catch (Falla $x) { throw new Falla('No se pudo descargar la actualización ' . $ver . ' (' . $x->getMessage() . '). Intenta en unos minutos o instala el .zip de la carpeta dist/ del repositorio.'); }
+    }
     $A = actRevisa($f, $ver);
     return ['ver' => $ver, 'n' => count($A), 'mb' => round(filesize($f) / 1048576, 1)];
 }
@@ -201,7 +219,7 @@ function actSegundoPlano(): void {
         if (!actAuto() || $v === '' || !version_compare($v, AV_VERSION, '>') || meta('actFallo', '') === $v) return;
         [$iv, $it] = array_pad(explode('|', (string)meta('actIntento', '')), 2, '0'); if ($iv === $v && time() - (int)$it < 21600) return;   // si falló, otra vez en 6 horas
         setMeta('actIntento', $v . '|' . time());
-        actDescarga($v); actInstala($v, ['usuario' => 'admin', 'nombre' => 'Actualización automática', 'auto' => true]);
+        $v = actDescarga($v)['ver']; actInstala($v, ['usuario' => 'admin', 'nombre' => 'Actualización automática', 'auto' => true]);
     } catch (Throwable $e) { error_log('AcuiSuite actualización automática: ' . $e->getMessage()); }
     finally { flock($lk, LOCK_UN); fclose($lk); }
 }

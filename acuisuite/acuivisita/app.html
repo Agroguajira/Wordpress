@@ -3081,7 +3081,7 @@ var qrcode = function() {
     return qrcode;
 }));
 </script>
-<script src="../comun/vistas.js?v=1.5.94"></script><script src="../comun/estanques.js?v=1.5.94"></script>
+<script src="../comun/vistas.js?v=1.5.95"></script><script src="../comun/estanques.js?v=1.5.95"></script>
 <script>/* si ese archivo no llegó (señal mala), la página igual abre, sin las fotos de los estanques */
 window.acuiEst||(window.acuiEst={sin:1,img:()=>'',nombre:()=>'',medidas:()=>'',falta:()=>'',medir:()=>null,lista:()=>[],de:()=>null,total:()=>0,grupos:()=>[],siembra:()=>'',etapa:()=>null,cultivo:()=>({}),densidad:()=>0,fichas:()=>'<p class="help">No se cargaron los estanques. Recarga la página.</p>',png:()=>Promise.resolve(null),nf:(v,d)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d==null?1:d}).format(v),abrir:()=>alert('No se cargó esta parte. Recarga la página con internet.'),elegir:()=>alert('No se cargó esta parte. Recarga la página con internet.')});</script>
 <script>
@@ -4659,7 +4659,7 @@ $('#goTheme').onclick=()=>{const dark=document.documentElement.dataset.theme==='
  applyTheme();render();Sync.ui();if(Sync.on()&&navigator.onLine&&!Sync.st.lastSeq)$('#app').insertAdjacentHTML('beforebegin','<p id="cargaS" role="status">Cargando tus clientes e informes…</p>');Sync.schedule(60);
 })();
 </script>
-<script src="../inicio.js?v=1.5.94" defer></script>
-<script src="../vistaprevia.js?v=1.5.94"></script>
+<script src="../inicio.js?v=1.5.95" defer></script>
+<script src="../vistaprevia.js?v=1.5.95"></script>
 </body>
 </html>

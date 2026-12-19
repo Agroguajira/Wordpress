@@ -13,7 +13,17 @@
   var NIV = { super: 'Super usuario', admin: 'Administrador', operador: 'Operador', tecnico: 'Técnico', empleado: 'Empleado',ventas: 'Asesor de ventas' };
   /* en las cuentas de clientes, el nivel más alto se llama Administrador; solo él borra */
   /* el plan y sus fechas pueden cambiar mientras la persona está adentro: se refrescan con cada consulta */
-  function ponCta(j) { try { if (!j || !j.ok || !j.cuenta || !j.cuenta.id) return; var s = JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null'); if (!s || !s.user || JSON.stringify(s.cuenta) === JSON.stringify(j.cuenta)) return; s.cuenta = j.cuenta; localStorage.setItem('acuisuite:sesion', JSON.stringify(s)); if (window.acuiPlanAviso) window.acuiPlanAviso(); if (window.acuiDemoAviso) window.acuiDemoAviso(); } catch (e) {} }
+  /* 1.5.95: globo rojo de actualización (como «Plugins 1» de WordPress) para el dueño cuando el servidor sabe de una versión nueva */
+  function actNueva() { try { var s = JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null'); return s && s.user && s.user.dueno ? (localStorage.getItem('acuisuite:actNueva') || '') : ''; } catch (e) { return ''; } }
+  function actGlobo(j) {
+    try { if (j && j.ok && typeof j.actNueva === 'string') { if (j.actNueva) localStorage.setItem('acuisuite:actNueva', j.actNueva); else localStorage.removeItem('acuisuite:actNueva'); } } catch (e) {}
+    var c = document.getElementById('acuiYo'); if (!c) return; var g = c.querySelector('.acuiGlobo'), v = actNueva();
+    if (!v) { if (g) g.remove(); return; }
+    if (!g) { g = document.createElement('b'); g.className = 'acuiGlobo'; g.textContent = '1'; c.appendChild(g); }
+    g.title = 'Hay una versión nueva de AcuiSuite: ' + v;
+  }
+  window.acuiActGlobo = actGlobo;
+  function ponCta(j) { actGlobo(j); try { if (!j || !j.ok || !j.cuenta || !j.cuenta.id) return; var s = JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null'); if (!s || !s.user || JSON.stringify(s.cuenta) === JSON.stringify(j.cuenta)) return; s.cuenta = j.cuenta; localStorage.setItem('acuisuite:sesion', JSON.stringify(s)); if (window.acuiPlanAviso) window.acuiPlanAviso(); if (window.acuiDemoAviso) window.acuiDemoAviso(); } catch (e) {} }
   function esVen(x) { return !!x && x.rol === 'ventas' && (+x.cuenta || 1) === 1; }
   function nivelDe(u, cu) { return (+(cu || u.cuenta) || 1) > 1 && u.rol === 'super' ? 'Administrador' : NIV[u.rol] || ''; }
   function soloCrea() { try { var s = JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null') || {}, u = s.user || {}; return (+((s.cuenta || {}).id || u.cuenta) || 1) > 1 && u.rol !== 'super' && u.rol !== 'admin'; } catch (e) { return false; } }
@@ -121,6 +131,7 @@
     '.acuiYo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.acuiYo .fl{width:16px!important;height:16px!important;flex:none;opacity:.85}' +
     '@media (max-width:700px){.acuiYo{padding:0;background:none;border:0}.acuiYo span,.acuiYo .fl{display:none}.acuiYo i{width:40px;height:40px;border:2px solid rgba(255,255,255,.75);box-sizing:border-box}}' +
+    '#acuiYo{position:relative}.acuiGlobo{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#d63638;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}.acuiGlobo.en{position:static;display:inline-block;margin-left:6px;vertical-align:1px;box-shadow:none}' +
     '#acuiMenu.perfil{padding:10px;max-height:calc(100vh - 84px);overflow:auto;box-sizing:border-box;font-family:Nunito,"Segoe UI",system-ui,sans-serif}#acuiMenu.perfil .pfC{display:flex;gap:12px;align-items:center;padding:12px;border-radius:13px;background:linear-gradient(135deg,#0a2a5e,#0d4fa8 60%,#0a7ec0);color:#fff;margin-bottom:6px}#acuiMenu.perfil .pfC i{font-style:normal;width:48px;height:48px;border-radius:50%;background:#fff;color:#0b3d9c;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}#acuiMenu.perfil .pfC b{display:block;font-size:16px;font-weight:700}#acuiMenu.perfil .pfC small{font-size:13px;font-weight:600}' +
     '#acuiMenu.perfil a{border:0;background:none;margin:0;padding:10px 12px;min-height:44px;box-sizing:border-box;font-weight:700;font-size:15px}#acuiMenu.perfil a:hover,#acuiMenu.perfil a:focus-visible{background:#eaf3fd}#acuiMenu.perfil a svg{flex:none}#acuiMenu.perfil a small{display:block;font-weight:600;font-size:12.5px;color:#4f6370}#acuiMenu.perfil a.sal{color:#a8261c}#acuiMenu.perfil hr{border:0;border-top:1px solid #d5e1ea;margin:6px 8px}#acuiMenu.perfil .vr{font-size:12px;text-align:center;margin:8px 0 2px}' +
     'html.acuiOscuro #acuiMenu{background:#14202f;color:#eef3f9}html.acuiOscuro #acuiMenu p,html.acuiOscuro #acuiMenu.perfil a small{color:#a9bccb}html.acuiOscuro #acuiMenu a{background:#1c2b3d;color:#eef3f9;border-color:#2f4157}html.acuiOscuro #acuiMenu.perfil a{background:none}html.acuiOscuro #acuiMenu.perfil a:hover{background:#1f3247}html.acuiOscuro #acuiMenu.perfil a.sal{color:#ff9d94}html.acuiOscuro #acuiMenu.perfil hr{border-color:#2f4157}' +
@@ -234,6 +245,7 @@
     }
     c.title = us ? 'Perfil de ' + nom + (us.rol ? ' · ' + nivelDe(us, idCta()) : '') : 'Entrar a AcuiSuite'; c.setAttribute('aria-label', c.title);
     c.innerHTML = fotoYo(us, nom) + '<span>' + esc(nom) + '</span>' + svg('<path d="m6 9 6 6 6-6"/>').replace('width="22" height="22"', 'width="16" height="16" class="fl"');
+    actGlobo();
   }
   function fotoYo(us, nom) { return us && us.foto ? '<i style="background:#fff url(\'' + String(us.foto).replace(/['"\\()]/g, '') + '\') center/cover no-repeat"></i>' : '<i>' + esc(iniciales(nom)) + '</i>'; }
   window.acuiUsuario = function () { chip(); if (window.acuiMensajes) { botonMensajes(); if (enInicio && ses && ses.token && msjN < 0) comprobar(); } };
@@ -479,7 +491,7 @@
       op('href="#" id="acuiManBt"', IC.libro, 'Manual y ayuda', 'Cómo funciona cada botón') +
       (visita ? op('href="#/ajustes" id="acuiVisAj"', IC.ajustes, 'Ajustes de Visita', 'Firma, pie del informe y rangos') : '') + '<hr>' +
       (panel ? op('href="' + base + 'panel/"', '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h1M14 10h1M9 14h1M14 14h1"/>', 'Panel de administración', u.dueno ? 'Clientes, equipo y mensajes' : 'Usuarios y mensajes') : '') +
-      (u && (u.dueno || (u.rol === 'super' && (+u.cuenta || 1) === 1)) ? op('href="' + base + 'panel/?t=versiones"', '<path d="M12 7v5l3 2"/><path d="M3.5 9a9 9 0 1 1-.3 5"/><path d="M3 4v5h5"/>', 'Actualizaciones', 'Qué cambió en cada versión') : '') +
+      (u && (u.dueno || (u.rol === 'super' && (+u.cuenta || 1) === 1)) ? op('href="' + base + 'panel/?t=versiones"', '<path d="M12 7v5l3 2"/><path d="M3.5 9a9 9 0 1 1-.3 5"/><path d="M3 4v5h5"/>', 'Actualizaciones' + (actNueva() ? ' <b class="acuiGlobo en">1</b>' : ''), actNueva() ? 'Versión ' + esc(actNueva()) + ' lista para instalar' : 'Qué cambió en cada versión') : '') +
       (esVen(u) ? op('href="' + base + 'panel/?t=prospectos"', '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', 'Chats de AcuiBoot', 'Atiende a los interesados') : op('href="#" id="acuiCopiaBtn"', '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>', 'Copia de seguridad')) +
       (u && !esVen(u) ? op('href="#" id="acuiAutoBtn"', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'Copias automáticas') : '') + '<hr>' +
       (u ? op('href="' + base + '?salir=1"', '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>', 'Cerrar sesión', '', 'sal') : op('href="' + base + '?entrar=1"', '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', 'Entrar')) +
