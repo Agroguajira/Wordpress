@@ -5,7 +5,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
 | mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.3 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.3.zip`](dist/mp-slider-1.9.3.zip) |
-| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.95 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.95.zip`](dist/acuisuite-1.5.95.zip) |
+| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.96 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.96.zip`](dist/acuisuite-1.5.96.zip) |
 | mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual) | 1.4.0 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.4.0.zip`](dist/mp-tabla-de-precios-1.4.0.zip) |
 | mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.0 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.0.zip`](dist/mp-categorias-1.1.0.zip) |
 | mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.2 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.2.zip`](dist/mp-chat-acuisoft-2.3.2.zip) |
@@ -55,6 +55,8 @@ Los plugins mp Tabla de Precios, mp Categorías, mp-Chat AcuiSoft, mp Equipo y m
 
 ## AcuiSuite
 
+> **Mudanza (1.5.96):** AcuiSuite ahora vive en su propio repositorio privado **`Agroguajira/acuisuite`**. Esta carpeta queda de respaldo hasta que el sitio tenga el token de lectura (Panel › Sistema › Actualizaciones › Repositorio de AcuiSuite); después se quita de aquí y este repositorio queda solo con los plugins de WordPress. Mientras tanto, cada versión se publica en los dos.
+
 AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + MySQL). Se actualiza igual que los plugins, desde su **Panel › Sistema › Actualizaciones** (solo el dueño de la plataforma):
 
 - Busca sola la versión nueva cada 15 minutos (al abrir el panel y cuando cualquier navegador, computador o la app de Android pregunta la versión) y avisa con «Sistema (1)». También tiene «Buscar actualizaciones ahora».
@@ -66,6 +68,6 @@ AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + 
 
 Para publicar una versión nueva: sube el número en `AV_VERSION` de `acuisuite/api/index.php` y en los `?v=` de los archivos, añade la entrada en `acuisuite/novedades.json`, ejecuta `python3 herramientas/empaquetar-acuisuite.py` y sube todo (incluido el `.zip` de `dist/`) en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior).
 
-**Informe de avances y pendientes:** [`informes/AcuiSuite-avances.md`](informes/AcuiSuite-avances.md). Actualízalo en el mismo commit de cada versión nueva (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
+**Informe de avances y pendientes:** [`informes/AcuiSuite-avances.md`](informes/AcuiSuite-avances.md) · **Reglas de trabajo y diseño:** [`informes/reglas-de-trabajo.md`](informes/reglas-de-trabajo.md). Actualízalo en el mismo commit de cada versión nueva (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
 
 Instalación manual: descomprime el `.zip` dentro de la carpeta de AcuiSuite del servidor (los archivos van en la raíz; `config.php` y los datos se conservan).

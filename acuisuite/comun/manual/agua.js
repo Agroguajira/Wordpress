@@ -93,6 +93,16 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td>Nitrato (mg/L)</td><td>Menos tóxico; se acumula en sistemas con poco recambio.</td></tr>
 <tr><td>Transparencia (disco Secchi, cm)</td><td>Cantidad de plancton en el agua.</td></tr>
 <tr><td>Flóculos (cono Imhoff, mL/L)</td><td>Solo en biofloc.</td></tr></table>` },
+{ id: 'a-cuadro', t: 'El cuadro de cada parámetro', k: 'cuadro ficha icono barra optimo aceptable critico sin dato orden oxigeno ph temperatura flechas', h: `
+<p>Cada parámetro tiene su cuadro. Van primero <b>Oxígeno disuelto</b>, <b>pH</b> y <b>Temperatura</b>, y después los demás.</p>
+<table><tr><th>Parte</th><th>Qué muestra</th></tr>
+<tr><td>Franja de arriba</td><td>El nombre del parámetro.</td></tr>
+<tr><td>Ícono</td><td>El equipo o la sustancia que se mide.</td></tr>
+<tr><td>Etiqueta</td><td><b>Sin dato</b> mientras no escribas el valor; luego <b>Óptimo</b> (verde), <b>Aceptable</b> (amarillo) o <b>Crítico</b> (rojo).</td></tr>
+<tr><td>Unidad y caja</td><td>Escribe el valor o usa las flechas ▲ ▼ para subirlo o bajarlo.</td></tr>
+<tr><td>Barra</td><td>Rojo en los extremos, naranja en lo aceptable y verde en lo óptimo. El punto blanco marca tu valor.</td></tr>
+<tr><td>Abajo</td><td>Los rangos <b>Óptimo</b> y <b>Aceptable</b> de la especie y el sistema que escogiste.</td></tr></table>
+<p>Los cuadros guardan su tamaño aunque escribas valores largos, y se acomodan en 3 columnas en el computador, 2 en la tableta y 1 en el celular.</p>` },
 { id: 'a-diag', t: 'Diagnóstico y exportar', k: 'diagnostico sugerencias manejo compartir imprimir', h: `<p>El <b>Diagnóstico</b> resume los parámetros fuera de rango y da sugerencias de manejo. <b>Exportar</b> envía el reporte como texto (WhatsApp, correo) o lo imprime y lo guarda en PDF. El cuadro <b>Comparativo de rangos óptimos entre especies</b> muestra los rangos de las cuatro especies juntas.</p>` },
 { id: 'a-muestreo', t: 'Recomendaciones de muestreo', k: 'amanecer hora muestra secchi imhoff', h: `
 <ul><li><b>Oxígeno disuelto</b>: al amanecer (5–6 a. m.), cuando es más bajo, y en la tarde.</li><li><b>Temperatura y pH</b>: en la mañana y en la tarde.</li>
@@ -145,6 +155,14 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <p><b>Todos los muestreos</b> y <b>Muestreos guardados</b> salen por páginas: elige 10, 20 o 50 por página y pasa con los números de abajo. El PDF y el Excel siempre llevan todos.</p>
 <p>Si nunca ingresas un parámetro, la suite entiende que no tienes el equipo: no sale en el informe ni te pide medirlo.</p>
 <div class="nota"><b>Nota:</b> 100 puntos por valor ideal, 60 por aceptable y 0 por crítico; se saca el promedio. Un estanque con un solo valor crítico sale en rojo aunque la nota sea alta.</div>` },
+{ id: 'a-comparar', t: 'Comparar por toma, día, semana o mes', k: 'comparar periodo dia semana mes promedio evolucion comparativo agrupar', h: `
+<p>Arriba del seguimiento de una granja está <b>Comparar por</b>:</p>
+<table><tr><th>Botón</th><th>Qué hace</th></tr>
+<tr><td><b>Cada toma</b></td><td>Cada muestreo es un punto, como siempre.</td></tr>
+<tr><td><b>Día</b></td><td>Junta las tomas del mismo día de cada estanque en una sola (el promedio de cada parámetro).</td></tr>
+<tr><td><b>Semana</b></td><td>Junta las tomas de lunes a domingo.</td></tr>
+<tr><td><b>Mes</b></td><td>Junta las tomas de cada mes.</td></tr></table>
+<p>El periodo que escojas cambia las gráficas, los medidores (Antes y Ahora), la tabla de muestreos, el PDF y el Excel. Tus muestreos guardados <b>no cambian</b>: siguen uno por uno en <b>Muestreos guardados</b>. AcuiSuite recuerda el periodo que escogiste.</p>` },
 { id: 'a-medidor', t: 'Leer los medidores y la proyección', k: 'medidor velocimetro aguja grafica proyeccion tendencia pronostico 7 dias', h: `
 <ul><li>El arco <b>verde</b> es lo ideal, el <b>amarillo</b> es cuidado y el <b>rojo</b> es mal. La <b>aguja</b> marca la última toma.</li>
 <li>Debajo dice si <b>Mejoró</b>, <b>Empeoró</b> o <b>Sigue igual</b> frente a la toma anterior.</li></ul>

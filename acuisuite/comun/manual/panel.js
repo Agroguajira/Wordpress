@@ -198,6 +198,25 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <ul><li>Tiene <b>su granja</b>, que se crea sola con los estanques del plan, y la encuentra ya elegida en Visita y Monitoreo.</li><li>Agrega <b>los trabajadores</b> que necesite en <b>Panel</b>.</li><li>Hace sus visitas, muestreos, presupuestos y fórmulas.</li><li><b>No</b> puede crear clientes ni granjas, ni cambiar los estanques del plan. Eso lo haces tú desde el Panel.</li></ul>` },
 { id: 'p-versiones', t: 'Actualizaciones: qué cambió en cada versión', k: 'actualizaciones historial versiones cambios novedades buscar', h: `
 <p>En la pestaña <b>Actualizaciones</b> los super usuarios del equipo ven las últimas 10 versiones con cada cambio. <b>Ver anteriores</b> muestra más y el buscador encuentra un cambio por palabra. También se abre desde tu perfil.</p>` },
+{ id: 'p-volver', t: 'Volver a una versión o a una fecha', k: 'volver version anterior fecha error instalar otra rollback deshacer', h: `
+<p>Si la última versión trae un error, en <b>Sistema › Actualizaciones</b> tienes dos caminos:</p>
+<table><tr><th>Botón</th><th>Qué hace</th></tr>
+<tr><td><b>Volver a la X</b></td><td>Pone otra vez la versión que tenías justo antes, con un clic.</td></tr>
+<tr><td><b>Ver las versiones publicadas</b></td><td>Lista todas las versiones con su fecha y lo que trae cada una. Toca <b>Instalar esta</b> en la que quieras, más nueva o más vieja.</td></tr></table>
+<p>Antes de cambiar se guarda copia de la versión que tienes. Tus datos, fotos, firmas, copias de seguridad y config.php no se tocan. Si escoges una versión más vieja, la actualización automática no vuelve a subirla sola hasta que salga otra versión o toques <b>Buscar actualizaciones ahora</b>.</p>` },
+{ id: 'p-limpiar', t: 'Limpiar archivos sin uso del servidor', k: 'limpiar purga archivos sin uso imagenes viejas espacio servidor borrar deshacer', h: `
+<p>Con el tiempo quedan en el servidor imágenes y archivos de versiones viejas que AcuiSuite ya no usa. En <b>Sistema › Actualizaciones</b> toca <b>Buscar archivos sin uso</b>:</p>
+<ol><li>Sale la lista con el tamaño y la fecha de cada archivo. Desmarca los que quieras dejar.</li>
+<li>Toca <b>Limpiar los marcados</b> y confirma.</li>
+<li>Antes de borrar se guarda una copia en las copias de seguridad del servidor. Si algo falta, toca <b>Deshacer la última limpieza</b>.</li></ol>
+<p>Nunca se tocan tus datos, las fotos, firmas y PDF de los informes, las copias de seguridad, config.php ni la app de Android que se ofrece hoy.</p>` },
+{ id: 'p-repo', t: 'Repositorio privado de AcuiSuite y token de GitHub', k: 'repositorio github token privado acuisuite actualizaciones conectar', h: `
+<p>AcuiSuite tiene su propio repositorio privado, <b>Agroguajira/acuisuite</b>. Para que tu sitio lea de ahí las actualizaciones necesita un token de GitHub de solo lectura:</p>
+<ol><li>En GitHub entra a <b>Settings › Developer settings › Personal access tokens › Fine-grained tokens</b> y toca <b>Generate new token</b>.</li>
+<li>En <b>Repository access</b> escoge <b>Only select repositories</b> y marca <b>Agroguajira/acuisuite</b>.</li>
+<li>En <b>Repository permissions</b> pon <b>Contents: Read-only</b>. Ponle vencimiento de un año.</li>
+<li>En <b>Sistema › Actualizaciones › Repositorio de AcuiSuite</b> pega el token y toca <b>Guardar y probar</b>.</li></ol>
+<p>Mientras no pongas el token, las actualizaciones siguen llegando del repositorio de antes. Cuando el token venza, crea otro y pégalo igual.</p>` },
 { id: 'p-clientes', t: 'Clientes de Visita y Monitoreo, y los que tienen cuenta', k: 'clientes visita agua crear cuenta para el cliente agregar', h: `
 <ul><li><b>Crearle su cuenta</b>: para un cliente que registraste en Visita o en Monitoreo y que ahora va a entrar por su lado. Se abre la ficha con sus datos.</li>
 <li><b>Agregar a mi Visita y Monitoreo</b>: para un cliente que tiene cuenta pero no está en tus listas. Si ya estaba, no le cambia los estanques ni el plan.</li></ul>

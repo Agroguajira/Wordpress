@@ -1,5 +1,48 @@
 [
  {
+  "v": "1.5.96",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Cuadro nuevo de cada parámetro, con su ícono, en Monitoreo y en Visita. Primero oxígeno, pH y temperatura.",
+   "Seguimiento: compara por toma, día, semana o mes.",
+   "Panel: vuelve a cualquier versión publicada y limpia los archivos sin uso del servidor.",
+   "AcuiSuite se actualiza desde su propio repositorio privado.",
+   "AcuiBoot responde solo sobre AcuiSoft Fish y AcuiSuite. Créditos con el logo de Agroguajira."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "nuevo",
+    "x": "Cada parámetro tiene su cuadro: borde azul, su ícono, el estado, la unidad y la caja del valor a la derecha, y la barra de rojo a verde con Óptimo y Aceptable. El orden es oxígeno disuelto, pH, temperatura y después los demás."
+   },
+   {
+    "h": "Visita",
+    "t": "nuevo",
+    "x": "Cuando el informe es de un estanque, los parámetros salen en los mismos cuadros de Monitoreo. Con varios estanques sigue la tabla."
+   },
+   {
+    "h": "Seguimiento",
+    "t": "nuevo",
+    "x": "«Comparar por»: cada toma, día, semana o mes. Junta las tomas de cada periodo (promedio) en las gráficas, los medidores, el PDF y el Excel. Los medidores llevan el ícono de cada parámetro."
+   },
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "En Sistema › Actualizaciones: lista de versiones publicadas con su fecha para instalar cualquiera, limpieza de archivos sin uso (con copia para deshacer) y el token del repositorio privado de AcuiSuite."
+   },
+   {
+    "h": "AcuiBoot",
+    "t": "cambio",
+    "x": "Si le preguntan algo que no es de los programas, dice que solo atiende AcuiSoft Fish y AcuiSuite. «¿Qué es AcuiSoft?» explica que ahora se llama AcuiSoft Fish."
+   },
+   {
+    "h": "Créditos",
+    "t": "cambio",
+    "x": "El pie de cada pantalla lleva el logo de Agroindustriales de la Guajira."
+   }
+  ]
+ },
+ {
   "v": "1.5.95",
   "fecha": "2026-12-18",
   "notas": [

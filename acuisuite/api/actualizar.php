@@ -19,9 +19,20 @@ const ACT_CADA = 900;   // 15 minutos entre revisiones automáticas
 const ACT_TOPE = 83886080;   // 80 MB como máximo por paquete
 const ACT_NO_TOCAR = '#^(api/config\.php|api/respaldos/|api/archivos/|acuisuite\.json$)#i';
 
+/* 1.5.96: AcuiSuite tiene su propio repositorio privado (Agroguajira/acuisuite). Para leerlo hace falta un token
+   de GitHub de solo lectura, que el dueño pega en Panel › Sistema › Actualizaciones (o en config.php como
+   'actualizar_token'). Sin token se sigue usando el repositorio público de antes, para no cortar las actualizaciones. */
+const ACT_REPO_NUEVO = 'Agroguajira/acuisuite';
+const ACT_REPO_VIEJO = 'Agroguajira/wordpress';
+function actToken(): string {
+    global $CFG; $t = trim((string)($CFG['actualizar_token'] ?? ''));
+    if ($t === '') { try { $t = trim((string)(meta('actToken', '') ?? '')); } catch (Throwable $e) { $t = ''; } }
+    return preg_match('/^[A-Za-z0-9_]{20,255}$/', $t) ? $t : '';
+}
+function actCab(): array { $t = actToken(); return $t !== '' ? ['Authorization: Bearer ' . $t] : []; }
 function actRepo(): array {
     global $CFG;
-    $repo = preg_replace('#[^A-Za-z0-9_.\-/]#', '', (string)($CFG['actualizar_repo'] ?? 'Agroguajira/wordpress'));
+    $repo = preg_replace('#[^A-Za-z0-9_.\-/]#', '', (string)($CFG['actualizar_repo'] ?? (actToken() !== '' ? ACT_REPO_NUEVO : ACT_REPO_VIEJO)));
     $rama = preg_replace('#[^A-Za-z0-9_.\-/]#', '', (string)($CFG['actualizar_rama'] ?? 'main'));
     $raw = (string)($CFG['actualizar_raw'] ?? '');   // solo para pruebas: otra dirección con la misma estructura del repositorio
     return ['raw' => preg_match('#^https?://#', $raw) ? rtrim($raw, '/') . '/' : 'https://raw.githubusercontent.com/' . $repo . '/' . $rama . '/', 'repo' => $repo, 'rama' => $rama];
@@ -52,8 +63,8 @@ function actBaja(string $url, int $tope, ?string $guardar = null, array $cab = [
 /* 1.5.95: el mismo archivo por dos caminos (raw.githubusercontent.com y la API de GitHub): si uno falla o
    todavía no tiene el archivo nuevo en su memoria, se usa el otro */
 function actBajaVarias(string $ruta, int $tope, ?string $guardar = null): string {
-    $R = actRepo(); $vias = [[$R['raw'] . $ruta, []]];
-    if (empty($GLOBALS['CFG']['actualizar_raw'])) $vias[] = ['https://api.github.com/repos/' . $R['repo'] . '/contents/' . $ruta . '?ref=' . rawurlencode($R['rama']), ['Accept: application/vnd.github.raw']];
+    $R = actRepo(); $A = actCab(); $vias = [[$R['raw'] . $ruta, $A]];
+    if (empty($GLOBALS['CFG']['actualizar_raw'])) $vias[] = ['https://api.github.com/repos/' . $R['repo'] . '/contents/' . $ruta . '?ref=' . rawurlencode($R['rama']), array_merge(['Accept: application/vnd.github.raw'], $A)];
     $err = null;
     foreach ($vias as [$url, $cab]) { try { return actBaja($url, $tope, $guardar, $cab); } catch (Falla $e) { if (!$err || $err->getCode() === 404) $err = $e; } }
     throw $err;
@@ -91,7 +102,7 @@ function actEstado(bool $forzar = false): array {
     $u = json_decode((string)(meta('actUltima', '') ?? ''), true);
     return ['ok' => true, 'tienes' => AV_VERSION, 'nueva' => $nueva, 'notas' => $nueva ? ($c['notas'] ?? []) : [], 'revisado' => (int)($c['t'] ?? 0),
         'error' => (string)($c['error'] ?? ''), 'auto' => actAuto(), 'antes' => actCopiaInfo(), 'ultima' => is_array($u) ? $u : null,
-        'repo' => actRepo()['repo'], 'zip' => class_exists('ZipArchive'), 'curl' => function_exists('curl_init')];
+        'repo' => actRepo()['repo'], 'token' => actToken() !== '', 'tokenCfg' => trim((string)($GLOBALS['CFG']['actualizar_token'] ?? '')) !== '', 'zip' => class_exists('ZipArchive'), 'curl' => function_exists('curl_init')];
 }
 
 /* ---------- el paquete ---------- */
@@ -120,8 +131,14 @@ function actRevisa(string $zip, string $ver): array {
     return $A;
 }
 function actPaquete(): string { return actCarpeta() . '/paquete.zip'; }
-function actDescarga(string $ver): array {
-    if (!preg_match('/^\d+\.\d+\.\d+$/', $ver) || !version_compare($ver, AV_VERSION, '>')) throw new Falla('Ya tienes la versión más reciente.');
+function actDescarga(string $ver, bool $escogida = false): array {
+    if (!preg_match('/^\d+\.\d+\.\d+$/', $ver)) throw new Falla('Versión no válida.');
+    if ($escogida) {
+        if ($ver === AV_VERSION) throw new Falla('Ya tienes instalada la versión ' . $ver . '.');
+        $f = actPaquete(); @unlink($f); @set_time_limit(300); actBajaVersion($ver, $f); $A = actRevisa($f, $ver);
+        return ['ver' => $ver, 'n' => count($A), 'mb' => round(filesize($f) / 1048576, 1)];
+    }
+    if (!version_compare($ver, AV_VERSION, '>')) throw new Falla('Ya tienes la versión más reciente.');
     $f = actPaquete(); @unlink($f); @set_time_limit(300);
     try { actBajaVarias('dist/acuisuite-' . $ver . '.zip', ACT_TOPE, $f); }
     catch (Falla $e) {
@@ -134,6 +151,34 @@ function actDescarga(string $ver): array {
     }
     $A = actRevisa($f, $ver);
     return ['ver' => $ver, 'n' => count($A), 'mb' => round(filesize($f) / 1048576, 1)];
+}
+
+/* ---------- 1.5.96: versiones publicadas, para volver a una versión o a una fecha escogida ---------- */
+function actApi(string $ruta): array {
+    $R = actRepo(); $x = actBaja('https://api.github.com/repos/' . $R['repo'] . '/' . $ruta, 3000000, null, array_merge(['Accept: application/vnd.github+json'], actCab()));
+    $j = json_decode($x, true); return is_array($j) ? $j : [];
+}
+function actVersiones(): array {
+    $L = [];
+    try {
+        foreach (actApi('releases?per_page=100') as $r) {
+            if (!is_array($r) || !empty($r['draft']) || !preg_match('/^v?(\d+\.\d+\.\d+)$/', (string)($r['tag_name'] ?? ''), $m)) continue;
+            $as = null; foreach ((array)($r['assets'] ?? []) as $a) if (($a['name'] ?? '') === 'acuisuite-' . $m[1] . '.zip') $as = $a;
+            if ($as) $L[$m[1]] = ['v' => $m[1], 'fecha' => (string)($r['published_at'] ?? $r['created_at'] ?? ''), 'notas' => mb_substr(trim((string)($r['body'] ?? '')), 0, 600), 'asset' => (int)$as['id']];
+        }
+    } catch (Throwable $e) {}
+    try {
+        foreach (actApi('contents/dist?ref=' . rawurlencode(actRepo()['rama'])) as $f)
+            if (is_array($f) && preg_match('/^acuisuite-(\d+\.\d+\.\d+)\.zip$/', (string)($f['name'] ?? ''), $m) && !isset($L[$m[1]])) $L[$m[1]] = ['v' => $m[1], 'fecha' => '', 'notas' => '', 'asset' => 0];
+    } catch (Throwable $e) {}
+    uksort($L, fn($a, $b) => version_compare($b, $a));
+    return array_values($L);
+}
+function actBajaVersion(string $ver, string $f): void {
+    foreach (actVersiones() as $x) if ($x['v'] === $ver && $x['asset']) {
+        $R = actRepo(); actBaja('https://api.github.com/repos/' . $R['repo'] . '/releases/assets/' . $x['asset'], ACT_TOPE, $f, array_merge(['Accept: application/octet-stream'], actCab())); return;
+    }
+    actBajaVarias('dist/acuisuite-' . $ver . '.zip', ACT_TOPE, $f);
 }
 
 /* ---------- instalar y volver atrás ---------- */
@@ -201,10 +246,67 @@ function actInstala(string $ver, array $yo): array {
         finally { @$z->close(); }
         if (actResponde($ver) === false) { actVuelve(); actBorraCopia(); setMeta('actFallo', $ver); throw new Falla('La versión ' . $ver . ' no respondió bien y AcuiSuite volvió a la ' . $ya . '. No perdiste nada.'); }
     } finally { flock($lk, LOCK_UN); fclose($lk); }
+    @file_put_contents(actCarpeta() . '/instalada.json', json_encode(['version' => $ver, 'archivos' => $A]));
     @unlink($f);
     setMeta('actUltima', (string)json_encode(['de' => $ya, 'a' => $ver, 'fecha' => gmdate('c'), 'auto' => !empty($yo['auto'])]));
     try { actividad($yo, 1, 'Cambió', 'acuisuite', $ver, ($yo['auto'] ?? false ? 'Actualización automática' : 'Actualizó') . ' de AcuiSuite ' . $ya . ' a la ' . $ver); } catch (Throwable $e) {}
     return ['ok' => true, 'ver' => $ver, 'antes' => $ya, 'n' => count($cambian)];
+}
+
+
+/* ---------- 1.5.96: limpiar archivos que ya no usa AcuiSuite (de versiones viejas) ----------
+   Solo mira archivos del programa (carpetas de AcuiSuite) que no están en la versión instalada. Nunca toca
+   config.php, las fotos, firmas y PDF (api/archivos), las copias (api/respaldos), los .htaccess ni la app de
+   Android que se ofrece hoy. Antes de borrar guarda todo en un .zip, para poder deshacerlo. */
+const PURGA_CARPETAS = '#^(acui[a-z]+|comun|fuentes|iconos|panel|descargas|api)/#';
+const PURGA_NUNCA = '#(^api/(config[^/]*\.php|archivos/|respaldos/)|(^|/)\.[^/]+$|(^|/)\.[^/]+/|(^|/)error_log$|(^|/)php\.ini$)#i';
+function actManifiesto(): array {
+    $f = actCarpeta() . '/instalada.json'; $j = json_decode((string)@file_get_contents($f), true);
+    if (is_array($j) && ($j['version'] ?? '') === AV_VERSION && is_array($j['archivos'] ?? null)) return $j['archivos'];
+    $z = actCarpeta() . '/manifiesto.zip'; @unlink($z); @set_time_limit(300);
+    try { actBajaVersion(AV_VERSION, $z); $A = actRevisa($z, AV_VERSION); } finally { @unlink($z); }
+    @file_put_contents($f, json_encode(['version' => AV_VERSION, 'archivos' => $A])); return $A;
+}
+function actPurgaLista(): array {
+    $A = actManifiesto(); $raiz = actRaiz(); $L = []; $tot = 0;
+    $apk = ''; $j = json_decode((string)@file_get_contents($raiz . '/descargas/app.json'), true); if (is_array($j)) $apk = ltrim((string)($j['apk'] ?? ''), '/');
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($raiz, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::LEAVES_ONLY);
+    foreach ($it as $f) {
+        if (!$f->isFile() || $f->isLink()) continue;
+        $n = str_replace('\\', '/', substr($f->getPathname(), strlen($raiz) + 1));
+        if (isset($A[$n]) || $n === $apk || !actRutaOk($n) || !preg_match(PURGA_CARPETAS, $n) || preg_match(PURGA_NUNCA, $n) || preg_match(ACT_NO_TOCAR, $n)) continue;
+        if (str_starts_with($n, 'api/') && !str_ends_with($n, '.php') && !str_ends_with($n, '.txt')) continue;   // en api/ solo código viejo
+        $b = (int)$f->getSize(); $L[] = ['n' => $n, 'b' => $b, 'f' => gmdate('Y-m-d', (int)$f->getMTime())]; $tot += $b;
+        if (count($L) >= 3000) break;
+    }
+    usort($L, fn($a, $b) => strcmp($a['n'], $b['n']));
+    return ['ok' => true, 'archivos' => $L, 'total' => $tot, 'deshacer' => actPurgaUltima()];
+}
+function actPurgaUltima(): ?array { $L = glob(carpetaRespaldos() . '/limpieza-*.zip') ?: []; rsort($L); if (!$L) return null; return ['nombre' => basename($L[0]), 'fecha' => gmdate('c', (int)filemtime($L[0])), 'mb' => round(filesize($L[0]) / 1048576, 1)]; }
+function actPurga(array $yo, array $pide): array {
+    if (!class_exists('ZipArchive')) throw new Falla('A tu hosting le falta la extensión Zip de PHP.');
+    $ok = []; foreach (actPurgaLista()['archivos'] as $x) $ok[$x['n']] = 1;
+    $L = array_values(array_filter(array_map('strval', $pide), fn($n) => isset($ok[$n]))); if (!$L) throw new Falla('No hay archivos para limpiar.');
+    $raiz = actRaiz(); $zf = carpetaRespaldos() . '/limpieza-' . gmdate('Ymd-His') . '.zip'; $z = new ZipArchive();
+    if ($z->open($zf, ZipArchive::CREATE | ZipArchive::EXCL) !== true) throw new Falla('No se pudo guardar la copia antes de limpiar. No se borró nada.');
+    foreach ($L as $n) $z->addFile($raiz . '/' . $n, $n);
+    if (!$z->close() || !is_file($zf)) { @unlink($zf); throw new Falla('No se pudo guardar la copia antes de limpiar. No se borró nada.'); }
+    $c = new ZipArchive(); if ($c->open($zf) !== true || $c->numFiles !== count($L)) { @unlink($zf); throw new Falla('La copia salió incompleta. No se borró nada.'); } $c->close();
+    $b = 0; $no = [];
+    foreach ($L as $n) { $f = $raiz . '/' . $n; $s = (int)@filesize($f); if (@unlink($f)) $b += $s; else $no[] = $n; }
+    foreach (array_unique(array_map(fn($n) => dirname($raiz . '/' . $n), $L)) as $d) { while (strlen($d) > strlen($raiz) && @rmdir($d)) $d = dirname($d); }   // carpetas que quedaron vacías
+    try { actividad($yo, 1, 'Borró', 'acuisuite', 'limpieza', 'Limpió ' . (count($L) - count($no)) . ' archivos sin uso (' . round($b / 1048576, 1) . ' MB). Copia: ' . basename($zf)); } catch (Throwable $e) {}
+    return ['ok' => true, 'n' => count($L) - count($no), 'mb' => round($b / 1048576, 1), 'fallaron' => $no, 'copia' => basename($zf)];
+}
+function actPurgaDeshace(array $yo): array {
+    $u = actPurgaUltima(); if (!$u) throw new Falla('No hay una limpieza para deshacer.');
+    $zf = carpetaRespaldos() . '/' . $u['nombre']; $z = new ZipArchive(); if ($z->open($zf) !== true) throw new Falla('La copia de la limpieza está dañada.');
+    $n = 0;
+    try { for ($i = 0; $i < $z->numFiles; $i++) { $k = (string)$z->getNameIndex($i); if (!actRutaOk($k) || preg_match(PURGA_NUNCA, $k) || !preg_match(PURGA_CARPETAS, $k) || is_file(actRaiz() . '/' . $k)) continue; actPon($k, (string)$z->getFromIndex($i)); $n++; } }
+    finally { $z->close(); }
+    @rename($zf, $zf . '.deshecha');
+    try { actividad($yo, 1, 'Cambió', 'acuisuite', 'limpieza', 'Deshizo la limpieza: volvieron ' . $n . ' archivos'); } catch (Throwable $e) {}
+    return ['ok' => true, 'n' => $n];
 }
 
 /* ---------- en segundo plano, al abrir AcuiSuite ---------- */
@@ -230,8 +332,26 @@ function actPanel(array $yo, string $accion, array $r): void {
     if ($accion === 'actEstado') out(actEstado());
     if ($accion === 'actBuscar') { setMeta('actFallo', ''); setMeta('actIntento', ''); out(actEstado(true)); }
     if ($accion === 'actAutoSet') { setMeta('actAuto', !empty($r['auto']) ? '1' : '0'); if (!empty($r['auto'])) setMeta('actFallo', ''); out(actEstado()); }
-    if ($accion === 'actDescargar') out(['ok' => true] + actDescarga((string)($r['ver'] ?? '')));
-    if ($accion === 'actInstalar') out(actInstala((string)($r['ver'] ?? ''), $yo));
+    if ($accion === 'actDescargar') out(['ok' => true] + actDescarga((string)($r['ver'] ?? ''), !empty($r['escogida'])));
+    if ($accion === 'actPurgaLista') out(actPurgaLista());
+    if ($accion === 'actPurga') out(actPurga($yo, is_array($r['archivos'] ?? null) ? $r['archivos'] : []));
+    if ($accion === 'actPurgaDeshace') out(actPurgaDeshace($yo));
+    if ($accion === 'actVersiones') out(['ok' => true, 'tienes' => AV_VERSION, 'versiones' => actVersiones(), 'repo' => actRepo()['repo']]);
+    if ($accion === 'actToken') {
+        $t = trim((string)($r['token'] ?? ''));
+        if ($t !== '' && !preg_match('/^[A-Za-z0-9_]{20,255}$/', $t)) throw new Falla('Ese no parece un token de GitHub. Cópialo completo, sin espacios.');
+        $antes = (string)(meta('actToken', '') ?? ''); setMeta('actToken', $t);
+        if ($t !== '') { try { actBaja('https://raw.githubusercontent.com/' . ACT_REPO_NUEVO . '/main/acuisuite/api/index.php', 2000000, null, ['Authorization: Bearer ' . $t]); }
+            catch (Throwable $e) { setMeta('actToken', $antes); throw new Falla('Con ese token no se pudo leer el repositorio ' . ACT_REPO_NUEVO . ' (' . $e->getMessage() . '). Revisa que tenga permiso de lectura de «Contents» en ese repositorio.'); } }
+        setMeta('actRemota', ''); try { actividad($yo, 1, 'Cambió', 'acuisuite', 'token', $t !== '' ? 'Conectó las actualizaciones al repositorio ' . ACT_REPO_NUEVO : 'Quitó el token de GitHub de las actualizaciones'); } catch (Throwable $e) {}
+        out(actEstado(true));
+    }
+    if ($accion === 'actInstalar') {
+        $v = (string)($r['ver'] ?? ''); $de = AV_VERSION; $o = actInstala($v, $yo);
+        /* si escogió una versión anterior, la automática no vuelve a subirla sola hasta que salga otra más nueva */
+        if (version_compare($v, $de, '<')) { $c = actGuardado(); setMeta('actFallo', (string)($c['v'] ?? $de)); }
+        out($o);
+    }
     if ($accion === 'actVolver') {
         $de = AV_VERSION; $v = actVuelve(); actBorraCopia();
         setMeta('actFallo', $de);   // la automática no vuelve a poner la versión que se quitó a mano
