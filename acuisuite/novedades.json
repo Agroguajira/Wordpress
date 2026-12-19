@@ -1,5 +1,36 @@
 [
  {
+  "v": "1.5.100",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Camarón: Monitoreo y Visita lo escogen solos según el estanque, con Sulfuro (H₂S) en todos los equipos.",
+   "Estanques de camarón dicen camarones y postlarvas, con su ícono, en tarjetas, siembra y PDF.",
+   "El PDF de seguimiento muestra el periodo escogido y cómo se compara."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "Al elegir un estanque con camarón sembrado se escoge Camarón y salen Sulfuro y Salinidad. Los registros de Visita también toman la especie del estanque."
+   },
+   {
+    "h": "Visita",
+    "t": "arreglo",
+    "x": "Al escoger un estanque con camarón el informe cambia solo a los parámetros de camarón. Las fichas de estanques son más anchas y llenan la fila. El PDF dice camarones."
+   },
+   {
+    "h": "Estanques",
+    "t": "arreglo",
+    "x": "Tarjetas, Corregir siembra y Configuración dicen camarones, camarones/m³ y postlarvas, con el ícono de camarón."
+   },
+   {
+    "h": "Seguimiento",
+    "t": "mejora",
+    "x": "El PDF dice el periodo (por ejemplo «Del 13/12/2026 al 19/12/2026 · Por día») y lleva las fechas en el nombre del archivo."
+   }
+  ]
+ },
+ {
   "v": "1.5.99",
   "fecha": "2026-12-19",
   "notas": [

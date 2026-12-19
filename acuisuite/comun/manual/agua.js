@@ -108,6 +108,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td>Sulfuro de hidrógeno, H₂S (mg/L)</td><td>0 (no detectable)</td><td>menos de 0,01</td></tr>
 <tr><td>Disco Secchi (cm)</td><td>30 – 45</td><td>25 – 60</td></tr>
 <tr><td>Sólidos suspendidos, SST (mg/L)</td><td>hasta 50</td><td>hasta 100</td></tr></table>
+<p>Si el estanque tiene una siembra de camarón, Monitoreo escoge <b>Camarón</b> solo al elegir el estanque, también con los registros que llegan de Visita.</p>
 <p>En camarón la <b>Salinidad</b> sale siempre. El cuadro de amonio se llama <b>Amonio no ionizado (NH₃)</b> y el de sólidos <b>Sólidos suspendidos (SST)</b>.</p>
 <div class="nota">Medición recomendada: oxígeno, temperatura y pH antes del amanecer y en la tarde, y Secchi al mediodía. AcuiSuite usa como meta <b>3 tomas al día</b> y deja agregar todas las que el productor quiera.</div>` },
 { id: 'a-cuadro', t: 'El cuadro de cada parámetro', k: 'cuadro ficha icono barra optimo aceptable critico sin dato orden oxigeno ph temperatura flechas', h: `
@@ -178,7 +179,8 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <ul><li>Toca <b>N tomas</b> para abrir el día: sale una tabla con una columna por hora y las columnas <b>Promedio</b>, <b>Mín.</b> y <b>Máx.</b>. Cada hora tiene sus botones para abrir, asignar a una granja o eliminar esa toma.</li>
 <li><b>+ Toma</b> o <b>+ Agregar toma de este día</b> abre una toma nueva con la hora actual y el mismo cliente, granja, estanque y etapa. Solo escribe los valores y guarda.</li></ul>` },
 { id: 'a-fechas', t: 'Escoger el día o el rango de fechas', k: 'fecha rango desde hasta hoy 7 dias 30 dias filtro dia', h: `
-<p>Arriba del seguimiento escoge <b>Todo</b>, <b>Hoy</b>, <b>7 días</b>, <b>30 días</b> o un rango <b>Desde – Hasta</b>. El filtro se aplica a la pantalla, al PDF y al Excel. Si escoges un solo día, las gráficas muestran las horas de cada toma, para comparar la mañana con la tarde.</p>` },
+<p>Arriba del seguimiento escoge <b>Todo</b>, <b>Hoy</b>, <b>7 días</b>, <b>30 días</b> o un rango <b>Desde – Hasta</b>. El filtro se aplica a la pantalla, al PDF y al Excel. Si escoges un solo día, las gráficas muestran las horas de cada toma, para comparar la mañana con la tarde.</p>
+<p>El PDF dice arriba el periodo escogido y cómo se compara, por ejemplo «Del 13/12/2026 al 19/12/2026 · Por día». Las fechas también van en el nombre del archivo.</p>` },
 { id: 'a-comparar', t: 'Comparar por toma, día, semana o mes', k: 'comparar periodo dia semana mes promedio evolucion comparativo agrupar', h: `
 <p>Arriba del seguimiento de una granja está <b>Comparar por</b>:</p>
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
