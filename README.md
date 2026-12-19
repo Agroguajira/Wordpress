@@ -6,6 +6,11 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 |---|---|---|---|
 | mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.3 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.3.zip`](dist/mp-slider-1.9.3.zip) |
 | AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.95 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.95.zip`](dist/acuisuite-1.5.95.zip) |
+| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual) | 1.4.0 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.4.0.zip`](dist/mp-tabla-de-precios-1.4.0.zip) |
+| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.0 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.0.zip`](dist/mp-categorias-1.1.0.zip) |
+| mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.2 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.2.zip`](dist/mp-chat-acuisoft-2.3.2.zip) |
+| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.0 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.0.zip`](dist/mp-equipo-1.7.0.zip) |
+| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.0 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.0.zip`](dist/mp-imagen-descripcion-1.5.0.zip) |
 
 ## Instalar un plugin
 
@@ -40,6 +45,14 @@ Estándar para todos los plugins de este repositorio:
 
 Para publicar una versión nueva: sube el número en `Version:` de `mp-slider/mp-slider.php` (y en `MP_SLIDER_VERSION`), añade la entrada en el Changelog de `readme.txt` y sube `dist/mp-slider-{versión}.zip`, todo en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior), para que un aviso de actualización antiguo siempre encuentre su archivo.
 
+### Kit común de la familia
+
+Los plugins mp Tabla de Precios, mp Categorías, mp-Chat AcuiSoft, mp Equipo y mp Imagen Descripción comparten el kit de `herramientas/familia/` (créditos con el logo de la familia AG + WordPress, actualizador desde GitHub, panel en pestañas, globo en el menú). Cada plugin lleva su copia en `includes/familia.php` y `assets/familia/`, con su propio prefijo de clase para que convivan en el mismo sitio.
+
+- Para cambiar el kit: edita `herramientas/familia/` y ejecuta `python3 herramientas/familia/aplicar.py`.
+- Para publicar una versión: sube `Version:` y la constante de versión del archivo principal, añade la entrada en el Changelog/Cambios de `readme.txt` y ejecuta `python3 herramientas/empaquetar-plugin.py <carpeta> <nombre-del-zip>` (por ejemplo `mi-equipo mp-equipo`). El script crea `dist/<nombre>-<versión>.zip` y conserva solo los 3 últimos de ese plugin. Sube todo en el mismo commit en `main`.
+- La carpeta del repositorio es la misma carpeta con la que está instalado el plugin en WordPress (`mi-servicios` y `mi-equipo` conservan su nombre original para que WordPress los reconozca como el mismo plugin).
+
 ## AcuiSuite
 
 AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + MySQL). Se actualiza igual que los plugins, desde su **Panel › Sistema › Actualizaciones** (solo el dueño de la plataforma):
@@ -52,5 +65,7 @@ AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + 
 - Los equipos abiertos notan la versión nueva del servidor en pocos minutos y cargan los archivos nuevos (la app de Android limpia su caché).
 
 Para publicar una versión nueva: sube el número en `AV_VERSION` de `acuisuite/api/index.php` y en los `?v=` de los archivos, añade la entrada en `acuisuite/novedades.json`, ejecuta `python3 herramientas/empaquetar-acuisuite.py` y sube todo (incluido el `.zip` de `dist/`) en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior).
+
+**Informe de avances y pendientes:** [`informes/AcuiSuite-avances.md`](informes/AcuiSuite-avances.md). Actualízalo en el mismo commit de cada versión nueva (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
 
 Instalación manual: descomprime el `.zip` dentro de la carpeta de AcuiSuite del servidor (los archivos van en la raíz; `config.php` y los datos se conservan).
