@@ -81,6 +81,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <p>Cada tarjeta es un parámetro con su dibujo y su rango. Escribe el valor medido: se califica al instante.</p>
 <ul><li><b>Guardar registro</b>: guarda el muestreo del estanque (en el equipo y en la nube).</li><li><b>Limpiar valores</b>: borra lo escrito sin guardar.</li><li><b>Nuevo registro</b>: empieza otro muestreo.</li>
 <li><b>Ver seguimiento</b>: salta al seguimiento de esa granja.</li><li><b>Configurar parámetros</b>: abre Mis rangos.</li></ul>
+<p>Abajo de la pantalla hay una barra fija, igual a la de Visita, con <b>Guardar</b>, <b>Nuevo</b> y <b>Exportar</b>, para no tener que bajar hasta el final.</p>
 <p>Si abres un registro guardado y lo cambias, <b>Guardar</b> lo actualiza; <b>Guardar como nuevo</b> crea otro registro.</p>
 <div class="nota">AcuiMonitoreo siempre abre en blanco. Tus registros están en Historial.</div>` },
 { id: 'a-parametros', t: 'Los parámetros que se miden', k: 'oxigeno temperatura ph amonio nitrito nitrato alcalinidad dureza secchi transparencia flocs tds conductividad salinidad', h: `
@@ -103,7 +104,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td>Barra</td><td>Rojo en los extremos, naranja en lo aceptable y verde en lo óptimo. El punto blanco marca tu valor.</td></tr>
 <tr><td>Abajo</td><td>Los rangos <b>Óptimo</b> y <b>Aceptable</b> de la especie y el sistema que escogiste.</td></tr></table>
 <p>Los cuadros guardan su tamaño aunque escribas valores largos, y se acomodan en 4 columnas en el computador, 3 en ventanas medianas, 2 en la tableta y 1 en el celular.</p>
-<p><b>Disco Secchi</b> no sale en la fila. Si lo necesitas, toca <b>+ Agregar Disco Secchi</b> debajo de los cuadros; para esconderlo otra vez, toca <b>✕ Quitar</b> en su franja. El equipo recuerda lo que escogiste, y si un registro ya tiene un valor de Secchi, el cuadro sale solo.</p>` },
+<p><b>Disco Secchi</b>, <b>Conductividad eléctrica</b> y <b>Salinidad</b> no salen en la fila. Si los necesitas, toca <b>+ Agregar …</b> debajo de los cuadros; para esconderlo otra vez, toca <b>✕ Quitar</b> en su franja. El equipo recuerda lo que escogiste, y si un registro ya tiene un valor de Secchi, el cuadro sale solo.</p>` },
 { id: 'a-diag', t: 'Diagnóstico y exportar', k: 'diagnostico sugerencias manejo compartir imprimir', h: `<p>El <b>Diagnóstico</b> resume los parámetros fuera de rango y da sugerencias de manejo. <b>Exportar</b> envía el reporte como texto (WhatsApp, correo) o lo imprime y lo guarda en PDF. El cuadro <b>Comparativo de rangos óptimos entre especies</b> muestra los rangos de las cuatro especies juntas.</p>` },
 { id: 'a-muestreo', t: 'Recomendaciones de muestreo', k: 'amanecer hora muestra secchi imhoff', h: `
 <ul><li><b>Oxígeno disuelto</b>: al amanecer (5–6 a. m.), cuando es más bajo, y en la tarde.</li><li><b>Temperatura y pH</b>: en la mañana y en la tarde.</li>
@@ -156,6 +157,12 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <p><b>Todos los muestreos</b> y <b>Muestreos guardados</b> salen por páginas: elige 10, 20 o 50 por página y pasa con los números de abajo. El PDF y el Excel siempre llevan todos.</p>
 <p>Si nunca ingresas un parámetro, la suite entiende que no tienes el equipo: no sale en el informe ni te pide medirlo.</p>
 <div class="nota"><b>Nota:</b> 100 puntos por valor ideal, 60 por aceptable y 0 por crítico; se saca el promedio. Un estanque con un solo valor crítico sale en rojo aunque la nota sea alta.</div>` },
+{ id: 'a-tomas', t: 'Varias tomas en el día', k: 'tomas dia hora mañana tarde agregar toma promedio minimo maximo varias veces', h: `
+<p>Cada toma se guarda como un registro con su hora. En <b>Muestreos guardados</b> las tomas se juntan en una fila por <b>día y estanque</b>, por ejemplo «19/12 · Estanque 1 · 3 tomas · 6 a. m., 12 m., 6 p. m.». No hay límite de tomas.</p>
+<ul><li>Toca <b>N tomas</b> para abrir el día: sale una tabla con una columna por hora y las columnas <b>Promedio</b>, <b>Mín.</b> y <b>Máx.</b>. Cada hora tiene sus botones para abrir, asignar a una granja o eliminar esa toma.</li>
+<li><b>+ Toma</b> o <b>+ Agregar toma de este día</b> abre una toma nueva con la hora actual y el mismo cliente, granja, estanque y etapa. Solo escribe los valores y guarda.</li></ul>` },
+{ id: 'a-fechas', t: 'Escoger el día o el rango de fechas', k: 'fecha rango desde hasta hoy 7 dias 30 dias filtro dia', h: `
+<p>Arriba del seguimiento escoge <b>Todo</b>, <b>Hoy</b>, <b>7 días</b>, <b>30 días</b> o un rango <b>Desde – Hasta</b>. El filtro se aplica a la pantalla, al PDF y al Excel. Si escoges un solo día, las gráficas muestran las horas de cada toma, para comparar la mañana con la tarde.</p>` },
 { id: 'a-comparar', t: 'Comparar por toma, día, semana o mes', k: 'comparar periodo dia semana mes promedio evolucion comparativo agrupar', h: `
 <p>Arriba del seguimiento de una granja está <b>Comparar por</b>:</p>
 <table><tr><th>Botón</th><th>Qué hace</th></tr>

@@ -1,5 +1,46 @@
 [
  {
+  "v": "1.5.98",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Monitoreo: barra abajo con Guardar, Nuevo y Exportar, igual a Visita.",
+   "Historial: varias tomas en el día agrupadas por día y estanque, con tabla por hora, promedio, mínimo y máximo.",
+   "Seguimiento: escoge un día o un rango de fechas. El reporte usa las fichas nuevas de los parámetros."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "nuevo",
+    "x": "Barra fija abajo con Guardar, Nuevo y Exportar, como en Visita."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "nuevo",
+    "x": "Tomas por día: cada toma se guarda con su hora y el historial las junta por día y estanque, sin límite de tomas. Al abrir el día sale una tabla con una columna por hora y Promedio, Mín. y Máx. «+ Agregar toma» abre una toma nueva con el mismo cliente, granja, estanque y etapa."
+   },
+   {
+    "h": "Seguimiento",
+    "t": "nuevo",
+    "x": "Filtro de fechas: Todo, Hoy, 7 días, 30 días o Desde–Hasta. Se aplica a la pantalla, el PDF y el Excel. Con un solo día, las gráficas muestran las horas."
+   },
+   {
+    "h": "Reporte",
+    "t": "mejora",
+    "x": "El detalle por parámetro usa las fichas nuevas (5 por fila en pantalla y en PDF horizontal), con la observación y la fecha de la toma en negrita."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "cambio",
+    "x": "Conductividad eléctrica y Salinidad tienen sus íconos y ahora son opcionales: se agregan con «+ Agregar», como el Disco Secchi. Los datos ya guardados se conservan."
+   },
+   {
+    "h": "Historial",
+    "t": "mejora",
+    "x": "Los íconos de acción de la tabla de muestreos quedan alineados."
+   }
+  ]
+ },
+ {
   "v": "1.5.97",
   "fecha": "2026-12-19",
   "notas": [
