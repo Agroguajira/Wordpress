@@ -1,5 +1,24 @@
 [
  {
+  "v": "1.5.101",
+  "fecha": "2026-12-19",
+  "notas": [
+   "«+ Toma» abre los parámetros vacíos y siempre guarda una toma nueva, sin cambiar la anterior ni el informe de Visita."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "En Historial, «+ Toma» y «+ Agregar toma de este día» abrían la última toma con sus valores, y Guardar la reemplazaba (o cambiaba el informe de Visita). Ahora los parámetros salen vacíos y Guardar crea una toma nueva."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "«Nuevo» después de abrir valores de una Visita ya no escribe en ese informe de Visita."
+   }
+  ]
+ },
+ {
   "v": "1.5.100",
   "fecha": "2026-12-19",
   "notas": [
