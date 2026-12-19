@@ -568,7 +568,7 @@ footer b{color:#fff;font-weight:700}
 <style>/* contenido al 90 % del ancho en el computador, hasta 1500 px en pantallas grandes */@media screen and (min-width:1001px){main,nav.tabs .in{width:min(90%,1500px);max-width:none}main,nav.tabs{padding-left:0;padding-right:0}nav.tabs .tabs{margin-left:auto;margin-right:auto}}</style>
 <style>.pi1 b.cuB{display:inline;font-size:13.5px}.cfA{color:#0d58b0;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;max-width:170px;line-height:1.3}[data-theme="dark"] .cfA{color:#6db4ff}.sgE .cfA{max-width:none}#pondInf{display:grid;grid-template-columns:minmax(300px,auto) auto minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line,#d3e0ea)}#pondInf[hidden]{display:none}.pi1{display:flex;align-items:center;gap:12px;min-width:0}.pi1 img,.pi1 i{width:92px;height:54px;object-fit:contain;flex:none}.pi1 i{display:grid;place-items:center;border:1.5px dashed #9db3c6;border-radius:10px;font-style:normal;font-weight:700;font-size:20px}.pi1 b{display:block;font-size:16px}.pi1 span{display:block;font-size:13.5px;opacity:.85}.pi1 strong{font-size:20px;white-space:nowrap;margin-left:6px}.piS{display:grid;gap:2px}.piS small{font-weight:700;font-size:13px}.piS input{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--line,#d3e0ea);border-radius:9px;padding:6px 8px;background:transparent;color:inherit;width:165px}.piS span{font-size:13px;opacity:.9}.pi1 .ob{margin-left:4px;flex:none}#pondInf .acM{grid-template-columns:repeat(auto-fill,minmax(58px,70px));justify-content:end}[data-theme="dark"] .pi1 img{background:#fff;border-radius:8px;padding:3px}@media(max-width:860px){#pondInf{grid-template-columns:minmax(0,1fr);padding:10px}#pondInf .acM{grid-template-columns:repeat(6,minmax(0,1fr));justify-content:stretch}.piS{grid-template-columns:auto auto;align-items:center;justify-content:start;gap:2px 10px}.piS small{grid-column:1/-1}.piS input{font-size:16px}.pi1{flex-wrap:wrap;gap:8px 12px}.pi1>div{flex:1;min-width:130px}.pi1 img,.pi1 i{width:72px;height:44px}}</style>
 <style>.sgPer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}.sgPer .lb{font-weight:700;font-size:14px;margin-right:2px}.sgPer button{font:inherit;font-weight:700;font-size:13.5px;border:1.5px solid var(--line,#d3e0ea);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}.sgPer button[aria-pressed="true"]{background:#0d4fa8;border-color:#0d4fa8;color:#fff}.sgPer small{font-size:12.5px;opacity:.8}.sgFec label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px}.sgFec input[type=date]{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line,#d3e0ea);border-radius:10px;padding:5px 8px;background:var(--card,#fff);color:inherit}.sgFec small{flex-basis:100%}</style>
-<script src="../comun/fichas.js?v=1.5.101"></script>
+<script src="../comun/fichas.js?v=1.5.102"></script>
 <style>/* 1.5.98: barra fija de abajo, igual a la de Visita */
 #t-eval{padding-bottom:84px}
 .barM{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,50,80,.12);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
@@ -789,7 +789,7 @@ tr.diaD>td{padding:8px 10px 12px!important;background:#f3f9fe}
 
 <div class="toast" id="toast"></div>
 
-<script src="../comun/vistas.js?v=1.5.101"></script><script src="../comun/estanques.js?v=1.5.101"></script>
+<script src="../comun/vistas.js?v=1.5.102"></script><script src="../comun/estanques.js?v=1.5.102"></script>
 <script>/* si ese archivo no llegó (señal mala), la página igual abre, sin las fotos de los estanques */
 window.acuiEst||(window.acuiEst={sin:1,img:()=>'',nombre:()=>'',medidas:()=>'',falta:()=>'',medir:()=>null,lista:()=>[],de:()=>null,total:()=>0,grupos:()=>[],siembra:()=>'',etapa:()=>null,cultivo:()=>({}),densidad:()=>0,fichas:()=>'<p class="help">No se cargaron los estanques. Recarga la página.</p>',png:()=>Promise.resolve(null),nf:(v,d)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d==null?1:d}).format(v),abrir:()=>alert('No se cargó esta parte. Recarga la página con internet.'),elegir:()=>alert('No se cargó esta parte. Recarga la página con internet.')});</script>
 <script>
@@ -1153,7 +1153,7 @@ $('hShare').addEventListener('click', function(){
 $('pond').addEventListener('input', function(){ S.pond = this.value; persist(); etapaAuto(); pondInfo(); });
 $('etapa').addEventListener('change', function(){ S.etapa = this.value; persist(); });
 function setWhen(){ var d = $('wDate').value, t = $('wTime').value; S.when = d ? d + 'T' + (t || '00:00') : ''; persist(); etapaAuto(); pondInfo(); }
-$('wDate').addEventListener('input', setWhen); $('wTime').addEventListener('input', setWhen);
+['input','change','blur'].forEach(function(ev){ $('wDate').addEventListener(ev, setWhen); $('wTime').addEventListener(ev, setWhen); }); /* 1.5.102: algunos navegadores solo avisan con change */
 function showWhen(){ $('wDate').value = (S.when||'').slice(0,10); $('wTime').value = (S.when||'').slice(11,16); }
 function pondList(){ var seen = {}, o = ''; estanquesDe(S.gra).concat(misRegistros().filter(function(h){return (h.gra||null)===(S.gra||null)}).map(function(h){return h.pond})).forEach(function(n){ if(n && !seen[n]){ seen[n]=1; var e = window.acuiEst && acuiEst.de(graDe(S.gra), n); o += '<option value="'+n.replace(/[<>&"]/g,'')+'"'+(e ? ' label="'+escA(n+' · '+acuiEst.nombre(e)+(e.v ? ' · '+acuiEst.nf(e.v)+' m³' : ''))+'"' : '')+'>'; } }); $('ponds').innerHTML = o; pondInfo(); }
 /* 1.5.65: el estanque elegido, reconocido por lo que se configuró en la granja */
@@ -2019,11 +2019,11 @@ var anSeg = innerWidth; window.addEventListener('resize', function(){ if (innerW
 var jsPdfP = null;
 function cargarScript(src){ return new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = src; s.onload = function(){ ok(); }; s.onerror = function(){ mal(new Error('No se pudo cargar ' + src)); }; document.head.appendChild(s); }); }
 var encP = null;
-function cargarEncabezado(){ if (window.acuiEncabezadoPdf) return Promise.resolve(); if (!encP) encP = cargarScript('../comun/encabezado.js?v=1.5.101').catch(function(e){ encP = null; throw e; }); return encP; }
+function cargarEncabezado(){ if (window.acuiEncabezadoPdf) return Promise.resolve(); if (!encP) encP = cargarScript('../comun/encabezado.js?v=1.5.102').catch(function(e){ encP = null; throw e; }); return encP; }
 function cargarJsPdf(){
   if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
   if (jsPdfP) return jsPdfP;
-  jsPdfP = new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = '../comun/jspdf.js?v=1.5.101'; s.onload = function(){ ok(); }; s.onerror = function(){ jsPdfP = null; mal(new Error('No se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
+  jsPdfP = new Promise(function(ok, mal){ var s = document.createElement('script'); s.src = '../comun/jspdf.js?v=1.5.102'; s.onload = function(){ ok(); }; s.onerror = function(){ jsPdfP = null; mal(new Error('No se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
   return jsPdfP;
 }
 function imgData(url){ return fetch(url).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){ return new Promise(function(ok){ var fr = new FileReader(); fr.onload = function(){ ok(fr.result); }; fr.onerror = function(){ ok(null); }; fr.readAsDataURL(b); }); }).catch(function(){ return null; }); }
@@ -2228,7 +2228,7 @@ $('hList').addEventListener('click', function(e){
   if (b.dataset.a === 'prueba'){ abrirPrueba(); return; }
   if (b.dataset.a === 'pdf'){ var de = document.documentElement; temaPrevio = de.getAttribute('data-theme'); de.setAttribute('data-theme','light'); document.body.classList.add('impSeg'); setTimeout(function(){ window.print(); }, 80); return; }
   if (b.dataset.a === 'dia'){ SEG.ab[b.dataset.k] = !SEG.ab[b.dataset.k]; buildHist(); return; }
-  if (b.dataset.a === 'toma'){ var x0 = (SEG.V||[]).filter(function(x){ return x.id === b.dataset.id; })[0]; if (!x0) return; var g0 = graDe(x0.gra || S.hFil); if (g0){ S.gra = g0.id; S.cli = g0.clienteId; } S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; S.when = nowLocal(); S.pond = x0.pond || ''; $('pond').value = S.pond; showWhen(); elegirGranja(); if (x0.etapa){ S.etapa = x0.etapa; $('etapa').value = x0.etapa; persist(); } barraEdicion(); tab('eval'); toast('Nueva toma de '+(S.pond||'este estanque')); return; }
+  if (b.dataset.a === 'toma'){ var x0 = (SEG.V||[]).filter(function(x){ return x.id === b.dataset.id; })[0]; if (!x0) return; var g0 = graDe(x0.gra || S.hFil); if (g0){ S.gra = g0.id; S.cli = g0.clienteId; } S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; S.when = nowLocal(); var d0 = String(cuando(x0)||'').slice(0,10); if (/^\d{4}-\d\d-\d\d$/.test(d0)) S.when = d0 + S.when.slice(10); /* 1.5.102: la toma va en el día de esa fila, con la hora actual (se puede cambiar) */ S.pond = x0.pond || ''; $('pond').value = S.pond; showWhen(); elegirGranja(); if (x0.etapa){ S.etapa = x0.etapa; $('etapa').value = x0.etapa; persist(); } barraEdicion(); tab('eval'); toast('Nueva toma de '+(S.pond||'este estanque')+' del '+fCorta(S.when.slice(0,10))+': revise la hora'); return; }
   if (b.dataset.a === 'nuevo'){ var g = graDe(S.hFil); if (g){ S.gra = g.id; S.cli = g.clienteId; } S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; S.when = nowLocal(); if (SEG.est) S.pond = SEG.est; $('pond').value = S.pond||''; showWhen(); elegirGranja(); barraEdicion(); tab('eval'); return; }
 }, true);
 var temaPrevio = null;
@@ -2558,7 +2558,7 @@ document.querySelectorAll('.ver').forEach(function(e){ e.textContent = VERSION; 
 if (empleadoA()){ var stE = document.createElement('style'); stE.textContent = '#bCfg,[data-lock],.rgBloq [data-ed],[data-r],#hClear{display:none!important}'; document.head.appendChild(stE); }
 })();
 </script>
-<script src="../vistaprevia.js?v=1.5.101" defer></script>
-<script src="../inicio.js?v=1.5.101" defer></script>
+<script src="../vistaprevia.js?v=1.5.102" defer></script>
+<script src="../inicio.js?v=1.5.102" defer></script>
 </body>
 </html>
