@@ -4,7 +4,7 @@
  * Las operaciones son las mismas de api/juntos.php.
  */
 (function () {
-  var VERSION = '1.5.98';
+  var VERSION = '1.5.99';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var copia = function (o) { return JSON.parse(JSON.stringify(o)); };
   var nid = function () { return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-5); };

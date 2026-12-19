@@ -92,6 +92,8 @@ ACUI_MAN.visita = { titulo: 'AcuiVisita', cats: [
 { id: 'v-param', t: 'Parámetros de calidad de agua por estanque', k: 'registro parametros estanque oxigeno ph temperatura agregar estanque', h: `
 <p>Cada estanque es una fila con sus parámetros (temperatura, oxígeno, pH, amonio, nitrito, alcalinidad…). Cada valor se califica con color según los <b>rangos de referencia</b> de la especie.</p>
 <p>Al elegir la finca salen todos sus estanques. Llena los que mediste: los del final que queden vacíos no salen en el PDF. <b>＋ Agregar estanque</b> suma otra fila. Estos valores también aparecen en el historial de AcuiMonitoreo.</p>` },
+{ id: 'v-camaron', t: 'Informes de camarón', k: 'camaron vannamei salinidad sulfuro h2s nh3 sst', h: `
+<p>Si en <b>Especie</b> escribes o escoges <b>Camarón</b>, el informe cambia a los parámetros del camarón: oxígeno, pH, temperatura, alcalinidad, <b>amonio no ionizado (NH₃)</b>, nitrito, <b>sulfuro de hidrógeno (H₂S)</b>, <b>sólidos suspendidos (SST)</b> y <b>salinidad</b> (siempre visible), con sus rangos. Disco Secchi se agrega con su botón. Lo que ya escribiste no se borra.</p>` },
 { id: 'v-cuadros', t: 'Los cuadros de los parámetros', k: 'cuadro ficha icono barra optimo aceptable critico un estanque flechas', h: `
 <p>Cuando el informe es de <b>un solo estanque</b>, cada parámetro sale en su cuadro, igual que en Monitoreo: ícono, etiqueta (Sin dato, Óptimo, Aceptable o Crítico), unidad, la caja para escribir el valor con sus flechas ▲ ▼, y la barra de rojo a verde con los rangos.</p>
 <p>El orden es <b>Oxígeno disuelto</b>, <b>pH</b>, <b>Temperatura</b> y después los demás. Si agregas otro estanque al mismo informe, los parámetros pasan a la tabla, con una fila por estanque.</p>

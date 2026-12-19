@@ -93,7 +93,23 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td>Amonio y nitrito (mg/L)</td><td>Tóxicos que vienen de las heces y el alimento sobrante.</td></tr>
 <tr><td>Nitrato (mg/L)</td><td>Menos tóxico; se acumula en sistemas con poco recambio.</td></tr>
 <tr><td>Transparencia (disco Secchi, cm)</td><td>Cantidad de plancton en el agua.</td></tr>
-<tr><td>Flóculos (cono Imhoff, mL/L)</td><td>Solo en biofloc.</td></tr></table>` },
+<tr><td>Flóculos (cono Imhoff, mL/L)</td><td>Solo en biofloc.</td></tr>
+<tr><td>Sulfuro de hidrógeno, H₂S (mg/L)</td><td>Gas tóxico que se forma en fondos sin oxígeno con mucha materia orgánica. Lo ideal es que no se detecte.</td></tr></table>` },
+{ id: 'a-camaron', t: 'Camarón: parámetros y rangos', k: 'camaron vannamei litopenaeus salinidad sulfuro h2s nh3 amonio no ionizado sst marino salobre', h: `
+<p>Escoge <b>Camarón</b> (Litopenaeus vannamei) en Especie y sistema. Los rangos son los de la guía técnica de camarón para engorde en aguas marinas y salobres. Biofloc usa los mismos rangos.</p>
+<table><tr><th>Parámetro</th><th>Óptimo</th><th>Aceptable</th></tr>
+<tr><td>Oxígeno disuelto (mg/L)</td><td>5 – 8</td><td>desde 3,5</td></tr>
+<tr><td>Temperatura (°C)</td><td>26 – 30</td><td>22 – 32</td></tr>
+<tr><td>pH</td><td>7,8 – 8,3</td><td>7,3 – 8,6</td></tr>
+<tr><td>Salinidad (ppt)</td><td>15 – 30</td><td>5 – 38</td></tr>
+<tr><td>Alcalinidad (mg/L CaCO₃)</td><td>100 – 150</td><td>80 – 200</td></tr>
+<tr><td>Amonio no ionizado, NH₃ (mg/L)</td><td>hasta 0,05</td><td>hasta 0,10</td></tr>
+<tr><td>Nitrito (mg/L)</td><td>hasta 0,10</td><td>hasta 0,50</td></tr>
+<tr><td>Sulfuro de hidrógeno, H₂S (mg/L)</td><td>0 (no detectable)</td><td>menos de 0,01</td></tr>
+<tr><td>Disco Secchi (cm)</td><td>30 – 45</td><td>25 – 60</td></tr>
+<tr><td>Sólidos suspendidos, SST (mg/L)</td><td>hasta 50</td><td>hasta 100</td></tr></table>
+<p>En camarón la <b>Salinidad</b> sale siempre. El cuadro de amonio se llama <b>Amonio no ionizado (NH₃)</b> y el de sólidos <b>Sólidos suspendidos (SST)</b>.</p>
+<div class="nota">Medición recomendada: oxígeno, temperatura y pH antes del amanecer y en la tarde, y Secchi al mediodía. AcuiSuite usa como meta <b>3 tomas al día</b> y deja agregar todas las que el productor quiera.</div>` },
 { id: 'a-cuadro', t: 'El cuadro de cada parámetro', k: 'cuadro ficha icono barra optimo aceptable critico sin dato orden oxigeno ph temperatura flechas', h: `
 <p>Cada parámetro tiene su cuadro. Van primero <b>Oxígeno disuelto</b>, <b>pH</b> y <b>Temperatura</b>, y después los demás.</p>
 <table><tr><th>Parte</th><th>Qué muestra</th></tr>
@@ -158,7 +174,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <p>Si nunca ingresas un parámetro, la suite entiende que no tienes el equipo: no sale en el informe ni te pide medirlo.</p>
 <div class="nota"><b>Nota:</b> 100 puntos por valor ideal, 60 por aceptable y 0 por crítico; se saca el promedio. Un estanque con un solo valor crítico sale en rojo aunque la nota sea alta.</div>` },
 { id: 'a-tomas', t: 'Varias tomas en el día', k: 'tomas dia hora mañana tarde agregar toma promedio minimo maximo varias veces', h: `
-<p>Cada toma se guarda como un registro con su hora. En <b>Muestreos guardados</b> las tomas se juntan en una fila por <b>día y estanque</b>, por ejemplo «19/12 · Estanque 1 · 3 tomas · 6 a. m., 12 m., 6 p. m.». No hay límite de tomas.</p>
+<p>Cada toma se guarda como un registro con su hora. La meta es de <b>3 tomas al día</b>: mientras falten, la fila dice, por ejemplo, «2 de 3 tomas». Se pueden agregar más. En <b>Muestreos guardados</b> las tomas se juntan en una fila por <b>día y estanque</b>, por ejemplo «19/12 · Estanque 1 · 3 tomas · 6 a. m., 12 m., 6 p. m.». No hay límite de tomas.</p>
 <ul><li>Toca <b>N tomas</b> para abrir el día: sale una tabla con una columna por hora y las columnas <b>Promedio</b>, <b>Mín.</b> y <b>Máx.</b>. Cada hora tiene sus botones para abrir, asignar a una granja o eliminar esa toma.</li>
 <li><b>+ Toma</b> o <b>+ Agregar toma de este día</b> abre una toma nueva con la hora actual y el mismo cliente, granja, estanque y etapa. Solo escribe los valores y guarda.</li></ul>` },
 { id: 'a-fechas', t: 'Escoger el día o el rango de fechas', k: 'fecha rango desde hasta hoy 7 dias 30 dias filtro dia', h: `
