@@ -1,5 +1,30 @@
 [
  {
+  "v": "1.5.102",
+  "fecha": "2026-12-19",
+  "notas": [
+   "«+ Toma» guarda la toma en el día de la fila, con la hora actual, y la fecha y la hora se pueden cambiar.",
+   "Visita: la especie del informe sigue a la siembra del estanque y muestra el nombre científico."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "«+ Toma» en un día anterior ponía la fecha de hoy. Ahora usa la fecha de esa fila con la hora actual. Los campos Fecha y Hora guardan el cambio en todos los navegadores."
+   },
+   {
+    "h": "Visita",
+    "t": "arreglo",
+    "x": "Si el estanque tiene siembra, la Especie del informe sigue a esa siembra aunque antes dijera otra (por ejemplo, Camarón en vez de Tilapia nilótica). La densidad dice camarones/m³ en camarón."
+   },
+   {
+    "h": "Visita",
+    "t": "mejora",
+    "x": "Debajo de la especie sale su nombre científico, como en Monitoreo."
+   }
+  ]
+ },
+ {
   "v": "1.5.101",
   "fecha": "2026-12-19",
   "notas": [
