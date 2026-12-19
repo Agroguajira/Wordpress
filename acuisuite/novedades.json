@@ -1,5 +1,36 @@
 [
  {
+  "v": "1.5.103",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Informe de Monitoreo más fácil de entender: «¿Qué hicimos?» y lo que pasó en el día, en palabras sencillas.",
+   "Las gráficas muestran cada toma cuando hay un solo día, y cada punto dice fecha, hora y si vino de Visita.",
+   "PDF con las tomas en Datos generales, la tabla «Tomas del día» y la hora en cada muestreo."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Cuadro «¿Qué hicimos?»: cuántas veces se midió, a qué horas, por qué lo ideal son 3 tomas, lo que pasó en el día y si faltó alguna toma."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "Con «Comparar por: Día» un estanque con tomas de un solo día salía con un solo punto. Ahora muestra cada toma (también en Semana y Mes)."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Al pasar el cursor por un punto sale la fecha, la hora y si vino de Visita."
+   },
+   {
+    "h": "Informe PDF",
+    "t": "mejora",
+    "x": "Datos generales con Tomas y Meta (3 al día), tabla «Tomas del día» con promedio, mínimo y máximo, y fecha y hora en «Todos los muestreos». Las hojas se acomodan para no quedar medio vacías. Ninguna gráfica se quitó."
+   }
+  ]
+ },
+ {
   "v": "1.5.102",
   "fecha": "2026-12-19",
   "notas": [

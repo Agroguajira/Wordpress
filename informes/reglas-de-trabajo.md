@@ -15,7 +15,7 @@
 - No cambiar el orden de un diseño suyo. Si pide algo más pequeño, se reduce en la misma proporción; mover o quitar partes solo si él lo aprueba, viendo antes la imagen.
 - Ventana de configuración de estanques (su diseño): lista a la izquierda, estanque grande en el centro, Cultivo y Medidas a la derecha, Resultados abajo.
 - En las cosechas van primero los kilos y después la cantidad de peces.
-
+- Los informes se deben entender bien y fácil, también para productores con poca escolaridad: palabras sencillas, frases cortas, explicar el proceso (qué es una toma y por qué 3 al día) y decir los resultados en frases simples («En la mañana el oxígeno estaba bajo; en la tarde subió»). No quitar las gráficas que ya existen: solo agregar el lenguaje sencillo.
 
 ## Forma de trabajo
 
