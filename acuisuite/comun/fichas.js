@@ -1,4 +1,4 @@
-/* AcuiSuite 1.5.97 · Cuadro de cada parámetro (diseño del usuario): borde azul, franja del título,
+/* AcuiSuite 1.5.98 · Cuadro de cada parámetro (diseño del usuario): borde azul, franja del título,
    ícono a la izquierda, línea, estado → unidad → valor a la derecha, barra rojo-naranja-verde-naranja-rojo
    y leyenda Óptimo / Aceptable. Lo usan Monitoreo (Evaluar, Seguimiento) y Visita.
    © AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados. */
@@ -6,7 +6,7 @@
   if (window.acuiFicha) return;
   var base = (function(){ var s = document.currentScript && document.currentScript.src || ''; return s ? s.replace(/comun\/fichas\.js.*$/, '') : '../'; })();
   var V = ((document.currentScript && document.currentScript.src || '').match(/[?&]v=([^&#]+)/) || [0, '1'])[1];
-  var ICO = {od:1, ph:1, temp:1, alc:1, amonio:1, nitrito:1, nitrato:1, tds:1, secchi:1};
+  var ICO = {od:1, ph:1, temp:1, alc:1, amonio:1, nitrito:1, nitrato:1, tds:1, secchi:1, ce:1, sal:1};
   /* orden del usuario: OD, pH, Temperatura y después los demás */
   var ORDEN = ['od','ph','temp','alc','amonio','nitrito','nitrato','tds','floc','secchi','ce','sal'];
   function icono(k){ return ICO[k] ? base + 'iconos/parametros/' + k + '.webp?v=' + V : ''; }
@@ -88,7 +88,7 @@
   ponCss();
   /* Opcionales: no salen en la fila salvo que el productor los agregue (se recuerda en este equipo)
      o que el registro ya tenga un valor guardado. */
-  var EXTRA = {secchi: 'Disco Secchi'};
+  var EXTRA = {secchi: 'Disco Secchi', ce: 'Conductividad eléctrica', sal: 'Salinidad'};
   function llaveX(k){ return 'acuisuite:fichaExtra:' + k; }
   function pedido(k){ try { return localStorage.getItem(llaveX(k)) === '1'; } catch (e) { return false; } }
   function tiene(v){ return v != null && v !== '' && !(typeof v === 'number' && isNaN(v)); }

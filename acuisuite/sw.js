@@ -1,7 +1,7 @@
 /* AcuiSuite · funciona sin internet: guarda una copia de la suite y de las herramientas en el equipo.
    Siempre intenta traer la versión más nueva; si no hay señal (o tarda mucho), usa la copia.
    Nunca guarda la carpeta api/ ni el instalador .apk. */
-const VERSION = '1.5.97';
+const VERSION = '1.5.98';
 const CACHE = 'acuisuite-' + VERSION;
 const FUENTES = 'acuisuite-fuentes';            // letras de Google que usan Volumen y Presupuesto
 const BASE = new URL('./', self.location).href;
