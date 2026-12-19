@@ -1153,7 +1153,7 @@ $('hShare').addEventListener('click', function(){
 $('pond').addEventListener('input', function(){ S.pond = this.value; persist(); etapaAuto(); pondInfo(); });
 $('etapa').addEventListener('change', function(){ S.etapa = this.value; persist(); });
 function setWhen(){ var d = $('wDate').value, t = $('wTime').value; S.when = d ? d + 'T' + (t || '00:00') : ''; persist(); etapaAuto(); pondInfo(); }
-$('wDate').addEventListener('input', setWhen); $('wTime').addEventListener('input', setWhen);
+['input','change','blur'].forEach(function(ev){ $('wDate').addEventListener(ev, setWhen); $('wTime').addEventListener(ev, setWhen); }); /* 1.5.102: algunos navegadores solo avisan con change */
 function showWhen(){ $('wDate').value = (S.when||'').slice(0,10); $('wTime').value = (S.when||'').slice(11,16); }
 function pondList(){ var seen = {}, o = ''; estanquesDe(S.gra).concat(misRegistros().filter(function(h){return (h.gra||null)===(S.gra||null)}).map(function(h){return h.pond})).forEach(function(n){ if(n && !seen[n]){ seen[n]=1; var e = window.acuiEst && acuiEst.de(graDe(S.gra), n); o += '<option value="'+n.replace(/[<>&"]/g,'')+'"'+(e ? ' label="'+escA(n+' · '+acuiEst.nombre(e)+(e.v ? ' · '+acuiEst.nf(e.v)+' m³' : ''))+'"' : '')+'>'; } }); $('ponds').innerHTML = o; pondInfo(); }
 /* 1.5.65: el estanque elegido, reconocido por lo que se configuró en la granja */
@@ -2228,7 +2228,7 @@ $('hList').addEventListener('click', function(e){
   if (b.dataset.a === 'prueba'){ abrirPrueba(); return; }
   if (b.dataset.a === 'pdf'){ var de = document.documentElement; temaPrevio = de.getAttribute('data-theme'); de.setAttribute('data-theme','light'); document.body.classList.add('impSeg'); setTimeout(function(){ window.print(); }, 80); return; }
   if (b.dataset.a === 'dia'){ SEG.ab[b.dataset.k] = !SEG.ab[b.dataset.k]; buildHist(); return; }
-  if (b.dataset.a === 'toma'){ var x0 = (SEG.V||[]).filter(function(x){ return x.id === b.dataset.id; })[0]; if (!x0) return; var g0 = graDe(x0.gra || S.hFil); if (g0){ S.gra = g0.id; S.cli = g0.clienteId; } S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; S.when = nowLocal(); S.pond = x0.pond || ''; $('pond').value = S.pond; showWhen(); elegirGranja(); if (x0.etapa){ S.etapa = x0.etapa; $('etapa').value = x0.etapa; persist(); } barraEdicion(); tab('eval'); toast('Nueva toma de '+(S.pond||'este estanque')); return; }
+  if (b.dataset.a === 'toma'){ var x0 = (SEG.V||[]).filter(function(x){ return x.id === b.dataset.id; })[0]; if (!x0) return; var g0 = graDe(x0.gra || S.hFil); if (g0){ S.gra = g0.id; S.cli = g0.clienteId; } S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; S.when = nowLocal(); var d0 = String(cuando(x0)||'').slice(0,10); if (/^\d{4}-\d\d-\d\d$/.test(d0)) S.when = d0 + S.when.slice(10); /* 1.5.102: la toma va en el día de esa fila, con la hora actual (se puede cambiar) */ S.pond = x0.pond || ''; $('pond').value = S.pond; showWhen(); elegirGranja(); if (x0.etapa){ S.etapa = x0.etapa; $('etapa').value = x0.etapa; persist(); } barraEdicion(); tab('eval'); toast('Nueva toma de '+(S.pond||'este estanque')+' del '+fCorta(S.when.slice(0,10))+': revise la hora'); return; }
   if (b.dataset.a === 'nuevo'){ var g = graDe(S.hFil); if (g){ S.gra = g.id; S.cli = g.clienteId; } S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; S.when = nowLocal(); if (SEG.est) S.pond = SEG.est; $('pond').value = S.pond||''; showWhen(); elegirGranja(); barraEdicion(); tab('eval'); return; }
 }, true);
 var temaPrevio = null;
