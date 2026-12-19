@@ -68,6 +68,6 @@ AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + 
 
 Para publicar una versión nueva: sube el número en `AV_VERSION` de `acuisuite/api/index.php` y en los `?v=` de los archivos, añade la entrada en `acuisuite/novedades.json`, ejecuta `python3 herramientas/empaquetar-acuisuite.py` y sube todo (incluido el `.zip` de `dist/`) en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior).
 
-**Informe de avances y pendientes:** [`informes/AcuiSuite-avances.md`](informes/AcuiSuite-avances.md) · **Reglas de trabajo y diseño:** [`informes/reglas-de-trabajo.md`](informes/reglas-de-trabajo.md). Actualízalo en el mismo commit de cada versión nueva (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
+**Informe de avances y pendientes:** [`informes/AcuiSuite-avances-2026-12-19-v1.5.96.md`](informes/AcuiSuite-avances-2026-12-19-v1.5.96.md) · **Reglas de trabajo y diseño:** [`informes/reglas-de-trabajo.md`](informes/reglas-de-trabajo.md). En cada versión nueva se crea uno con fecha y versión en el nombre (`informes/AcuiSuite-avances-AAAA-MM-DD-vX.Y.Z.md`), en el mismo commit (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
 
 Instalación manual: descomprime el `.zip` dentro de la carpeta de AcuiSuite del servidor (los archivos van en la raíz; `config.php` y los datos se conservan).

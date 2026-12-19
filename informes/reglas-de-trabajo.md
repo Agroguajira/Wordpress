@@ -25,4 +25,4 @@
 - Cada entrega actualiza el manual y las novedades, y sube el número de versión.
 - No borrar sus informes, visitas ni muestreos.
 - Asumir el rol de experto y mejorar lo necesario.
-
+- El informe de avances lleva fecha y versión en el nombre: `informes/AcuiSuite-avances-AAAA-MM-DD-vX.Y.Z.md`. Cada entrega crea uno nuevo y se conservan los anteriores, para poder buscar por fecha.
