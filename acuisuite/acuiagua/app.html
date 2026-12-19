@@ -1478,8 +1478,10 @@ function filaDia(g){
 }
 function agruparSeg(V, per){
   per = per || SEG.per; if (!PER_SEG[per] || per === 'toma') return V;
+  /* 1.5.103: si todo cae en un solo día (o una sola semana o mes), el promedio deja un punto por estanque y las gráficas no dicen nada: se muestran las tomas una por una */
+  var Pk = {}; V.forEach(function(h){ var e = h.pond || 'Sin estanque'; (Pk[e] = Pk[e] || {})[clavePer(h, per)] = 1; }); var uno = {}; Object.keys(Pk).forEach(function(e){ if (Object.keys(Pk[e]).length <= 1) uno[e] = 1; }); SEG.unPer = Object.keys(uno).length;
   var G = {}, O = [];
-  V.forEach(function(h){ var k = (h.pond || 'Sin estanque') + '|' + clavePer(h, per); if (!G[k]){ G[k] = []; O.push(k); } G[k].push(h); });
+  V.forEach(function(h){ var k = (h.pond || 'Sin estanque') + '|' + (uno[h.pond || 'Sin estanque'] ? 'u' + (h.id || Math.random()) : clavePer(h, per)); if (!G[k]){ G[k] = []; O.push(k); } G[k].push(h); });
   return O.map(function(k){
     var L = G[k], u = L[L.length-1]; if (L.length === 1) return u;
     var vals = {}; Object.keys(P).forEach(function(q){ var n = 0, t = 0; L.forEach(function(h){ var v = num(h.vals && h.vals[q]); if (v != null){ t += v; n++; } }); if (n) vals[q] = Math.round(t / n * 100) / 100; });
@@ -1560,14 +1562,14 @@ function buildHist(){
   eo.sort(function(a,b){ return a.localeCompare(b,'es',{numeric:true}); });
   if (SEG.est && !ests[SEG.est]) SEG.est = '';
   if (!SEG.est && eo.length === 1) SEG.est = eo[0];
-  var VT = SEG.est ? L.filter(function(h){ return (h.pond||'Sin estanque') === SEG.est; }) : L, V = rangoSeg(VT); SEG.V = V;
+  var VT = SEG.est ? L.filter(function(h){ return (h.pond||'Sin estanque') === SEG.est; }) : L, V = rangoSeg(VT), AG = agruparSeg(V); SEG.V = V;
   var nomC = f === '-' ? 'Sin granja asignada' : nomCli(c), nomG = f === '-' ? '' : nomGra(g);
   var h = '<div class="sgNav"><button type="button" class="volG" data-a="volver">← Volver a todos los clientes</button>'+
     '<div class="miga"><button type="button" data-a="volver">Clientes</button><span>›</span>'+escA(nomC)+(nomG?'<span>›</span><b>'+escA(nomG)+'</b>':'')+'</div></div>';
   h += '<div class="sgV"><h3>'+(f === '-' ? 'Sin granja asignada<small>Registros de antes de unir Monitoreo con Visita: asígnelos a una granja</small>' : escA(nomC)+' · '+escA(nomG)+'<small>'+escA([g.municipio, g.especie, eo.length ? eo.length+(eo.length===1?' estanque':' estanques') : ''].filter(Boolean).join(' · '))+'</small>')+'</h3></div>';
   if (eo.length) h += '<div class="sgE"><span class="lb">Estanque:</span>'+(eo.length > 1 ? '<button type="button" data-e="" aria-pressed="'+(!SEG.est)+'">Todos</button>' : '')+eo.map(function(e){ return '<button type="button" data-e="'+escA(e)+'" aria-pressed="'+(SEG.est===e)+'">'+escA(e)+'</button>'; }).join('')+'</div>';
   else if (g) h += '<div class="sgE"><span class="lb">Estanque:</span><a class="cfA" href="'+lkCli(g)+'">Agrégalos en la ficha del cliente</a></div>';
-  h += '<div class="sgR">' + (VT.length ? '<div class="sgP arr"><button type="button" class="pri" data-a="vista"><svg class="i"><use href="#i-share"/></svg> Exportar informe</button>'+(f !== '-' ? '<button type="button" data-a="nuevo">+ Nuevo muestreo'+(SEG.est?' en '+escA(SEG.est):'')+'</button>' : '')+'</div>' + '<div class="sgPer" role="group" aria-label="Comparar por"><span class="lb">Comparar por:</span>'+Object.keys(PER_SEG).map(function(k){ return '<button type="button" data-per="'+k+'" aria-pressed="'+(SEG.per===k)+'">'+PER_SEG[k]+'</button>'; }).join('')+(SEG.per !== 'toma' ? '<small>Promedio de las tomas de cada '+PER_SEG[SEG.per].toLowerCase()+'</small>' : '')+'</div>' + fechasSeg(VT) + (V.length ? reporte(agruparSeg(V), g, SEG.est) : '<div class="empty">No hay muestreos '+txtRango()+'. Cambie las fechas o toque <b>Todo</b>.</div>') : '<div class="empty">'+(SEG.est ? escA(SEG.est)+' aún no tiene muestreos.' : 'Esta granja aún no tiene muestreos.')+' Toque <b>+ Nuevo muestreo</b> o tome los valores en Visita.</div>');
+  h += '<div class="sgR">' + (VT.length ? '<div class="sgP arr"><button type="button" class="pri" data-a="vista"><svg class="i"><use href="#i-share"/></svg> Exportar informe</button>'+(f !== '-' ? '<button type="button" data-a="nuevo">+ Nuevo muestreo'+(SEG.est?' en '+escA(SEG.est):'')+'</button>' : '')+'</div>' + '<div class="sgPer" role="group" aria-label="Comparar por"><span class="lb">Comparar por:</span>'+Object.keys(PER_SEG).map(function(k){ return '<button type="button" data-per="'+k+'" aria-pressed="'+(SEG.per===k)+'">'+PER_SEG[k]+'</button>'; }).join('')+(SEG.per !== 'toma' ? '<small>'+(SEG.unPer ? 'Promedio de las tomas de cada '+PER_SEG[SEG.per].toLowerCase()+'. Los estanques con un solo '+PER_SEG[SEG.per].toLowerCase()+' de tomas muestran cada toma' : 'Promedio de las tomas de cada '+PER_SEG[SEG.per].toLowerCase())+'</small>' : '')+'</div>' + fechasSeg(VT) + (V.length ? reporte(AG, g, SEG.est) : '<div class="empty">No hay muestreos '+txtRango()+'. Cambie las fechas o toque <b>Todo</b>.</div>') : '<div class="empty">'+(SEG.est ? escA(SEG.est)+' aún no tiene muestreos.' : 'Esta granja aún no tiene muestreos.')+' Toque <b>+ Nuevo muestreo</b> o tome los valores en Visita.</div>');
   h += '<div class="sgP">'+(V.length ? '<button type="button" class="pri" data-a="vista"><svg class="i"><use href="#i-share"/></svg> Exportar informe</button>' : '')+(f !== '-' ? '<button type="button" class="'+(V.length?'':'pri')+'" data-a="nuevo">+ Nuevo muestreo'+(SEG.est?' en '+escA(SEG.est):'')+'</button>' : '')+'</div>';
   h += '</div>';
   // registros: tabla ordenada (fecha, estanque, origen, estado) con abrir / asignar / eliminar
