@@ -450,3 +450,19 @@
     api('pruebaEstado').then(function (r) { est = r; pinta(); }).catch(function (e) { c.innerHTML = '<p class="vac">' + esc(e.message) + '</p>'; });
   };
 })();
+
+/* 1.5.105: «Mis granjas» y «Granjas que asesoro» nunca se mezclan.
+   Las cuentas de productores (Plan Estándar o Premium) solo tienen las suyas; la cuenta principal, el Plan Profesional y el Plan Honorario tienen las dos.
+   Un cliente es «mío» si se marcó así (propio), o si lleva el nombre de la cuenta o del usuario. Las que llegan de AcuiSoft Fish llevan origen 'fish'. */
+(function () {
+  function ses() { try { return JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null') || {}; } catch (e) { return {}; } }
+  function nor(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  function soloMias() { var s = ses(), c = s.cuenta || {}, id = +(c.id || (s.user && s.user.cuenta) || 0); return id > 1 && (c.plan === 'estandar' || c.plan === 'premium'); }
+  function es(c) {
+    if (!c) return false; if (c.propio === true) return true; if (c.propio === false) return false; if (soloMias()) return true;
+    var s = ses(), n = nor(c.nombre); if (!n) return false;
+    return [s.cuenta && s.cuenta.nombre, s.cuenta && s.cuenta.cliente, s.user && s.user.nombre].some(function (x) { return x && nor(x) === n; });
+  }
+  function fish(x) { return !!x && (x.origen === 'fish' || x.origen === 'acuisoft'); }
+  window.acuiMio = { es: es, soloMias: soloMias, fish: fish, TIT: ['Mis granjas', 'Granjas que asesoro'] };
+})();

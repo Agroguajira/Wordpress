@@ -184,10 +184,12 @@
 📶 Sí, si antes preparas el equipo:
 1️⃣ Con internet, toca la **nube** de arriba y activa **Modo sin internet**.
 2️⃣ Espera a que llegue al **100 %** y se ponga verde.
+🟠 Mientras no llegue al 100 %, la nube tiene un **punto naranja con el porcentaje** (por ejemplo «14 %») y en el inicio sale una franja que dice cuánto falta. Deja AcuiSuite abierto con internet hasta que diga **Listo**. Si no se pudo, toca **Reintentar**.
 🌾 En la finca trabajas normal. Cuando vuelve la señal, todo se sube solo. No cierres sesión si tienes cosas sin subir.
 ? nube | ¿Cómo sé si quedó guardado en la nube? | nube guardado sincronizado verde rojo gris conectado
 ☁️ Mira la **nube** de arriba:
-🟢 **Verde:** guardado.
+🟢 **Verde:** conectado y listo para trabajar sin internet.
+🟠 **Naranja con %:** conectado, pero aún falta guardar herramientas para usarlas sin internet.
 ⚪ **Gris:** sin internet. Queda en tu equipo y se sube después.
 🔴 **Rojo:** no hay conexión con el servidor. Espera un momento y toca la nube.
 ? avisos | ¿Cómo recibo avisos en el celular? | notificaciones avisos campana mensajes sonido
@@ -437,6 +439,10 @@
 💯 Cada valor ideal suma 100, uno aceptable 60 y uno crítico 0, y se saca el promedio. Si hay un solo valor crítico, el estanque sale en rojo aunque la nota sea alta.
 ? agu-amonio-toxico | ¿Qué es el amonio tóxico? | amonio toxico nh3 ph temperatura porcentaje
 ☣️ Del amonio que mides, solo una parte hace daño, y esa parte crece cuando suben el pH y la temperatura. En el seguimiento, **Amonio tóxico** la calcula con tus valores. Mueve la barra para ver qué pasaría con otro pH.
+? agu-tomas-dia | ¿Qué dice «Lo que pasó en el día»? | tomas dia mañana mediodia tarde cambio subio bajo
+🕕 Cuenta cada toma del día en orden: en la mañana, al mediodía y en la tarde, o las que hayas hecho. Por ejemplo: «El amonio: en la mañana 0,3; al mediodía 0,3 y en la tarde 0,55. Fue subiendo y quedó alto.»
+⚪ En **Cuánto amonio sería tóxico**, los puntos blancos son las tomas anteriores y la frase dice el % tóxico de cada una.
+✅ En **Qué hacer primero** también sale **Lo que está bien en la última toma**.
 ? agu-alcalinidad | ¿Para qué sirve la alcalinidad? | alcalinidad caco3 cal estabiliza ph baja alta
 🧂 Evita que el pH suba y baje mucho durante el día. Lo ideal en tilapia es de 50 a 150 mg/L. Si está baja, aplica cal agrícola; en biofloc, bicarbonato de sodio. Si está alta, haz recambio parcial y no sigas encalando.
 ? agu-temperatura | El agua está muy fría o muy caliente | temperatura fria caliente calor frio peces no comen
@@ -483,6 +489,11 @@
 🎁 Con **AcuiSoft Fish de 1 año** ya tienes este acceso incluido. Creas las granjas que necesites, hasta completar los estanques de tu plan: 6 en el Estándar o 12 en el Premium, más los adicionales.
 👨‍🔬 Con el **Plan Profesional** creas granjas sin límite, para todos tus clientes.
 👑 Lo hace el administrador de la cuenta.
+? est-mias | ¿Cómo separo mis granjas de las de mis clientes? | mis granjas mias propias clientes asesoria asesoro separar mezclar
+🏡 En Visita y Monitoreo las granjas salen en dos partes: **Mis granjas** (las tuyas) y **Granjas que asesoro** (las de tus clientes). Nunca se mezclan.
+✏️ Al crear o editar un cliente, en **¿De quién son estas granjas?** escoge **Mías** o **De un cliente que asesoro**.
+🐠 Las que llegan de **AcuiSoft Fish** llevan la marca «Viene de AcuiSoft Fish».
+👨‍🌾 Si tu cuenta es de una granja (Plan Estándar o Premium), solo ves **Mis granjas**.
 ? est-clientes | ¿Puedo crear clientes? | crear cliente clientes nuevo agregar asesorar productores
 👨‍🔬 Con el **Plan Profesional**, sí, sin límite: en **Visita › Clientes** toca **＋ Nuevo cliente**. Cada uno tiene sus granjas, informes y muestreos.
 🏡 Las cuentas de una granja, como las que vienen con AcuiSoft Fish de 1 año, trabajan con sus propias granjas y sus trabajadores.

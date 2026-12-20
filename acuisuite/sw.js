@@ -1,7 +1,7 @@
 /* AcuiSuite · funciona sin internet: guarda una copia de la suite y de las herramientas en el equipo.
    Siempre intenta traer la versión más nueva; si no hay señal (o tarda mucho), usa la copia.
    Nunca guarda la carpeta api/ ni el instalador .apk. */
-const VERSION = '1.5.104';
+const VERSION = '1.5.105';
 const CACHE = 'acuisuite-' + VERSION;
 const FUENTES = 'acuisuite-fuentes';            // letras de Google que usan Volumen y Presupuesto
 const BASE = new URL('./', self.location).href;
@@ -58,8 +58,12 @@ self.addEventListener('message', e => {
   if (d.tipo === 'guardar') e.waitUntil(guardarLista(PUBLICOS.concat(HERRAMIENTAS.filter(si))).then(async () => {
     // lista para trabajar sin internet = la suite y las 6 herramientas están guardadas
     const c = await caches.open(CACHE);
-    const faltan = (await Promise.all(['./'].concat(HERRAMIENTAS.slice(0, 6).filter(si)).map(a => c.match(new URL(a, BASE).href)))).filter(r => !r).length;
-    if (e.source) e.source.postMessage({ tipo: 'guardado', listo: faltan === 0 });
+    const L = ['./'].concat(HERRAMIENTAS.slice(0, 6).filter(si));
+    let ok = await Promise.all(L.map(a => c.match(new URL(a, BASE).href).then(r => !!r)));
+    // 1.5.105: lo que no bajó se intenta otra vez (señal débil) y se avisa qué falta, para que la nube muestre el % real
+    if (ok.some(x => !x)) { await guardarLista(L.filter((a, k) => !ok[k])); ok = await Promise.all(L.map(a => c.match(new URL(a, BASE).href).then(r => !!r))); }
+    const faltan = L.filter((a, k) => !ok[k]);
+    if (e.source) e.source.postMessage({ tipo: 'guardado', listo: faltan.length === 0, total: L.length, faltan: faltan });
   }));
   if (d.tipo === 'estado') e.waitUntil(caches.open(CACHE).then(async c => {
     const L = ['./'].concat(HERRAMIENTAS.slice(0, 6).filter(si));

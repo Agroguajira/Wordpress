@@ -42,6 +42,11 @@ ACUI_MAN.visita = { titulo: 'AcuiVisita', cats: [
 <tr><td><b>Quitar firma</b></td><td>Quita la firma de este informe.</td></tr>
 <tr><td><b>Duplicar como nuevo informe</b></td><td>Copia este informe en uno nuevo.</td></tr>
 <tr><td><b>Eliminar informe</b></td><td>Lo borra, con aviso antes.</td></tr></table>` },
+{ id: 'v-mias', t: 'Mis granjas y Granjas que asesoro', k: 'mis granjas mias propias clientes asesoria asesoro separar acuisoft fish', h: `
+<p>AcuiSuite sirve al productor que maneja su granja y al profesional que asesora otras granjas. Por eso las granjas salen en dos partes que nunca se mezclan:</p>
+<ul><li><b>Mis granjas:</b> las tuyas.</li><li><b>Granjas que asesoro:</b> las de los clientes que contratan tu asesoría.</li></ul>
+<p>Al crear o editar un cliente, en <b>¿De quién son estas granjas?</b> escoge <b>Mías</b> o <b>De un cliente que asesoro</b>. Las que ya existían se ordenaron solas: un cliente con el nombre de tu cuenta o el tuyo queda en Mis granjas, los demás en Granjas que asesoro. Las que llegan de <b>AcuiSoft Fish</b> llevan la marca «Viene de AcuiSoft Fish».</p>
+<p>Las dos partes salen en <b>Visita › Clientes</b> y en <b>Monitoreo › Historial</b>, y el selector de granja del seguimiento también las separa. Las cuentas de una granja (Plan Estándar o Premium) solo ven <b>Mis granjas</b>; la cuenta principal, el Plan Profesional y el Plan Honorario ven las dos.</p>` },
 { id: 'v-bt-cli', t: 'Botones de Clientes', k: 'botones clientes nuevo editar llamar whatsapp granja eliminar plan estanques', h: `
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
 <tr><td><b>＋ Nuevo cliente</b></td><td>Abre el formulario con los datos del cliente, sus estanques y sus granjas.</td></tr>
