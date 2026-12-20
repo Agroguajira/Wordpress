@@ -838,14 +838,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const MC=['#d8342c','#1e88e5','#43a047','#f2a900','#8d8d8d','#7b3fd1'];
 /* color de las etiquetas Siembra/Cosecha por especie (colores del encabezado de los meses) */
-const PIL={'Tilapia Roja':'#1e88e5','Tilapia Plateada':'#43a047','Cachama':'#f2a900','Basa':'#7b3fd1'},pilC=e=>PIL[e]||'#1e88e5';
+const PIL={'Tilapia Roja':'#1e88e5','Tilapia Plateada':'#43a047','Cachama':'#f2a900','Basa':'#7b3fd1','Camarón':'#e8743b'},pilC=e=>PIL[e]||'#1e88e5';
 /* misma tabla de crecimiento y alimentación que la Proyección */
 const R=(...a)=>{const o=[];for(let i=0;i<a.length;i+=2)for(let j=0;j<a[i+1];j++)o.push(a[i]);return o};
 const SP={
 'Tilapia Roja':{w:[1,8,16,25,36,48,60,72,85,98,112,127,142,158,175,192,209,226,244,262,281,300,319,338],t:R(7,2,5,2,2.7,1,2.8,2,2.9,2,3,1,1.9,3,2,2,1.4,5,1.5,4)},
 'Tilapia Plateada':{w:[1,9,20,32,45,58,72,86,101,116,131,147,165,183,202,221,242,265,290,320,352,388,426,465],t:R(7,2,5,2,2.7,1,2.8,2,2.9,2,3,1,2.7,1,2.8,2,3,2,1.4,5,1.5,4)},
 'Cachama':{w:[3,12,24,37,55,74,95,118,142,167,195,225,258,291,325,360,395,431,468,506,544,582,620,658],t:R(7,2,5,2,2.7,1,2.8,2,2.9,2,3,1,2,3,1.9,2,1.4,5,1.5,4)},
-'Basa':{w:[3.2,5.2,8.3,13,20,29,40,53,69,88,110,135,162,191,222,256,292,331,371,412,454,499,548,603],t:[9,8,7.8,7,6,5.3,5,4,3.5,3.2,3,2.9,2.8,2.8,2.7,2.2,2,1.9,...R(1.8,6)]}};
+'Basa':{w:[3.2,5.2,8.3,13,20,29,40,53,69,88,110,135,162,191,222,256,292,331,371,412,454,499,548,603],t:[9,8,7.8,7,6,5.3,5,4,3.5,3.2,3,2.9,2.8,2.8,2.7,2.2,2,1.9,...R(1.8,6)]},
+/* 1.5.108: Camarón (Litopenaeus vannamei): peso por semana desde postlarva (g) y % de la biomasa en alimento; curva de referencia de cultivo semi-intensivo, el usuario puede ajustarla */
+'Camarón':{w:[0.05,0.2,0.5,1,1.6,2.4,3.3,4.3,5.4,6.6,7.8,9,10.2,11.4,12.6,13.8,15,16.2,17.4,18.6,19.8,21,22.2,23.4],t:[12,10,8,7,6,5.5,5,4.5,4,3.7,3.4,3.2,3,2.8,2.6,2.5,2.4,2.3,2.2,2.1,2,2,1.9,1.9]}};
 const ETA=[{n:'Inicio',a:0,b:4},{n:'Levante',a:4,b:10},{n:'Pre-engorde',a:10,b:15},{n:'Engorde',a:15,b:24}];
 const etapa=i=>ETA.findIndex(x=>i>=x.a&&i<x.b);
 const DUR=6,KG_BULTO=40;
@@ -1057,7 +1059,7 @@ $('#presB').addEventListener('click',e=>{const b=e.target.closest('button');cons
 $$('[data-p]').forEach(e=>e.addEventListener('input',()=>{S.pres[e.dataset.p]=e.value;cambio();pintarActual()}));
 $('#addCat').onclick=()=>{S.pres.cats.push({n:'Nueva categoría',it:[]});const k=S.pres.cats.length-1;abiertas.add(k);presRender();cambio();$(`[data-ren="${k}"]`).click()};
 /* compras enlazadas: alevinos y bultos de cada etapa */
-const ALEV_RX=[[/roja/,'Tilapia Roja'],[/nil[oó]tic|platead/,'Tilapia Plateada'],[/cachama/,'Cachama'],[/basa/,'Basa']];
+const ALEV_RX=[[/roja/,'Tilapia Roja'],[/nil[oó]tic|platead/,'Tilapia Plateada'],[/cachama/,'Cachama'],[/basa/,'Basa'],[/camar|postlarva|langostino/,'Camarón']];
 function enlazarAlev(){if(!S.plan.otras||!S.plan.otras.length)return;const ES=esps();
  S.pres.cats.forEach(c=>c.it.forEach(x=>{const t=(x.d||'').toLowerCase();if(!/alev/.test(t)||(x.ln&&!/^alev/.test(x.ln)))return;
   const m=ALEV_RX.find(r=>r[0].test(t));if(!m)return;const i=ES.findIndex(e=>e.esp===m[1]);if(i<0)return;const ln=lnAlev(i);if(x.ln===ln)return;
@@ -1092,7 +1094,7 @@ $('#llenarReq').onclick=()=>{if(!esps().some((_,i)=>totPeces(i)>0)){toast('Prime
  acuiConfirmar({titulo:'¿Cambiar las cantidades de alimento?',que:dif.map(s=>esc(I0[LNK[s]].d)+': '+nf(I0[LNK[s]].q)+' → '+nf(pide[s])+(I0[LNK[s]].u==='kg'?' kg':' bultos')).join('<br>'),texto:'A la derecha está lo que pide la Proyección.',aviso:'Si dejas las tuyas, solo se llenan las etapas vacías.',boton:'Cambiar',no:'Dejar las mías'}).then(llena)};
 
 /* ---------- especies del proyecto: cada estanque puede tener su especie ---------- */
-const ESP_INFO={'Tilapia Roja':{n:'Tilapia Roja',sn:'T. Roja',c:'#e53935',o:'#8e0000',img:'roja'},'Tilapia Plateada':{n:'Tilapia Nilótica',sn:'T. Nilótica',c:'#455a64',o:'#263238',img:'nilotica'},'Cachama':{n:'Cachama',sn:'Cachama',c:'#f57c00',o:'#9a4a00',img:'cachama'},'Basa':{n:'Basa',sn:'Basa',c:'#1e88e5',o:'#0d47a1',img:'basa'}};
+const ESP_INFO={'Tilapia Roja':{n:'Tilapia Roja',sn:'T. Roja',c:'#e53935',o:'#8e0000',img:'roja'},'Tilapia Plateada':{n:'Tilapia Nilótica',sn:'T. Nilótica',c:'#455a64',o:'#263238',img:'nilotica'},'Cachama':{n:'Cachama',sn:'Cachama',c:'#f57c00',o:'#9a4a00',img:'cachama'},'Basa':{n:'Basa',sn:'Basa',c:'#1e88e5',o:'#0d47a1',img:'basa'},'Camarón':{n:'Camarón',sn:'Camarón',c:'#e8743b',o:'#9c3d12',img:'camaron'}};
 const eInfo=k=>ESP_INFO[k]||{n:k,sn:k,c:'#607d8b',o:'#37474f',img:'roja'};
 const eImg=k=>'../iconos/peces/'+eInfo(k).img+'.webp';
 function esps(){const p=S.plan;return[{id:'',esp:p.esp,peces:p.peces,mort:p.mort},...(p.otras||[])]}
@@ -1691,8 +1693,8 @@ function xIns(wb){const p=S.plan,A=insCalc(),K=A.K,U=A.U,G=U.length,N=G+4,inc=(p
  fil.forEach((f,i)=>{ws.getRow(r).height=18.9;ws.mergeCells(r,1,r,4);xSet(ws,r,1,f.t,{fill:i%2?'FFFFFF':'D9D9D9',sz:11});
   for(let y=0;y<ny;y++)xSet(ws,r,5+y,y?{formula:`ROUND(${xC(4+y-1)}${r}*(1+${inc}),0)`,result:Math.round(f.v*Math.pow(1+inc,y))}:Math.round(f.v),{fill:f.c,fmt:'#,##0'});r++});
  return ws}
-const X_SP={'Tilapia Roja':['FF8A80','E53935','8E0000'],'Tilapia Plateada':['B0BEC5','455A64','263238'],'Cachama':['FFCC80','F57C00','9A4A00'],'Basa':['90CAF9','1E88E5','0D47A1']};
-const X_PIL={'Tilapia Roja':'0070C0','Tilapia Plateada':'548235','Cachama':'BF9000','Basa':'7030A0'};
+const X_SP={'Tilapia Roja':['FF8A80','E53935','8E0000'],'Tilapia Plateada':['B0BEC5','455A64','263238'],'Cachama':['FFCC80','F57C00','9A4A00'],'Basa':['90CAF9','1E88E5','0D47A1'],'Camarón':['FFAB91','E8743B','9C3D12']};
+const X_PIL={'Tilapia Roja':'0070C0','Tilapia Plateada':'548235','Cachama':'BF9000','Basa':'7030A0','Camarón':'C55A11'};
 const X_BAR=['FFC000','4474A0','FF0000','00B050','7030A0','737373'],X_COS=['BF9000','002060','8E0000','385723','2F1444','0D0D0D'];
 const X_MES=['C00000','0070C0','548235','BF9000','767171','7030A0','C00000','2F5597','548235','BF9000','767171','7030A0'];
 function xCic(wb){const p=S.plan,M=p.anos*12,Ls=siembras(M),Cs=esps().map((_,i)=>ciclo(i)),U=unidades(),G=U.length,cos=Ls.filter(x=>x.h<M),cd=cada(),mu=multiE(),kgx=a=>a.reduce((t,x)=>t+x.n*Cs[x.i].kgCos,0);
