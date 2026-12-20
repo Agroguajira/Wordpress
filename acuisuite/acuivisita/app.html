@@ -3470,11 +3470,17 @@ function vInformes(hs){
   const sinG=all.filter(i=>!gra(i.granjaId)),vw=acuiListas.vista('vinformes'),oi=acuiListas.orden('vinformes');
   if(oi==='vis')L.sort((a,b)=>ultV(b.is).localeCompare(ultV(a.is)));else if(oi==='inf')L.sort((a,b)=>b.is.length-a.is.length);else L.sort((a,b)=>a.c.nombre.localeCompare(b.c.nombre));
   $('#li').className=vw==='c'||!L.length?'vcards':'';
-  if(L.length&&vw!=='c'){$('#li').innerHTML=otraCli(vw,'vinformes',L,c=>'#/informes/c/'+c.id)+(sinG.length&&!q?`<div style="margin-top:8px">${acuiListas.lista([acuiListas.fila({href:'#/informes/sin',ic:'?',t:'Borradores sin cliente',s:'Sin propietario ni finca',v:sinG.length+''})])}</div>`:'');return}
-  $('#li').innerHTML=(L.length?L.map(({c,gs,is})=>{const last=is.map(i=>i.fecha).filter(Boolean).sort().pop();const crit=is.filter(i=>resumen(i).c.c).length,pend=is.filter(i=>!recsOf(i).length).length;
+  if(L.length&&vw!=='c'&&!(window.acuiMio&&!acuiMio.soloMias())){$('#li').innerHTML=otraCli(vw,'vinformes',L,c=>'#/informes/c/'+c.id)+(sinG.length&&!q?`<div style="margin-top:8px">${acuiListas.lista([acuiListas.fila({href:'#/informes/sin',ic:'?',t:'Borradores sin cliente',s:'Sin propietario ni finca',v:sinG.length+''})])}</div>`:'');return}
+  const tarI=({c,gs,is})=>{const last=is.map(i=>i.fecha).filter(Boolean).sort().pop();const crit=is.filter(i=>resumen(i).c.c).length,pend=is.filter(i=>!recsOf(i).length).length;
     return `<a class="vcard" href="#/informes/c/${c.id}"><div class="cab"><span class="av">${h(initials(c.nombre))}</span><span class="tx"><b>${h(c.nombre)}</b><small>${is.length} informe${is.length===1?'':'s'}${last?' · última visita '+fDate(last):''}</small></span></div>`+
      (gs.length?gs.map(g=>{const ig=is.filter(i=>i.granjaId===g.id),lg=ig.map(i=>i.fecha).filter(Boolean).sort().pop();return `<div class="fila">${ic('pond','gi')}<span class="tx"><b>${h(g.nombre)}</b><small>${ig.length} informe${ig.length===1?'':'s'}${lg?' · última '+fDate(lg):''}${(g.municipio||c.municipio)?' · '+h(g.municipio||c.municipio):''}</small></span>${ic('chev','chev')}</div>`}).join(''):`<div class="fila"><span class="tx"><b>Sin granjas todavía</b><small>Agrégala en la pestaña Clientes</small></span></div>`)+
-     `<div class="tags" style="padding:10px 14px 12px;margin:0;border-top:1px solid var(--line)"><span class="tag ${is.length?'o':''}">${is.length?is.length+' informe'+(is.length===1?'':'s'):'Sin informes'}</span>${crit?`<span class="tag c">${crit} con críticos</span>`:''}${pend&&is.length?`<span class="tag a">${pend} sin recomendaciones</span>`:''}</div></a>`}).join('')
+     `<div class="tags" style="padding:10px 14px 12px;margin:0;border-top:1px solid var(--line)"><span class="tag ${is.length?'o':''}">${is.length?is.length+' informe'+(is.length===1?'':'s'):'Sin informes'}</span>${crit?`<span class="tag c">${crit} con críticos</span>`:''}${pend&&is.length?`<span class="tag a">${pend} sin recomendaciones</span>`:''}</div></a>`};
+  /* 1.5.107: informes de «Mis granjas» y de «Granjas que asesoro» por separado */
+  const M=window.acuiMio,dos=M&&!M.soloMias()&&L.length;
+  if(dos){$('#li').className='';const hd=(t,n)=>`<h2 class="secMio">${ic(t===M.TIT[0]?'farm':'user')} ${t} <span>(${n})</span></h2>`;
+   $('#li').innerHTML=[[M.TIT[0],L.filter(x=>M.es(x.c))],[M.TIT[1],L.filter(x=>!M.es(x.c))]].map(([t,X])=>hd(t,(n=>n+(n===1?' informe':' informes'))(X.reduce((a,x)=>a+x.is.length,0)))+(X.length?(vw!=='c'?otraCli(vw,'vinformes',X,c=>'#/informes/c/'+c.id):'<div class="vcards">'+X.map(tarI).join('')+'</div>'):`<p class="help secVac">${t===M.TIT[0]?'Aún no hay informes de tus granjas.':'Aún no hay informes de granjas que asesoras.'}</p>`)).join('')
+    +(sinG.length&&!q?`<div class="vcards" style="margin-top:12px"><a class="vcard" href="#/informes/sin"><div class="cab"><span class="av">?</span><span class="tx"><b>Borradores sin cliente</b><small>Sin propietario ni finca</small></span></div><div class="fila">${ic('file','gi')}<span class="tx"><b>${sinG.length} informe${sinG.length===1?'':'s'}</b><small>Toque para verlos</small></span>${ic('chev','chev')}</div></a></div>`:'');return}
+  $('#li').innerHTML=(L.length?L.map(tarI).join('')
     :`<div class="empty">${ic('user')}<p>${D.clientes.length?'No hay clientes que coincidan con “'+h(qInf)+'”.':'Aún no hay clientes. Créalos desde Monitoreo o la pestaña Clientes.'}</p></div>`)
    +(sinG.length&&!q?`<a class="vcard" href="#/informes/sin"><div class="cab"><span class="av">?</span><span class="tx"><b>Borradores sin cliente</b><small>Sin propietario ni finca</small></span></div><div class="fila">${ic('file','gi')}<span class="tx"><b>${sinG.length} informe${sinG.length===1?'':'s'}</b><small>Toque para verlos</small></span>${ic('chev','chev')}</div></a>`:'');
  };
@@ -3791,7 +3797,9 @@ function vVisita(i){
  // cliente y granja
  const fillSel=()=>{
   const g=gra(i.granjaId),cid=g?.clienteId||i._cli||'';
-  $('#selC').innerHTML=`<option value="">— Seleccionar cliente —</option>`+D.clientes.filter(c=>!c.estado||c.id===cid).sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${h(c.nombre)}</option>`).join('');
+  /* 1.5.107: «Mis granjas» y «Granjas que asesoro» por separado también al escoger el cliente del informe */
+  {const L=D.clientes.filter(c=>!c.estado||c.id===cid).sort((a,b)=>a.nombre.localeCompare(b.nombre)),op=c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${h(c.nombre)}</option>`,M=window.acuiMio;
+   $('#selC').innerHTML=`<option value="">— Seleccionar cliente —</option>`+(!M||M.soloMias()?L.map(op).join(''):[[M.TIT[0],L.filter(c=>M.es(c))],[M.TIT[1],L.filter(c=>!M.es(c))]].filter(x=>x[1].length).map(([t,X])=>`<optgroup label="${t}">${X.map(op).join('')}</optgroup>`).join(''))}
   const gs=cid?granjasDe(cid):[];
   $('#selG').innerHTML=cid?(gs.length?`<option value="">— Seleccionar finca —</option>`+gs.map(x=>`<option value="${x.id}" ${x.id===i.granjaId?'selected':''}>${h(x.nombre)}</option>`).join(''):'<option value="">Sin granjas: toca +</option>'):'<option value="">Primero elige el cliente</option>';
   $('#selG').disabled=!cid;

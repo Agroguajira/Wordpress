@@ -2664,7 +2664,8 @@ function asignar(L, pond){
   document.body.appendChild(w);
   var sc = w.querySelector('[data-c]'), sg = w.querySelector('[data-g]');
   var cs = VIS.clientes.filter(function(c){ return !c.estado || c.id === S.cli; }).sort(function(a,b){ return nomCli(a).localeCompare(nomCli(b)); });
-  sc.innerHTML = cs.map(function(c){ return '<option value="'+escA(c.id)+'">'+escA(nomCli(c))+'</option>'; }).join('');
+  /* 1.5.107: «Mis granjas» y «Granjas que asesoro» por separado también al escoger el cliente */
+  sc.innerHTML = (function(){ var op = function(c){ return '<option value="'+escA(c.id)+'">'+escA(nomCli(c))+'</option>'; }, M = window.acuiMio; if (!M || M.soloMias()) return cs.map(op).join(''); var A = cs.filter(function(c){ return M.es(c); }), B = cs.filter(function(c){ return !M.es(c); }); return (A.length ? '<optgroup label="'+M.TIT[0]+'">'+A.map(op).join('')+'</optgroup>' : '')+(B.length ? '<optgroup label="'+M.TIT[1]+'">'+B.map(op).join('')+'</optgroup>' : ''); })();
   if (S.cli) sc.value = S.cli;
   var gs = function(){ var G = VIS.granjas.filter(function(g){ return !g.estado && g.clienteId === sc.value; }); sg.innerHTML = G.length ? G.map(function(g){ return '<option value="'+escA(g.id)+'">'+escA(nomGra(g))+'</option>'; }).join('') : '<option value="">Este cliente no tiene granjas</option>'; if (S.gra && G.some(function(g){ return g.id===S.gra; })) sg.value = S.gra; pl(); };
   var pl = function(){ w.querySelector('#agDlgP').innerHTML = estanquesDe(sg.value).map(function(x){ return '<option value="'+escA(x)+'">'; }).join(''); };
