@@ -96,6 +96,11 @@
     '.ab:hover{background:rgba(255,255,255,.24)}.ab svg{width:21px;height:21px}' +
     '#acuiNube{position:relative}#acuiNube::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;display:none}' +
     '#acuiNube.ok::after{display:block;background:#2fd47a}#acuiNube.mal::after{display:block;background:#ff5a4e}#acuiNube.off::after{display:block;background:#9aa7b4}' +
+    '#acuiNube.falta::after{background:#f59e0b!important}#acuiNube.off.falta::after{background:#d23a2f!important}' +
+    '#acuiNube .acuiPc{position:absolute;right:-8px;bottom:-8px;min-width:22px;box-sizing:border-box;padding:0 4px;border-radius:99px;background:#f59e0b;color:#fff;font:800 10px/15px Nunito,system-ui,sans-serif;text-align:center;border:1.5px solid #fff;pointer-events:none}#acuiNube.off .acuiPc{background:#d23a2f}' +
+    '#acuiOffBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff4d6;color:#5a4100;border:1.5px solid #f2c14b;font:600 14px/1.4 Nunito,system-ui,sans-serif}#acuiOffBar.ok{background:#e3f7ea;color:#14532d;border-color:#7fd19c}#acuiOffBar.mal{background:#fde8e6;color:#7a1d15;border-color:#f19a90}' +
+    '#acuiOffBar .tx{flex:1 1 260px}#acuiOffBar .br{flex:0 0 140px;height:9px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden}#acuiOffBar .br i{display:block;height:100%;background:#f59e0b;border-radius:99px;transition:width .4s}#acuiOffBar.ok .br i{background:#16a34a}' +
+    '#acuiOffBar button{background:#0067FF;color:#fff;border:0;border-radius:10px;padding:7px 12px;font:700 13px Nunito,system-ui,sans-serif;cursor:pointer}#acuiOffBar button:disabled{opacity:.6;cursor:default}' +
     '#acuiNube.appVieja::before{content:"!";position:absolute;left:-5px;top:-5px;width:16px;height:16px;border-radius:50%;background:#f59e0b;color:#fff;font:700 11px/16px Nunito,system-ui,sans-serif;text-align:center;border:1.5px solid #fff}' +
     '#acuiMsjBt{position:relative}#acuiMsjBt[data-n]::after{content:attr(data-n);position:absolute;right:-6px;top:-6px;min-width:19px;height:19px;box-sizing:border-box;padding:0 4px;border-radius:99px;background:#ff3b30;color:#fff;font:700 11px/16px Nunito,system-ui,sans-serif;text-align:center;border:1.5px solid #fff}' +
     '#acuiNube.gira svg{animation:acuiGira 1s linear infinite}@keyframes acuiGira{to{transform:rotate(360deg)}}' +
@@ -306,7 +311,68 @@
     var b = document.getElementById('acuiNube'); if (!b) return;
     b.classList.remove('ok', 'mal', 'off', 'gira'); b.classList.add(e);
     b.title = NUBE_TIT[e] || 'Sesión y guardado';
+    pintaOff();
   }
+  /* ---------- 1.5.105: la nube también dice cuánto está guardado para trabajar sin internet ----------
+     verde solo si hay conexión Y el modo sin internet está al 100 %; si falta, punto naranja con el % encima (rojo sin internet) */
+  var OFF = { pc: null, f: [], guardando: false, intentos: 0, error: false, visto: false };
+  window.acuiOff = OFF;
+  function pedirEstado() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.getRegistration(base).then(function (r) { var w = r && (r.active || r.waiting || r.installing); if (w) w.postMessage({ tipo: 'estado', sin: sinHerr() }); }).catch(function () {});
+  }
+  window.acuiPedirEstado = pedirEstado;
+  function guardarYa() {
+    if (!navigator.onLine || !window.acuiGuardar) return;
+    OFF.guardando = true; OFF.error = false; pintaOff();
+    window.acuiGuardar(true);
+    clearTimeout(guardarYa.t); guardarYa.t = setTimeout(function () { if (OFF.guardando) { OFF.guardando = false; OFF.error = true; pintaOff(); } }, 90000);
+  }
+  window.acuiGuardarYa = guardarYa;
+  function pintaOff() {
+    var b = document.getElementById('acuiNube'), sinU = !u && !(function () { releer(); return u; })();
+    var falta = OFF.pc != null && OFF.pc < 100 && !sinU;
+    if (b) {
+      b.classList.toggle('falta', falta);
+      var s = b.querySelector('.acuiPc');
+      if (falta) { if (!s) { s = document.createElement('span'); s.className = 'acuiPc'; b.appendChild(s); } s.textContent = OFF.pc + '%'; b.title = (navigator.onLine ? 'Conectado. ' : 'Sin internet. ') + 'Modo sin internet al ' + OFF.pc + ' %: falta guardar ' + OFF.f.join(', '); }
+      else if (s) s.remove();
+    }
+    if (!enInicio) return;
+    var cont = document.querySelector('#suiteInicio .grid'), bar = document.getElementById('acuiOffBar');
+    if (!cont || sinU || OFF.pc == null) { if (bar) bar.remove(); return; }
+    if (!falta) {
+      if (bar && OFF.visto && !bar.classList.contains('ok')) { bar.className = 'ok'; bar.innerHTML = '<span class="tx">✓ <b>Listo:</b> ya puedes trabajar sin internet. Todas tus herramientas quedaron guardadas en este equipo.</span><span class="br"><i style="width:100%"></i></span>'; setTimeout(function () { var x = document.getElementById('acuiOffBar'); if (x) x.remove(); }, 6000); }
+      else if (bar && !bar.classList.contains('ok')) bar.remove();
+      return;
+    }
+    if (!bar) { bar = document.createElement('div'); bar.id = 'acuiOffBar'; cont.parentNode.insertBefore(bar, cont); }
+    OFF.visto = true;
+    var n = OFF.f.length, on = navigator.onLine;
+    bar.className = on && !OFF.error ? '' : 'mal';
+    bar.innerHTML = '<span class="tx">' + (!on ? '<b>Sin internet.</b> Solo puedes abrir lo que ya está guardado (' + OFF.pc + ' %). Falta: ' + esc(OFF.f.join(', ')) + '.'
+      : OFF.error ? '<b>No se pudo guardar todo para usar sin internet (' + OFF.pc + ' %).</b> Revisa la señal y toca Reintentar.'
+      : '<b>' + (OFF.guardando ? 'Guardando para usar sin internet: ' : 'Todavía no puedes trabajar sin internet: ') + OFF.pc + ' %.</b> ' + (n === 1 ? 'Falta 1 herramienta' : 'Faltan ' + n + ' herramientas') + '. Deja AcuiSuite abierto con internet hasta que llegue a 100 %.') + '</span>' +
+      '<span class="br"><i style="width:' + OFF.pc + '%"></i></span>' + (on ? '<button type="button"' + (OFF.guardando ? ' disabled>Guardando…' : '>' + (OFF.error ? 'Reintentar' : 'Guardar ahora')) + '</button>' : '');
+    var bt = bar.querySelector('button'); if (bt) bt.onclick = function () { guardarYa(); };
+  }
+  window.acuiPintaOff = pintaOff;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+    var m = e.data || {};
+    if (m.tipo === 'estado' || m.tipo === 'guardado') {
+      if (m.total) { var f = m.faltan || []; OFF.pc = Math.max(0, Math.round(100 * (m.total - f.length) / m.total)); OFF.f = f.map(function (a) { return NOMBRES[a] || a; }); }
+      if (m.tipo === 'guardado') {
+        OFF.guardando = false; clearTimeout(guardarYa.t);
+        if (!m.listo) { OFF.intentos++; if (OFF.intentos >= 3) OFF.error = true; else if (navigator.onLine) setTimeout(guardarYa, 45000); }
+        else { OFF.intentos = 0; OFF.error = false; }
+        if (!m.total) pedirEstado();
+      }
+      pintaOff();
+    }
+  });
+  setTimeout(pedirEstado, 2500);
+  window.addEventListener('online', function () { OFF.error = false; OFF.intentos = 0; setTimeout(pedirEstado, 1500); });
+  window.addEventListener('offline', function () { pintaOff(); });
   function comprobar(cb) {
     releer();
     if (!navigator.onLine) { nubeEstado('off'); cb && cb('off'); return; }
@@ -378,12 +444,16 @@
       var tot = m.total || 7, pc = Math.max(0, Math.round(100 * (tot - f.length) / tot));
       var p0 = el.querySelector('p'); p0.innerHTML = '<span id="acuiDiagTx"></span>'; tx = p0.firstChild;
       var ind = el.querySelector('.acuiInd'); if (!ind) { ind = document.createElement('div'); ind.className = 'acuiInd'; el.insertBefore(ind, el.firstChild); }
-      ind.innerHTML = anillo(pc, 64) + '<div><b>Modo sin internet</b><br>' + (f.length ? '<span class="mal">Falta guardar: ' + esc(f.join(', ')) + '</span>' : '<span class="ok">Listo para trabajar sin internet</span><br><small style="opacity:.75">' + (tot === 7 ? 'Inicio y 6 herramientas guardadas' : 'Inicio y tus herramientas guardadas') + ' en el equipo</small>') + (f.length && navigator.onLine ? '<br><button type="button" id="acuiPrep" style="margin-top:6px">Guardar ahora</button>' : '') + '</div>';
+      ind.innerHTML = anillo(pc, 64) + '<div><b>Modo sin internet</b><br>' + (f.length ? '<span class="mal"><b>Todavía no puedes trabajar sin internet.</b><br>Falta guardar: ' + esc(f.join(', ')) + '</span>' : '<span class="ok">Listo para trabajar sin internet</span><br><small style="opacity:.75">' + (tot === 7 ? 'Inicio y 6 herramientas guardadas' : 'Inicio y tus herramientas guardadas') + ' en el equipo</small>') + (f.length && navigator.onLine ? '<br><button type="button" id="acuiPrep" style="margin-top:6px">Guardar ahora</button>' : '') + '</div>';
       poner(
         (ctl ? '' : '<span class="mal">Esta pestaña aún no lo usa: recárgala una vez.</span><br>') +
         '<small style="opacity:.7">Página ' + esc(VER) + ' · copia ' + esc(m.version) + '</small>' + appVer());
       var bt = el.querySelector('#acuiPrep');
-      if (bt) bt.onclick = function (ev) { ev.stopPropagation(); bt.disabled = true; bt.textContent = 'Guardando…'; window.acuiGuardar && window.acuiGuardar(true); setTimeout(function () { el.remove(); diag(d); }, 4000); };
+      if (bt) bt.onclick = function (ev) { ev.stopPropagation(); bt.disabled = true; bt.textContent = 'Guardando…'; guardarYa();
+        /* espera la respuesta del guardado (antes esperaba 4 s fijos y podía quedarse en «Guardando…») */
+        var fin = function (e2) { var m2 = e2.data || {}; if (m2.tipo !== 'guardado') return; navigator.serviceWorker.removeEventListener('message', fin); clearTimeout(tf); if (document.body.contains(el)) { el.remove(); diag(d); } };
+        navigator.serviceWorker.addEventListener('message', fin);
+        var tf = setTimeout(function () { navigator.serviceWorker.removeEventListener('message', fin); if (document.body.contains(el)) { bt.disabled = false; bt.textContent = 'Reintentar'; var nn = document.createElement('div'); nn.className = 'mal'; nn.style.marginTop = '4px'; nn.textContent = 'No se pudo guardar todo. Revisa la señal y vuelve a intentar.'; bt.parentNode.appendChild(nn); } }, 90000); };
     }
     navigator.serviceWorker.addEventListener('message', oir);
     navigator.serviceWorker.getRegistration(base).then(function (r) {
