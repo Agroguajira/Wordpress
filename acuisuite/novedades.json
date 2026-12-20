@@ -1,5 +1,36 @@
 [
  {
+  "v": "1.5.105",
+  "fecha": "2026-12-20",
+  "notas": [
+   "Mis granjas y Granjas que asesoro van por separado en Visita y Monitoreo; las que vienen de AcuiSoft Fish llevan su marca.",
+   "La nube muestra con un punto naranja y el % cuánto falta para trabajar sin internet, y el guardado se reintenta solo.",
+   "«Lo que pasó en el día» y la gráfica del amonio cuentan todas las tomas (mañana, mediodía, tarde…)."
+  ],
+  "detalle": [
+   {
+    "h": "Visita y Monitoreo",
+    "t": "nuevo",
+    "x": "Las granjas salen en dos partes que nunca se mezclan: «Mis granjas» y «Granjas que asesoro». Al crear o editar un cliente se escoge «¿De quién son estas granjas?». Las de AcuiSoft Fish dicen «Viene de AcuiSoft Fish». Las cuentas de una granja solo ven Mis granjas."
+   },
+   {
+    "h": "Sin internet",
+    "t": "mejora",
+    "x": "La nube queda verde solo si hay conexión y todo está guardado; si falta, punto naranja con el % (rojo sin internet). En el inicio, una franja dice cuánto falta y «Listo» al terminar. «Guardando…» ya no se queda cargando: espera la respuesta y ofrece Reintentar. El servidor renueva la llave de las herramientas para que se puedan guardar."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "«Lo que pasó en el día» nombra cada toma en orden y dice si subió, bajó o quedó igual. En «Cuánto amonio sería tóxico» las tomas anteriores salen como puntos blancos y la frase dice el % de cada toma. «Qué hacer primero» muestra también «Lo que está bien en la última toma»."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "Se quitó el punto doble después de la última hora en «¿Qué hicimos?»."
+   }
+  ]
+ },
+ {
   "v": "1.5.104",
   "fecha": "2026-12-20",
   "notas": [

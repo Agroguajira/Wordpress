@@ -20,9 +20,10 @@
 ## Forma de trabajo
 
 - Solo se programa cuando escribe "Programa", "Publica" o "Aprobado", o da una orden igual de directa. Si no, se anota en pendientes.
-- "Pendientes": lista al día, con hecho, le toca a él, pendiente.
+- "Pendientes" o "Listado": lista al día y numerada. Cada punto empieza con ✅ hecho, ⏳ en curso, ⬜ pendiente o 👤 le toca a él (siempre así).
 - "Avance": porcentaje y qué falta, rápido y corto.
-- Cada entrega actualiza el manual y las novedades, y sube el número de versión.
+- Cada entrega actualiza el manual, las ayudas donde corresponda, las novedades y lo que sabe AcuiBoot (`api/preguntas.txt`), y sube el número de versión.
 - No borrar sus informes, visitas ni muestreos.
 - Asumir el rol de experto y mejorar lo necesario.
 - El informe de avances lleva fecha y versión en el nombre: `informes/AcuiSuite-avances-AAAA-MM-DD-vX.Y.Z.md`. Cada entrega crea uno nuevo y se conservan los anteriores, para poder buscar por fecha.
+- "Stop": parar en el acto y responder en una línea; seguir solo con "Sigue", "Programa" o "Publica".

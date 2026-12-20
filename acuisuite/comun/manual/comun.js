@@ -7,7 +7,7 @@ ACUI_MAN.comun = { cats: [
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
 <tr><td><b>Logo y nombre</b></td><td>Te lleva al inicio de AcuiSuite.</td></tr>
 <tr><td><b>Herramientas (cuatro cuadros)</b></td><td>Vuelve a la pantalla de inicio para cambiar de herramienta.</td></tr>
-<tr><td><b>Nube</b></td><td>Muestra si estás conectado y si todo quedó guardado. Verde: bien. Gris: sin internet. Rojo: sin conexión con el servidor. En Visita, además sube tus datos en ese momento.</td></tr>
+<tr><td><b>Nube</b></td><td>Muestra si estás conectado y si todo quedó guardado. Verde: conectado y listo sin internet. Naranja con %: falta guardar herramientas para usarlas sin internet. Gris: sin internet. Rojo: sin conexión con el servidor. En Visita, además sube tus datos en ese momento.</td></tr>
 <tr><td><b>Refrescar (flecha circular)</b></td><td>Trae la versión más nueva. No borra tus datos. Necesita internet.</td></tr>
 <tr><td><b>Mensajes (campana)</b></td><td>Los mensajes que te envían. El número rojo dice cuántos no has leído. Los leídos se borran solos a los 7 días, o antes si tocas <b>Borrar</b>.</td></tr>
 <tr><td><b>Sugerencias (bombillo)</b></td><td>Envía una mejora o reporta un error.</td></tr>
@@ -38,6 +38,7 @@ ACUI_MAN.comun = { cats: [
 { id: 'c-offline', t: 'Trabajar sin internet', k: 'offline sin conexion modo sin internet porcentaje anillo verde', h: `
 <p>AcuiSuite funciona sin internet si antes preparaste el equipo. Así se prepara:</p>
 <ol><li>Con internet, toca la <b>nube</b> de la barra superior.</li><li>Activa <b>Modo sin internet</b>. El anillo muestra el avance en %.</li><li>Espera a que llegue al <b>100 %</b> y se ponga verde.</li></ol>
+<p>Mientras no llegue al 100 %, la <b>nube</b> tiene un <b>punto naranja con el porcentaje</b> (por ejemplo «14 %»; en rojo si no hay internet) y en el inicio sale una franja: «Todavía no puedes trabajar sin internet: 14 %». Deja AcuiSuite abierto con internet. Cuando termina dice <b>Listo: ya puedes trabajar sin internet</b>. Si no se pudo, toca <b>Reintentar</b>. El punto verde solo sale cuando hay conexión <b>y</b> todo está guardado.</p>
 <p>Para trabajar sin conexión deben estar <b>los dos indicadores en verde</b>: <b>Conectado al servidor</b> (la última vez que hubo internet) y <b>Modo sin internet al 100 %</b>.</p>
 <h3>¿Qué pasa con lo que hago sin internet?</h3>
 <p>Se guarda en el equipo. Cuando vuelva la conexión, se sincroniza solo con la nube. No cierres sesión mientras tengas registros sin subir.</p>
