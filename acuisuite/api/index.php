@@ -2085,6 +2085,7 @@ try {
     try { limpiarApks(); } catch (Throwable $e) {}
     try { limpiarMensajes(); } catch (Throwable $e) {}
     try { vaciarPapelera(); } catch (Throwable $e) {}
+    try { avisosPlan(); } catch (Throwable $e) {}   // 1.5.107: advertencias del plan por campana y correo
     switch ($accion) {
         case 'ping':       /* 1.5.105: la llave de las herramientas (galleta) se renueva si falta: sin ella el modo sin internet no podía guardar las herramientas (se quedaba en 14 %) */
                            $tk = (string)($r['token'] ?? ''); if (preg_match('/^[a-f0-9]{64}$/', $tk) && (string)($_COOKIE[SUITE_COOKIE] ?? '') !== $tk) galleta($tk, time() + 180 * 86400);
