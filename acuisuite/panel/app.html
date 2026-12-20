@@ -21,6 +21,8 @@ header h1{font-size:clamp(19px,3.4vw,24px);font-weight:700}
 header h1 span{color:#9fe8ff}
 header p{opacity:.88;margin-top:1px;font-size:13.5px}
 main{max-width:1760px;margin:-28px auto 0;padding:0 14px 60px;position:relative;z-index:5}
+.subt .tcc{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--b,#fff);flex:none}.subt button .tcc .ti.ti.ti{stroke:var(--c)!important;color:var(--c)!important;width:20px;height:20px}.subt .tcc.fish{background:#fff;border:1px solid #e3e9f1}.subt .tcc.fish img{width:24px;height:24px;object-fit:contain}.subt button[aria-selected=true] .tcc{box-shadow:0 0 0 2px #fff}
+.aSes:hover td{background:rgba(13,88,176,.05)}.aSes.ab2 td{background:rgba(13,88,176,.07)}.aSub td{background:var(--bg);font-size:13px}.aFl,.aRam{color:#0d58b0;font-weight:800;display:inline-block;width:12px}.aVer{color:#0d58b0;font-weight:700;margin-left:6px;white-space:nowrap}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .tabs button{display:flex;align-items:center;justify-content:center;gap:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-align:left;padding:9px 12px;border-radius:15px;cursor:pointer;box-shadow:var(--shadow);min-height:62px}
 .tabs .tc{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#2b86f5,#0d4fa8);box-shadow:0 4px 10px rgba(10,42,94,.22),inset 0 1px 0 rgba(255,255,255,.35)}.tabs .g-gr .tc{background:linear-gradient(145deg,#2fb56b,#0b7a4b)}.tabs .g-ms .tc{background:linear-gradient(145deg,#f28a1e,#cb4f0e)}.tabs .g-si .tc{background:linear-gradient(145deg,#8f6cf5,#5636bd)}.tabs .g-bot .tc{background:#fff;border:2px solid #16a3d8;border-radius:50%;overflow:hidden}.tabs .g-bot img{width:38px;height:38px;object-fit:contain}.tabs .ti .f{fill:rgba(255,255,255,.28)}.tabs button[aria-selected=true] .tc{box-shadow:0 0 0 2.5px rgba(255,255,255,.9)}
@@ -236,6 +238,9 @@ const TICO={
   versiones:'<path d="M12 7v5l3 2"/><path d="M3.5 9a9 9 0 1 1-.3 5"/><path d="M3 4v5h5"/>',
   correo:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
   niveles:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/>'};
+/* 1.5.108: íconos de colores en la fila de abajo (el de AcuiSoft Fish es su logo), cada uno en un cuadrito blanco para que se vea también en el botón azul */
+const TCOL={cuentas:['#0d58b0','#dceafb'],fish:['',''],usuarios:['#1e8a4c','#daf3e4'],migranja:['#2e7d32','#e2f4dc'],copias:['#0b3a75','#e1e9f5'],actividad:['#c86a00','#fdebd3'],versiones:['#6b3fc4','#ece4fb'],mensajes:['#b7791f','#fcf0d2'],sugerencias:['#00838f','#d6f3f5'],correo:['#c62828','#fbe1e1'],niveles:['#455a64','#e6ebee'],prospectos:['#00838f','#d6f3f5']};
+const icoSub=k=>k==='fish'?'<span class="tcc fish"><img src="../iconos/suite/acuisoft-fish.webp?v=1" alt=""></span>':`<span class="tcc" style="--c:${(TCOL[k]||[])[0]||'#0d58b0'};--b:${(TCOL[k]||[])[1]||'#dceafb'}"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TICO[k]||''}</svg></span>`;
 const PLANES={'':['Sin plan',0],estandar:['Plan Estándar',6],premium:['Plan Premium',12],honoraria:['Honoraria (colaborador)',0],profesional:['Plan Profesional',0]};
 const DURAC={estandar:[12,6],premium:[12,6],profesional:[12,6]},mesTx=m=>m===12?'1 año':m===1?'1 mes':m+' meses',obseq=(p,m)=>+m===12&&(p==='estandar'||p==='premium');
 const fDiaP=v=>{try{return new Date(String(v).replace(' ','T')+'Z').toLocaleDateString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short',year:'numeric'})}catch(e){return v}};
@@ -251,7 +256,7 @@ function tabs(){
     :[['gu','Gestión de usuarios',[['usuarios',eq?'Equipo de trabajo':'Usuarios'],['niveles','Roles y permisos']]],['ms','Mensajes',[['mensajes','Mensajes']]],['si','Sistema',sis]];
   const ya=TAB==='cliente'||TAB==='usuarios'&&CUENTA&&D?'cuentas':TAB,de=G.find(g=>g[2].some(x=>x[0]===ya));if(de)ULT[de[0]]=ya;
   $('#tabs').innerHTML=G.map(([g,t,L])=>`<button data-t="${ULT[g]||L[0][0]}" class="g-${g}" aria-selected="${g===(de&&de[0])}"><span class="tc">${g==='bot'?'<img src="../iconos/suite/acuiboot-cara.png?v=1" alt="">':`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${GICO[g]}</svg>`}</span><span>${t}</span></button>`).join('');
-  $('#subt').innerHTML=de&&de[2].length>1?de[2].map(([k,t])=>`<button data-t="${k}" aria-selected="${k===ya}"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TICO[k]||''}</svg><span>${t}</span></button>`).join(''):'';
+  $('#subt').innerHTML=de&&de[2].length>1?de[2].map(([k,t])=>`<button data-t="${k}" aria-selected="${k===ya}">${icoSub(k)}<span>${t}</span></button>`).join(''):'';
 }
 const ULT={};
 /* dibujos de los botones grandes: relleno suave con contorno blanco */
@@ -275,6 +280,10 @@ function bajarJson(txt,fn){const u=URL.createObjectURL(new Blob([txt],{type:'app
 const fDia=f=>f.split('-').reverse().join('/');
 
 /* ---------- registro de actividades: quién creó, cambió o borró qué, y cuándo ---------- */
+const ACTAB=new Set();
+/* L viene de la más reciente a la más vieja. Cada acción de un usuario va dentro de su última «Entró» anterior; lo que no tiene sesión (actualizaciones automáticas…) queda suelto */
+function agrupaSes(L){const T=[],abierta={};L.slice().reverse().forEach(x=>{const u=x.usuario||'';if(x.accion==='Entró'){const s=Object.assign({},x,{k:'s'+(x.id||x.fecha+u),hijos:[]});abierta[u]=s;T.push(s);return}const s=abierta[u];if(s)s.hijos.push(x);else T.push(x)});
+  T.forEach(s=>{if(s.hijos)s.hijos.reverse()});return T.reverse()}
 async function vActividad(){
   const D=DUENO();let CU=[];
   if(D){try{CU=(await api('cuentas')).cuentas||[]}catch(e){}}
@@ -293,20 +302,24 @@ async function vActividad(){
   enPag($('#aR'),p=>{PG=p;pinta()});
   const pinta=()=>{
     if(!L.length){$('#aR').innerHTML='<p class="help">No hay actividades con esos filtros.</p>';return}
-    const G=pagina(L,PG);PG=G.p;
+    /* 1.5.108: cada «Entró · Sesión» guarda adentro lo que esa persona hizo hasta que volvió a entrar (la lista queda más corta) */
+    const T=agrupaSes(L),G=pagina(T,PG);PG=G.p;
     const n={Borró:0,Creó:0,Cambió:0,Entró:0};L.forEach(x=>n[x.accion]=(n[x.accion]||0)+1);
     const col=document.documentElement.classList.contains('acuiOscuro')?{Borró:'#ff9a92',Creó:'#6fdc93',Cambió:'#8cc2ff',Entró:'#b4c3d2',Restauró:'#f4c95a',Envió:'#d3adff'}:{Borró:'#c62828',Creó:'#1e7a3c',Cambió:'#0d58b0',Entró:'#5c6b80',Restauró:'#8a5a00',Envió:'#7a33b8'},nomA={Borró:'Borrados',Creó:'Creados',Cambió:'Cambios',Entró:'Entradas',Restauró:'Restaurados',Envió:'Mensajes enviados'};
     $('#aR').innerHTML=`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">${Object.entries(n).map(([k,v])=>`<span class="tag" style="background:${col[k]}18;color:${col[k]};font-weight:700">${h(nomA[k]||k)}: ${v}</span>`).join('')}</div>
      <div style="overflow:auto;border:1px solid var(--line);border-radius:12px"><table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px">
      <thead><tr style="background:var(--bg)">${['Fecha y hora','Usuario','Acción','Qué','Detalle','Conexión'].map(t=>`<th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">${t}</th>`).join('')}</tr></thead><tbody>
-     ${G.V.map(x=>`<tr${x.accion==='Borró'?' style="background:#c6282810"':''}><td style="padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap">${h(fechaLocal(x.fecha))}</td><td style="padding:7px 10px;border-bottom:1px solid var(--line)"><b>${h(x.nombre||x.usuario)}</b><br><small style="color:var(--muted)">${h(x.usuario)}</small></td>
-      <td style="padding:7px 10px;border-bottom:1px solid var(--line);font-weight:700;color:${col[x.accion]||'inherit'}">${h(x.accion)}</td><td style="padding:7px 10px;border-bottom:1px solid var(--line)">${h(x.que)}</td><td style="padding:7px 10px;border-bottom:1px solid var(--line)">${h(x.detalle)||'—'}</td><td style="padding:7px 10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`).join('')}
-     </tbody></table></div>${pagHtml(L.length,G.p,G.n)}${L.length>=1000?'<p class="help">Se muestran las 1.000 más recientes. Acorte las fechas para ver las anteriores.</p>':''}`;
+     ${G.V.map((x,i)=>{const td='padding:7px 10px;border-bottom:1px solid var(--line)',fila=(x,sub)=>`<tr${x.accion==='Borró'?' style="background:#c6282810"':sub?' class="aSub"':''}><td style="${td};white-space:nowrap">${sub?'<span class="aRam">└</span> ':''}${h(fechaLocal(x.fecha))}</td><td style="${td}"><b>${h(x.nombre||x.usuario)}</b><br><small style="color:var(--muted)">${h(x.usuario)}</small></td>
+      <td style="${td};font-weight:700;color:${col[x.accion]||'inherit'}">${h(x.accion)}</td><td style="${td}">${h(x.que)}</td><td style="${td}">${h(x.detalle)||'—'}</td><td style="${td};color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`;
+       if(!x.hijos||!x.hijos.length)return fila(x);const ab=ACTAB.has(x.k);
+       return `<tr class="aSes${ab?' ab2':''}" data-ses="${h(x.k)}" style="cursor:pointer"><td style="${td};white-space:nowrap"><span class="aFl">${ab?'▾':'▸'}</span> ${h(fechaLocal(x.fecha))}</td><td style="${td}"><b>${h(x.nombre||x.usuario)}</b><br><small style="color:var(--muted)">${h(x.usuario)}</small></td><td style="${td};font-weight:700;color:${col.Entró}">Entró</td><td style="${td}">Sesión</td><td style="${td}">Inició sesión · <b>${x.hijos.length} ${x.hijos.length===1?'actividad':'actividades'}</b> <span class="aVer">${ab?'Ocultar':'Ver lo que hizo'}</span></td><td style="${td};color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`+(ab?x.hijos.map(y=>fila(y,1)).join(''):'')}).join('')}
+     </tbody></table></div>${pagHtml(T.length,G.p,G.n)}${L.length>=1000?'<p class="help">Se muestran las 1.000 más recientes. Acorte las fechas para ver las anteriores.</p>':''}`;
   };
   const carga=async()=>{$('#aR').innerHTML='Cargando…';
     try{const r=await api('actividad',Object.assign({accion:$('#aA').value,usuario:$('#aU').value,desde:$('#aD').value,hasta:$('#aH').value},D&&$('#aC')?{cuenta:+$('#aC').value}:{}));
       L=r.items||[];PG=1;const u=$('#aU').value;$('#aU').innerHTML='<option value="">Todos</option>'+(r.usuarios||[]).map(x=>`<option value="${h(x.usuario)}">${h(x.nombre||x.usuario)}</option>`).join('');$('#aU').value=u;pinta()}
     catch(e){$('#aR').innerHTML=`<div class="msg bad">${h(e.message)}</div>`}};
+  $('#aR').addEventListener('click',e=>{const t=e.target.closest('[data-ses]');if(!t)return;const k=t.dataset.ses;ACTAB.has(k)?ACTAB.delete(k):ACTAB.add(k);pinta()});
   ['aA','aU','aD','aH','aC'].forEach(id=>{const e=$('#'+id);if(e)e.onchange=()=>{if(id==='aC')$('#aU').value='';carga()}});
   $('#aX').onclick=()=>{if(!L.length)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
     const csv='﻿'+[['Fecha y hora','Usuario','Nombre','Acción','Qué','Detalle','Conexión'].map(q).join(';'),...L.map(x=>[fechaLocal(x.fecha),x.usuario,x.nombre,x.accion,x.que,x.detalle,x.ip].map(q).join(';'))].join('\r\n');
