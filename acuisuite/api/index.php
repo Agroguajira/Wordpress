@@ -747,8 +747,10 @@ function cuentas(array $yo): array {
         $L[$i]['activos'] = ($L[$i]['activos'] ?? 0) + ((int)$u['activo'] ? 1 : 0);
         if (!isset($L[$i]['titular'])) $L[$i]['titular'] = (string)$u['nombre'];
     }
+    $pa = json_decode(meta('perfilAdmin', '{}') ?? '{}', true) ?: []; $nomU = ['admin' => (string)($pa['nombre'] ?? '') !== '' ? (string)$pa['nombre'] : 'Administrador']; foreach (db()->query("SELECT usuario, nombre FROM {$P}usuarios") as $u) $nomU[(string)$u['usuario']] = (string)$u['nombre'] !== '' ? (string)$u['nombre'] : (string)$u['usuario'];
+    $porDe = fn(array $j, string $au) => !empty($j['creadoPor']) ? ($nomU[(string)$j['creadoPor']] ?? ((string)($j['creadoNom'] ?? '') ?: (string)$j['creadoPor'])) : ($au !== '' ? ($nomU[$au] ?? $au) : '');   // 1.5.107: quién la creó (o, en las viejas, quién la guardó)
     $usoG = usoGranjas();
-    foreach (db()->query("SELECT cuenta_id, tipo, json FROM {$P}datos WHERE tipo IN ('cliente','granja') AND borrado=0") as $d) {
+    foreach (db()->query("SELECT cuenta_id, tipo, json, autor FROM {$P}datos WHERE tipo IN ('cliente','granja') AND borrado=0") as $d) {
         $i = $ix[(int)$d['cuenta_id']] ?? null;
         if ($i === null) continue;
         $j = json_decode((string)$d['json'], true) ?: [];
@@ -758,11 +760,11 @@ function cuentas(array $yo): array {
             $gid = (string)($j['id'] ?? ''); $cu = $usoG[(int)$d['cuenta_id']][$gid] ?? [];
             $L[$i]['granjas']++;
             $L[$i]['listaGranjas'][] = ['id' => $gid, 'cliente' => (string)($j['clienteId'] ?? ''), 'nombre' => (string)($j['nombre'] ?? ''), 'municipio' => (string)($j['municipio'] ?? ''), 'estanques' => (string)($j['estanques'] ?? ''), 'lat' => (string)($j['lat'] ?? ''), 'lon' => (string)($j['lon'] ?? ''), 'vereda' => (string)($j['vereda'] ?? ''), 'prueba' => $cu['prueba'][0] ?? 0, 'm3' => round(array_sum(array_map(fn($e) => (float)($e['v'] ?? 0), is_array($j['est'] ?? null) ? $j['est'] : [])), 1), 'est' => is_array($j['est'] ?? null) && $j['est'] ? $j['est'] : new stdClass(), 'conTipo' => count(array_filter(is_array($j['est'] ?? null) ? $j['est'] : [], fn($e) => !empty($e['f']) && !empty($e['v']))),
-                'informes' => $cu['informe'][0] ?? 0, 'ultimaVisita' => $cu['informe'][1] ?? '', 'muestreos' => $cu['agua'][0] ?? 0, 'ultimoMuestreo' => $cu['agua'][1] ?? ''];
+                'informes' => $cu['informe'][0] ?? 0, 'ultimaVisita' => $cu['informe'][1] ?? '', 'muestreos' => $cu['agua'][0] ?? 0, 'ultimoMuestreo' => $cu['agua'][1] ?? '', 'por' => $porDe($j, (string)$d['autor']), 'creada' => !empty($j['creadoPor'])];
             continue;
         }
         $L[$i]['clientes'][] = ['id' => (string)($j['id'] ?? ''), 'nombre' => (string)($j['nombre'] ?? ''), 'telefono' => (string)($j['telefono'] ?? ''), 'correo' => (string)($j['correo'] ?? ''),
-            'municipio' => (string)($j['municipio'] ?? ''), 'documento' => (string)($j['documento'] ?? ''), 'plan' => (string)($j['plan'] ?? ''), 'estado' => (string)($j['estado'] ?? ''), 'propia' => (string)($j['propia'] ?? '')];
+            'municipio' => (string)($j['municipio'] ?? ''), 'documento' => (string)($j['documento'] ?? ''), 'plan' => (string)($j['plan'] ?? ''), 'estado' => (string)($j['estado'] ?? ''), 'propia' => (string)($j['propia'] ?? ''), 'propio' => !empty($j['propio']), 'por' => $porDe($j, (string)$d['autor']), 'creada' => !empty($j['creadoPor'])];
     }
     return ['ok' => true, 'cuentas' => $L];
 }
@@ -1360,7 +1362,7 @@ function pull(array $yo, int $since, string $tipo = ''): array {
     $s->execute($tipo !== '' ? [$c, $since, $tipo] : [$c, $since]);
     $items = [];
     $emp = $c !== 1 && ($yo['rol'] ?? '') === 'empleado';
-    foreach ($s as $r) if (tipoPermitido($yo, (string)$r['tipo'], false) && !($emp && $r['tipo'] === 'agua' && !(int)$r['borrado'] && autorAgua((string)$r['json'], (string)$r['autor']) !== $yo['usuario'])) $items[] = ['id' => $r['id'], 'tipo' => $r['tipo'], 'upd' => (int)$r['upd'], 'del' => (bool)$r['borrado'], 'json' => $r['borrado'] ? '' : (string)$r['json']];   // de lo borrado basta el número
+    foreach ($s as $r) if (tipoPermitido($yo, (string)$r['tipo'], false) && !($emp && $r['tipo'] === 'agua' && !(int)$r['borrado'] && autorAgua((string)$r['json'], (string)$r['autor']) !== $yo['usuario'])) $items[] = ['id' => $r['id'], 'tipo' => $r['tipo'], 'upd' => (int)$r['upd'], 'del' => (bool)$r['borrado'], 'json' => $r['borrado'] ? '' : (string)$r['json']] + (($r['tipo'] === 'cliente' || $r['tipo'] === 'granja') && !$r['borrado'] ? ['por' => (string)$r['autor']] : []);   // de lo borrado basta el número; 1.5.107: de clientes y granjas, quién la guardó
     $m = db()->prepare("SELECT COALESCE(MAX(seq),0) FROM {$P}datos WHERE cuenta_id=?");
     $m->execute([$c]);
     return ['ok' => true, 'items' => $items, 'now' => max((int)$m->fetchColumn(), $since)];
@@ -1494,6 +1496,13 @@ function push(array $items, array $yo): array {
             }
             // 1.5.76: si de un estanque salen más peces de los sembrados, ese estanque queda como estaba
             if ($tipo === 'granja' && !$del && !empty($yo['web']) && strpos($json, '"pa"') + strpos($json, '"sie"') > 0) { $antes->execute([$c, $id]); $v0 = $antes->fetch(PDO::FETCH_ASSOC) ?: []; $j1 = json_decode($json, true); if (is_array($j1)) { [$j1, $ex] = frenaExceso(json_decode((string)($v0['json'] ?? ''), true) ?: [], $j1); if ($ex) { $json = (string)json_encode($j1, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); $no[] = $id; } } }
+            // 1.5.107: quién creó el cliente o la granja (no cambia aunque otro la edite): «Creada por…» en el Panel
+            if (!$del && ($tipo === 'cliente' || $tipo === 'granja') && $json !== '') { $antes->execute([$c, $id]); $v0 = $antes->fetch(PDO::FETCH_ASSOC) ?: null; $j1 = json_decode($json, true);
+                if (is_array($j1)) { $j0 = $v0 ? (json_decode((string)$v0['json'], true) ?: []) : [];
+                    if (!empty($j0['creadoPor'])) { $j1['creadoPor'] = $j0['creadoPor']; $j1['creadoNom'] = (string)($j0['creadoNom'] ?? ''); }
+                    elseif (!$v0 || (int)$v0['borrado']) { $j1['creadoPor'] = (string)$yo['usuario']; $j1['creadoNom'] = (string)($yo['nombre'] ?? ''); }
+                    else unset($j1['creadoPor'], $j1['creadoNom']);
+                    $json = (string)json_encode($j1, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); } }
             if (strlen($json) > 4000000) throw new Falla('Registro demasiado grande: ' . $id);
             $antes->execute([$c, $id]); $prev = $antes->fetch(PDO::FETCH_ASSOC) ?: null;
             $tp = $prev ? (string)$prev['tipo'] : $tipo;
