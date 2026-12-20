@@ -88,7 +88,7 @@
 {porMes}
 🎁 Además, con 1 año del Estándar o del Premium recibes AcuiSuite de obsequio.
 ? duracion | ¿Por cuánto tiempo son los planes? | duracion tiempo mes meses año mensual anual
-🐟 **Estándar y Premium:** 1 mes, 6 meses o 1 año.
+🐟 **Estándar y Premium:** 6 meses o 1 año.
 👨‍🔬 **Profesional:** 6 meses o 1 año.
 ? demo | ¿Hay demo de AcuiSuite para probar? | demo prueba probar gratis quiero pedir activar ensayar demostracion tarjeta | suite
 🎉 Sí, AcuiSuite tiene una **demo de hasta 7 días**. No te pedimos tarjeta.
@@ -97,8 +97,10 @@
 💾 No. Cuando la demo termina se cierra la entrada, pero tus datos se conservan. Si compras un plan, sigues con todo lo que ya hiciste.
 ? vence | ¿Qué pasa cuando se vence mi plan de AcuiSuite? | vence vencido renovar observador 48 horas cancelar no renuevo | suite
 1️⃣ Las primeras **48 horas** sigues usando todo.
-2️⃣ Después entras como **observador**: ves y exportas todo, pero no haces cambios.
-3️⃣ Al renovar sigues donde ibas.
+2️⃣ Después tienes **5 días para solo ver**: ves y exportas todo, pero no haces cambios.
+3️⃣ Pasados esos 5 días la cuenta se cierra hasta que renueves.
+⚠️ Arriba te sale una advertencia desde 7 días antes, con la fecha y la hora en que se cierra.
+4️⃣ Al renovar vuelves a entrar y sigues donde ibas.
 🔒 Tu información **no se borra**.
 ? como-compro | ¿Cómo compro o renuevo? | comprar pagar pago transferencia nequi tarjeta factura renovar adquirir contratar
 1️⃣ Escoge tu plan y por cuánto tiempo. Los precios están en **¿Cuánto cuesta?**
@@ -124,7 +126,7 @@
 🔗 Son dos programas y cada uno tiene su dirección:
 🐠 **AcuiSoft Fish:** app.acuisoft.com
 🧰 **AcuiSuite:** acuisuite.agroguajira.com
-🔑 También tienen usuario aparte. Guarda las dos en tu celular o instálalas con su ícono.
+🔑 Si tu AcuiSuite viene de AcuiSoft Fish, entras con el **mismo correo y la misma contraseña**. Guarda las dos en tu celular o instálalas con su ícono.
 ? familia | ¿Qué es AcuiSoft? | acuisoft que es antes ahora cambio nombre llamaba
 🐠 **AcuiSoft ahora se llama AcuiSoft Fish.** Es el software para el día a día de tu granja de peces: raciones de alimento según la etapa, biometrías, estanques, calidad del agua y reportes de costos y conversión.
 💳 Tiene plan Estándar, hasta 6 estanques, y Premium, hasta 12. Entras en app.acuisoft.com.
@@ -138,7 +140,14 @@
 🧰 **AcuiSuite** te da las herramientas técnicas: visitas, seguimiento del agua, presupuestos, proyección, fórmulas de alimento y volumen.
 🎁 Se complementan. Con 1 año de AcuiSoft Fish tienes las dos.
 ? mismo-usuario | ¿Se entra con el mismo usuario? | mismo usuario contraseña entrar dos acuisoft
-🐠 Son dos programas distintos, con su propia dirección y su propio usuario: AcuiSoft Fish en app.acuisoft.com y AcuiSuite en acuisuite.agroguajira.com. Al activarte AcuiSuite te llega un correo con los datos para entrar.
+🐠 Sí, si tu AcuiSuite viene de AcuiSoft Fish: entras con el **mismo correo y la misma contraseña**. Son dos programas con su propia dirección: AcuiSoft Fish en app.acuisoft.com y AcuiSuite en acuisuite.agroguajira.com.
+🔑 Para cambiar la contraseña, hazlo en AcuiSoft Fish y en AcuiSuite se cambia sola.
+? fish-llega | Compré AcuiSoft Fish, ¿cómo entro a AcuiSuite? | compre pague acuisoft fish llega cuenta suite activar entrar granja automatico
+✅ Tu granja llega sola a AcuiSuite cuando compras o renuevas el Estándar o el Premium de AcuiSoft Fish.
+🔑 Entras en acuisuite.agroguajira.com con el mismo correo y la misma contraseña de AcuiSoft Fish.
+📅 Tu plan en AcuiSuite vence el mismo día que en AcuiSoft Fish. Si tienes Prueba, entras como demo con los días que te quedan.
+? fish-clave | ¿Cómo cambio la contraseña si vengo de AcuiSoft Fish? | cambiar contraseña clave olvide acuisoft fish
+🔑 Cámbiala en **AcuiSoft Fish**: en AcuiSuite se actualiza sola. Aquí el cambio de contraseña está cerrado para esas cuentas.
 
 # entrar | Entrar y mi cuenta | 🔑
 ? como-entro | ¿Cómo entro por primera vez? | entrar ingresar iniciar sesion acceso primera vez usuario
@@ -601,7 +610,10 @@
 2️⃣ Si no recuerdas la contraseña, toca **¿Olvidaste tu usuario o contraseña?**
 3️⃣ Si dice que la cuenta está en pausa o la demo terminó, habla con un asesor.
 ? ayu-observador | Dice que estoy como observador | observador no deja guardar cambios bloqueado plan vencido
-⏳ Tu plan se venció hace más de 48 horas. Puedes ver y exportar todo, pero no hacer cambios. Toca **Hablar con un asesor** para renovar: sigues donde ibas.
+⏳ Tu plan se venció hace más de 48 horas. Durante **5 días** puedes ver y exportar todo, pero no hacer cambios. Toca **Hablar con un asesor** para renovar: sigues donde ibas.
+? ayu-cerrada | Dice que mi plan venció y no me deja entrar | no deja entrar plan vencio cerrada cerrado renovar volver
+🔒 Pasaron las 48 horas y los 5 días para solo ver, por eso la cuenta está cerrada.
+💾 **Tus datos están guardados.** Renueva tu plan y vuelves a entrar donde ibas. Toca **Hablar con un asesor**.
 ? ayu-gps | No toma la ubicación | ubicacion gps no toma permiso mapa
 1️⃣ Enciende el GPS del equipo.
 2️⃣ Dale permiso de ubicación al navegador.

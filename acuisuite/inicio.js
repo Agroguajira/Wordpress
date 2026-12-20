@@ -1173,16 +1173,23 @@
   demoAviso(); setInterval(demoAviso, 60000);
   window.addEventListener('storage', function (e) { if (e.key === 'acuisuite:sesion') demoAviso(); });
   window.acuiDemoAviso = demoAviso;
-  /* ---------- 1.5.81: plan vencido. 48 horas con todo y después observador: se ve todo, no se cambia nada ---------- */
-  function planDe() { releer(); var c = ses && ses.cuenta; if (!c || !c.hasta || (+c.id || 1) === 1) return null; var f = new Date(String(c.hasta).replace(' ', 'T') + 'Z').getTime(), k = f + 48 * 36e5, t = Date.now(); return { c: c, f: f, k: k, e: t < f ? 'ok' : t < k ? 'gracia' : 'obs' }; }
+  /* ---------- 1.5.81 / 1.5.106: plan vencido. 48 horas con todo, 5 días de solo ver (no se cambia nada) y después la cuenta se cierra ---------- */
+  function planDe() { releer(); var c = ses && ses.cuenta; if (!c || !c.hasta || (+c.id || 1) === 1) return null; var f = new Date(String(c.hasta).replace(' ', 'T') + 'Z').getTime(), k = f + 48 * 36e5, z = k + 5 * 864e5, t = Date.now(); return { c: c, f: f, k: k, z: z, e: t < f - 7 * 864e5 ? 'ok' : t < f ? 'pronto' : t < k ? 'gracia' : 'obs' }; }
   function esObs() { var p = planDe(); return !!p && p.e === 'obs'; }
   function escribenos() { if (window.acuiChat && enInicio) acuiChat.abrir({ interes: 'Renovar el plan', asesor: '🛒 Quiero renovar mi plan', pregunta: '🔄 ¿Quieres renovar tu plan? Le aviso a un asesor para que te ayude.' }); else location.href = base + '#escribenos'; }
   function planAviso() {
     var p = planDe(), x = document.getElementById('acuiPlan'); if (!p || p.e === 'ok') { if (x) x.remove(); document.documentElement.classList.remove('acuiObs'); return; }
-    var hs = Math.max(1, Math.ceil((p.k - Date.now()) / 36e5)), t = p.e === 'gracia' ? '<b>Tu plan se venció.</b> Puedes seguir usando todo durante ' + hs + (hs === 1 ? ' hora' : ' horas') + ' más. Después entras como observador.' : '<b>Estás como observador.</b> Puedes ver y exportar todo, pero no hacer cambios. Tu información sigue guardada.';
+    /* 1.5.106: advertencias antes del cierre: 7 días antes, 48 horas, 5 días de solo ver con la fecha de cierre, último día */
+    var dia = function (ms) { var d = new Date(ms); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); },
+        hora = function (ms) { try { return new Date(ms).toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } },
+        hs = Math.max(1, Math.ceil((p.k - Date.now()) / 36e5)), dv = Math.max(1, Math.ceil((p.f - Date.now()) / 864e5)), dz = Math.max(1, Math.ceil((p.z - Date.now()) / 864e5)), ult = p.z - Date.now() < 864e5,
+        t = p.e === 'pronto' ? '<b>Tu plan vence el ' + dia(p.f) + '</b> (' + (dv === 1 ? 'falta 1 día' : 'faltan ' + dv + ' días') + '). Renuévalo para no perder el uso.'
+          : p.e === 'gracia' ? '<b>Tu plan se venció.</b> Puedes seguir usando todo durante ' + hs + (hs === 1 ? ' hora' : ' horas') + ' más. Después solo podrás ver tu granja durante 5 días.'
+          : ult ? '<b>Último día: tu cuenta se cierra pronto.</b> Solo puedes ver y exportar. Se cierra el ' + dia(p.z) + ' a las ' + hora(p.z) + ' y tus datos no se borran.'
+          : '<b>Solo puedes ver y exportar.</b> Tu cuenta se cierra el ' + dia(p.z) + ' a las ' + hora(p.z) + ' (' + (dz === 1 ? 'queda 1 día' : 'quedan ' + dz + ' días') + '). Tus datos no se borran.';
     document.documentElement.classList.toggle('acuiObs', p.e === 'obs');
     if (!x) { x = document.createElement('div'); x.id = 'acuiPlan'; x.setAttribute('role', 'status'); x.style.cssText = 'position:relative;z-index:30;display:flex;gap:8px 14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 14px;font:600 14px/1.35 Nunito,system-ui,sans-serif;text-align:center'; var hd = document.querySelector('header'); if (hd && hd.parentNode && !enInicio) hd.parentNode.insertBefore(x, hd.nextSibling); else document.body.insertBefore(x, document.body.firstChild); }
-    x.style.background = p.e === 'obs' ? '#fde3e0' : '#fff0c4'; x.style.color = p.e === 'obs' ? '#8a1c13' : '#5d4200';
+    x.style.background = p.e === 'obs' ? (ult ? '#f9c9c3' : '#fde3e0') : '#fff0c4'; x.style.color = p.e === 'obs' ? '#8a1c13' : '#5d4200';
     if (x.dataset.t !== t) { x.dataset.t = t; x.innerHTML = '<span>' + t + '</span><button type="button" style="border:0;border-radius:99px;background:#0d58b0;color:#fff;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer">Escríbenos para renovar</button>'; x.querySelector('button').onclick = escribenos; }
   }
   var obsT = 0;

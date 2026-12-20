@@ -11,10 +11,11 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Operador</b>, <b>Técnico</b> y <b>Empleado</b></td><td>No entran al Panel.</td></tr></table>
 <p>Cada <b>cuenta</b> es un cliente (una finca, granja, asociación o empresa) con sus propios usuarios y sus propios datos. Nadie de una cuenta ve los datos de otra.</p>` },
 { id: 'p-pestanas', t: 'Las pestañas del Panel', k: 'pestañas tarjetas secciones', h: `
-<p>Arriba hay pocos botones. Los que tienen varias partes las muestran en la fila de abajo.</p><ul><li><b>Gestión de usuarios</b>: Clientes y Equipo de trabajo.</li><li><b>AcuiBoot</b>: los chats.</li><li><b>Mi granja</b>: tus estanques.</li><li><b>Mensajes</b>: Mensajes, Buzón de sugerencias y Correo de bienvenida.</li><li><b>Sistema</b>: Copias de seguridad, Registro de actividades y Actualizaciones.</li></ul><p>El administrador de una cuenta ve Gestión de usuarios (Usuarios y Roles y permisos), Mensajes y Sistema.</p>
+<p>Arriba hay pocos botones. Los que tienen varias partes las muestran en la fila de abajo.</p><ul><li><b>Gestión de usuarios</b>: Clientes, Equipo de trabajo y AcuiSoft Fish.</li><li><b>AcuiBoot</b>: los chats.</li><li><b>Mi granja</b>: tus estanques.</li><li><b>Mensajes</b>: Mensajes, Buzón de sugerencias y Correo de bienvenida.</li><li><b>Sistema</b>: Copias de seguridad, Registro de actividades y Actualizaciones.</li></ul><p>El administrador de una cuenta ve Gestión de usuarios (Usuarios y Roles y permisos), Mensajes y Sistema.</p>
 <table><tr><th>Pestaña</th><th>Para qué sirve</th></tr>
 <tr><td><b>Clientes</b></td><td>Tus clientes con sus granjas. Crear cuentas y accesos de demostración.</td></tr>
 <tr><td><b>AcuiBoot</b></td><td>Los chats de quienes escriben desde la página de inicio o desde tus sitios web. Ahí se contesta.</td></tr>
+<tr><td><b>AcuiSoft Fish</b></td><td>Las cuentas que llegan solas cuando compran o renuevan AcuiSoft Fish, y la clave para conectar las dos plataformas.</td></tr>
 <tr><td><b>Equipo de trabajo</b></td><td>Las personas de tu propia cuenta: crearlas, editarlas, quitarles el acceso y enviarles mensajes.</td></tr>
 <tr><td><b>Mensajes</b></td><td>Escribirles a los usuarios dentro de la aplicación y ver quién leyó cada mensaje.</td></tr>
 <tr><td><b>Copias de seguridad</b></td><td>Descargar y restaurar copias de todo el sitio o de una cuenta. Recordatorio semanal.</td></tr>
@@ -58,8 +59,8 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Agregar a mi Visita y Monitoreo</b></td><td>Pone al cliente en tus listas de Visita y Monitoreo, con su granja y sus estanques, para hacerle informes.</td></tr>
 <tr><td><b>Información de la cuenta</b></td><td>Cambia los datos, los estanques, o activa y desactiva el acceso.</td></tr>
 <tr><td><b>＋1, ＋3, ＋7 días</b></td><td>Alargan una demostración.</td></tr>
-<tr><td><b>Compró un plan: 1 año, 6 meses, 1 mes</b></td><td>En una demo: la pasa al plan escogido arriba, con todo lo que el cliente ya hizo.</td></tr>
-<tr><td><b>Renovar por: 1 año, 6 meses, 1 mes</b></td><td>Suma el tiempo al plan. Si todavía no vence, cuenta desde la fecha que tenía.</td></tr>
+<tr><td><b>Compró un plan: 1 año, 6 meses</b></td><td>En una demo: la pasa al plan escogido arriba, con todo lo que el cliente ya hizo.</td></tr>
+<tr><td><b>Renovar por: 1 año, 6 meses</b></td><td>Suma el tiempo al plan. Si todavía no vence, cuenta desde la fecha que tenía.</td></tr>
 <tr><td><b>Quitar la fecha</b> o <b>Cuenta normal, sin fecha</b></td><td>La cuenta deja de vencerse.</td></tr>
 <tr><td><b>Guardar contacto</b></td><td>Guarda a dónde te escriben quienes tienen la demo vencida.</td></tr></table>` },
 { id: 'p-bt-eq', t: 'Botones de Equipo y Mensajes', k: 'botones equipo usuario mensaje correo whatsapp aplicacion enviar borrar', h: `
@@ -106,7 +107,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Latitud y Longitud</b></td><td>Las coordenadas de la finca (opcional). Escríbelas, pégalas juntas en Latitud (11.5444, -72.9072) o toca <b>Tomar ubicación GPS</b> si estás en la finca. Salen solas en Visita cuando eliges esa finca.</td></tr>
 <tr><td><b>Estanques</b></td><td>Plan Estándar (6), Plan Premium (12), <b>Plan Profesional</b> (solo AcuiSuite, para asesores, técnicos y formuladores: clientes y granjas sin límite), <b>Sin plan</b> (escribes cuántos tiene), Honoraria (colaborador sin costo) o sin estanques. En los planes puedes sumar estanques adicionales.</td></tr>
 <tr><td><b>Tipo de acceso</b></td><td>Cuenta normal, o demostración de 1, 3 o 7 días.</td></tr>
-<tr><td><b>Duración del plan</b></td><td>1 mes, 6 meses o 1 año. El Profesional es de 6 meses o 1 año. Con <b>Sin fecha</b> no se vence.</td></tr>
+<tr><td><b>Duración del plan</b></td><td>6 meses o 1 año (también el Profesional). Con <b>Sin fecha</b> no se vence.</td></tr>
 <tr><td><b>Correo del usuario y Contraseña</b></td><td>Con ese correo entra el cliente. Se copia del correo de arriba, y lo puedes cambiar.</td></tr></table>
 <p>Al crear la cuenta, la bienvenida y los datos de acceso le llegan <b>por correo</b>. La casilla <b>WhatsApp</b> viene apagada: si la marcas, el mensaje sale desde tu teléfono y el cliente ve tu número.</p>
 <p>Con la casilla <b>Mi Visita</b>, el cliente queda en tus listas con su granja y sus estanques, para hacerle informes y muestreos.</p>` },
@@ -119,18 +120,37 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 { id: 'p-demo', t: 'Accesos de demostración (Demo)', k: 'demo prueba 1 3 7 dias vence extender convertir suscripcion', h: `
 <p>Toca <b>⏱ Acceso Demo</b> (o elige Demo en el tipo de acceso) para dar una prueba de <b>1, 3 o 7 días</b>. El mensaje de bienvenida por correo y por WhatsApp dice hasta cuándo puede entrar.</p>
 <p>Cuando la demo vence, la persona ve una pantalla con el mensaje de <b>Cuando una demo vence</b> y el chat para escribirte. Tu número no se muestra. <b>Sus datos se conservan.</b></p>
-<p>En la información de la cuenta puedes <b>Extender</b> la demo (+1, +3 o +7 días) o pasarla a un plan cuando compre: escoge el plan arriba y toca <b>1 año</b>, <b>6 meses</b> o <b>1 mes</b>. Sigue con todo lo que hizo.</p>` },
+<p>En la información de la cuenta puedes <b>Extender</b> la demo (+1, +3 o +7 días) o pasarla a un plan cuando compre: escoge el plan arriba y toca <b>1 año</b> o <b>6 meses</b>. Sigue con todo lo que hizo.</p>` },
 { id: 'p-planes', t: 'Planes con fecha: vencer, renovar y obsequio', k: 'plan vence vencido renovar observador 48 horas obsequio estandar premium profesional duracion', h: `
 <table><tr><th>Plan</th><th>Duración</th><th>Qué incluye</th></tr>
-<tr><td><b>Estándar</b></td><td>1 mes, 6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 6 estanques. Se pueden sumar más.</td></tr>
-<tr><td><b>Premium</b></td><td>1 mes, 6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 12 estanques. Se pueden sumar más.</td></tr>
+<tr><td><b>Estándar</b></td><td>6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 6 estanques. Se pueden sumar más.</td></tr>
+<tr><td><b>Premium</b></td><td>6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 12 estanques. Se pueden sumar más.</td></tr>
 <tr><td><b>Profesional</b></td><td>6 meses o 1 año</td><td>Solo AcuiSuite, para asesores, técnicos y formuladores. Un usuario, y clientes sin límite.</td></tr></table>
 <p>Con <b>1 año</b> de Estándar o Premium, AcuiSuite va de <b>obsequio de bienvenida</b>: sale 🎁 en la tarjeta.</p>
 <h3>Cuando el plan se vence</h3>
 <ol><li>Las primeras <b>48 horas</b> el cliente sigue usando todo. Arriba le sale un aviso para renovar.</li>
-<li>Después entra como <b>observador</b>: ve y exporta todo, pero no hace cambios. Su información no se borra.</li>
-<li>Al renovar, vuelve a trabajar de inmediato.</li></ol>
-<p>En Clientes, la tarjeta dice <b>Vence en…</b> (cuando faltan 30 días), <b>Vencido: en las 48 horas</b> u <b>Observador</b>. Las demos son distintas: se cierran al vencer.</p>` },
+<li>Después tiene <b>5 días para solo ver</b> su granja: ve y exporta todo, pero no hace cambios.</li>
+<li>Pasados esos 5 días la cuenta se <b>cierra</b>: ya no puede entrar y le sale el mensaje «Tu plan venció… Renuévalo para volver a entrar». <b>Su información no se borra.</b></li>
+<li>Al renovar, vuelve a entrar y sigue donde iba.</li></ol>
+<p>El cliente ve una franja de advertencia arriba: <b>7 días antes</b> («Tu plan vence el…»), en las <b>48 horas</b> (cuántas horas le quedan), en los <b>5 días de solo ver</b> (fecha y hora en que se cierra y cuántos días quedan) y el <b>último día</b>, con el botón <b>Escríbenos para renovar</b>.</p>
+<p>La regla es la misma para las cuentas de AcuiSuite y las que llegan de AcuiSoft Fish.</p>
+<p>En Clientes, la tarjeta dice <b>Vence en…</b> (cuando faltan 30 días), <b>Vencido: en las 48 horas</b>, <b>Solo ver (5 días)</b> o <b>Cerrada: debe renovar</b>. Las demos son distintas: se cierran al vencer.</p>
+<p>El plan de <b>1 mes</b> ya no existe: los planes son de <b>6 meses</b> o <b>1 año</b>. Las cuentas que tenían 1 mes conservan su fecha hasta que renueven.</p>` },
+{ id: 'p-fish', t: 'Cuentas que llegan de AcuiSoft Fish', k: 'acuisoft fish suscripcion conexion clave llave nueva renovo traslado granja independiente estandar premium prueba', h: `
+<p>Cuando alguien compra o renueva un plan en <b>AcuiSoft Fish</b>, su granja llega sola a AcuiSuite. Se ven en <b>Gestión de usuarios › AcuiSoft Fish</b>.</p>
+<h3>Cómo llegan</h3>
+<ul><li>Son <b>cuentas propias e independientes</b>: no son granjas que asesoras ni salen en «Granjas que asesoro».</li>
+<li>Entran con el <b>mismo correo y la misma contraseña</b> de AcuiSoft Fish. Si cambian la contraseña en AcuiSoft Fish, aquí se cambia sola. En AcuiSuite no se puede cambiar: el sistema les dice que lo hagan en AcuiSoft Fish.</li>
+<li>Traen el plan (<b>Estándar</b> o <b>Premium</b>), los estanques con los extras que compraron y la misma fecha de vencimiento. La duración es igual: <b>6 meses</b> o <b>1 año</b>.</li>
+<li>Una <b>Prueba</b> de AcuiSoft Fish entra como <b>Demo</b> con los días que le quedan.</li>
+<li>Desde AcuiSuite <b>no se crean</b> cuentas para AcuiSoft Fish: solo se reciben. El plan <b>Profesional</b> y el <b>Honorario</b> se crean solo aquí.</li></ul>
+<h3>Avisos</h3>
+<p>Te llega un mensaje <b>«Nueva suscripción de AcuiSoft Fish»</b> o <b>«Renovó su suscripción de AcuiSoft Fish»</b> en la campana, como notificación y por correo. Cuando se pasan las granjas que ya existían, llega uno solo: <b>«Llegaron N suscripciones de AcuiSoft Fish»</b>.</p>
+<h3>Conectar las dos plataformas</h3>
+<ol><li>En la pestaña <b>AcuiSoft Fish</b> toca <b>Crear clave de conexión</b>. La clave se muestra <b>una sola vez</b>: cópiala.</li>
+<li>Pásale la dirección y la clave al desarrollador de AcuiSoft Fish, con el paquete de conexión.</li>
+<li>Él pasa una vez las granjas que ya existen y desde ahí cada compra, renovación o cambio llega solo.</li>
+<li>Si la clave se pierde o alguien la conoce, crea otra: la anterior deja de servir. <b>Apagar la conexión</b> detiene todo; las cuentas que ya llegaron se quedan.</li></ol>` },
 { id: 'p-acuiboot', t: 'AcuiBoot: contestar los chats', k: 'acuiboot chat prospectos interesados contestar responder respuestas listas notificacion aviso socio atender', h: `
 <p>Quien visita la página de inicio puede escribirle a <b>AcuiBoot</b>. Los clientes también. Los chats te llegan a ti y a tu socio. <b>Nadie ve tu nombre ni tu número</b>: las respuestas salen firmadas por el equipo.</p>
 <h3>Dónde se contesta</h3><ul><li>En la <b>página de inicio</b>: toca a AcuiBoot, abajo a la derecha. El número rojo dice cuántos chats tienes sin leer.</li><li>En el <b>Panel</b>, en la pestaña <b>AcuiBoot</b>.</li><li>Desde la <b>notificación</b> del celular: tócala y se abre esa conversación. Si estás en otra herramienta, el chat sale encima, sin perder lo que estés haciendo.</li><li>En el <b>programa de PC</b>: avisa también minimizado o junto al reloj.</li></ul>
