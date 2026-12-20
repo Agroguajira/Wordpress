@@ -16,7 +16,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const AV_VERSION = '1.5.107';
+const AV_VERSION = '1.5.108';
 const SUITE_COOKIE = 'acuisuite';
 const ESQUEMA = 'v18';
 
@@ -764,7 +764,7 @@ function cuentas(array $yo): array {
             continue;
         }
         $L[$i]['clientes'][] = ['id' => (string)($j['id'] ?? ''), 'nombre' => (string)($j['nombre'] ?? ''), 'telefono' => (string)($j['telefono'] ?? ''), 'correo' => (string)($j['correo'] ?? ''),
-            'municipio' => (string)($j['municipio'] ?? ''), 'documento' => (string)($j['documento'] ?? ''), 'plan' => (string)($j['plan'] ?? ''), 'estado' => (string)($j['estado'] ?? ''), 'propia' => (string)($j['propia'] ?? ''), 'propio' => !empty($j['propio']), 'por' => $porDe($j, (string)$d['autor']), 'creada' => !empty($j['creadoPor'])];
+            'municipio' => (string)($j['municipio'] ?? ''), 'documento' => (string)($j['documento'] ?? ''), 'plan' => (string)($j['plan'] ?? ''), 'estado' => (string)($j['estado'] ?? ''), 'propia' => (string)($j['propia'] ?? ''), 'propio' => !empty($j['propio']), 'cliente' => array_key_exists('cliente', $j) ? (bool)$j['cliente'] : null, 'por' => $porDe($j, (string)$d['autor']), 'creada' => !empty($j['creadoPor'])];
     }
     return ['ok' => true, 'cuentas' => $L];
 }

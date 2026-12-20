@@ -45,7 +45,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Parte de arriba de la tarjeta, o su granja</b></td><td>Abre al cliente dentro del Panel: sus datos, sus granjas con los estanques, sus informes de Visita y sus muestreos de Monitoreo. Con <b>‹ Todos los clientes</b> regresas.</td></tr>
 <tr><td><b>⋮</b></td><td>Abre las opciones del cliente: abrir, agregar granja, standby o borrar.</td></tr>
 <tr><td><b>Configurar estanques</b></td><td>Dentro del cliente. Toca un estanque para poner la especie y la cantidad sembrada, la fecha de siembra, el tipo, el material y las medidas, agrega estanques o borra el que tengas marcado.</td></tr>
-<tr><td><b>Mi granja</b></td><td>Para el dueño y los súper usuarios. Dos fichas que nunca se mezclan: <b>Mis granjas</b> (las tuyas, sin plan ni límite) y <b>Granjas que asesoro</b> (las de tus clientes, con «Creada por…» para saber si la creaste tú o tu socio). <b>＋ Agregar granja</b> pregunta primero de quién es.</td></tr>
+<tr><td><b>Mi granja</b></td><td>Para el dueño y los súper usuarios. Dos fichas que nunca se mezclan: <b>Mis granjas</b> (las tuyas, sin plan ni límite) y <b>Asesoría técnica</b> (las granjas de los productores que asesoras, con «Creada por…» para saber si la creaste tú o tu socio, y con Cuadrícula · Lista · Tabla y «Ordenar por»). Los clientes con cuenta en AcuiSuite van en <b>Gestión de usuarios › Clientes</b>. <b>＋ Agregar granja</b> pregunta primero de quién es.</td></tr>
 <tr><td><b>Ordenar por · Cuadrícula · Lista · Tabla</b></td><td>Cómo se ordenan y se ven los clientes, los usuarios y los estanques. En la tabla, toca un título para ordenar.</td></tr>
 <tr><td><b>Mis estanques</b></td><td>En el panel del cliente: cuántos estanques tiene, sus tipos y m³, y el cuadro de cada uno. El administrador de la cuenta puede tocarlos para poner sus medidas y su siembra.</td></tr>
 <tr><td><b>Fotos 1, 2, 3… de la tarjeta</b></td><td>Son los estanques de la granja. Al tocar uno se abre el cliente con ese estanque señalado; ahí se configura. Con <b>?</b> es que falta configurarlo. Si no caben todos, pasa con <b>‹ ›</b>.</td></tr>
@@ -140,7 +140,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 { id: 'p-fish', t: 'Cuentas que llegan de AcuiSoft Fish', k: 'acuisoft fish suscripcion conexion clave llave nueva renovo traslado granja independiente estandar premium prueba', h: `
 <p>Cuando alguien compra o renueva un plan en <b>AcuiSoft Fish</b>, su granja llega sola a AcuiSuite. Se ven en <b>Gestión de usuarios › AcuiSoft Fish</b>.</p>
 <h3>Cómo llegan</h3>
-<ul><li>Son <b>cuentas propias e independientes</b>: no son granjas que asesoras ni salen en «Granjas que asesoro».</li>
+<ul><li>Son <b>cuentas propias e independientes</b>: no son granjas que asesoras ni salen en «Asesoría técnica».</li>
 <li>Entran con el <b>mismo correo y la misma contraseña</b> de AcuiSoft Fish. Si cambian la contraseña en AcuiSoft Fish, aquí se cambia sola. En AcuiSuite no se puede cambiar: el sistema les dice que lo hagan en AcuiSoft Fish.</li>
 <li>Traen el plan (<b>Estándar</b> o <b>Premium</b>), los estanques con los extras que compraron y la misma fecha de vencimiento. La duración es igual: <b>6 meses</b> o <b>1 año</b>.</li>
 <li>Una <b>Prueba</b> de AcuiSoft Fish entra como <b>Demo</b> con los días que le quedan.</li>
@@ -286,8 +286,9 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 { id: 'p-buzon', t: 'Buzón de sugerencias', k: 'sugerencias mejoras errores estado respuesta paginas', h: `
 <p>Aquí llegan las mejoras y los errores que envían los usuarios. Filtra por estado (Nueva, En evaluación, Aprobada, Ya está en la suite, Descartada). Se muestran <b>10 por página</b>; usa los números de abajo para pasar de página.</p>
 <p>Al cambiar el estado, escribir una respuesta y tocar <b>Guardar</b>, el usuario ve el aviso al entrar a AcuiSuite (y le llega por correo si tiene).</p>` },
-{ id: 'p-actividad', t: 'Registro de actividades', k: 'registro actividades quien borro creo cambio entro csv excel paginas', h: `
+{ id: 'p-actividad', t: 'Registro de actividades', k: 'registro actividades quien borro creo cambio entro sesion csv excel paginas', h: `
 <p>Muestra todo lo que los usuarios <b>crean, cambian o borran</b> en la nube y cuándo <b>entran</b>, con la fecha, la hora y la conexión. Filtra por cuenta, acción, usuario y fechas. Se muestran <b>10 filas por página</b>.</p>
+<p><b>Por sesión:</b> cada fila «Entró · Sesión» guarda adentro lo que esa persona hizo hasta que volvió a entrar, y dice cuántas actividades son. Tócala para verlas (▸ Ver lo que hizo) y otra vez para ocultarlas. Lo que no tiene sesión, como las actualizaciones automáticas, sale suelto.</p>
 <p><b>Descargar (Excel CSV)</b> baja todas las filas del filtro. Se guarda 2 años.</p>` },
 { id: 'p-correo', t: 'Correo de bienvenida', k: 'correo remitente smtp hostinger asunto mensaje prueba', h: `
 <p>Escribe el correo desde el que salen los mensajes (por ejemplo <b>acuisuite@agroguajira.com</b>), su contraseña, el nombre que verán, el asunto y el mensaje. Los datos de acceso y el enlace se agregan solos. Con <b>Enviar prueba</b> ves cómo llega.</p>` }

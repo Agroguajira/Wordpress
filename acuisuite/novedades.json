@@ -1,5 +1,56 @@
 [
  {
+  "v": "1.5.108",
+  "fecha": "2026-12-20",
+  "notas": [
+   "Monitoreo: registro del día con pestañas Toma 1 · Toma 2 · Toma 3 · ＋ Otra toma; cada cuadro dice el valor de la toma anterior.",
+   "Visita y Monitoreo: pestañas «Clientes», «Mis granjas» y «Asesoría técnica». Panel › Clientes solo con los clientes de AcuiSuite.",
+   "Camarón en Presupuesto y Proyección, y tus propios rangos de camarón en Visita. Registro de actividades por sesión e íconos de colores."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "nuevo",
+    "x": "Registro del día por estanque: pestañas Toma 1 · mañana, Toma 2 · mediodía, Toma 3 · tarde y ＋ Otra toma. Toca una toma guardada para abrirla; cada cuadro muestra el valor de la toma anterior."
+   },
+   {
+    "h": "Presupuesto y Proyección",
+    "t": "nuevo",
+    "x": "Camarón (Litopenaeus vannamei) como especie, con postlarvas y camarones en los textos, y sus colores en el PDF y el Excel."
+   },
+   {
+    "h": "Visita",
+    "t": "nuevo",
+    "x": "Ajustes › Rangos de referencia · Camarón: tus propios rangos para los informes de estanques con camarón."
+   },
+   {
+    "h": "Visita y Monitoreo",
+    "t": "nuevo",
+    "x": "Pestañas Clientes · Mis granjas · Asesoría técnica en Visita › Clientes, Visita › Informes y Monitoreo › Historial. Al crear o editar un cliente se escoge Mías, Cliente de AcuiSuite o Asesoría técnica."
+   },
+   {
+    "h": "Panel",
+    "t": "mejora",
+    "x": "Gestión de usuarios › Clientes muestra solo los clientes de AcuiSuite (con cuenta, o marcados así). Cliente de prueba y los clientes con cuenta pasaron solos a Clientes; los demás están en Mi granja › Asesoría técnica."
+   },
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "Asesoría técnica tiene buscador, Cuadrícula · Lista · Tabla y «Ordenar por» (también por quién la creó)."
+   },
+   {
+    "h": "Panel",
+    "t": "mejora",
+    "x": "Registro de actividades: cada «Entró · Sesión» se abre y muestra lo que esa persona hizo en esa sesión."
+   },
+   {
+    "h": "Panel",
+    "t": "mejora",
+    "x": "Los botones de la fila de abajo llevan íconos de colores; AcuiSoft Fish lleva su logo."
+   }
+  ]
+ },
+ {
   "v": "1.5.107",
   "fecha": "2026-12-20",
   "notas": [
