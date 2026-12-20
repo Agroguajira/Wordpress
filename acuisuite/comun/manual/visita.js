@@ -42,12 +42,12 @@ ACUI_MAN.visita = { titulo: 'AcuiVisita', cats: [
 <tr><td><b>Quitar firma</b></td><td>Quita la firma de este informe.</td></tr>
 <tr><td><b>Duplicar como nuevo informe</b></td><td>Copia este informe en uno nuevo.</td></tr>
 <tr><td><b>Eliminar informe</b></td><td>Lo borra, con aviso antes.</td></tr></table>` },
-{ id: 'v-mias', t: 'Mis granjas y Granjas que asesoro', k: 'mis granjas mias propias clientes asesoria asesoro separar acuisoft fish', h: `
-<p>AcuiSuite sirve al productor que maneja su granja y al profesional que asesora otras granjas. Por eso las granjas salen en dos partes que nunca se mezclan:</p>
-<ul><li><b>Mis granjas:</b> las tuyas.</li><li><b>Granjas que asesoro:</b> las de los clientes que contratan tu asesoría.</li></ul>
-<p>Salen separadas en <b>Clientes</b>, en <b>Informes</b> y al escoger el cliente de un informe. El PDF del informe trae la tabla <b>Tomas del día en Monitoreo</b> cuando ese día hubo tomas guardadas en Monitoreo para esos estanques.</p>
-<p>Al crear o editar un cliente, en <b>¿De quién son estas granjas?</b> escoge <b>Mías</b> o <b>De un cliente que asesoro</b>. Las que ya existían se ordenaron solas: un cliente con el nombre de tu cuenta o el tuyo queda en Mis granjas, los demás en Granjas que asesoro. Las que llegan de <b>AcuiSoft Fish</b> llevan la marca «Viene de AcuiSoft Fish».</p>
-<p>Las dos partes salen en <b>Visita › Clientes</b> y en <b>Monitoreo › Historial</b>, y el selector de granja del seguimiento también las separa. Las cuentas de una granja (Plan Estándar o Premium) solo ven <b>Mis granjas</b>; la cuenta principal, el Plan Profesional y el Plan Honorario ven las dos.</p>` },
+{ id: 'v-mias', t: 'Clientes, Mis granjas y Asesoría técnica', k: 'mis granjas mias propias clientes asesoria tecnica asesoro separar pestañas acuisoft fish', h: `
+<p>AcuiSuite sirve al productor que maneja su granja y al profesional que asesora otras granjas. Por eso las granjas salen en tres pestañas que nunca se mezclan:</p>
+<ul><li><b>Clientes:</b> los clientes de AcuiSuite, que tienen (o van a tener) su propia cuenta.</li><li><b>Mis granjas:</b> las tuyas.</li><li><b>Asesoría técnica:</b> las granjas de los productores que contratan tu asesoría.</li></ul>
+<p>Las pestañas salen en <b>Visita › Clientes</b>, en <b>Visita › Informes</b> y en <b>Monitoreo › Historial</b>. Toca una pestaña para ver solo esas granjas; el número dice cuántas hay. Al escoger el cliente de un informe o de un muestreo, la lista también viene separada en esos tres grupos.</p>
+<p>Al crear o editar un cliente, en <b>¿De quién son estas granjas?</b> escoge <b>Mías</b>, <b>Cliente de AcuiSuite</b> o <b>Asesoría técnica</b>. Los clientes que ya tenían su cuenta y «Cliente de prueba» pasaron solos a <b>Clientes</b>.</p>
+<p>El PDF del informe trae la tabla <b>Tomas del día en Monitoreo</b> cuando ese día hubo tomas guardadas en Monitoreo para esos estanques. Las cuentas de una granja (Plan Estándar o Premium) solo ven <b>Mis granjas</b>; la cuenta principal, el Plan Profesional y el Plan Honorario ven las tres.</p>` },
 { id: 'v-bt-cli', t: 'Botones de Clientes', k: 'botones clientes nuevo editar llamar whatsapp granja eliminar plan estanques', h: `
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
 <tr><td><b>＋ Nuevo cliente</b></td><td>Abre el formulario con los datos del cliente, sus estanques y sus granjas.</td></tr>

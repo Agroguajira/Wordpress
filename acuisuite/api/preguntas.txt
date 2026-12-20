@@ -499,11 +499,14 @@
 🎁 Con **AcuiSoft Fish de 1 año** ya tienes este acceso incluido. Creas las granjas que necesites, hasta completar los estanques de tu plan: 6 en el Estándar o 12 en el Premium, más los adicionales.
 👨‍🔬 Con el **Plan Profesional** creas granjas sin límite, para todos tus clientes.
 👑 Lo hace el administrador de la cuenta.
-? est-mias | ¿Cómo separo mis granjas de las de mis clientes? | mis granjas mias propias clientes asesoria asesoro separar mezclar
-🏡 En Visita y Monitoreo las granjas salen en dos partes: **Mis granjas** (las tuyas) y **Granjas que asesoro** (las de tus clientes). Nunca se mezclan.
-✏️ Al crear o editar un cliente, en **¿De quién son estas granjas?** escoge **Mías** o **De un cliente que asesoro**.
-🧾 En el Panel, en **Mi granja**, hay dos fichas: **Mis granjas** y **Granjas que asesoro**. Cada granja de un cliente dice quién la creó («Creada por…»), tú o tu socio.
-➕ Al tocar **＋ Agregar granja** te pregunta primero si **es tuya** o **de un cliente que asesoras**.
+? est-mias | ¿Cómo separo mis granjas de las de mis clientes? | mis granjas mias propias clientes asesoria tecnica asesoro separar mezclar pestañas
+🏡 En Visita y Monitoreo las granjas salen en tres pestañas: **Clientes** (clientes de AcuiSuite con su propia cuenta), **Mis granjas** (las tuyas) y **Asesoría técnica** (las de los productores que asesoras). Nunca se mezclan.
+✏️ Al crear o editar un cliente, en **¿De quién son estas granjas?** escoge **Mías**, **Cliente de AcuiSuite** o **Asesoría técnica**.
+🧾 En el Panel, **Gestión de usuarios › Clientes** muestra solo los clientes de AcuiSuite. En **Mi granja** hay dos fichas: **Mis granjas** y **Asesoría técnica**. Cada granja dice quién la creó («Creada por…»), tú o tu socio.
+➕ Al tocar **＋ Agregar granja** te pregunta primero si **es tuya** o **de un productor que asesoras**.
+? act-sesion | ¿Cómo veo lo que hizo alguien en el Panel? | registro actividades sesion entro hizo quien cambios
+📋 En el Panel, **Sistema › Registro de actividades**. Cada «Entró · Sesión» es una fila que se abre.
+👆 Tócala y ves todo lo que esa persona hizo en esa sesión, hasta que volvió a entrar.
 📝 Los informes de Visita también salen separados, y al escoger el cliente del informe o del muestreo salen en dos grupos.
 🐠 Las granjas de **AcuiSoft Fish** no van aquí: son cuentas aparte y se ven en Panel › AcuiSoft Fish.
 👨‍🌾 Si tu cuenta es de una granja (Plan Estándar o Premium), solo ves **Mis granjas**.

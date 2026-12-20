@@ -8,7 +8,7 @@
  * y los usuarios con su misma contraseña (las dos plataformas usan el mismo cifrado).
  *
  * Reglas del dueño:
- *  - Son cuentas independientes: no son «Granjas que asesoro» y no se crean en AcuiSuite, solo se reciben.
+ *  - Son cuentas independientes: no son «Asesoría técnica» y no se crean en AcuiSuite, solo se reciben.
  *  - El Plan Profesional y el Honorario solo se crean en AcuiSuite.
  *  - La contraseña se cambia en AcuiSoft Fish y aquí se actualiza sola.
  *
