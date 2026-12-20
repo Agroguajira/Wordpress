@@ -4309,9 +4309,14 @@ async function buildPdf(i){
  return doc;
 }
 
+/* 1.5.104: qué falta llenar del informe; con faltantes se ve la vista previa pero no se descarga ni se envía */
+function faltaVis(i){const F=[],AF=window.acuiFicha;if(!i.granjaId)F.push('Propietario y finca');if(!i.fecha)F.push('Fecha');
+ const P=PARAMS(i);idxE(i).forEach(k=>{const m=P.filter(p=>{const v=(i.params[p.k]||[])[k];if(AF&&AF.ver&&!p.fijo&&!AF.ver(p.k,v))return false;return v===''||v==null}).map(p=>p.n.split(' (')[0]);if(m.length)F.push(nomEst(i,k)+': '+m.join(', '))});
+ if(!(i.firma||(i.usarFirmaDef&&i.firmaUsr)))F.push('Firma del técnico');return F}
+function completarVis(i){if(location.hash!=='#/visita/'+i.id){go('#/visita/'+i.id)}setTimeout(()=>{let t=null;if(!i.granjaId)t=$('#selC');if(!t){t=[...document.querySelectorAll('#pt input')].find(x=>x.value==='')}if(!t&&!(i.firma||(i.usarFirmaDef&&i.firmaUsr)))t=$('#sgDraw');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},350)}},250)}
 function pdfAction(i,need){
- acuiExportar({titulo:'Informe de visita N.º '+String(i.numero||0).padStart(4,'0'),nombre:fileName(i),aviso:recsOf(i).length?'':'Este informe aún no tiene recomendaciones.',
-  formatos:[{id:'pdf',n:'PDF',accion:(m,op)=>{if(m!=='ver'&&need&&!need())return;return runPdf(i,op.nombre,m==='bajar'?'exportar':m)}}]});
+ acuiExportar({titulo:'Informe de visita N.º '+String(i.numero||0).padStart(4,'0'),nombre:fileName(i),aviso:recsOf(i).length?'':'Este informe aún no tiene recomendaciones.',falta:()=>faltaVis(i),completar:()=>completarVis(i),
+  formatos:[{id:'pdf',n:'PDF',accion:(m,op)=>{if(m!=='ver'&&need&&!need())return;if(m!=='ver'&&faltaVis(i).length){toast('Complete el informe primero: faltan '+faltaVis(i).join('; '),5000);return}return runPdf(i,op.nombre,m==='bajar'?'exportar':m)}}]});
 }
 async function runPdf(i,name,mode){
  toast('Generando PDF…',8000);

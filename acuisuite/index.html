@@ -92,6 +92,7 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:20px 14px 22p
 #claveBox .r{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 #claveBox form{max-height:92vh;overflow:auto}
 #claveBox .pf{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+#pfVer{position:fixed;inset:0;z-index:2147483100;background:rgba(5,18,38,.8);display:grid;place-items:center;padding:16px}#pfVer .pfC{position:relative;background:#fff;border-radius:20px;padding:18px;display:grid;gap:14px;justify-items:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}#pfVer img{width:min(360px,78vw);height:min(360px,78vw);border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px #c9dbee}#pfVer .pfX{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#eef3f8;color:#0b2554;font-size:22px;cursor:pointer}#pfVer .pfB{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#pfVer .pfB button{border:1.5px solid #c9dbee;background:#fff;color:#0b3d9c;border-radius:11px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}html.acuiOscuro #pfVer .pfC{background:#13202f}
 #claveBox .pf .ft{width:76px;height:76px;border-radius:50%;background:#e3effa center/cover no-repeat;display:grid;place-items:center;font-weight:700;font-size:24px;color:#0b3d9c;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px #c9dbee}
 #claveBox .pf div{display:flex;flex-direction:column;gap:6px}
 #claveBox .pf button{padding:7px 12px;font-size:14px}
@@ -215,9 +216,15 @@ $('miClave').onclick=()=>{
   const pintaF=()=>{const f=$('pF');f.style.backgroundImage=foto?'url("'+foto+'")':'';f.textContent=foto?'':String($('pN').value||u.usuario||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();$('pFq').style.display=foto?'':'none'};
   pintaF();$('pN').addEventListener('input',pintaF);
   $('pFb').onclick=()=>$('pFi').click();$('pFq').onclick=()=>{foto='';pintaF()};
-  // la foto se recorta en cuadrado y se reduce a 192 px para que pese poco
+  /* 1.5.104: al tocar la foto se abre en grande, en una ventana emergente */
+  $('pF').style.cursor='pointer';$('pF').title='Ver la foto en grande';
+  $('pF').onclick=()=>{if(!foto){$('pFi').click();return}const v=document.createElement('div');v.id='pfVer';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Foto de perfil');
+    v.innerHTML='<div class="pfC"><button type="button" class="pfX" aria-label="Cerrar">×</button><img alt="Foto de perfil"><div class="pfB"><button type="button" data-v="c">📷 Cambiar foto</button><button type="button" data-v="q">Quitar foto</button></div></div>';
+    v.querySelector('img').src=foto;document.body.appendChild(v);const fin=()=>{v.remove();document.removeEventListener('keydown',te,true)},te=e=>{if(e.key==='Escape'){e.stopPropagation();fin()}};document.addEventListener('keydown',te,true);
+    v.onclick=e=>{if(e.target===v||e.target.closest('.pfX'))return fin();const b=e.target.closest('[data-v]');if(!b)return;fin();if(b.dataset.v==='c')$('pFi').click();else{foto='';pintaF()}};v.querySelector('.pfX').focus()};
+  // la foto se recorta en cuadrado y se reduce a 360 px para que pese poco y se vea bien en grande
   $('pFi').onchange=function(){const fi=this.files&&this.files[0];this.value='';if(!fi)return;const im=new Image(),ur=URL.createObjectURL(fi);
-    im.onload=()=>{const n=192,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,n,n);
+    im.onload=()=>{const n=360,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,n,n);
       x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,n,n);foto=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(ur);pintaF()};
     im.onerror=()=>{URL.revokeObjectURL(ur);err('No se pudo leer esa imagen')};im.src=ur};
   $('cX').onclick=()=>box.remove();

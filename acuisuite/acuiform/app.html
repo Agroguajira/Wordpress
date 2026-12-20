@@ -148,7 +148,13 @@
     .card,.stat,.credits{box-shadow:none}
   }
 </style>
-<style>/* contenido al 90 % del ancho en el computador, hasta 1500 px en pantallas grandes */@media screen and (min-width:1001px){.wrap{width:min(90%,1500px);max-width:none;padding-left:0;padding-right:0;display:grid;grid-template-columns:minmax(360px,1fr) minmax(0,1.7fr);gap:0 18px;align-items:start;grid-template-rows:auto auto auto 1fr}.wrap>*{grid-column:1}.wrap>.list{grid-column:2;grid-row:1/5;margin-top:0}}</style>
+<style>/* contenido al 90 % del ancho en el computador, hasta 1500 px en pantallas grandes */@media screen and (min-width:1001px){.wrap{width:min(90%,1500px);max-width:none;padding-left:0;padding-right:0;display:grid;grid-template-columns:minmax(360px,1fr) minmax(0,1.7fr);gap:0 18px;align-items:start;grid-template-rows:auto auto auto 1fr}.wrap>*{grid-column:1}.wrap>.list{grid-column:2;grid-row:1/7;margin-top:0}.wrap{grid-template-rows:auto auto auto auto auto 1fr}.thead,.item,.tfoot{grid-template-columns:30px minmax(150px,220px) minmax(0,1fr) 64px 84px}.item .br{display:block}.thead .bh{display:block}.tfoot .bh{display:block}}
+/* 1.5.104: tarjetas de la columna izquierda (sin espacio vacío) y barra de cada ingrediente en el computador */
+@media not screen,(max-width:1000px){.item .br,.thead .bh,.tfoot .bh{display:none}}.item .br{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.item .br i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.gcard{margin-top:12px;padding:12px 14px}.gcard h3{font-family:Georgia,serif;font-weight:400;font-size:17px;margin-bottom:8px}
+.dona{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.dona svg{width:150px;height:150px}.dona ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12.5px}.dona li{display:flex;align-items:center;gap:6px;min-width:0}.dona li i{width:10px;height:10px;border-radius:3px;flex:none}.dona li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pasos{list-style:none;counter-reset:p;display:grid;gap:7px;font-size:14px;line-height:1.35}.pasos li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}.pasos li::before{content:counter(p);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--sea1t),var(--sea2))}
+@media(max-width:420px){.dona{grid-template-columns:1fr;justify-items:center}}</style>
 </head>
 <body>
 <header class="hero">
@@ -195,9 +201,9 @@
   <section class="card list">
     <div class="list-head"><h2>Ingredientes</h2><span class="badge" id="pctTotal"></span></div>
     <div class="mix" id="mix" aria-hidden="true"></div>
-    <div class="thead"><span></span><span>Ingrediente</span><span>%</span><span>Cantidad</span></div>
+    <div class="thead"><span></span><span>Ingrediente</span><span class="bh">Cuánto lleva</span><span>%</span><span>Cantidad</span></div>
     <div id="items"></div>
-    <div class="tfoot"><div class="ico">⚖️</div><div class="name">Total ingredientes</div><div class="pct" id="tPct"></div><div class="qty" id="tQty"></div></div>
+    <div class="tfoot"><div class="ico">⚖️</div><div class="name">Total ingredientes</div><span class="bh"></span><div class="pct" id="tPct"></div><div class="qty" id="tQty"></div></div>
   </section>
 
   <div class="actions">
@@ -207,6 +213,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Exportar</button>
   </div>
 
+  <section class="card gcard"><h3>Cómo queda la mezcla</h3><div class="dona"><svg id="dona" viewBox="0 0 120 120" role="img" aria-label="Peso de la pasta y de cada ingrediente en la mezcla"></svg><ul id="donaL"></ul></div></section>
+  <section class="card gcard"><h3>Cómo prepararla</h3><ol class="pasos" id="pasos"></ol></section>
   <footer>Porcentajes sobre el peso de la pasta de pescado (base 100 %).
   </footer>
 </div>
@@ -216,8 +224,8 @@
 (function(){
   // Fórmula tomada de "Formula para ingredientes de embutidos.xlsx" (% sobre la pasta)
   var F = [
-    {n:"Pimentón verde", note:"/A", p:3, i:"🫑", c:"#2bb24c"},
-    {n:"Cebolla blanca", note:"/A", p:3, i:"🧅", c:"#c77d2e"},
+    {n:"Pimentón verde", note:"", p:3, i:"🫑", c:"#2bb24c"},
+    {n:"Cebolla blanca", note:"", p:3, i:"🧅", c:"#c77d2e"},
     {n:"Cilantro", note:"Picado finamente / mitad", p:5, i:"🌿", c:"#1e9e6a"},
     {n:"Cebollín", note:"Picado finamente", p:5, i:"🌱", c:"#6aa61f"},
     {n:"Condimento chorizo", note:"", p:1.5, i:"🌶️", c:"#e5484d"},
@@ -254,7 +262,7 @@
     el.className = "item"; el.style.animationDelay = (k*30)+"ms"; el.style.setProperty("--c", x.c);
     el.innerHTML = '<div class="ico">'+x.i+'</div><div class="name">'+x.n+
       (x.note?'<span class="note">'+x.note+'</span>':'')+'</div>'+
-      '<div class="pct">'+nf(2).format(x.p)+' %</div><div class="qty"><b></b><small></small></div>';
+      '<div class="br"><i style="width:'+(x.p/MAXP*100).toFixed(1)+'%"></i></div><div class="pct">'+nf(2).format(x.p)+' %</div><div class="qty"><b></b><small></small></div>';
     box.appendChild(el);
     qtyEls.push(el.querySelector("b"));
     var seg = document.createElement("i"); seg.style.flex = x.p; seg.style.background = x.c; seg.title = x.n; mix.appendChild(seg);
@@ -274,6 +282,14 @@
     $("sIng").innerHTML = fmtHTML(ing);
     $("tQty").innerHTML = "<b>"+fmt(ing)[0]+"</b><small>"+fmt(ing)[1]+"</small>";
     $("sTot").innerHTML = fmtHTML(g+ing);
+    // 1.5.104: círculo de la mezcla (pasta + cada ingrediente) y pasos en palabras sencillas
+    var tot = g+ing, ang = 0, R = 46, C = 2*Math.PI*R, sv = '<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="18"/>';
+    if (tot > 0) [{n:"Pasta de pescado", p:100, c:"#0a7ea4"}].concat(F).forEach(function(x){ var f = x.p/(100+SUMP), l = f*C; sv += '<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+x.c+'" stroke-width="18" stroke-dasharray="'+l.toFixed(2)+' '+(C-l).toFixed(2)+'" stroke-dashoffset="'+(-ang).toFixed(2)+'" transform="rotate(-90 60 60)"><title>'+x.n+': '+fmt(g*x.p/100).join(" ")+'</title></circle>'; ang += l; });
+    sv += '<text x="60" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+fmt(tot).join(" ")+'</text><text x="60" y="73" text-anchor="middle" font-size="9" fill="var(--muted)">en total</text>';
+    $("dona").innerHTML = sv;
+    $("donaL").innerHTML = '<li><i style="background:#0a7ea4"></i><span><b>Pasta</b> '+nf(0).format(100/(100+SUMP)*100)+' %</span></li>'+F.map(function(x){ return '<li><i style="background:'+x.c+'"></i><span>'+x.n+' '+nf(1).format(x.p/(100+SUMP)*100)+' %</span></li>'; }).join("");
+    var pic = F.filter(function(x){ return /picad/i.test(x.note); }).map(function(x){ return x.n.toLowerCase(); });
+    $("pasos").innerHTML = ['Pese <b>'+fmt(g).join(" ")+'</b> de pasta de pescado.', 'Pese cada ingrediente con la cantidad de la tabla (en total <b>'+fmt(ing).join(" ")+'</b>).'].concat(pic.length ? ['Pique finamente '+pic.join(' y ')+'.'] : [], ['Mezcle la pasta con todos los ingredientes hasta que quede pareja.', 'Al final tendrá <b>'+fmt(tot).join(" ")+'</b> de mezcla para el chorizo.']).map(function(t){ return '<li><span>'+t+'</span></li>'; }).join("");
     document.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", parseFloat(c.dataset.v)===parseFloat(input.value)); });
     try{ localStorage.setItem("emb_calc", JSON.stringify({v:input.value,u:unit})); }catch(e){}
   }

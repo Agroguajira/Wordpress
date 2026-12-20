@@ -1722,11 +1722,14 @@ async function salidaArchivo(blob,fn,modo){
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);if(modo!=='compartir')toast('Descargado: '+fn)}
 /* ---------- Exportar: PDF o Excel, con vista previa ---------- */
 const TAB_T={pres:'Presupuesto',ins:'Costos de insumos',cic:'Ciclos de cosecha',gan:'Cronograma de inversión'};
+/* 1.5.104: ítems del presupuesto sin cantidad o sin precio: se ve la vista previa pero no se descarga ni se envía */
+function faltaPres(){const F=[];(S.pres.cats||[]).forEach(c=>(c.it||[]).forEach(x=>{if(!String(x.d||'').trim())return;const sq=!(+x.q>0),sp=!(+x.p>0);if(sq||sp)F.push(String(x.d).trim()+' (sin '+(sq&&sp?'cantidad ni precio':sq?'cantidad':'precio')+')')}));return F.length>6?F.slice(0,6).concat(['y '+(F.length-6)+' ítems más']):F}
+function completarPres(){if(tab!=='pres')ir('pres');setTimeout(()=>{const t=[...document.querySelectorAll('#presB tr[data-j] input[data-f="q"],#presB tr[data-j] input[data-f="p"]')].find(i=>!(+String(i.value).replace(/\./g,'').replace(',','.')>0));if(t){t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},350)}},300)}
 function pedirExportar(){if((tab==='ins'||tab==='cic')&&!conCompras())return toast('Primero escribe las compras de alevinos y alimento en la pestaña Presupuesto');if(tab==='gan'&&!GX.hay())return toast('Primero escribe cantidades o precios en la pestaña Presupuesto');
- acuiExportar({titulo:(TAB_T[tab]||'Presupuesto')+' · '+(S.pres.nombre||'Presupuesto sin nombre'),formatos:[
+ acuiExportar({titulo:(TAB_T[tab]||'Presupuesto')+' · '+(S.pres.nombre||'Presupuesto sin nombre'),falta:faltaPres,completar:completarPres,formatos:[
   {id:'pdf',n:'PDF',s:'Solo '+(TAB_T[tab]||'Presupuesto').replace(/^./,c=>c.toLowerCase()),tam:Object.keys(PDF_TAM).map(k=>[k,PDF_TAM[k][2]]),tamSel:pdfTam,accion:async(m,op)=>{pdfTam=op.tam;try{localStorage.setItem('acuipresupuesto:pdf',pdfTam)}catch(_){}
    if(m!=='ver')toast('Generando PDF…');let doc;try{doc=await crearPdf(pdfTam)}catch(er){console.error(er);toast('No se pudo generar el PDF: '+er.message);return}if(!doc)return;const blob=doc.output('blob');
-   if(m==='ver'&&window.acuiVista){acuiVista({blob,nombre:pdfNombre(),titulo:'Vista previa · '+(TAB_T[tab]||'Presupuesto')});return}salidaArchivo(blob,pdfNombre(),m==='ver'?'bajar':m)}},
+   if(m==='ver'&&window.acuiVista){acuiVista({blob,nombre:pdfNombre(),titulo:'Vista previa · '+(TAB_T[tab]||'Presupuesto')});return}if(faltaPres().length)return toast('Complete el presupuesto primero');salidaArchivo(blob,pdfNombre(),m==='ver'?'bajar':m)}},
   {id:'xls',n:'Excel',s:'Todo, en 4 hojas',modos:['compartir','bajar'],accion:async m=>{toast('Generando Excel…');let buf;try{buf=await(await crearExcel()).xlsx.writeBuffer()}catch(er){console.error(er);toast('No se pudo generar el Excel: '+er.message);return}
    salidaArchivo(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),xlsNombre(),m)}}]})}
 $$('[data-exp]').forEach(b=>b.onclick=pedirExportar);
