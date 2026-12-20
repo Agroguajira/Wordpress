@@ -174,9 +174,9 @@ html.soloChat body>header,html.soloChat #tabs,html.soloChat #subt,html.soloChat 
   <nav class="subt" id="subt" aria-label="Partes"></nav>
   <div id="app"><p class="empty">Cargando…</p></div>
 </main>
-<footer class="acuiPie"><img src="../iconos/suite/agroguajira.png?v=3" alt="Agroindustriales de la Guajira" width="36" height="36"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.105</span></span></footer>
+<footer class="acuiPie"><img src="../iconos/suite/agroguajira.png?v=3" alt="Agroindustriales de la Guajira" width="36" height="36"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.106</span></span></footer>
 <div id="modal"></div>
-<script src="../comun/vistas.js?v=1.5.105"></script><script src="../comun/estanques.js?v=1.5.105"></script><script src="../comun/prospectos.js?v=1.5.105"></script><script src="../comun/registro.js?v=1.5.105"></script><script src="../comun/chatajustes.js?v=1.5.105"></script>
+<script src="../comun/vistas.js?v=1.5.106"></script><script src="../comun/estanques.js?v=1.5.106"></script><script src="../comun/prospectos.js?v=1.5.106"></script><script src="../comun/registro.js?v=1.5.106"></script><script src="../comun/chatajustes.js?v=1.5.106"></script>
 <script>/* si ese archivo no llegó (señal mala), la página igual abre, sin las fotos de los estanques */
 window.acuiEst||(window.acuiEst={sin:1,img:()=>'',nombre:()=>'',medidas:()=>'',falta:()=>'',medir:()=>null,lista:()=>[],de:()=>null,total:()=>0,grupos:()=>[],siembra:()=>'',etapa:()=>null,cultivo:()=>({}),densidad:()=>0,fichas:()=>'<p class="help">No se cargaron los estanques. Recarga la página.</p>',png:()=>Promise.resolve(null),nf:(v,d)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d==null?1:d}).format(v),abrir:()=>alert('No se cargó esta parte. Recarga la página con internet.'),elegir:()=>alert('No se cargó esta parte. Recarga la página con internet.')});</script>
 <script>
@@ -521,7 +521,7 @@ async function vFish(){
     ${L.length?`<div class="tw" style="margin-top:12px"><table class="actT"><thead><tr><th>Granja</th><th>Plan</th><th>Usuarios</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${h(c.nombre)}</b>${c.nueva?' <span class="tag b">Nueva</span>':''}</td><td>${h(plan(c))}</td><td>${nU(c)}</td><td>${fV(c)}</td><td>${c.activo?(tagFecha(c)||'<span class="tag g">Activa</span>'):'<span class="tag x">Inactiva en Fish</span>'}</td><td><button type="button" class="btn sm" data-fc="${c.id}">Ver cuenta</button></td></tr>`).join('')}</tbody></table></div>`
       :`<p class="empty" style="margin-top:12px">Todavía no ha llegado ninguna cuenta de AcuiSoft Fish.${r.activa?' Llegan solas cuando tu desarrollador active el aviso en Fish.':' Primero activa la conexión aquí abajo.'}</p>`}</div>
   <div class="card"><h2>Conexión con AcuiSoft Fish</h2>
-    <div class="msg ${r.activa?'ok':'warn'}" style="margin:8px 0 12px"><b>${r.activa?'Activa':'Apagada'}.</b> ${r.activa?(ult?'Último aviso de Fish: '+h(ult)+'.':'Todavía no ha llegado ningún aviso.'):'Mientras esté apagada, AcuiSuite no recibe cuentas de AcuiSoft Fish.'}</div>
+    <div class="msg ${r.activa?'ok':'warn'}" style="margin:8px 0 12px"><b>${r.activa?'Activa':'Apagada'}.</b> ${r.activa?(ult?'Último aviso de Fish: '+h(ult).replace(/\.$/,'')+'.':'Todavía no ha llegado ningún aviso.'):'Mientras esté apagada, AcuiSuite no recibe cuentas de AcuiSoft Fish.'}</div>
     <p class="help">Dale estos dos datos al desarrollador de AcuiSoft Fish (van en el archivo <b>acuisuite_aviso.php</b> del paquete):</p>
     <div class="grid" style="margin-top:8px"><label class="fl"><span>Dirección de AcuiSuite</span><input class="inp" readonly value="${h(r.url)}"></label>
       <label class="fl"><span>Clave secreta</span><input class="inp" id="fkK" readonly value="${r.activa?'•••••••••••• (creada; por seguridad no se vuelve a mostrar)':'Sin clave'}"></label></div>
@@ -1071,8 +1071,8 @@ async function vCorreo(){
   ir(t0&&['copias','actividad','sugerencias','usuarios','mensajes','versiones','fish'].includes(t0)&&(t0!=='versiones'||veV())&&(t0!=='sugerencias'||DUENO())&&(t0!=='fish'||DUENO())?t0:(DUENO()?'cuentas':'usuarios'));
 })();
 </script>
-<script src="../comun/paises.js?v=1.5.105" defer></script>
-<script src="../inicio.js?v=1.5.105" defer>
+<script src="../comun/paises.js?v=1.5.106" defer></script>
+<script src="../inicio.js?v=1.5.106" defer>
 /* 1.5.104: al tocar la foto de un usuario se abre en grande, en una ventana emergente */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.sil,.av');if(!a)return;const m=/url\(["']?([^"')]+)["']?\)/.exec(a.style.backgroundImage||'');if(!m)return;e.preventDefault();e.stopPropagation();
  if(!document.getElementById('pfVerCss')){const st=document.createElement('style');st.id='pfVerCss';st.textContent='#pfVer{position:fixed;inset:0;z-index:2147483100;background:rgba(5,18,38,.8);display:grid;place-items:center;padding:16px}#pfVer .pfC{position:relative;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}#pfVer img{display:block;width:min(360px,78vw);height:min(360px,78vw);border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px #c9dbee}#pfVer .pfX{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#eef3f8;color:#0b2554;font-size:22px;cursor:pointer}';document.head.appendChild(st)}

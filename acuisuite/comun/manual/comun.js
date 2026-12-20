@@ -90,7 +90,9 @@ ACUI_MAN.comun = { cats: [
 <h4>Hice un cambio en un equipo y no lo veo en el otro.</h4><p>Revisa que los dos estén con sesión iniciada en la misma cuenta y que la nube diga <b>Conectado al servidor</b>. Luego toca <b>Refrescar</b>.</p>
 <h4>La pantalla se ve rara o no aparece algo nuevo.</h4><p>Toca <b>Refrescar</b>. Si sigue igual, cierra y abre la app.</p>
 <h4>Mi demostración terminó.</h4><p>Verás una pantalla azul con el botón para escribirnos por el chat. Tus datos se conservan si compras un plan.</p>
-<h4>Dice que estoy como observador.</h4><p>Tu plan se venció hace más de 48 horas. Puedes ver y exportar todo, pero no hacer cambios. Toca <b>Escríbenos para renovar</b>: al renovar sigues donde ibas.</p>
+<h4>Dice que estoy como observador.</h4><p>Tu plan se venció hace más de 48 horas. Durante <b>5 días</b> puedes ver y exportar todo, pero no hacer cambios. Toca <b>Escríbenos para renovar</b>: al renovar sigues donde ibas.</p>
+<h4>Dice que mi plan venció y no me deja entrar.</h4><p>Pasaron las 48 horas y los 5 días para solo ver. Renueva tu plan y vuelves a entrar: <b>todos tus datos están guardados</b>.</p>
+<h4>Mi cuenta viene de AcuiSoft Fish.</h4><p>Entras con el mismo correo y la misma contraseña de AcuiSoft Fish. Para cambiar la contraseña, hazlo en AcuiSoft Fish y aquí se cambia sola.</p>
 <h4>Olvidé mi contraseña.</h4><p>En la pantalla de entrada toca <b>¿Olvidaste tu usuario o contraseña?</b> y escribe tu usuario o tu correo. También te la puede cambiar el administrador de tu cuenta desde el Panel.</p>` }
 ]}
 ]};

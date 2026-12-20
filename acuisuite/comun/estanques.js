@@ -453,7 +453,7 @@
 
 /* 1.5.105: «Mis granjas» y «Granjas que asesoro» nunca se mezclan.
    Las cuentas de productores (Plan Estándar o Premium) solo tienen las suyas; la cuenta principal, el Plan Profesional y el Plan Honorario tienen las dos.
-   Un cliente es «mío» si se marcó así (propio), o si lleva el nombre de la cuenta o del usuario. Las que llegan de AcuiSoft Fish llevan origen 'fish'. */
+   Un cliente es «mío» si se marcó así (propio), o si lleva el nombre de la cuenta o del usuario. Las granjas de AcuiSoft Fish NO son asesorías: llegan como cuentas propias e independientes (Panel › AcuiSoft Fish), nunca dentro de «Granjas que asesoro». */
 (function () {
   function ses() { try { return JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null') || {}; } catch (e) { return {}; } }
   function nor(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -463,6 +463,6 @@
     var s = ses(), n = nor(c.nombre); if (!n) return false;
     return [s.cuenta && s.cuenta.nombre, s.cuenta && s.cuenta.cliente, s.user && s.user.nombre].some(function (x) { return x && nor(x) === n; });
   }
-  function fish(x) { return !!x && (x.origen === 'fish' || x.origen === 'acuisoft'); }
+  function fish(x) { return false; }
   window.acuiMio = { es: es, soloMias: soloMias, fish: fish, TIT: ['Mis granjas', 'Granjas que asesoro'] };
 })();
