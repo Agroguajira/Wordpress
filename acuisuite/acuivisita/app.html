@@ -4231,6 +4231,25 @@ async function buildPdf(i){
  grid(yTop,ty);
  y=ty+5;
 
+ // 1.5.107: TOMAS DEL DÍA EN MONITOREO (las de ese día y esos estanques; en orden por estanque y hora)
+ {let H=[];try{H=JSON.parse(localStorage.getItem('acuiagua_hist')||'[]')}catch(e){}
+  const nE2=o=>{const m=String(o.pond||'').match(/(\d+)/);return m?+m[1]-1:-1},hr=w=>{const m=String(w||'').match(/T(\d{2}):(\d{2})/);if(!m)return'';let hh=+m[1];const ap=hh<12?'a. m.':'p. m.';hh=hh%12||12;return hh+':'+m[2]+' '+ap};
+  const T=(i.fecha&&i.granjaId?H.filter(o=>o&&o.gra===i.granjaId&&String(o.when||'').slice(0,10)===i.fecha&&IX.includes(nE2(o))):[]).sort((a,b)=>nE2(a)-nE2(b)||String(a.when).localeCompare(String(b.when)));
+  if(T.length){const cn={};T.forEach(o=>{cn[nE2(o)]=(cn[nE2(o)]||0)+1;o._n=cn[nE2(o)]});
+   ensure(14+trh*Math.min(T.length,4));sec('Tomas del día en Monitoreo',M,CW,y);y+=9;
+   font(8,'normal');tc(INK);doc.text(clean('Las tomas de agua de este día que se guardaron en Monitoreo (mismas unidades de arriba). Lo normal son 3 al día: mañana, mediodía y tarde.'),M,y+2);y+=5;
+   const c0=22,c1=26,cwq=(CW-c0-c1)/P.length;
+   const th=yy=>{fc(BLUE);doc.rect(M,yy,CW,7,'F');font(8,'bold');tc([255,255,255]);doc.text('Estanque',M+c0/2,yy+4.6,{align:'center'});doc.text('Toma · hora',M+c0+c1/2,yy+4.6,{align:'center'});
+    P.forEach((p,j)=>doc.text(fit(p.s,cwq-2),M+c0+c1+j*cwq+cwq/2,yy+4.6,{align:'center'}));return yy+7};
+   let yT=y,ry=th(y);
+   T.forEach((o,q)=>{if(ry+trh>BOT){dc(LBLUE);doc.setLineWidth(.35);doc.roundedRect(M,yT,CW,ry-yT,1.5,1.5,'S');doc.addPage();head(false);yT=y;ry=th(y)}
+    fc(q%2?[255,255,255]:INS);doc.rect(M,ry,CW,trh,'F');font(8.2,'bold');tc(INK);doc.text('Estanque '+(nE2(o)+1),M+c0/2,ry+4.5,{align:'center'});
+    font(8,'normal');doc.text(clean('Toma '+o._n+' · '+hr(o.when)),M+c0+c1/2,ry+4.5,{align:'center'});
+    P.forEach((p,j)=>{const v=(o.vals||{})[p.k],st=status(p,v),cx=M+c0+c1+j*cwq;if(st){fc(SC[st].bg);doc.rect(cx,ry,cwq,trh,'F')}
+     if(v!=null&&v!==''){font(8.4,'bold');tc(st?SC[st].fg:INK);doc.text(fit(String(v).replace('.',','),cwq-2),cx+cwq/2,ry+4.5,{align:'center'})}});
+    dc(LBLUE);doc.setLineWidth(.25);doc.line(M,ry,M+CW,ry);ry+=trh});
+   dc(LBLUE);doc.setLineWidth(.35);doc.roundedRect(M,yT,CW,ry-yT,1.5,1.5,'S');y=ry+5}}
+
  // EVALUACIÓN VISUAL + RESUMEN
  const EV=IX.map(k=>evalDe(i)[k]||{}),side=nE<=6;
  const eh=9+8*5.7+2;ensure(eh+12+(side?0:62));
