@@ -2066,7 +2066,9 @@ try {
     try { limpiarMensajes(); } catch (Throwable $e) {}
     try { vaciarPapelera(); } catch (Throwable $e) {}
     switch ($accion) {
-        case 'ping':       if ((int)$yo['cuenta'] !== 1) { try { asegurarGranjas($yo, (int)$yo['cuenta']); } catch (Throwable $e) {} }
+        case 'ping':       /* 1.5.105: la llave de las herramientas (galleta) se renueva si falta: sin ella el modo sin internet no podía guardar las herramientas (se quedaba en 14 %) */
+                           $tk = (string)($r['token'] ?? ''); if (preg_match('/^[a-f0-9]{64}$/', $tk) && (string)($_COOKIE[SUITE_COOKIE] ?? '') !== $tk) galleta($tk, time() + 180 * 86400);
+                           if ((int)$yo['cuenta'] !== 1) { try { asegurarGranjas($yo, (int)$yo['cuenta']); } catch (Throwable $e) {} }
                            if (!empty($yo['firma'])) { try { copiarFirma((int)$yo['cuenta'], (string)$yo['firma']); } catch (Throwable $e) {} }
                            $o = (['ok' => true, 'owner' => servidor(), 'carpeta' => '', 'user' => $yo, 'cuenta' => pubCuenta(cuenta((int)$yo['cuenta'])), 'version' => AV_VERSION, 'mensajes' => mensajesSinLeer($yo)]
                                + (esDueno($yo) ? ['chats' => chatSinLeer((string)$yo['usuario']), 'semanal' => (string)(meta('respaldoSemanal', '') ?? ''), 'actNueva' => actEstadoGuardado()] : (esVentas($yo) ? ['chats' => chatSinLeer((string)$yo['usuario'])] : [])));

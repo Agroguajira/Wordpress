@@ -1899,19 +1899,28 @@ function evolS(D, e, k, W, H, pie){
   return {s:svg2(W,H,g,nomP(k)+' de '+e+' en el tiempo'), h:h, pr:!!pr};
 }
 function conNH(D){ return D.U.filter(function(x){ return x.vs.ph && x.vs.temp && !x.vs.ph.viejo && !x.vs.temp.viejo; }); }
+function nhHist(x){ return (x.L||[]).filter(function(h){ return num(h.vals.ph) != null && num(h.vals.temp) != null; }); }
 function amonS(D, W, x, p){
-  var M = conNH(D), H = Math.round(Math.min(290, Math.max(250, W*.5))), l = 50, r = 16, t = 16, b = 44, rp = x.vs.ph.r, lo = Math.min(6.5, Math.floor(Math.min.apply(null, M.map(function(q){ return q.vs.ph.v; }))*2)/2), hi = Math.max(10, Math.max.apply(null, M.map(function(q){ return q.vs.ph.v; }))), X = function(v){ return l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-l-r); }, Y = function(v){ return t+(100-v)/100*(H-t-b); }, T = x.vs.temp.v, v = nh3(T, p), pa = '', BG = {ok:'var(--g3)',warn:'var(--a3)',bad:'var(--r3)'};
+  var M = conNH(D), HI = nhHist(x), phs = M.map(function(q){ return q.vs.ph.v; }).concat(HI.map(function(h){ return num(h.vals.ph); })), H = Math.round(Math.min(290, Math.max(250, W*.5))), l = 50, r = 16, t = 16, b = 44, rp = x.vs.ph.r, lo = Math.min(6.5, Math.floor(Math.min.apply(null, phs)*2)/2), hi = Math.max(10, Math.max.apply(null, phs)), X = function(v){ return l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-l-r); }, Y = function(v){ return t+(100-v)/100*(H-t-b); }, T = x.vs.temp.v, v = nh3(T, p), pa = '', BG = {ok:'var(--g3)',warn:'var(--a3)',bad:'var(--r3)'};
   for (var q = lo; q <= hi+.001; q += .05) pa += X(q).toFixed(1)+','+Y(nh3(T,q)).toFixed(1)+' ';
   var g = tramos(rp, lo, hi).map(function(z){ return '<rect x="'+X(z[0]).toFixed(1)+'" y="'+t+'" width="'+(X(z[1])-X(z[0])).toFixed(1)+'" height="'+(H-t-b)+'" fill="'+BG[z[2]]+'" opacity=".75"/>'; }).join('');
   [0,25,50,75,100].forEach(function(z){ g += '<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(z)+'" y2="'+Y(z)+'" stroke="var(--sN)" opacity=".1"/>'+tx2(l-8, Y(z)+4, z+' %', 'text-anchor="end"'); });
   for (q = Math.ceil(lo*2)/2; q <= hi; q += .5) if (W > 430 || q%1 === 0) g += tx2(X(q), H-b+20, nf(q,1), 'text-anchor="middle"');
   g += tx2(l+(W-l-r)/2, H-4, 'pH del agua','text-anchor="middle"')+'<polyline points="'+pa+X(hi)+','+Y(0)+' '+X(lo)+','+Y(0)+'" fill="var(--sA)" opacity=".12"/><polyline points="'+pa+'" fill="none" stroke="var(--sA)" stroke-width="3"/><line x1="'+X(p)+'" x2="'+X(p)+'" y1="'+Y(0)+'" y2="'+Y(v)+'" stroke="var(--sN)" stroke-width="2" stroke-dasharray="4 4"/>'+(p !== x.vs.ph.v ? '<circle cx="'+X(p)+'" cy="'+Y(v)+'" r="8" fill="var(--sP)" stroke="var(--sN)" stroke-width="3"/>' : '');
+  /* 1.5.105: las tomas anteriores del estanque, como puntos blancos unidos en orden (igual que el mapa) */
+  if (HI.length > 1){ var Ph = HI.map(function(h){ var ph = num(h.vals.ph), te = num(h.vals.temp), w = nh3(te, ph); return {h:h, x:X(ph), y:Y(w), t:'pH '+nf(ph,2)+' a '+nf(te,1)+' °C<br>'+nf(w, w<10?1:0)+' % sería tóxico'}; });
+    g += '<polyline points="'+Ph.map(function(o){ return o.x.toFixed(1)+','+o.y.toFixed(1); }).join(' ')+'" fill="none" stroke="var(--sN)" stroke-width="1.6" stroke-dasharray="3 5" opacity=".6"/>';
+    Ph.slice(0,-1).forEach(function(o){ g += '<circle cx="'+o.x.toFixed(1)+'" cy="'+o.y.toFixed(1)+'" r="5" fill="var(--sP)" stroke="var(--sN)" stroke-width="1.8" data-t="<b>'+escA(x.e)+' · '+cuandoTip(o.h)+'</b><br>'+o.t+'"/>'; }); }
   g += bolas(M.map(function(z){ var w = nh3(z.vs.temp.v, z.vs.ph.v); return {x:X(z.vs.ph.v), y:Y(w), q:z, t:'pH '+nf(z.vs.ph.v,2)+' a '+nf(z.vs.temp.v,1)+' °C<br>'+nf(w, w<10?1:0)+' % sería tóxico'}; }), x, true);
   return svg2(W,H,g,'Parte tóxica del amonio según el pH');
 }
 function nhTexto(D, x, p){
   var v = nh3(x.vs.temp.v, p), am = x.vs.amonio, hoy = p === x.vs.ph.v, t = 'del amonio serían tóxicas '+(hoy ? 'en <b>'+escA(x.e)+'</b>, con pH '+nf(p,2)+' a '+nf(x.vs.temp.v,1)+' °C.' : 'si <b>'+escA(x.e)+'</b> tuviera pH '+nf(p,1)+' a '+nf(x.vs.temp.v,1)+' °C. En la última toma tenía pH '+nf(x.vs.ph.v,2)+'.');
   if (am) t += ' Con el amonio medido ('+nf(am.v,2)+' mg/L) son cerca de <b>'+nf(am.v*v/100,3)+' mg/L tóxicos</b>. Lo prudente es no pasar de 0,05 mg/L.';
+  /* 1.5.105: cómo cambió durante las tomas, en palabras sencillas */
+  var HI = nhHist(x); if (HI.length > 1){ var pc = HI.map(function(h){ return nh3(num(h.vals.temp), num(h.vals.ph)); }), un = unDia(HI.map(cuando)), cu = function(h){ return un ? enMomento(cuando(h)) : 'el '+fechaMini(cuando(h))+' ('+horaMini(cuando(h))+')'; }, f1 = function(q){ return nf(q, q<10?1:0)+' %'; };
+    var lis = HI.map(function(h,q){ return cu(h)+' '+f1(pc[q]); }), pa = pc[0], pz = pc[pc.length-1];
+    t += ' Parte tóxica del amonio en cada toma: '+lis.slice(0,-1).join('; ')+' y '+lis[lis.length-1]+'. '+(Math.abs(pz-pa) < .1 ? 'Siguió casi igual.' : (pz > pa ? 'Subió' : 'Bajó')+' de '+f1(pa)+' a '+f1(pz)+'.')+' Los puntos blancos son las tomas de antes.'; }
   return {v:nf(v, v<10?1:0), t:t, ojo:am ? '<b>El cálculo usa tu medición de amonio.</b> Si el equipo mide amonio total, esta es la parte que hace daño.' : '<b>No es una medición de amonio.</b> Esto dice qué parte sería tóxica si lo hay, según el pH y la temperatura.'};
 }
 function nhAlta(D){ return conNH(D).some(function(x){ return nh3(x.vs.temp.v, x.vs.ph.v) >= 15; }); }
@@ -1987,21 +1996,28 @@ function tomasRes(V){
   var D = Object.keys(dias).sort(), E = Object.keys(eo).sort(function(a,b){ return (parseInt(corE(a),10)||0)-(parseInt(corE(b),10)||0) || a.localeCompare(b,'es'); }), unD = D.length === 1, hoy = diaLoc(new Date());
   var veces = function(q){ return q === 1 ? '1 vez' : q+' veces'; }, horas = function(L){ var t = L.map(function(h){ return horaMini(cuando(h))+(h.vis ? ' (en la visita del técnico)' : ''); }); return t.length > 1 ? t.slice(0,-1).join(', ')+' y '+t[t.length-1] : t[0]; };
   var r = {n:n, dias:D.length, unD:unD, que:'', dia:[], falta:'', corto:''};
-  if (unD && E.length === 1){ r.que = 'Medimos el agua de '+E[0]+' '+veces(n)+' el '+diaLargo(D[0])+': '+(n === 1 ? 'a las ' : 'a las ')+horas(V)+'.'; r.corto = n+(n < 3 ? ' de 3' : '')+' · '+V.map(function(h){ return horaMini(cuando(h))+(h.vis?' (Visita)':''); }).join(', '); }
+  if (unD && E.length === 1){ r.que = 'Medimos el agua de '+E[0]+' '+veces(n)+' el '+diaLargo(D[0])+': a las '+horas(V).replace(/\.$/,'')+'.'; r.corto = n+(n < 3 ? ' de 3' : '')+' · '+V.map(function(h){ return horaMini(cuando(h))+(h.vis?' (Visita)':''); }).join(', '); }
   else if (unD){ r.que = 'El '+diaLargo(D[0])+' medimos el agua de '+E.length+' estanques: '+E.map(function(e){ return e+' '+veces(eo[e].length); }).join(', ')+'.'; r.corto = n+' en '+E.length+' estanques · '+diaLargo(D[0]); }
   else { var pd = Math.round(n/D.length/Math.max(1,E.length)*10)/10; r.que = 'Medimos el agua '+veces(n)+' en '+D.length+' días, del '+diaLargo(D[0])+' al '+diaLargo(D[D.length-1])+' (en promedio '+nf(pd,1)+' '+(pd === 1 ? 'vez' : 'veces')+' por día'+(E.length > 1 ? ' en cada estanque' : '')+').'; r.corto = n+' en '+D.length+' días · '+nf(pd,1)+' por día'; }
   r.que += ' Lo ideal es medir 3 veces al día: al amanecer, al mediodía y en la tarde, porque el agua cambia durante el día.';
   if (unD){ var F = E.filter(function(e){ return eo[e].length < 3; }); if (F.length){ var q = 3-eo[F[0]].length, todos = F.length === E.length && F.every(function(e){ return eo[e].length === eo[F[0]].length; });
       r.falta = D[0] === hoy ? 'Falta'+(q>1?'n ':' ')+q+' '+(q===1?'medición':'mediciones')+' de hoy'+(E.length > 1 ? ' en '+(todos ? 'cada estanque' : F.join(', ')) : '')+'. Hágala'+(q>1?'s':'')+' más tarde para completar las 3.' : 'Ese día falt'+(q>1?'aron ':'ó ')+q+' '+(q===1?'medición':'mediciones')+(E.length > 1 ? ' en '+(todos ? 'cada estanque' : F.join(', ')) : '')+' para completar las 3.'; } }
   else { var cortos = 0, tot = 0; E.forEach(function(e){ var c = {}; eo[e].forEach(function(h){ var d = cuando(h).slice(0,10); c[d] = (c[d]||0)+1; }); Object.keys(c).forEach(function(d){ tot++; if (c[d] < 3) cortos++; }); }); if (cortos) r.falta = 'En '+cortos+' de '+tot+' días'+(E.length > 1 ? ' (sumando los estanques)' : '')+' se midió menos de 3 veces.'; }
-  /* lo que pasó en el día: primera y última toma de cada estanque, en frases cortas */
-  if (unD) E.slice(0,4).forEach(function(e){ var L = eo[e]; if (L.length < 2) return; var a = L[0], z = L[L.length-1], R = Rde(z), fr = [];
-    [['od','el oxígeno','o'],['ph','el pH','o'],['temp','la temperatura','a'],['amonio','el amonio','o']].forEach(function(p){ var k = p[0], r0 = R[k]; if (!r0 || typeof r0 === 'string') return; var v1 = num(a.vals[k]), v2 = num(z.vals[k]); if (v1 == null || v2 == null) return;
-      var c1 = classify(v1, r0), c2 = classify(v2, r0), est = function(c, v){ return c === 'ok' ? 'bien' : (dir(v, r0) === 'lo' ? 'baj' : 'alt')+p[2]; }, ancho = Math.abs((r0[3] != null ? r0[3] : r0[1] != null ? r0[1] : v1) - (r0[2] != null ? r0[2] : 0)) || 1, cambio = Math.abs(v2-v1) >= ancho*.08;
-      if (c1 === 'ok' && c2 === 'ok' && !cambio) return;
-      var t = enMomento(cuando(a), true)+' '+p[1]+' estaba '+est(c1,v1)+' ('+nf(v1,2)+'). '+enMomento(cuando(z), true)+' '+(cambio ? (v2 > v1 ? 'subió' : 'bajó') : 'siguió igual')+' ('+nf(v2,2)+')'+(c2 === 'ok' ? (c1 !== 'ok' ? ' y quedó bien' : '') : ' y quedó '+est(c2,v2))+'.';
-      if (k === 'ph' && v2 > v1 && c2 !== 'ok' && dir(v2, r0) !== 'lo') t += ' Eso pasa cuando hay muchas algas.';
-      if (k === 'od' && c1 !== 'ok' && dir(v1, r0) === 'lo') t += ' El oxígeno baja de noche: mídalo antes de que salga el sol.';
+  /* lo que pasó en el día: TODAS las tomas de cada estanque, en orden, en frases cortas (1.5.105) */
+  if (unD) E.slice(0,4).forEach(function(e){ var L = eo[e]; if (L.length < 2) return; var z = L[L.length-1], R = Rde(z), fr = [];
+    [['od','el oxígeno','o'],['ph','el pH','o'],['temp','la temperatura','a'],['amonio','el amonio','o']].forEach(function(p){ var k = p[0], r0 = R[k]; if (!r0 || typeof r0 === 'string') return;
+      var T = L.filter(function(h){ return num(h.vals[k]) != null; }); if (T.length < 2) return;
+      var vs = T.map(function(h){ return num(h.vals[k]); }), cs = vs.map(function(v){ return classify(v, r0); }), v1 = vs[0], v2 = vs[vs.length-1];
+      var est = function(c, v){ return c === 'ok' ? 'bien' : (dir(v, r0) === 'lo' ? 'baj' : 'alt')+p[2]; }, ancho = Math.abs((r0[3] != null ? r0[3] : r0[1] != null ? r0[1] : v1) - (r0[2] != null ? r0[2] : 0)) || 1, umb = ancho*.08;
+      var todoOk = cs.every(function(c){ return c === 'ok'; }), cambio = Math.abs(v2-v1) >= umb, mov = vs.some(function(v){ return Math.abs(v-v1) >= umb; });
+      if (todoOk && !mov) return;
+      var sube = vs.every(function(v,q){ return !q || v >= vs[q-1]; }), baja = vs.every(function(v,q){ return !q || v <= vs[q-1]; });
+      var lis = T.map(function(h,q){ return enMomento(cuando(h))+' '+nf(vs[q],2)+(todoOk ? '' : ', '+est(cs[q],vs[q])); });
+      var t = p[1].charAt(0).toUpperCase()+p[1].slice(1)+': '+(lis.length > 1 ? lis.slice(0,-1).join('; ')+' y '+lis[lis.length-1] : lis[0])+'. ';
+      if (todoOk) t += 'Estuvo bien todo el día'+(cambio ? (sube ? ' y fue subiendo' : baja ? ' y fue bajando' : v2 > v1 ? '; al final subió' : '; al final bajó') : ' y cambió poco')+'.';
+      else t += (cambio ? (sube ? 'Fue subiendo' : baja ? 'Fue bajando' : v2 > v1 ? 'Al final subió' : 'Al final bajó') : 'Al final siguió casi igual')+(cs[cs.length-1] === 'ok' ? (cs.some(function(c){ return c !== 'ok'; }) ? ' y quedó bien' : '') : ' y quedó '+est(cs[cs.length-1],v2))+'.';
+      if (k === 'ph' && v2 > v1 && cs[cs.length-1] !== 'ok' && dir(v2, r0) !== 'lo') t += ' Eso pasa cuando hay muchas algas.';
+      if (k === 'od' && cs.some(function(c,q){ return c !== 'ok' && dir(vs[q], r0) === 'lo'; })) t += ' El oxígeno baja de noche: mídalo antes de que salga el sol.';
       fr.push(t); });
     if (fr.length) r.dia.push({e:e, f:fr.slice(0,3)}); });
   return r;
