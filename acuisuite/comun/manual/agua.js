@@ -42,7 +42,10 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td><b>Fila de una granja</b></td><td>Abre el seguimiento de esa granja.</td></tr>
 <tr><td><b>＋ Crear la primera granja</b></td><td>Sale si el cliente no tiene granjas.</td></tr>
 <tr><td><b>← Volver a todos los clientes</b></td><td>Regresa a las tarjetas.</td></tr>
-<tr><td><b>Todos / Estanque 1, 2, 3…</b></td><td>Muestra todos los estanques o uno solo.</td></tr>
+<tr><td><b>Granja</b> (junto al nombre)</td><td>Cambia a otra granja del mismo cliente.</td></tr>
+<tr><td><b>1 Estanque: Todos / Estanque 1, 2, 3…</b></td><td>Muestra todos los estanques o uno solo.</td></tr>
+<tr><td><b>2 Fechas</b> y <b>3 Cómo mostrar las tomas</b></td><td>Escogen las fechas y si se ve cada toma o el promedio por día, semana o mes.</td></tr>
+<tr><td><b>Ver tomas guardadas</b></td><td>Baja a la lista de tomas guardadas.</td></tr>
 <tr><td><b>Tarjeta de un estanque</b></td><td>Muestra su detalle más abajo.</td></tr>
 <tr><td><b>Números 1, 2, 3… del detalle</b></td><td>Cambian de estanque sin salir del detalle.</td></tr>
 <tr><td><b>Temperatura, Oxígeno, pH…</b></td><td>Cambian el parámetro de la gráfica.</td></tr>
@@ -51,7 +54,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td><b>Exportar informe</b></td><td>Está arriba y al final del informe. Escoges <b>PDF</b> (carta o tabloide, vertical u horizontal) o <b>Excel</b>. Los dos se comparten o se descargan.</td></tr>
 <tr><td><b>＋ Nuevo muestreo</b></td><td>Abre Evaluar con la granja y el estanque ya elegidos.</td></tr>
 <tr><td><b>Ponerles la etapa</b></td><td>Le pone la etapa del cultivo a todos los muestreos que no la tienen. También se elige en cada fila.</td></tr>
-<tr><td><b>Flecha de una fila</b></td><td>Abre el muestreo para verlo o corregirlo.</td></tr>
+<tr><td><b>Lápiz de una fila</b></td><td>Abre la toma para corregirla. Si vino de Visita sale un <b>ojo</b>: solo se ve.</td></tr>
 <tr><td><b>Estanque de una fila</b></td><td>Asigna a una granja un muestreo viejo que no la tiene.</td></tr>
 <tr><td><b>Papelera de una fila</b></td><td>Elimina ese muestreo, con aviso antes.</td></tr>
 <tr><td><b>Asignar todos a una granja</b></td><td>Pasa de una vez los registros sin granja.</td></tr>
@@ -122,7 +125,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td>Abajo</td><td>Los rangos <b>Óptimo</b> y <b>Aceptable</b> de la especie y el sistema que escogiste.</td></tr></table>
 <p>Los cuadros guardan su tamaño aunque escribas valores largos, y se acomodan en 4 columnas en el computador, 3 en ventanas medianas, 2 en la tableta y 1 en el celular.</p>
 <p><b>Disco Secchi</b>, <b>Conductividad eléctrica</b> y <b>Salinidad</b> no salen en la fila. Si los necesitas, toca <b>+ Agregar …</b> debajo de los cuadros; para esconderlo otra vez, toca <b>✕ Quitar</b> en su franja. El equipo recuerda lo que escogiste, y si un registro ya tiene un valor de Secchi, el cuadro sale solo.</p>` },
-{ id: 'a-diag', t: 'Diagnóstico y exportar', k: 'diagnostico sugerencias manejo compartir imprimir', h: `<p>El <b>Diagnóstico</b> resume los parámetros fuera de rango y da sugerencias de manejo. <b>Exportar</b> envía el reporte como texto (WhatsApp, correo) o lo imprime y lo guarda en PDF. El cuadro <b>Comparativo de rangos óptimos entre especies</b> muestra los rangos de las cuatro especies juntas.</p>` },
+{ id: 'a-diag', t: 'Diagnóstico y exportar', k: 'diagnostico sugerencias manejo compartir imprimir', h: `<p>El <b>Diagnóstico</b> resume los parámetros fuera de rango y da sugerencias de manejo. <b>Exportar</b> saca la evaluación en <b>PDF</b> (con <b>Vista previa</b>), como texto (WhatsApp, correo) o la imprime. Si el formato no está completo (falta el estanque o algún parámetro), sale el aviso <b>Faltan: …</b> con el botón <b>Completar ahora</b>: la vista previa se puede ver, pero Descargar, Compartir, Imprimir, Copiar y WhatsApp quedan en gris hasta llenar todo. El cuadro <b>Comparativo de rangos óptimos entre especies</b> muestra los rangos de las cuatro especies juntas.</p>` },
 { id: 'a-muestreo', t: 'Recomendaciones de muestreo', k: 'amanecer hora muestra secchi imhoff', h: `
 <ul><li><b>Oxígeno disuelto</b>: al amanecer (5–6 a. m.), cuando es más bajo, y en la tarde.</li><li><b>Temperatura y pH</b>: en la mañana y en la tarde.</li>
 <li><b>Amonio, nitrito y nitrato</b>: al menos una vez por semana, y siempre que haya mortalidad o los peces dejen de comer.</li>
@@ -138,6 +141,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 { id: 'a-estanques', t: 'Tipo de estanque y metros cúbicos', k: 'tipo material circular rectangular artesanal jaguey geomembrana concreto tierra medidas m3 volumen agregar quitar estanque', h: `
 <p>Monitoreo reconoce los estanques que ya están configurados: su foto, tipo, medidas, m³ y etapa. Se configuran una sola vez, en la ficha del cliente:</p>
 <ul><li><b>Administrador</b>: Panel › Clientes, abre al cliente y toca el estanque.</li><li><b>Cliente</b>: Visita › Clientes, abre su granja y toca el estanque.</li></ul>
+<p>En la ventana <b>Configuración de estanques</b>, debajo de la lista, sale la imagen de la especie del estanque que estás configurando con su nombre científico (por ejemplo Camarón · <i>Litopenaeus vannamei</i>). Si el estanque no tiene siembra dice <b>Sin siembra</b>.</p>
 <p>Ahí pones la especie y la cantidad sembrada, la fecha de siembra, el tipo y las medidas. Con la cantidad y los m³ sale la densidad. Lo que guardes sale en Visita, en Monitoreo y en los PDF.</p>
 <ol><li>Toca un estanque y, al lado de su nombre, abre la lista del <b>tipo</b>: salen las imágenes para escogerlo.</li><li>Escribe las <b>medidas</b> que pide ese tipo. Los m³, los litros y el espejo de agua salen solos.</li><li>Toca <b>Sembrar</b> y escribe la especie, la cantidad y la fecha: salen la densidad y la etapa.</li><li>En <b>Resumen</b> revisas todos los estanques juntos. Toca <b>Guardar</b>.</li></ol>
 <p>Para poner lo mismo en varios, márcalos con su casilla. Con <b>Borrar</b> quitas el que tengas marcado, no solo el último: los demás <b>conservan su número</b>, y sus informes y muestreos no se borran.</p>
@@ -176,21 +180,23 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <div class="nota"><b>Nota:</b> 100 puntos por valor ideal, 60 por aceptable y 0 por crítico; se saca el promedio. Un estanque con un solo valor crítico sale en rojo aunque la nota sea alta.</div>` },
 { id: 'a-tomas', t: 'Varias tomas en el día', k: 'tomas dia hora mañana tarde agregar toma promedio minimo maximo varias veces', h: `
 <p>Cada toma se guarda como un registro con su hora. La meta es de <b>3 tomas al día</b>: mientras falten, la fila dice, por ejemplo, «2 de 3 tomas». Se pueden agregar más. En <b>Muestreos guardados</b> las tomas se juntan en una fila por <b>día y estanque</b>, por ejemplo «19/12 · Estanque 1 · 3 tomas · 6 a. m., 12 m., 6 p. m.». No hay límite de tomas.</p>
-<ul><li>Toca <b>N tomas</b> para abrir el día: sale una tabla con una columna por hora y las columnas <b>Promedio</b>, <b>Mín.</b> y <b>Máx.</b>. Cada hora tiene sus botones para abrir, asignar a una granja o eliminar esa toma.</li>
+<ul><li>Toca <b>N tomas</b> para abrir el día: sale una tabla con una columna por hora y las columnas <b>Promedio</b>, <b>Mín.</b> y <b>Máx.</b>. Cada columna dice <b>Toma 1, Toma 2, Toma 3…</b> con su hora, y tiene sus botones: el <b>lápiz</b> abre la toma para corregirla (las que vienen de Visita tienen un <b>ojo</b>: solo se ven), asignar a una granja o eliminar.</li>
+<li>Al pasar el cursor por un punto de las gráficas sale qué toma es, por ejemplo «Toma 2 de 3 · 18 de dic · 12:14 p. m.».</li>
+<li>El botón <b>Ver tomas guardadas</b>, arriba del seguimiento, lleva directo a la lista de tomas.</li>
 <li><b>+ Toma</b> o <b>+ Agregar toma de este día</b> abre una toma nueva <b>con los parámetros vacíos</b>, en <b>el día de esa fila</b> con la hora actual (la fecha y la hora se pueden cambiar) y el mismo cliente, granja, estanque y etapa. Solo escribe los valores y guarda: queda como otra toma del día. Las tomas anteriores, también las que vienen de Visita, no cambian.</li></ul>` },
 { id: 'a-fechas', t: 'Escoger el día o el rango de fechas', k: 'fecha rango desde hasta hoy 7 dias 30 dias filtro dia', h: `
-<p>Arriba del seguimiento escoge <b>Todo</b>, <b>Hoy</b>, <b>7 días</b>, <b>30 días</b> o un rango <b>Desde – Hasta</b>. El filtro se aplica a la pantalla, al PDF y al Excel. Si escoges un solo día, las gráficas muestran las horas de cada toma, para comparar la mañana con la tarde.</p>
+<p>Arriba del seguimiento está el recuadro <b>¿Qué quiere ver?</b>, en 3 pasos: <b>1 Estanque</b>, <b>2 Fechas</b> y <b>3 Cómo mostrar las tomas</b>. Abajo dice lo que estás viendo, por ejemplo «Viendo: Estanque 1 · el 19/12/2026 · 3 tomas». En Fechas escoge <b>Todo</b>, <b>Hoy</b>, <b>Últimos 7 días</b>, <b>Últimos 30 días</b> o <b>Elegir fechas</b> (abre Desde y Hasta; para un solo día pon la misma fecha en los dos). El filtro se aplica a la pantalla, al PDF y al Excel. Si escoges un solo día, las gráficas muestran las horas de cada toma, para comparar la mañana con la tarde.</p>
 <p>Si un estanque tiene tomas de un solo día (o de una sola semana o mes), las gráficas muestran cada toma aunque estés en <b>Día</b>, <b>Semana</b> o <b>Mes</b>. Al pasar el cursor (o tocar) un punto sale la fecha, la hora y si vino de una <b>Visita</b>.</p>
 <p>Arriba del informe, el cuadro <b>¿Qué hicimos?</b> explica con palabras sencillas cuántas veces se midió el agua y a qué horas, <b>lo que pasó en el día</b> (por ejemplo «En la mañana el oxígeno estaba bajo; en la tarde subió») y si faltó alguna de las 3 tomas.</p>
-<p>En el PDF, <b>Datos generales</b> dice las <b>Tomas</b> (por ejemplo «2 de 3 · 6 a. m., 5:40 p. m. (Visita)») y la meta de 3 al día. Si el informe es de un solo día sale la tabla <b>Tomas del día</b> (una columna por hora, con promedio, mínimo y máximo), y <b>Todos los muestreos</b> muestra fecha y hora.</p>
+<p>En el PDF, <b>Datos generales</b> dice las <b>Tomas</b> (por ejemplo «2 de 3 · 6 a. m., 5:40 p. m. (Visita)») y la meta de 3 al día. Si el informe es de un solo día sale la tabla <b>Tomas del día</b> (una columna por hora, con promedio, mínimo y máximo), y <b>Todos los muestreos</b> muestra fecha, hora, número de toma («Toma 1 de 3») y si vino de Visita, con la columna Estanque, ordenado por estanque y hora. Cada hoja dice arriba de qué fechas es el informe y cuántas tomas tiene, por ejemplo «Informe del 19/12/2026 · 3 tomas». Con un solo estanque, la tabla de tomas sale al lado de su tarjeta; el mapa explica cada toma en palabras sencillas.</p>
 <p>El PDF dice arriba el periodo escogido y cómo se compara, por ejemplo «Del 13/12/2026 al 19/12/2026 · Por día». Las fechas también van en el nombre del archivo.</p>` },
 { id: 'a-comparar', t: 'Comparar por toma, día, semana o mes', k: 'comparar periodo dia semana mes promedio evolucion comparativo agrupar', h: `
-<p>Arriba del seguimiento de una granja está <b>Comparar por</b>:</p>
+<p>En el paso <b>3 Cómo mostrar las tomas</b> del recuadro <b>¿Qué quiere ver?</b>:</p>
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
 <tr><td><b>Cada toma</b></td><td>Cada muestreo es un punto, como siempre.</td></tr>
-<tr><td><b>Día</b></td><td>Junta las tomas del mismo día de cada estanque en una sola (el promedio de cada parámetro).</td></tr>
-<tr><td><b>Semana</b></td><td>Junta las tomas de lunes a domingo.</td></tr>
-<tr><td><b>Mes</b></td><td>Junta las tomas de cada mes.</td></tr></table>
+<tr><td><b>Promedio por día</b></td><td>Junta las tomas del mismo día de cada estanque en una sola (el promedio de cada parámetro).</td></tr>
+<tr><td><b>Promedio por semana</b></td><td>Junta las tomas de lunes a domingo.</td></tr>
+<tr><td><b>Promedio por mes</b></td><td>Junta las tomas de cada mes.</td></tr></table>
 <p>El periodo que escojas cambia las gráficas, los medidores (Antes y Ahora), la tabla de muestreos, el PDF y el Excel. Tus muestreos guardados <b>no cambian</b>: siguen uno por uno en <b>Muestreos guardados</b>. AcuiSuite recuerda el periodo que escogiste.</p>` },
 { id: 'a-medidor', t: 'Leer los medidores y la proyección', k: 'medidor velocimetro aguja grafica proyeccion tendencia pronostico 7 dias', h: `
 <ul><li>El arco <b>verde</b> es lo ideal, el <b>amarillo</b> es cuidado y el <b>rojo</b> es mal. La <b>aguja</b> marca la última toma.</li>

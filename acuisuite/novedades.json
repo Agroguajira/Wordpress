@@ -1,5 +1,56 @@
 [
  {
+  "v": "1.5.104",
+  "fecha": "2026-12-20",
+  "notas": [
+   "Historial de la granja más fácil: recuadro «¿Qué quiere ver?» con Estanque, Fechas y Cómo mostrar las tomas.",
+   "Cada toma dice su número («Toma 2 de 3») en las gráficas, en las tablas y en el PDF, que ya no deja hojas medio vacías.",
+   "Exportar avisa qué falta llenar: la vista previa se ve, pero no se descarga ni se envía hasta completar el formato."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Recuadro «¿Qué quiere ver?» en 3 pasos (Estanque, Fechas, Cómo mostrar las tomas), con la línea «Viendo: …». Exportar, Nuevo muestreo y Ver tomas guardadas quedan juntos arriba; el selector de Granja sube junto al nombre."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Al pasar el cursor por un punto sale «Toma 2 de 3 · fecha · hora». «Todos los muestreos» muestra fecha, hora, toma, Visita y siempre el estanque. El botón de editar es un lápiz (las tomas de Visita, un ojo)."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "Evaluar ahora exporta en PDF con vista previa. El texto dice «Monitoreo · AcuiSuite»."
+   },
+   {
+    "h": "Informe PDF",
+    "t": "mejora",
+    "x": "Cada hoja dice las fechas y cuántas tomas tiene. «Lo que pasó en el día» va junto a «Qué hacer primero», la tabla de tomas junto a la tarjeta del estanque y el mapa explica cada toma en palabras sencillas. La gráfica muestra la hora de cada toma. Ninguna gráfica se quitó."
+   },
+   {
+    "h": "Exportar",
+    "t": "mejora",
+    "x": "En Monitoreo, Visita y Presupuesto, si falta algo sale «Faltan: …» con «Completar ahora». Se puede ver la vista previa; Descargar, Compartir, Imprimir, Copiar y WhatsApp esperan hasta completar el formato."
+   },
+   {
+    "h": "Perfil",
+    "t": "mejora",
+    "x": "Al tocar tu foto se abre en grande (también en el Panel). Las fotos nuevas se guardan con más resolución."
+   },
+   {
+    "h": "Formula",
+    "t": "mejora",
+    "x": "«Cómo queda la mezcla» y «Cómo prepararla» en la columna izquierda, barra de color en cada ingrediente y sin la nota «/A»."
+   },
+   {
+    "h": "Estanques",
+    "t": "mejora",
+    "x": "En Configuración de estanques sale la imagen de la especie con su nombre científico."
+   }
+  ]
+ },
+ {
   "v": "1.5.103",
   "fecha": "2026-12-19",
   "notas": [

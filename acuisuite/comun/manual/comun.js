@@ -15,7 +15,7 @@ ACUI_MAN.comun = { cats: [
 <tr><td><b>Perfil (tu nombre o tu foto)</b></td><td>Abre el menú con todo lo tuyo.</td></tr></table>
 <h3>Dentro del perfil</h3>
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
-<tr><td><b>Mi perfil</b></td><td>Tu foto, nombre, correo y WhatsApp. El dueño también pone ahí su <b>Usuario para entrar</b>, en vez de admin.</td></tr>
+<tr><td><b>Mi perfil</b></td><td>Tu foto, nombre, correo y WhatsApp. Toca la foto para verla en grande, con los botones Cambiar foto y Quitar foto. El dueño también pone ahí su <b>Usuario para entrar</b>, en vez de admin.</td></tr>
 <tr><td><b>Cambiar contraseña</b></td><td>Pide la actual y dos veces la nueva.</td></tr>
 <tr><td><b>Actualizaciones</b></td><td>Los cambios de cada versión. Lo ven los super usuarios del equipo.</td></tr>
 <tr><td><b>Manual y ayuda</b></td><td>Este manual, con índice y buscador.</td></tr>
