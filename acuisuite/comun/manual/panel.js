@@ -58,8 +58,8 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Agregar a mi Visita y Monitoreo</b></td><td>Pone al cliente en tus listas de Visita y Monitoreo, con su granja y sus estanques, para hacerle informes.</td></tr>
 <tr><td><b>Información de la cuenta</b></td><td>Cambia los datos, los estanques, o activa y desactiva el acceso.</td></tr>
 <tr><td><b>＋1, ＋3, ＋7 días</b></td><td>Alargan una demostración.</td></tr>
-<tr><td><b>Compró un plan: 1 año, 6 meses, 1 mes</b></td><td>En una demo: la pasa al plan escogido arriba, con todo lo que el cliente ya hizo.</td></tr>
-<tr><td><b>Renovar por: 1 año, 6 meses, 1 mes</b></td><td>Suma el tiempo al plan. Si todavía no vence, cuenta desde la fecha que tenía.</td></tr>
+<tr><td><b>Compró un plan: 1 año, 6 meses</b></td><td>En una demo: la pasa al plan escogido arriba, con todo lo que el cliente ya hizo.</td></tr>
+<tr><td><b>Renovar por: 1 año, 6 meses</b></td><td>Suma el tiempo al plan. Si todavía no vence, cuenta desde la fecha que tenía.</td></tr>
 <tr><td><b>Quitar la fecha</b> o <b>Cuenta normal, sin fecha</b></td><td>La cuenta deja de vencerse.</td></tr>
 <tr><td><b>Guardar contacto</b></td><td>Guarda a dónde te escriben quienes tienen la demo vencida.</td></tr></table>` },
 { id: 'p-bt-eq', t: 'Botones de Equipo y Mensajes', k: 'botones equipo usuario mensaje correo whatsapp aplicacion enviar borrar', h: `
@@ -106,7 +106,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Latitud y Longitud</b></td><td>Las coordenadas de la finca (opcional). Escríbelas, pégalas juntas en Latitud (11.5444, -72.9072) o toca <b>Tomar ubicación GPS</b> si estás en la finca. Salen solas en Visita cuando eliges esa finca.</td></tr>
 <tr><td><b>Estanques</b></td><td>Plan Estándar (6), Plan Premium (12), <b>Plan Profesional</b> (solo AcuiSuite, para asesores, técnicos y formuladores: clientes y granjas sin límite), <b>Sin plan</b> (escribes cuántos tiene), Honoraria (colaborador sin costo) o sin estanques. En los planes puedes sumar estanques adicionales.</td></tr>
 <tr><td><b>Tipo de acceso</b></td><td>Cuenta normal, o demostración de 1, 3 o 7 días.</td></tr>
-<tr><td><b>Duración del plan</b></td><td>1 mes, 6 meses o 1 año. El Profesional es de 6 meses o 1 año. Con <b>Sin fecha</b> no se vence.</td></tr>
+<tr><td><b>Duración del plan</b></td><td>6 meses o 1 año (también el Profesional). Con <b>Sin fecha</b> no se vence.</td></tr>
 <tr><td><b>Correo del usuario y Contraseña</b></td><td>Con ese correo entra el cliente. Se copia del correo de arriba, y lo puedes cambiar.</td></tr></table>
 <p>Al crear la cuenta, la bienvenida y los datos de acceso le llegan <b>por correo</b>. La casilla <b>WhatsApp</b> viene apagada: si la marcas, el mensaje sale desde tu teléfono y el cliente ve tu número.</p>
 <p>Con la casilla <b>Mi Visita</b>, el cliente queda en tus listas con su granja y sus estanques, para hacerle informes y muestreos.</p>` },
@@ -119,11 +119,11 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 { id: 'p-demo', t: 'Accesos de demostración (Demo)', k: 'demo prueba 1 3 7 dias vence extender convertir suscripcion', h: `
 <p>Toca <b>⏱ Acceso Demo</b> (o elige Demo en el tipo de acceso) para dar una prueba de <b>1, 3 o 7 días</b>. El mensaje de bienvenida por correo y por WhatsApp dice hasta cuándo puede entrar.</p>
 <p>Cuando la demo vence, la persona ve una pantalla con el mensaje de <b>Cuando una demo vence</b> y el chat para escribirte. Tu número no se muestra. <b>Sus datos se conservan.</b></p>
-<p>En la información de la cuenta puedes <b>Extender</b> la demo (+1, +3 o +7 días) o pasarla a un plan cuando compre: escoge el plan arriba y toca <b>1 año</b>, <b>6 meses</b> o <b>1 mes</b>. Sigue con todo lo que hizo.</p>` },
+<p>En la información de la cuenta puedes <b>Extender</b> la demo (+1, +3 o +7 días) o pasarla a un plan cuando compre: escoge el plan arriba y toca <b>1 año</b> o <b>6 meses</b>. Sigue con todo lo que hizo.</p>` },
 { id: 'p-planes', t: 'Planes con fecha: vencer, renovar y obsequio', k: 'plan vence vencido renovar observador 48 horas obsequio estandar premium profesional duracion', h: `
 <table><tr><th>Plan</th><th>Duración</th><th>Qué incluye</th></tr>
-<tr><td><b>Estándar</b></td><td>1 mes, 6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 6 estanques. Se pueden sumar más.</td></tr>
-<tr><td><b>Premium</b></td><td>1 mes, 6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 12 estanques. Se pueden sumar más.</td></tr>
+<tr><td><b>Estándar</b></td><td>6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 6 estanques. Se pueden sumar más.</td></tr>
+<tr><td><b>Premium</b></td><td>6 meses o 1 año</td><td>Plan de AcuiSoft Fish para 12 estanques. Se pueden sumar más.</td></tr>
 <tr><td><b>Profesional</b></td><td>6 meses o 1 año</td><td>Solo AcuiSuite, para asesores, técnicos y formuladores. Un usuario, y clientes sin límite.</td></tr></table>
 <p>Con <b>1 año</b> de Estándar o Premium, AcuiSuite va de <b>obsequio de bienvenida</b>: sale 🎁 en la tarjeta.</p>
 <h3>Cuando el plan se vence</h3>

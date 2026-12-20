@@ -7,7 +7,7 @@
  */
 declare(strict_types=1);
 
-const DURACIONES = ['estandar' => [1, 6, 12], 'premium' => [1, 6, 12], 'profesional' => [6, 12]];
+const DURACIONES = ['estandar' => [6, 12], 'premium' => [6, 12], 'profesional' => [6, 12]];
 const GRACIA_HORAS = 48;
 
 function planesTablas(PDO $db): void {

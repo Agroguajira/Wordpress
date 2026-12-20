@@ -88,7 +88,7 @@
 {porMes}
 🎁 Además, con 1 año del Estándar o del Premium recibes AcuiSuite de obsequio.
 ? duracion | ¿Por cuánto tiempo son los planes? | duracion tiempo mes meses año mensual anual
-🐟 **Estándar y Premium:** 1 mes, 6 meses o 1 año.
+🐟 **Estándar y Premium:** 6 meses o 1 año.
 👨‍🔬 **Profesional:** 6 meses o 1 año.
 ? demo | ¿Hay demo de AcuiSuite para probar? | demo prueba probar gratis quiero pedir activar ensayar demostracion tarjeta | suite
 🎉 Sí, AcuiSuite tiene una **demo de hasta 7 días**. No te pedimos tarjeta.

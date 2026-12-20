@@ -31,7 +31,7 @@ const PROGRAMAS = ['fish' => '🐠 AcuiSoft Fish', 'suite' => '🐟 AcuiSuite'];
 function progDe(array $r): string { $g = (string)($r['prog'] ?? ''); return isset(PROGRAMAS[$g]) ? $g : ''; }
 /* precios: un renglón por plan, «Plan | 1 mes | 6 meses | 1 año» (vacío si no hay esa duración) */
 function tarifas(array $A): array {
-    $L = []; foreach (preg_split('/\r\n|\n|\r/', (string)$A['tarifas']) as $x) { $c = array_map('trim', explode('|', $x)); if ($c[0] === '') continue; $v = []; foreach ([1 => [1, '1 mes'], 2 => [6, '6 meses'], 3 => [12, '1 año']] as $i => [$m, $n]) { $p = (int)preg_replace('/\D/', '', $c[$i] ?? ''); if ($p > 0) $v[] = [$m, $n, $p]; } $L[$c[0]] = $v; }
+    $L = []; foreach (preg_split('/\r\n|\n|\r/', (string)$A['tarifas']) as $x) { $c = array_map('trim', explode('|', $x)); if ($c[0] === '') continue; $v = []; foreach ([2 => [6, '6 meses'], 3 => [12, '1 año']] as /* 1.5.106: ya no hay plan de 1 mes (la columna se ignora) */ $i => [$m, $n]) { $p = (int)preg_replace('/\D/', '', $c[$i] ?? ''); if ($p > 0) $v[] = [$m, $n, $p]; } $L[$c[0]] = $v; }
     return $L;
 }
 function planEmoji(string $n): string { $n = chatLimpia($n); return str_contains($n, 'estandar') ? '🐟' : (str_contains($n, 'premium') ? '🐠' : (str_contains($n, 'profesional') ? '👨‍🔬' : '💳')); }

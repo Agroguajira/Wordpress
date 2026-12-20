@@ -235,7 +235,7 @@ const TICO={
   correo:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
   niveles:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/>'};
 const PLANES={'':['Sin plan',0],estandar:['Plan Estándar',6],premium:['Plan Premium',12],honoraria:['Honoraria (colaborador)',0],profesional:['Plan Profesional',0]};
-const DURAC={estandar:[12,6,1],premium:[12,6,1],profesional:[12,6]},mesTx=m=>m===12?'1 año':m===1?'1 mes':m+' meses',obseq=(p,m)=>+m===12&&(p==='estandar'||p==='premium');
+const DURAC={estandar:[12,6],premium:[12,6],profesional:[12,6]},mesTx=m=>m===12?'1 año':m===1?'1 mes':m+' meses',obseq=(p,m)=>+m===12&&(p==='estandar'||p==='premium');
 const fDiaP=v=>{try{return new Date(String(v).replace(' ','T')+'Z').toLocaleDateString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short',year:'numeric'})}catch(e){return v}};
 /* etiqueta del plan con fecha: por vencer (30 días), en las 48 horas u observador */
 const tagFecha=c=>{if(!c||!c.hasta)return'';const d=Math.ceil((new Date(c.hasta.replace(' ','T')+'Z')-Date.now())/864e5),g=(t,k)=>`<span class="tag ${k}">${t}</span>`;return (c.obsequio?g('🎁 Obsequio','s'):'')+(c.estadoPlan==='obs'?g('Observador','x'):c.estadoPlan==='gracia'?g('Vencido: en las 48 horas','x'):d<=30?g('Vence en '+pl(d,'día'),'w'):g('Hasta '+fDiaP(c.hasta),'g'))};
