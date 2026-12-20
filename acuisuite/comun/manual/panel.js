@@ -132,6 +132,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <li>Después tiene <b>5 días para solo ver</b> su granja: ve y exporta todo, pero no hace cambios.</li>
 <li>Pasados esos 5 días la cuenta se <b>cierra</b>: ya no puede entrar y le sale el mensaje «Tu plan venció… Renuévalo para volver a entrar». <b>Su información no se borra.</b></li>
 <li>Al renovar, vuelve a entrar y sigue donde iba.</li></ol>
+<p>El cliente ve una franja de advertencia arriba: <b>7 días antes</b> («Tu plan vence el…»), en las <b>48 horas</b> (cuántas horas le quedan), en los <b>5 días de solo ver</b> (fecha y hora en que se cierra y cuántos días quedan) y el <b>último día</b>, con el botón <b>Escríbenos para renovar</b>.</p>
 <p>La regla es la misma para las cuentas de AcuiSuite y las que llegan de AcuiSoft Fish.</p>
 <p>En Clientes, la tarjeta dice <b>Vence en…</b> (cuando faltan 30 días), <b>Vencido: en las 48 horas</b>, <b>Solo ver (5 días)</b> o <b>Cerrada: debe renovar</b>. Las demos son distintas: se cierran al vencer.</p>
 <p>El plan de <b>1 mes</b> ya no existe: los planes son de <b>6 meses</b> o <b>1 año</b>. Las cuentas que tenían 1 mes conservan su fecha hasta que renueven.</p>` },

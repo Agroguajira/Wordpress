@@ -99,6 +99,7 @@
 1️⃣ Las primeras **48 horas** sigues usando todo.
 2️⃣ Después tienes **5 días para solo ver**: ves y exportas todo, pero no haces cambios.
 3️⃣ Pasados esos 5 días la cuenta se cierra hasta que renueves.
+⚠️ Arriba te sale una advertencia desde 7 días antes, con la fecha y la hora en que se cierra.
 4️⃣ Al renovar vuelves a entrar y sigues donde ibas.
 🔒 Tu información **no se borra**.
 ? como-compro | ¿Cómo compro o renuevo? | comprar pagar pago transferencia nequi tarjeta factura renovar adquirir contratar

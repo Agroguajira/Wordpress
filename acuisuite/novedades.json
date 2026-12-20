@@ -4,7 +4,7 @@
   "fecha": "2026-12-20",
   "notas": [
    "Las suscripciones de AcuiSoft Fish llegan solas a AcuiSuite, con el mismo correo y contraseña, y te avisan «Nueva suscripción de AcuiSoft Fish».",
-   "Cuando un plan vence: 48 horas para renovar, luego 5 días para solo ver la granja y después la cuenta se cierra hasta renovar (los datos se guardan).",
+   "Cuando un plan vence: 48 horas para renovar, luego 5 días para solo ver la granja y después la cuenta se cierra hasta renovar (los datos se guardan). Arriba sale una advertencia desde 7 días antes.",
    "Los planes son de 6 meses o 1 año: se quitó el de 1 mes."
   ],
   "detalle": [
@@ -27,6 +27,11 @@
     "h": "Planes",
     "t": "mejora",
     "x": "Después de las 48 horas de gracia la cuenta queda 5 días en solo ver; luego se cierra y al entrar dice cuándo venció y que renueve. Al renovar vuelve donde iba, sin perder nada."
+   },
+   {
+    "h": "Advertencias",
+    "t": "nuevo",
+    "x": "Franja arriba 7 días antes («Tu plan vence el…»), en las 48 horas (horas que quedan), en los 5 días de solo ver (fecha y hora del cierre) y el último día, con Escríbenos para renovar."
    },
    {
     "h": "Planes",

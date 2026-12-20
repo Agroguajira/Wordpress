@@ -12,6 +12,7 @@
 |---|---|
 | Se quitó el plan de 1 mes: Estándar, Premium y Profesional son de 6 meses o 1 año (`api/planes.php` DURACIONES, Panel, tarifas de AcuiBoot). Las cuentas de 1 mes conservan su fecha | ✅ hecho |
 | Plan vencido: 48 h de uso completo → 5 días de solo ver (`OBS_DIAS`) → cuenta **cerrada** (no entra, mensaje `planCerradoTx`, datos guardados; al renovar vuelve). Igual para cuentas de AcuiSuite y de AcuiSoft Fish | ✅ hecho |
+| Advertencias en la franja de arriba (`inicio.js` `planAviso`): 7 días antes, 48 horas, 5 días de solo ver con fecha y hora del cierre, último día (pedido «con advertencia») | ✅ hecho |
 | Recibir suscripciones de AcuiSoft Fish (`api/fish.php`, acción `fishAviso` firmada con HMAC `X-AcuiSuite-Firma`, clave en meta `fishClave`): crea/actualiza la cuenta por `datos.fishId` o correo, plan Estándar/Premium + extras, 6 meses o 1 año, vence = `f_proximopago` 23:59 Bogotá, Prueba → Demo, usuarios con el mismo correo y hash bcrypt (sha256 viejo se pasa a bcrypt al entrar) | ✅ hecho y probado con MariaDB local |
 | Avisos al dueño y socios: «Nueva suscripción de AcuiSoft Fish», «Renovó su suscripción…», «Llegaron N suscripciones…» (campana, notificación y correo) | ✅ hecho |
 | Panel › Gestión de usuarios › **AcuiSoft Fish**: lista de cuentas, clave de conexión (se ve una vez), apagar la conexión. Las cuentas Fish no salen en Clientes | ✅ hecho |
@@ -29,6 +30,9 @@
 7. 👤 Pegar el token de solo lectura de `Agroguajira/acuisuite` en Panel › Sistema › Actualizaciones.
 
 **Falta (pendiente):**
+- ⬜ Advertencias del plan también por campana y correo al cliente (vence en 7 días, venció, solo ver, se cierra mañana) y aviso al dueño cuando una cuenta se cierra.
+- ⬜ Panel › Mi granja: fichas «Mis granjas» y «Granjas que asesoro» con ícono y descripción (incluye las que creó el socio, con «Creada por…»); «+ Agregar otra granja» pregunta de quién es.
+- ⬜ Dibujo del estanque: tocar A, H1 o H2 abre un cuadrito para escribir la medida.
 - ⬜ Restringir herramientas de la suite para cuentas Fish de 6 meses, si el usuario lo decide.
 - ⬜ Separar Mis granjas / Granjas que asesoro también en el Panel, en los informes y en el selector de cliente de Monitoreo › Evaluar.
 - Opcional (ofrecido): tabla «Tomas del día en Monitoreo» en el PDF de Visita.
