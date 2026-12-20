@@ -478,6 +478,8 @@ footer b{color:#fff;font-weight:700}
 }
 @media(max-width:560px){.spb{min-width:0;gap:7px;padding:9px 7px}.spb *{min-width:0}.spb .fi.ph{width:46px;height:34px}.spb i{font-size:11px}}
 .pc.nv .r1{gap:6px}.pc.nv .vb{gap:5px}.pc.nv .vb .un{font-size:11.5px;line-height:1.15;min-width:30px}
+.tmB{margin:0 0 14px;padding:12px 14px;border:1.5px solid #c9d6e6;border-radius:14px;background:#f4f8fd}.tmB .tt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.tmB .tt b{font-size:16px;color:#0b3a75}.tmB .tt small{color:#52667f;font-size:13.5px}.tmT{display:flex;gap:8px;flex-wrap:wrap}.tmT button{font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid #c9d6e6;background:#fff;color:#0b3a75;border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;cursor:pointer;min-width:132px}.tmT button small{font-weight:600;font-size:12.5px;color:#52667f;margin-top:2px}.tmT button.ok small{color:#1e7a3c}.tmT button.on{background:#0b57b8;border-color:#0b57b8;color:#fff}.tmT button.on small{color:#dbe9fb}.tmT button.mas{border-style:dashed;color:#0d58b0;justify-content:center;align-items:center;flex-direction:row}.antes{display:block;text-align:center;font-size:12.5px;font-weight:700;color:#52667f;margin:0 0 4px}.antes i{font-style:normal;color:#1e7a3c}
+[data-theme=dark] .tmB,html.acuiOscuro .tmB{background:#14202c;border-color:#2c4256}[data-theme=dark] .tmB .tt b,html.acuiOscuro .tmB .tt b{color:#e8f0f7}[data-theme=dark] .tmT button:not(.on),html.acuiOscuro .tmT button:not(.on){background:#1b3047;border-color:#2c4256;color:#dbe7f7}[data-theme=dark] .tmB .tt small,[data-theme=dark] .tmT button small,[data-theme=dark] .antes,html.acuiOscuro .tmB .tt small,html.acuiOscuro .tmT button:not(.on) small,html.acuiOscuro .antes{color:#a5b9c8}
 .secMio{display:flex;align-items:center;gap:8px;margin:18px 12px 10px;font-size:18px;color:var(--navy,#0b3a75)}.secMio .i{width:22px;height:22px}.secMio span{font-weight:600;opacity:.7}.secVac{margin:0 12px 10px;opacity:.75}.fishT{display:inline-block;margin:3px 0 2px;background:#e0f2fe;color:#075985;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:700;font-style:normal}html[data-theme=dark] .secMio{color:#cfe3ff}html[data-theme=dark] .fishT{background:rgba(56,189,248,.18);color:#bae6fd}</style>
 <style>
 /* ===== Seguimiento (diseño nuevo) ===== */
@@ -704,6 +706,7 @@ tr.diaD>td{padding:8px 10px 12px!important;background:#f3f9fe}
       <span class="cnt2" id="auxN"></span>
     </div>
     <div class="prt" id="prtHead"></div>
+    <div id="tomasDia" hidden></div>
     <div class="pgrid" id="params"></div>
     <div class="edb" id="editBar" hidden></div>
     <div class="acts2">
@@ -1442,6 +1445,37 @@ $('editBar').addEventListener('click', function(e){
   if (x.dataset.e === 'salir'){ S.editId = null; S.visRef = null; S.visId = null; persist(); barraEdicion(); }
 });
 
+
+/* 1.5.108: registro del día por estanque, con pestañas Toma 1 · Toma 2 · Toma 3 · + Otra toma.
+   Cada toma sigue siendo su propio registro con su hora (no se mezclan). La pestaña azul es la que está en pantalla; cada ficha dice el valor de la toma anterior */
+function momentoTx(w){ var hh = parseInt(String(w).slice(11,13), 10); return isNaN(hh) ? '' : hh < 11 ? 'mañana' : hh < 14 ? 'mediodía' : hh < 19 ? 'tarde' : 'noche'; }
+function tomasDelDia(){ if (!S.gra || !S.pond) return []; var dia = (S.when || nowLocal()).slice(0,10);
+  return misRegistros().concat(registrosVisita()).filter(function(x){ return x.gra === S.gra && (x.pond||'') === S.pond && cuando(x).slice(0,10) === dia; }).sort(function(a,b){ return cuando(a).localeCompare(cuando(b)); }); }
+function pintaTomas(){
+  var box = $('tomasDia'); if (!box) return; var L = tomasDelDia();
+  if (!S.gra || !S.pond){ box.hidden = true; box.innerHTML = ''; return; }
+  var act = S.editId || S.visId || '', nueva = !L.some(function(x){ return x.id === act; }), w = S.when || nowLocal(), dia = w.slice(0,10);
+  var fd = new Date(dia+'T12:00'), fTx = isNaN(fd) ? dia : fd.toLocaleDateString('es-CO',{weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'});
+  var tb = L.map(function(x, i){ var on = x.id === act; return '<button type="button" class="'+(on ? 'on' : 'ok')+'" data-toma="'+escA(x.id)+'">Toma '+(i+1)+' · '+momentoTx(cuando(x))+'<small>'+(on ? 'Abierta · ' : '✓ ')+horaMini(cuando(x))+(x.vis ? ' · Visita' : ' · guardada')+'</small></button>'; }).join('');
+  if (nueva) tb += '<button type="button" class="on" data-toma="">Toma '+(L.length+1)+' · '+momentoTx(w)+'<small>Ahora · '+horaMini(w)+' · sin guardar</small></button>';
+  else tb += '<button type="button" class="mas" data-toma="+">＋ Otra toma</button>';
+  box.hidden = false;
+  box.innerHTML = '<div class="tmB"><div class="tt"><b>Registro del día · '+escA(S.pond)+' · '+escA(fTx)+'</b><small>Meta: 3 tomas al día'+(L.length >= 3 ? ' · ✓ cumplida' : ' · van '+L.length+' de 3')+'. Cada toma se guarda aparte, con su hora.</small></div><div class="tmT">'+tb+'</div></div>';
+  /* valor de la toma anterior debajo del título de cada ficha */
+  var i0 = nueva ? L.length : L.map(function(x){ return x.id; }).indexOf(act), ant = i0 > 0 ? L[i0-1] : null;
+  document.querySelectorAll('#params .antes').forEach(function(e){ e.remove(); });
+  if (ant) document.querySelectorAll('#params .pc[data-k]').forEach(function(c){ var k = c.dataset.k, v = ant.vals && ant.vals[k]; if (v == null || v === '') return; var vb = c.querySelector('.vb'); if (!vb) return; var e = document.createElement('span'); e.className = 'antes'; e.innerHTML = 'Toma '+i0+': <i>'+escA(String(v).replace('.', ','))+'</i>'; vb.parentNode.insertBefore(e, vb); });
+}
+function abrirToma(h){
+  S.sp = h.sp || S.sp; S.sys = h.sys || S.sys; S.vals = JSON.parse(JSON.stringify(h.vals||{})); S.pond = h.pond||''; S.etapa = h.etapa||''; S.when = h.when||'';
+  if (h.gra){ S.gra = h.gra; S.cli = h.cli || ((graDe(h.gra)||{}).clienteId) || ''; }
+  S.editId = h.vis ? null : h.id; S.visRef = h.vis ? fmtWhen(h.when) : null; S.visId = h.vis ? h.id : null;
+  $('pond').value = S.pond; $('etapa').value = S.etapa||''; showWhen(); persist(); llenarSelectores(); all(); barraEdicion();
+}
+document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#tomasDia [data-toma]'); if (!b) return; var id = b.dataset.toma;
+  if (id === '+'){ S.editId = null; S.visRef = null; S.visId = null; S.vals = {}; var d = (S.when||nowLocal()).slice(0,10); S.when = d + nowLocal().slice(10); showWhen(); persist(); buildParams(); evalAll(); barraEdicion(); toast('Toma nueva: escriba los valores y toque Guardar'); return; }
+  if (!id) return; var h = tomasDelDia().filter(function(x){ return x.id === id; })[0]; if (h){ abrirToma(h); toast(h.vis ? 'Toma de la visita abierta: Guardar actualiza también el informe de Visita' : 'Toma abierta: Guardar actualiza esta misma toma'); } });
+(function(){ var bp = buildParams, pi = pondInfo, be = barraEdicion; buildParams = function(){ bp.apply(this, arguments); pintaTomas(); }; pondInfo = function(){ pi.apply(this, arguments); pintaTomas(); }; barraEdicion = function(){ be.apply(this, arguments); pintaTomas(); }; })();
 /* ----- muestreos que vienen de los informes de Visita (6 parámetros por estanque) ----- */
 var MAPA_VIS = {ph:'ph', od:'od', temp:'temp', tds:'tds', sal:'sal', ce:'ce', h2s:'h2s'};
 function registrosVisita(){
