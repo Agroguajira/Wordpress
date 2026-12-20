@@ -71,3 +71,54 @@ function frenoObservador(array $yo, string $accion, array $r): array {
     }
     out(['ok' => false, 'error' => 'Tu plan venció y estás como observador: puedes ver todo, pero no hacer cambios. Escríbenos por el chat para renovarlo.', 'obs' => true, 'cuenta' => pubCuenta($c)]);
 }
+
+/* 1.5.107: advertencias del plan por la campana, el celular y el correo (regla del dueño: «con advertencia»).
+   Una vez por paso y por fecha de vencimiento: 7 días antes, venció (48 horas), solo ver (5 días), último día y cerrada.
+   Al cerrarse una cuenta también se le avisa al dueño y a los socios. Se revisa una vez por hora, con la primera llamada. */
+function avisosPlan(): void {
+    global $P;
+    $hr = gmdate('Y-m-d H'); if (meta('planAvisoHora', '') === $hr) return; setMeta('planAvisoHora', $hr);
+    $t = time(); $fmt = fn($x) => (new DateTime('@' . $x))->setTimezone(new DateTimeZone('America/Bogota'));
+    $dia = fn($x) => $fmt($x)->format('d/m/Y'); $hora = fn($x) => str_replace(['AM', 'PM'], ['a. m.', 'p. m.'], $fmt($x)->format('g:i A'));
+    foreach (db()->query("SELECT id, nombre, hasta, datos FROM {$P}cuentas WHERE id>1 AND activo=1 AND borrada IS NULL AND hasta IS NOT NULL") as $c) {
+        $f = strtotime($c['hasta'] . ' UTC'); if (!$f) continue;
+        $k = $f + GRACIA_HORAS * 3600; $z = $k + OBS_DIAS * 86400;
+        $paso = $t >= $f - 7 * 86400 && $t < $f ? 'p7' : ($t >= $f && $t < $k ? 'venc' : ($t >= $k && $t < $z - 86400 ? 'obs' : ($t >= $z - 86400 && $t < $z ? 'ult' : ($t >= $z && $t < $z + 2 * 86400 ? 'cerr' : ''))));
+        if ($paso === '') continue;
+        $mk = 'planAviso:' . $c['id']; $ya = (string)meta($mk, ''); $clave = $c['hasta'] . '|' . $paso;
+        if ($ya === $clave || ($ya !== '' && strpos($ya, $c['hasta'] . '|') === 0 && $paso === 'p7')) continue;
+        setMeta($mk, $clave);
+        $fish = strpos((string)$c['datos'], '"fishId"') !== false; $ren = $fish ? 'Renuévalo en AcuiSoft Fish.' : 'Escríbenos para renovarlo.';
+        $M = [
+            'p7' => ['Tu plan de AcuiSuite vence el ' . $dia($f), 'Tu plan vence el ' . $dia($f) . ' a las ' .$hora($f) . ' ' . $ren . ' Así sigues usando todo sin parar.'],
+            'venc' => ['Tu plan de AcuiSuite se venció', 'Tu plan venció el ' . $dia($f) . '. Puedes seguir usando todo hasta el ' . $dia($k) . ' a las ' . $hora($k) . ' Después solo podrás ver tu granja durante 5 días. ' . $ren],
+            'obs' => ['Tu cuenta de AcuiSuite está en solo ver', 'Ahora solo puedes ver y exportar. Tu cuenta se cierra el ' . $dia($z) . ' a las ' . $hora($z) . ' Tus datos no se borran. ' . $ren],
+            'ult' => ['Mañana se cierra tu cuenta de AcuiSuite', 'Es el último día para renovar: tu cuenta se cierra el ' . $dia($z) . ' a las ' . $hora($z) . ' Tus datos no se borran. ' . $ren],
+            'cerr' => ['Tu cuenta de AcuiSuite se cerró', 'Tu plan venció y pasaron los días para renovarlo, por eso la cuenta se cerró. Todos tus datos están guardados: al renovar vuelves a entrar donde ibas. ' . $ren],
+        ];
+        [$asunto, $texto] = $M[$paso];
+        $u = db()->prepare("SELECT usuario, nombre, correo FROM {$P}usuarios WHERE cuenta_id=? AND activo=1 AND rol IN ('super','admin')"); $u->execute([(int)$c['id']]);
+        $U = $u->fetchAll(PDO::FETCH_ASSOC);
+        if ($U) planAvisar($U, $asunto, $texto, 'AcuiSuite', 'acuisuite', '');
+        if ($paso === 'cerr') {
+            $D = array_map(fn($x) => $x === 'admin' ? ['usuario' => 'admin'] + admin() : (usuario($x) ?: ['usuario' => $x]), array_values(array_unique(array_merge(['admin'], socios()))));
+            planAvisar($D, 'Se cerró la cuenta de ' . $c['nombre'], 'La cuenta de ' . $c['nombre'] . ' se cerró porque su plan venció el ' . $dia($f) . ' y no se renovó. Sus datos están guardados: al renovarle el plan vuelve a entrar.', 'AcuiSuite', 'acuisuite', 'panel/');
+        }
+    }
+}
+function planAvisar(array $U, string $asunto, string $texto, string $de, string $deId, string $ir): void {
+    global $P;
+    $lt = bin2hex(random_bytes(8)); $t = ahora(); $para = [];
+    $s = db()->prepare("INSERT INTO {$P}mensajes (lote,de,de_nombre,para,para_nombre,asunto,texto,creado) VALUES (?,?,?,?,?,?,?,?)");
+    foreach ($U as $x) { $x['usuario'] = (string)($x['usuario'] ?? ''); if ($x['usuario'] === '') continue; $para[] = $x['usuario']; $s->execute([$lt, $deId, $de, $x['usuario'], mb_substr((string)($x['nombre'] ?? ''), 0, 80), $asunto, $texto, $t]); }
+    if (!$para) return;
+    try { avisarMensaje($para, $lt, $de, $asunto, $texto); } catch (Throwable $e) {}
+    $a = ajustesCorreo(); if ($a['remitente'] === '') return;
+    $h = fn($q) => htmlspecialchars((string)$q, ENT_QUOTES, 'UTF-8');
+    $html = '<!DOCTYPE html><html><body style="margin:0;background:#edf3f9;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#13283a"><div style="max-width:560px;margin:0 auto;padding:24px 14px">'
+        . '<div style="background:linear-gradient(135deg,#08377a,#0d58b0 45%,#00a6c9);color:#fff;border-radius:16px 16px 0 0;padding:20px 24px">' . logoCorreo(44) . '<div style="font-size:20px;font-weight:700;margin-top:8px">' . $h($asunto) . '</div></div>'
+        . '<div style="background:#fff;border-radius:0 0 16px 16px;padding:22px 24px;border:1px solid #d5e1ea;border-top:0"><p style="font-size:16px;line-height:1.5">' . $h($texto) . '</p>'
+        . '<p><a href="' . $h(urlSuite() . $ir) . '" style="display:inline-block;background:#0067FF;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px">Abrir AcuiSuite</a></p></div></div></body></html>';
+    foreach ($U as $x) { $m = (string)($x['correo'] ?? ''); if ($m !== '') try { enviarCorreo($a, $m, (string)($x['nombre'] ?? ''), $asunto, $html, $asunto . "\n\n" . $texto); } catch (Throwable $e) {} }
+}
+
