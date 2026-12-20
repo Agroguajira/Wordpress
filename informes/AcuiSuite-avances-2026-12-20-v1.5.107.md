@@ -21,7 +21,7 @@
 | Manual, AcuiBoot y novedades | ✅ hecho |
 
 **Le toca al usuario:**
-1. 👤 Ver la vista previa y escribir «Publica».
+1. ✅ Publicada el 20 de diciembre (el usuario escribió «Publica»).
 2. 👤 Crear la clave en Panel › Gestión de usuarios › AcuiSoft Fish y dársela al desarrollador de AcuiSoft Fish con el paquete.
 3. 👤 Definir si con 6 meses de AcuiSoft Fish va AcuiSuite de obsequio (hoy solo con 1 año).
 4. 👤 Cambiar la clave de la base de datos de AcuiSoft Fish (el zip la traía escrita).
