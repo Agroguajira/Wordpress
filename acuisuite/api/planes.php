@@ -9,18 +9,20 @@ declare(strict_types=1);
 
 const DURACIONES = ['estandar' => [6, 12], 'premium' => [6, 12], 'profesional' => [6, 12]];
 const GRACIA_HORAS = 48;
+const OBS_DIAS = 5;   // 1.5.106 (regla del dueño): después de las 48 horas, 5 días en los que solo se ve; luego la cuenta se cierra (no se borra nada)
 
 function planesTablas(PDO $db): void {
     global $P;
     $c = columnas($db, "{$P}cuentas");
     if (!isset($c['hasta'])) $db->exec("ALTER TABLE {$P}cuentas ADD COLUMN desde DATETIME NULL DEFAULT NULL, ADD COLUMN hasta DATETIME NULL DEFAULT NULL, ADD COLUMN meses TINYINT NOT NULL DEFAULT 0");
 }
-/* '' = sin fecha · ok · gracia (las 48 horas) · obs (observador) */
+/* '' = sin fecha · ok · gracia (las 48 horas) · obs (observador, 5 días) · cerrada (no entra; sus datos se guardan y vuelve al renovar) */
 function estadoPlan(?array $c): string {
     if (!$c || (int)$c['id'] === 1 || empty($c['hasta'])) return '';
     $f = strtotime($c['hasta'] . ' UTC'); $t = time();
-    return $t < $f ? 'ok' : ($t < $f + GRACIA_HORAS * 3600 ? 'gracia' : 'obs');
+    return $t < $f ? 'ok' : ($t < $f + GRACIA_HORAS * 3600 ? 'gracia' : ($t < $f + GRACIA_HORAS * 3600 + OBS_DIAS * 86400 ? 'obs' : 'cerrada'));
 }
+function planCerradoTx(string $h): string { $t = $h !== '' ? strtotime($h . ' UTC') : 0; return 'Tu plan venció' . ($t ? ' el ' . (new DateTime('@' . $t))->setTimezone(new DateTimeZone('America/Bogota'))->format('d/m/Y') : '') . ' y ya pasaron los días para renovarlo. Renuévalo para volver a entrar: todos tus datos están guardados.'; }
 function cortePlan(array $c): int { return empty($c['hasta']) ? 0 : strtotime($c['hasta'] . ' UTC') + GRACIA_HORAS * 3600; }
 function esObsequio(string $plan, int $meses): bool { return $meses === 12 && ($plan === 'estandar' || $plan === 'premium'); }
 /* suma meses sin pasarse al mes siguiente (31 de enero + 1 mes = 28 de febrero) */

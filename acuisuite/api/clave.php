@@ -22,6 +22,7 @@ function claveCambiar(array $yo, array $r): array {
     if ($yo['usuario'] === 'admin') throw new Falla('La contraseña del usuario admin se cambia en el archivo api/config.php del servidor');
     $u = usuario($yo['usuario']);
     if (!$u) throw new Falla('Usuario no encontrado');
+    if (esDeFish((int)$u['cuenta_id'])) throw new Falla('Tu cuenta viene de AcuiSoft Fish: cambia la contraseña en AcuiSoft Fish y aquí se actualiza sola.');
     topeClave('c:' . ip(), 10);
     if (!password_verify((string)($r['actual'] ?? ''), $u['hash'])) { anotaClave('c:' . ip()); throw new Falla('La contraseña actual no es correcta'); }
     $n = (string)($r['clave'] ?? '');
@@ -76,6 +77,7 @@ function claveEnviar(string $d): void {
     foreach ($s->fetchAll(PDO::FETCH_ASSOC) as $u) {
         $c = cuenta((int)$u['cuenta_id']);
         if (!$c || !$c['activo'] || vencida($c)) continue;
+        if (isset(leerDatos($c['datos'] ?? '')['fishId'])) continue;   // 1.5.106: las cuentas de AcuiSoft Fish recuperan la contraseña en AcuiSoft Fish
         // como máximo 3 enlaces por hora para la misma persona
         $q = db()->prepare("SELECT COUNT(*) FROM {$P}meta WHERE k LIKE 'olvido:%' AND v LIKE ?");
         $q->execute(['%|' . addcslashes($u['usuario'], '%_\\')]);

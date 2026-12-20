@@ -223,6 +223,7 @@ function resCorreo(r){if(!r.correo)return '';return r.correo==='enviado'?'<br>�
 let TAB='',CUENTA=null,CLIV='',FOCO=null;
 /* íconos del encabezado: silueta de un solo color (blancos en modo oscuro, oscuros en modo claro) */
 const TICO={
+  fish:'<path d="M3 12c3-5 9-6 14-3l4-3v12l-4-3c-5 3-11 2-14-3z"/><circle cx="8" cy="11" r="1"/>',
   cuentas:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h1M14 10h1M9 14h1M14 14h1M10 21v-3h4v3"/>',
   migranja:'<path d="M3 11l9-7 9 7M5.500 9.500V20h13V9.500"/><path d="M8 14.500c1.300 0 1.300 1 2.700 1s1.300-1 2.600-1 1.400 1 2.700 1M8 17.500c1.300 0 1.300 1 2.700 1s1.300-1 2.600-1 1.400 1 2.700 1"/>',
   usuarios:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.3 4.5 2.2 4.5 5"/>',
@@ -238,14 +239,14 @@ const PLANES={'':['Sin plan',0],estandar:['Plan Estándar',6],premium:['Plan Pre
 const DURAC={estandar:[12,6],premium:[12,6],profesional:[12,6]},mesTx=m=>m===12?'1 año':m===1?'1 mes':m+' meses',obseq=(p,m)=>+m===12&&(p==='estandar'||p==='premium');
 const fDiaP=v=>{try{return new Date(String(v).replace(' ','T')+'Z').toLocaleDateString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short',year:'numeric'})}catch(e){return v}};
 /* etiqueta del plan con fecha: por vencer (30 días), en las 48 horas u observador */
-const tagFecha=c=>{if(!c||!c.hasta)return'';const d=Math.ceil((new Date(c.hasta.replace(' ','T')+'Z')-Date.now())/864e5),g=(t,k)=>`<span class="tag ${k}">${t}</span>`;return (c.obsequio?g('🎁 Obsequio','s'):'')+(c.estadoPlan==='obs'?g('Observador','x'):c.estadoPlan==='gracia'?g('Vencido: en las 48 horas','x'):d<=30?g('Vence en '+pl(d,'día'),'w'):g('Hasta '+fDiaP(c.hasta),'g'))};
+const tagFecha=c=>{if(!c||!c.hasta)return'';const d=Math.ceil((new Date(c.hasta.replace(' ','T')+'Z')-Date.now())/864e5),g=(t,k)=>`<span class="tag ${k}">${t}</span>`;return (c.obsequio?g('🎁 Obsequio','s'):'')+(c.estadoPlan==='cerrada'?g('Cerrada: debe renovar','x'):c.estadoPlan==='obs'?g('Solo ver (5 días)','x'):c.estadoPlan==='gracia'?g('Vencido: en las 48 horas','x'):d<=30?g('Vence en '+pl(d,'día'),'w'):g('Hasta '+fDiaP(c.hasta),'g'))};
 const tagPlan=c=>c.plan?`<span class="tag ${c.plan==='honoraria'?'s':'b'}">${h(PLANES[c.plan]?.[0]||c.plan)}${c.estanques?' · '+c.estanques+' estanques':''}</span>`:(c.estanques?`<span class="tag">${c.estanques} estanques</span>`:'');
 /* el historial de actualizaciones es para el dueño y los super usuarios del equipo de trabajo */
 const veV=()=>DUENO()||(YO().rol==='super'&&(+YO().cuenta||1)===1);
 function tabs(){
   /* 1.5.83: pocos botones arriba; cada uno abre sus partes en la fila de abajo */
   const D=DUENO(),eq=(+YO().cuenta||1)===1,n=(t,k)=>t+(k?` (${k})`:''),glo=t=>t+(D&&ACTN?' <b class="globo" title="Hay una versión nueva: '+h(ACTN)+'">1</b>':''),sis=[['copias','Copias de seguridad'],['actividad','Registro de actividades'],...(veV()?[['versiones',glo('Actualizaciones')]]:[])];
-  const G=VENTAS()?[['bot',n('AcuiBoot',CHN),[['prospectos','AcuiBoot']]]]:D?[['gu','Gestión de usuarios',[['cuentas','Clientes'],['usuarios','Equipo de trabajo']]],['bot',n('AcuiBoot',CHN),[['prospectos','AcuiBoot']]],['gr','Mi granja',[['migranja','Mi granja']]],['ms',n('Mensajes',SUGN),[['mensajes','Mensajes'],['sugerencias',n('Buzón de sugerencias',SUGN)],['correo','Correo de bienvenida']]],['si',glo('Sistema'),sis]]
+  const G=VENTAS()?[['bot',n('AcuiBoot',CHN),[['prospectos','AcuiBoot']]]]:D?[['gu','Gestión de usuarios',[['cuentas','Clientes'],['fish',n('AcuiSoft Fish',FISHN)],['usuarios','Equipo de trabajo']]],['bot',n('AcuiBoot',CHN),[['prospectos','AcuiBoot']]],['gr','Mi granja',[['migranja','Mi granja']]],['ms',n('Mensajes',SUGN),[['mensajes','Mensajes'],['sugerencias',n('Buzón de sugerencias',SUGN)],['correo','Correo de bienvenida']]],['si',glo('Sistema'),sis]]
     :[['gu','Gestión de usuarios',[['usuarios',eq?'Equipo de trabajo':'Usuarios'],['niveles','Roles y permisos']]],['ms','Mensajes',[['mensajes','Mensajes']]],['si','Sistema',sis]];
   const ya=TAB==='cliente'||TAB==='usuarios'&&CUENTA&&D?'cuentas':TAB,de=G.find(g=>g[2].some(x=>x[0]===ya));if(de)ULT[de[0]]=ya;
   $('#tabs').innerHTML=G.map(([g,t,L])=>`<button data-t="${ULT[g]||L[0][0]}" class="g-${g}" aria-selected="${g===(de&&de[0])}"><span class="tc">${g==='bot'?'<img src="../iconos/suite/acuiboot-cara.png?v=1" alt="">':`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${GICO[g]}</svg>`}</span><span>${t}</span></button>`).join('');
@@ -259,7 +260,7 @@ const GICO={
   ms:'<path class="f" d="M18 9a6 6 0 1 0-12 0c0 6.500-2.500 7.500-2.500 7.500h17S18 15.500 18 9z"/><path d="M14 20a2.300 2.300 0 0 1-4 0"/>',
   si:'<path class="f" d="M12 3l8 3v6c0 4.600-3.300 7.800-8 9-4.700-1.200-8-4.400-8-9V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>'};
 $('#tabs').onclick=$('#subt').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;ir(b.dataset.t)};
-function ir(t,c){TAB=t;CUENTA=t==='cliente'?null:c||null;CLIV=t==='cliente'?c:'';if(t!=='cliente'&&t!=='usuarios')FOCO=null;tabs();({prospectos:vProspectos,cliente:vCliente,migranja:vMiGranja,cuentas:vCuentas,usuarios:vUsuarios,correo:vCorreo,niveles:vNiveles,copias:vCopias,sugerencias:vSugerencias,actividad:vActividad,mensajes:vMensajes,versiones:vVersiones})[t]()}
+function ir(t,c){TAB=t;CUENTA=t==='cliente'?null:c||null;CLIV=t==='cliente'?c:'';if(t!=='cliente'&&t!=='usuarios')FOCO=null;tabs();({prospectos:vProspectos,cliente:vCliente,migranja:vMiGranja,cuentas:vCuentas,fish:vFish,usuarios:vUsuarios,correo:vCorreo,niveles:vNiveles,copias:vCopias,sugerencias:vSugerencias,actividad:vActividad,mensajes:vMensajes,versiones:vVersiones})[t]()}
 const SOLO=new URLSearchParams(location.search).get('solo')==='1';if(SOLO)document.documentElement.classList.add('soloChat');
 let SUGN=0,ACTN='';
 /* 1.5.81: chats con interesados */
@@ -507,6 +508,29 @@ function paginarE(solo){(solo?[solo]:[...document.querySelectorAll('#lc .estT')]
   const P=Math.ceil(B.length/5),p=Math.max(0,Math.min(P-1,+t.dataset.pg||0));t.dataset.pg=p;B.forEach((b,i)=>b.hidden=Math.floor(i/5)!==p);A.insertAdjacentHTML('beforeend',`<div class="pgE" style="grid-column:6">${navP('pe',p,P,'Estanque')}</div>`)})}
 function paginarG(t){const L=[...t.querySelectorAll(':scope>.gj')],p=Math.max(0,Math.min(L.length-1,+t.dataset.pg||0));t.dataset.pg=p;L.forEach((x,i)=>x.hidden=i!==p);t.querySelector(':scope>.pgE').innerHTML=navP('pg',p,L.length,'Granja')}
 const noPrueba=()=>{try{return localStorage.getItem('acuisuite:noPrueba')==='1'}catch(e){return false}};
+/* 1.5.106: cuentas que llegan de AcuiSoft Fish. Son independientes: no se crean aquí, solo se reciben */
+let FISHN=0;
+async function vFish(){
+  $('#app').innerHTML='<p class="empty">Cargando…</p>';
+  let r;try{r=await api('fishEstado')}catch(e){$('#app').innerHTML=`<div class="msg bad">${h(e.message)}</div>`;return}
+  if(r.nuevas){api('fishVistas').catch(()=>{});FISHN=0;tabs()}
+  const L=r.cuentas||[],nU=c=>(c.usuarios||[]).length,plan=c=>c.demo?'Prueba (Demo)':(PLANES[c.plan]?.[0]||c.plan)+(c.meses?' · '+mesTx(c.meses):'')+(c.extra?' · +'+pl(c.extra,'estanque'):''),fV=c=>c.demo?(c.vence?fDiaP(c.vence):'—'):(c.hasta?fDiaP(c.hasta):'—');
+  const ult=r.ultimo?new Date(r.ultimo.replace(' ','T')+'Z').toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+  $('#app').innerHTML=`<div class="card"><h2>Cuentas de AcuiSoft Fish (${L.length})</h2>
+    <p class="help">Llegan solas cuando alguien se suscribe o renueva en AcuiSoft Fish, con su mismo usuario y contraseña. Son cuentas independientes: no son granjas que asesoras y no se crean aquí. La contraseña se cambia en AcuiSoft Fish.</p>
+    ${L.length?`<div class="tw" style="margin-top:12px"><table class="actT"><thead><tr><th>Granja</th><th>Plan</th><th>Usuarios</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${h(c.nombre)}</b>${c.nueva?' <span class="tag b">Nueva</span>':''}</td><td>${h(plan(c))}</td><td>${nU(c)}</td><td>${fV(c)}</td><td>${c.activo?(tagFecha(c)||'<span class="tag g">Activa</span>'):'<span class="tag x">Inactiva en Fish</span>'}</td><td><button type="button" class="btn sm" data-fc="${c.id}">Ver cuenta</button></td></tr>`).join('')}</tbody></table></div>`
+      :`<p class="empty" style="margin-top:12px">Todavía no ha llegado ninguna cuenta de AcuiSoft Fish.${r.activa?' Llegan solas cuando tu desarrollador active el aviso en Fish.':' Primero activa la conexión aquí abajo.'}</p>`}</div>
+  <div class="card"><h2>Conexión con AcuiSoft Fish</h2>
+    <div class="msg ${r.activa?'ok':'warn'}" style="margin:8px 0 12px"><b>${r.activa?'Activa':'Apagada'}.</b> ${r.activa?(ult?'Último aviso de Fish: '+h(ult)+'.':'Todavía no ha llegado ningún aviso.'):'Mientras esté apagada, AcuiSuite no recibe cuentas de AcuiSoft Fish.'}</div>
+    <p class="help">Dale estos dos datos al desarrollador de AcuiSoft Fish (van en el archivo <b>acuisuite_aviso.php</b> del paquete):</p>
+    <div class="grid" style="margin-top:8px"><label class="fl"><span>Dirección de AcuiSuite</span><input class="inp" readonly value="${h(r.url)}"></label>
+      <label class="fl"><span>Clave secreta</span><input class="inp" id="fkK" readonly value="${r.activa?'•••••••••••• (creada; por seguridad no se vuelve a mostrar)':'Sin clave'}"></label></div>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn pri" id="fkN">${r.activa?'Crear clave nueva':'Activar y crear la clave'}</button><button type="button" class="btn" id="fkC" hidden>Copiar la clave</button>${r.activa?'<button type="button" class="btn" id="fkQ">Apagar la conexión</button>':''}</div>
+    ${r.activa?'<p class="help" style="margin-top:8px">Si creas una clave nueva, la anterior deja de servir: hay que ponérsela otra vez en AcuiSoft Fish.</p>':''}</div>`;
+  document.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>ir('usuarios',+b.dataset.fc));
+  $('#fkN').onclick=async()=>{if(r.activa&&!confirm('La clave anterior dejará de servir. ¿Crear una clave nueva?'))return;try{const j=await api('fishClaveNueva');$('#fkK').value=j.clave;$('#fkC').hidden=false;$('#fkC').onclick=async()=>{try{await navigator.clipboard.writeText(j.clave);$('#fkC').textContent='✓ Copiada'}catch(e){prompt('Copia la clave:',j.clave)}};toastP('Clave creada. Cópiala ahora: después no se vuelve a mostrar.')}catch(e){toastP(e.message)}};
+  const q=$('#fkQ');if(q)q.onclick=async()=>{if(!confirm('¿Apagar la conexión? AcuiSuite dejará de recibir cuentas de AcuiSoft Fish.'))return;try{await api('fishClaveQuitar');vFish()}catch(e){toastP(e.message)}};
+}
 async function vCuentas(){
   $('#app').innerHTML='<p class="empty">Cargando cuentas…</p>';
   try{const rc=await api('cuentas');CUENTAS=rc.cuentas;CDEMO=rc.contactoDemo||{}}catch(e){$('#app').innerHTML=`<div class="msg bad">${h(e.message)}</div>`;return}
@@ -579,7 +603,7 @@ const palabras=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-
 function mismaPersona(c,x,GP){const D=c.datos||{},A=new Set(palabras([D.cliente,D.cliente?'':c.nombre].join(' '))),g=new Set(palabras([c.nombre,c.finca,D.entidad].join(' ')));
   return palabras(x.nombre).some(w=>A.has(w))||GP.filter(y=>y.cliente===x.id).some(y=>palabras(y.nombre).some(w=>g.has(w)))}
 function fichasClientes(){const P=CUENTAS.find(c=>c.id===1)||{},mios=(P.clientes||[]).filter(x=>!x.propia),GP=P.listaGranjas||[],usados=new Set(),F=[];
-  CUENTAS.filter(c=>c.id!==1).forEach(c=>{const D=c.datos||{};
+  CUENTAS.filter(c=>c.id!==1&&!(c.datos&&c.datos.fishId)).forEach(c=>{const D=c.datos||{};   // 1.5.106: las de AcuiSoft Fish van aparte (son independientes)
     const cli=mios.find(x=>D.origen&&x.id===D.origen&&!usados.has(x.id)&&mismaPersona(c,x,GP))||mios.find(x=>!usados.has(x.id)&&mismaPersona(c,x,GP)&&((limpio(D.nit)&&limpio(x.documento)===limpio(D.nit))||(c.correo&&limpio(x.correo)===limpio(c.correo))))||null;
     if(cli)usados.add(cli.id);
     const G=[];(cli?GP.filter(g=>g.cliente===cli.id).map(g=>({...g,mia:true})):[]).concat((c.listaGranjas||[]).map(g=>({...g}))).forEach(g=>{const y=G.find(x=>limpio(x.nombre)===limpio(g.nombre));
@@ -790,7 +814,7 @@ function dlgCuenta(c){
     ${dueno&&c.id!==1?`<div class="fic">${camposCliente(c)}${campoEstanques()}<p class="nt v c3"><span id="pvx"></span></p>${fl('Nota interna','nota',c.nota||'').replace('class="fl"','class="fl c4"')}</div>`
       :`<div class="fic">${fl('Nombre de la granja o empresa','nombre',c.nombre).replace('class="fl"','class="fl c6"')}${dueno?fl('Correo','correo',c.correo,'email','autocapitalize="none"').replace('class="fl"','class="fl c6"'):fl('Zona o dirección rural','zona',/^(rural|urbana)$/i.test((c.datos||{}).zona||'')?'':(c.datos||{}).zona||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160"').replace('class="fl"','class="fl c6"')}${c.id!==1?camposGPS(c.datos||{},'Ubicación de la finca: sale sola en Visita al elegirla.'):''}</div>`}
     ${dueno&&c.id!==1?`<label class="chk" style="margin-top:12px"><input type="checkbox" id="act" ${c.activo?'checked':''}> Cuenta activa (si la desactivas, nadie de esta cuenta puede entrar; los datos se conservan)</label>`:''}
-    ${dueno&&c.id!==1&&c.plan!=='honoraria'?`<div class="msg ${c.demo?(c.vencida?'bad':'warn'):c.estadoPlan==='obs'||c.estadoPlan==='gracia'?'bad':'ok'}" style="margin:12px 0 0"><b>${c.demo?'Acceso de demostración':c.hasta?'Plan con fecha':'Plan sin fecha'}</b> · ${c.demo?`${c.vencida?'venció el':'vence el'} ${h(fVence(c.vence))}${c.vencida?'':' ('+h(queda(c.vence))+')'}`:c.hasta?`${c.estadoPlan==='ok'?'va hasta el':'venció el'} ${h(fDiaP(c.hasta))}${c.estadoPlan==='gracia'?'. Está en las 48 horas: todavía puede hacer todo.':c.estadoPlan==='obs'?'. Entra solo como observador.':''}${c.obsequio?' · 🎁 AcuiSuite de obsequio':''}`:'no se vence.'}
+    ${dueno&&c.id!==1&&c.plan!=='honoraria'?`<div class="msg ${c.demo?(c.vencida?'bad':'warn'):c.estadoPlan==='obs'||c.estadoPlan==='gracia'||c.estadoPlan==='cerrada'?'bad':'ok'}" style="margin:12px 0 0"><b>${c.demo?'Acceso de demostración':c.hasta?'Plan con fecha':'Plan sin fecha'}</b> · ${c.demo?`${c.vencida?'venció el':'vence el'} ${h(fVence(c.vence))}${c.vencida?'':' ('+h(queda(c.vence))+')'}`:c.hasta?`${c.estadoPlan==='ok'?'va hasta el':'venció el'} ${h(fDiaP(c.hasta))}${c.estadoPlan==='gracia'?'. Está en las 48 horas: todavía puede hacer todo.':c.estadoPlan==='obs'?'. Entra solo como observador.':''}${c.obsequio?' · 🎁 AcuiSuite de obsequio':''}`:'no se vence.'}
       ${c.demo?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><span style="align-self:center">Extender la demo:</span><button type="button" class="btn sm" data-ext="1">+1 día</button><button type="button" class="btn sm" data-ext="3">+3 días</button><button type="button" class="btn sm" data-ext="7">+7 días</button></div>`:''}
       <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center"><span>${c.demo?'Compró un plan:':c.hasta?'Renovar por:':'Poner fecha, desde hoy:'}</span><span id="duB" class="row" style="gap:6px"></span>${c.hasta&&!c.demo?'<button type="button" class="btn sm" id="sinF">Quitar la fecha</button>':''}${c.demo?'<button type="button" class="btn sm" id="sinV">Cuenta normal, sin fecha</button>':''}</div></div>`:''}
     <div id="st"></div><div class="pieDlg"><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Guardar</button></div></div>`,d=>{
@@ -1042,8 +1066,9 @@ async function vCorreo(){
   const t0=new URLSearchParams(location.search).get('t'),q0=new URLSearchParams(location.search).get('cliente');
   if(VENTAS()||t0==='prospectos'&&DUENO()){const c0=new URLSearchParams(location.search).get('chat');history.replaceState(null,'',location.pathname+(SOLO?'?t=prospectos&solo=1':''));ir('prospectos');if(c0)PROS.ver(+c0);return}
   if(q0&&DUENO()){history.replaceState(null,'',location.pathname);history.pushState({cli:'v'+q0},'',location.pathname);ir('cliente',q0);return}
+  if(DUENO())api('fishEstado').then(j=>{if(j.nuevas){FISHN=j.nuevas;tabs()}}).catch(()=>{});
   if(DUENO())api('actEstado').then(j=>{window.acuiActGlobo&&acuiActGlobo({ok:true,actNueva:j.nueva||''});if((j.nueva||'')!==ACTN){ACTN=j.nueva||'';tabs()}if(ACTN&&TAB!=='versiones')toastP('Hay una versión nueva de AcuiSuite: '+ACTN)}).catch(()=>{});
-  ir(t0&&['copias','actividad','sugerencias','usuarios','mensajes','versiones'].includes(t0)&&(t0!=='versiones'||veV())&&(t0!=='sugerencias'||DUENO())?t0:(DUENO()?'cuentas':'usuarios'));
+  ir(t0&&['copias','actividad','sugerencias','usuarios','mensajes','versiones','fish'].includes(t0)&&(t0!=='versiones'||veV())&&(t0!=='sugerencias'||DUENO())&&(t0!=='fish'||DUENO())?t0:(DUENO()?'cuentas':'usuarios'));
 })();
 </script>
 <script src="../comun/paises.js?v=1.5.105" defer></script>

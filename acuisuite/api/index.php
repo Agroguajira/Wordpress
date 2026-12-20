@@ -56,6 +56,7 @@ require_once __DIR__ . '/prueba.php';
 require_once __DIR__ . '/clave.php';
 require_once __DIR__ . '/juntos.php';
 require_once __DIR__ . '/planes.php';
+require_once __DIR__ . '/fish.php';
 require_once __DIR__ . '/chat.php';
 require_once __DIR__ . '/bot.php';
 require_once __DIR__ . '/chatact.php';
@@ -458,6 +459,7 @@ function contactoDemo(): array {
             'mensaje' => trim((string)($g['mensaje'] ?? '')) ?: ('Esperamos que te haya gustado. Para seguir usando AcuiSuite y conservar lo que hiciste en la demostración, adquiere tu suscripción.')];
 }
 $DEMO_FIN = null;
+$PLAN_FIN = null;   // 1.5.106: plan vencido y ya pasaron los 5 días de solo ver
 
 /* ---------- usuarios y sesiones ---------- */
 /* 1.5.62: socios = super usuarios de la cuenta principal con acceso total (hacen lo mismo que admin). Solo admin los nombra o los quita */
@@ -513,6 +515,7 @@ function sesion(array $r): ?array {
     if (!$u || !$u['activo']) return null;
     $c = cuenta((int)$u['cuenta_id']);
     if ($c && vencida($c)) { global $DEMO_FIN; $DEMO_FIN = (string)$c['vence']; return null; }
+    if ($c && estadoPlan($c) === 'cerrada') { global $PLAN_FIN; $PLAN_FIN = (string)$c['hasta']; return null; }
     return ($c && $c['activo']) ? pub($u) : null;
 }
 
@@ -535,10 +538,15 @@ function login(string $usuario, string $clave): array {
         if (hash_equals($CLAVE, $clave)) $user = admin();
     } else {
         $u = usuario($usuario);
+        /* 1.5.106: contraseña antigua de AcuiSoft Fish (sha256): se acepta una vez y queda con el cifrado de siempre */
+        if ($u && str_starts_with((string)$u['hash'], 'fish256:') && hash_equals(substr((string)$u['hash'], 8), hash('sha256', $clave))) {
+            $u['hash'] = password_hash($clave, PASSWORD_DEFAULT); $db->prepare("UPDATE {$P}usuarios SET hash=? WHERE usuario=?")->execute([$u['hash'], $u['usuario']]);
+        }
         if ($u && password_verify($clave, $u['hash'])) {
             if (!$u['activo']) throw new Falla('Tu usuario está desactivado. Habla con el administrador de tu cuenta.');
             $c = cuenta((int)$u['cuenta_id']);
             if (!$c || !$c['activo']) { throw new Falla('Tu acceso a AcuiSuite está en pausa. Escríbenos por el chat de esta página.'); }
+            if (estadoPlan($c) === 'cerrada') return ['ok' => false, 'error' => planCerradoTx((string)$c['hasta'])];
             if (vencida($c)) return ['ok' => false, 'error' => 'DEMO', 'vence' => (string)$c['vence'], 'contacto' => contactoDemo()];
             $user = pub($u);
         }
@@ -2036,14 +2044,17 @@ try {
     $accion = (string)($r['action'] ?? '');
     if ($accion === 'version') { $o = ['ok' => true, 'version' => AV_VERSION];   // las apps lo preguntan cada 5 minutos: también sirve para que el servidor busque su versión nueva
         if (is_array($CFG) && actToca()) outSigue($o, 'actSegundoPlano'); out($o); }
+    if ($accion === 'fishAviso') fishAviso((string)$raw, $r);   // 1.5.106: AcuiSoft Fish avisa (firmado con la clave secreta)
     if ($accion === 'login') out(login(strtolower(trim((string)($r['usuario'] ?? ''))), (string)($r['clave'] ?? '')));
     if ($accion === 'claveOlvido') claveOlvido($r);
     if ($accion === 'claveNueva') out(claveNueva($r));
     if (in_array($accion, ['chatConfig', 'chatAspecto', 'chatPreguntas', 'chatEnviar', 'chatDatos', 'chatSinc', 'chatTerminar'], true)) chatPublico($accion, $r);
     $yo = sesion($r);
+    if (!$yo && $PLAN_FIN !== null) out(['ok' => false, 'error' => 'PLAN', 'mensaje' => planCerradoTx($PLAN_FIN), 'hasta' => $PLAN_FIN]);
     if (!$yo && $DEMO_FIN !== null) out(['ok' => false, 'error' => 'DEMO', 'vence' => $DEMO_FIN, 'contacto' => contactoDemo()]);
     if (!$yo) out(['ok' => false, 'error' => !empty($r['token']) ? 'SESION' : 'Clave incorrecta']);
     $r = frenoObservador($yo, $accion, $r);
+    if (in_array($accion, ['fishEstado', 'fishClaveNueva', 'fishClaveQuitar', 'fishVistas'], true)) fishPanel($yo, $accion, $r);
     if (esVentas($yo) && !in_array($accion, VENTAS_PUEDE, true)) out(['ok' => false, 'error' => 'Tu usuario solo atiende los chats de AcuiBoot']);
     if (in_array($accion, ['botFaq', 'botFaqSet', 'botFallosQuitar', 'botRegistro', 'botRegistroHoja'], true)) botPanel($yo, $accion, $r);
     if ($accion === 'chatAjustesSet' || str_starts_with($accion, 'prospecto')) chatPanel($yo, $accion, $r);

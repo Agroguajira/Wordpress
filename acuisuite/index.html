@@ -299,6 +299,7 @@ $('salir').onclick=async()=>{const s=sesion();try{if(s){await quitarAvisos(s.tok
   if(navigator.onLine){try{const r=await api('ping',{token:s.token});
     if(r.ok){if(r.user){s.user=r.user;s.cuenta=r.cuenta||s.cuenta;localStorage.setItem(KEY,JSON.stringify(s));verSuite(s);if(window.acuiDemoAviso)acuiDemoAviso();try{if(typeof r.actNueva==='string'){if(r.actNueva)localStorage.setItem('acuisuite:actNueva',r.actNueva);else localStorage.removeItem('acuisuite:actNueva')}}catch(e){}if(window.acuiActGlobo)acuiActGlobo()}}
     else if(r.error==='DEMO'){const f=()=>window.acuiDemoFin?acuiDemoFin(r):setTimeout(f,200);f()}
+    else if(r.error==='PLAN'){localStorage.removeItem(KEY);verAcceso(r.mensaje||'Tu plan venció. Renuévalo para volver a entrar.')}
     else if(r.error==='SESION'||r.error==='Clave incorrecta'){localStorage.removeItem(KEY);verAcceso('Tu sesión se cerró. Vuelve a entrar.')}
   }catch(e){}}
 })();
