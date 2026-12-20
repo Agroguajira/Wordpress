@@ -1555,6 +1555,7 @@ function listaGranjas(todos){
   if (q) filas = filas.filter(function(f){ return (f.cli+' '+f.gra+' '+f.mun).toLowerCase().indexOf(q) >= 0; });
   return filas;
 }
+document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#hList [data-grtab]'); if (b && window.acuiMio){ acuiMio.tab(b.dataset.grtab); buildHist(); } });
 function buildHist(){
   $('hShare').hidden = false;
   var todos = misRegistros().concat(registrosVisita()), f = S.hFil || '';
@@ -1571,9 +1572,14 @@ function buildHist(){
     if (filas.length) h += '<div style="padding:0 12px">' + acuiListas.barra('aguaseg', {o:[['ult','Último muestreo'],['az','Nombre A–Z'],['mas','Más muestreos']]}) + '</div>';
     var CX = {}; ordenC.forEach(function(k){ var C = porCli[k], n = 0, u = null; C.F.forEach(function(r){ n += r.L.length; r.L.forEach(function(x){ if (!u || cuando(x) > cuando(u)) u = x; }); }); CX[k] = {n:n, u:u ? cuando(u) : '', cl:u ? claseRegistro(u) : {c:''}}; });
     var oA = acuiListas.orden('aguaseg'), vA = acuiListas.vista('aguaseg'); ordenC.sort(function(a,b){ return (porCli[a].sin?0:1)-(porCli[b].sin?0:1) || (oA === 'az' ? acuiListas.cmp(porCli[a].cli, porCli[b].cli) : oA === 'mas' ? CX[b].n-CX[a].n : CX[b].u.localeCompare(CX[a].u)); });
-    /* 1.5.105: «Mis granjas» y «Granjas que asesoro» por separado (cuentas de productores: solo las suyas) */
-    var MIO = window.acuiMio, dosS = MIO && !MIO.soloMias() && filas.length, mioK = function(k){ return MIO.es(k.indexOf('cli:') === 0 ? cliDe(k.slice(4)) : cliDe(k) || cliDe((graDe(k)||{}).clienteId)); };
-    var SECS = dosS ? [[null, ordenC.filter(function(k){ return k === '-'; })], [MIO.TIT[0], ordenC.filter(function(k){ return k !== '-' && mioK(k); })], [MIO.TIT[1], ordenC.filter(function(k){ return k !== '-' && !mioK(k); })]] : [[null, ordenC]];
+    /* 1.5.108: pestañas «Clientes» · «Mis granjas» · «Asesoría técnica» (cuentas de productores: solo las suyas) */
+    var MIO = window.acuiMio, dosS = MIO && !MIO.soloMias() && filas.length, catK = function(k){ return MIO.cat(k.indexOf('cli:') === 0 ? cliDe(k.slice(4)) : cliDe(k) || cliDe((graDe(k)||{}).clienteId)); };
+    var SECS = [[null, ordenC]];
+    if (dosS){ var TB = MIO.tab(), NB = {cli:0, mias:0, ase:0}; ordenC.forEach(function(k){ if (k !== '-') NB[catK(k)] += Math.max(1, porCli[k].F.filter(function(r){ return !r.sinGranja; }).length); });
+      h += '<div style="padding:0 12px">' + MIO.barra(NB, TB) + '</div>';
+      var OT = ordenC.filter(function(k){ return k !== '-' && catK(k) === TB; });
+      SECS = [[null, ordenC.filter(function(k){ return k === '-'; })], [null, OT]];
+      if (!OT.length) h += '<p class="secVac">'+(SEG.q ? 'No hay resultados en esta pestaña.' : ({cli:'Aún no hay clientes de AcuiSuite. En Visita, al editar el cliente, elija «Cliente de AcuiSuite».', mias:'Aún no tienes granjas propias. En Visita, al editar el cliente, elige «Mías».', ase:'Aún no hay granjas en Asesoría técnica.'})[TB])+'</p>'; }
     SECS.forEach(function(SX){ var OC = SX[1]; if (SX[0]) h += '<h2 class="secMio"><svg class="i"><use href="#i-'+(SX[0] === MIO.TIT[0] ? 'pond' : 'user')+'"/></svg> '+SX[0]+' <span>('+OC.reduce(function(a,k){ return a + porCli[k].F.filter(function(r){ return !r.sinGranja; }).length; }, 0)+')</span></h2>'; if (!OC.length){ if (SX[0]) h += '<p class="secVac">'+(SX[0] === MIO.TIT[0] ? 'Aún no tienes granjas propias. En Visita, al editar el cliente, elige «Mías».' : 'Aún no hay granjas de clientes.')+'</p>'; return; }
     if (filas.length && vA !== 'c'){
       var GG = []; OC.forEach(function(k){ porCli[k].F.forEach(function(r){ var L = r.L.slice().sort(function(a,b){ return cuando(b).localeCompare(cuando(a)); }), est = {}; L.forEach(function(x){ est[x.pond||''] = 1; }); GG.push({r:r, cli:porCli[k].cli, L:L, u:L[0], ne:Object.keys(est).length, cl:L[0] ? claseRegistro(L[0]) : {c:''}}); }); });
@@ -2667,8 +2673,8 @@ function asignar(L, pond){
   document.body.appendChild(w);
   var sc = w.querySelector('[data-c]'), sg = w.querySelector('[data-g]');
   var cs = VIS.clientes.filter(function(c){ return !c.estado || c.id === S.cli; }).sort(function(a,b){ return nomCli(a).localeCompare(nomCli(b)); });
-  /* 1.5.107: «Mis granjas» y «Granjas que asesoro» por separado también al escoger el cliente */
-  sc.innerHTML = (function(){ var op = function(c){ return '<option value="'+escA(c.id)+'">'+escA(nomCli(c))+'</option>'; }, M = window.acuiMio; if (!M || M.soloMias()) return cs.map(op).join(''); var A = cs.filter(function(c){ return M.es(c); }), B = cs.filter(function(c){ return !M.es(c); }); return (A.length ? '<optgroup label="'+M.TIT[0]+'">'+A.map(op).join('')+'</optgroup>' : '')+(B.length ? '<optgroup label="'+M.TIT[1]+'">'+B.map(op).join('')+'</optgroup>' : ''); })();
+  /* 1.5.108: Clientes · Mis granjas · Asesoría técnica también al escoger el cliente */
+  sc.innerHTML = (function(){ var op = function(c){ return '<option value="'+escA(c.id)+'">'+escA(nomCli(c))+'</option>'; }, M = window.acuiMio; if (!M || M.soloMias()) return cs.map(op).join(''); return M.TABS.map(function(T){ var X = cs.filter(function(c){ return M.cat(c) === T[0]; }); return X.length ? '<optgroup label="'+T[1]+'">'+X.map(op).join('')+'</optgroup>' : ''; }).join(''); })();
   if (S.cli) sc.value = S.cli;
   var gs = function(){ var G = VIS.granjas.filter(function(g){ return !g.estado && g.clienteId === sc.value; }); sg.innerHTML = G.length ? G.map(function(g){ return '<option value="'+escA(g.id)+'">'+escA(nomGra(g))+'</option>'; }).join('') : '<option value="">Este cliente no tiene granjas</option>'; if (S.gra && G.some(function(g){ return g.id===S.gra; })) sg.value = S.gra; pl(); };
   var pl = function(){ w.querySelector('#agDlgP').innerHTML = estanquesDe(sg.value).map(function(x){ return '<option value="'+escA(x)+'">'; }).join(''); };

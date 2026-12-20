@@ -451,9 +451,9 @@
   };
 })();
 
-/* 1.5.105: «Mis granjas» y «Granjas que asesoro» nunca se mezclan.
+/* 1.5.105: «Mis granjas» y «Asesoría técnica» (antes «Granjas que asesoro») nunca se mezclan.
    Las cuentas de productores (Plan Estándar o Premium) solo tienen las suyas; la cuenta principal, el Plan Profesional y el Plan Honorario tienen las dos.
-   Un cliente es «mío» si se marcó así (propio), o si lleva el nombre de la cuenta o del usuario. Las granjas de AcuiSoft Fish NO son asesorías: llegan como cuentas propias e independientes (Panel › AcuiSoft Fish), nunca dentro de «Granjas que asesoro». */
+   Un cliente es «mío» si se marcó así (propio), o si lleva el nombre de la cuenta o del usuario. Las granjas de AcuiSoft Fish NO son asesorías: llegan como cuentas propias e independientes (Panel › AcuiSoft Fish), nunca dentro de «Asesoría técnica». */
 (function () {
   function ses() { try { return JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null') || {}; } catch (e) { return {}; } }
   function nor(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -464,5 +464,13 @@
     return [s.cuenta && s.cuenta.nombre, s.cuenta && s.cuenta.cliente, s.user && s.user.nombre].some(function (x) { return x && nor(x) === n; });
   }
   function fish(x) { return false; }
-  window.acuiMio = { es: es, soloMias: soloMias, fish: fish, TIT: ['Mis granjas', 'Granjas que asesoro'] };
+  /* 1.5.108: tres grupos que nunca se mezclan: «Clientes» (clientes de AcuiSuite: tienen o tendrán su propia cuenta; marca cliente:true),
+     «Mis granjas» (las propias) y «Asesoría técnica» (las granjas de quienes contratan la asesoría) */
+  function cat(c) { return es(c) ? 'mias' : (c && c.cliente === true) ? 'cli' : 'ase'; }
+  var TABS = [['cli', 'Clientes'], ['mias', 'Mis granjas'], ['ase', 'Asesoría técnica']];
+  function tab(v) { try { if (v) localStorage.setItem('acuisuite:grTab', v); var t = localStorage.getItem('acuisuite:grTab'); return TABS.some(function (x) { return x[0] === t; }) ? t : 'mias'; } catch (e) { return v || 'mias'; } }
+  /* barra de pestañas: N = {cli: n, mias: n, ase: n} */
+  function barra(N, act) { return '<div class="grTabs" role="tablist">' + TABS.map(function (x) { return '<button type="button" role="tab" data-grtab="' + x[0] + '" aria-selected="' + (x[0] === act) + '"' + (x[0] === act ? ' class="on"' : '') + '>' + x[1] + ' <b>' + (N[x[0]] || 0) + '</b></button>'; }).join('') + '</div>'; }
+  if (!document.getElementById('grTabsCss')) { var st = document.createElement('style'); st.id = 'grTabsCss'; st.textContent = '.grTabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.grTabs button{font:inherit;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1.5px solid #c9d6e6;background:#fff;color:#0b3a75;cursor:pointer}.grTabs button b{margin-left:4px;opacity:.75}.grTabs button.on{background:#0b57b8;border-color:#0b57b8;color:#fff}html.acuiOscuro .grTabs button:not(.on),[data-theme=dark] .grTabs button:not(.on){background:#16233a;border-color:#2c3e5c;color:#dbe7f7}'; (document.head || document.documentElement).appendChild(st); }
+  window.acuiMio = { es: es, soloMias: soloMias, fish: fish, cat: cat, tab: tab, barra: barra, TABS: TABS, TIT: ['Mis granjas', 'Asesoría técnica'] };
 })();

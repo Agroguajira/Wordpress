@@ -535,9 +535,10 @@ async function vFish(){
 async function vCuentas(){
   $('#app').innerHTML='<p class="empty">Cargando cuentas…</p>';
   try{const rc=await api('cuentas');CUENTAS=rc.cuentas;CDEMO=rc.contactoDemo||{}}catch(e){$('#app').innerHTML=`<div class="msg bad">${h(e.message)}</div>`;return}
-  const FI=fichasClientes(),FA=FI.filter(f=>estadoF(f)!=='borrado'),nG=FA.reduce((a,f)=>a+f.G.length,0);
+  const F0=fichasClientes();await migraClientes108(F0);
+  const FI=F0.filter(esCliF),FA=FI.filter(f=>estadoF(f)!=='borrado'),nG=FA.reduce((a,f)=>a+f.G.length,0),nAs=F0.filter(f=>!esCliF(f)&&!esMiaF(f)&&estadoF(f)!=='borrado').length;
   $('#app').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h2>Mis clientes</h2>
-    <p class="help">${pl(FA.length,'cliente')} · ${pl(nG,'granja')}. Los que dicen <b>Con acceso</b> entran a AcuiSuite con su propia cuenta.</p></div>
+    <p class="help">${pl(FA.length,'cliente')} · ${pl(nG,'granja')}. Los que dicen <b>Con acceso</b> entran a AcuiSuite con su propia cuenta.${nAs?` Las granjas de ${pl(nAs,'productor')} que asesoras están en <a href="#" id="irAse">Mi granja › Asesoría técnica</a>.`:''}</p></div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="prueba">Datos de prueba</button><button class="btn" id="nuevaD">⏱ Acceso demo</button><button class="btn pri" id="nuevaC">＋ Nueva cuenta</button></div></div>
     <input class="inp search" id="qC" placeholder="Buscar cliente, granja, correo o municipio…" value="${h(qC)}">
     ${FA.length&&!FA.some(f=>f.G.some(g=>g.prueba))&&!noPrueba()?'<div class="msg avP" id="avP"><span><b>Aún no hay datos de prueba.</b> Crea 6 meses de informes de Visita y muestreos de Monitoreo inventados en todos tus clientes. Los reales no se tocan.</span><button type="button" class="btn sm" data-p="1">Crear datos de prueba</button><button type="button" class="btn sm" data-p="0">Ahora no</button></div>':''}
@@ -548,15 +549,12 @@ async function vCuentas(){
       <label class="fl" style="margin-top:10px;display:block"><span>Mensaje</span><textarea class="inp" name="dm" rows="2" style="width:100%">${h(CDEMO.mensaje||'')}</textarea></label>
       <div id="dst"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn" id="dgu">Guardar contacto</button></div></div>
     <div class="card"><h2>Roles y permisos</h2>${NIVELES}</div>`;
+  $('#irAse')?.addEventListener('click',e=>{e.preventDefault();MGV='ase';try{localStorage.setItem('acuipanel:mgV','ase')}catch(x){}ir('migranja')});
   $('#dgu').onclick=async()=>{const q=n=>$(`[name=${n}]`).value.trim();try{CDEMO=(await api('contactoDemo',{contacto:{correo:q('dc'),mensaje:q('dm')}})).contactoDemo;msg($('#dst'),'✓ Guardado','ok')}catch(e){msg($('#dst'),h(e.message),'bad')}};
   const pintar=()=>{const q=qC.toLowerCase().trim();const N={activo:0,standby:0,borrado:0};FI.forEach(f=>N[estadoF(f)]++);if(fC!=='activo'&&!N[fC])fC='activo';
     $('#fC').innerHTML=[['activo','Activos'],['standby','En standby'],['borrado','Papelera']].map(([k,t])=>`<button type="button" role="tab" data-f="${k}" aria-selected="${fC===k}">${t} <b>${N[k]}</b></button>`).join('');
-    const L=FI.filter(f=>estadoF(f)===fC&&(!q||f.busca.includes(q))),vw=acuiListas.vista('clientes'),oc=acuiListas.orden('clientes'),
-     uv=f=>f.G.map(g=>g.ultimaVisita).sort().pop()||'',ne=f=>f.G.reduce((a,g)=>a+nEstG(g),0)||(f.c&&f.c.estanques)||0,sm=(f,k)=>f.G.reduce((a,g)=>a+(+g[k]||0),0);
-    if(oc!=='az')L.sort((a,b)=>oc==='vis'?uv(b).localeCompare(uv(a)):oc==='est'?ne(b)-ne(a):sm(b,'informes')-sm(a,'informes'));else L.sort((a,b)=>acuiListas.cmp(a.nombre,b.nombre));
-    const li=vw==='l';$('#lc').className=li&&L.length?'lcl':'vcards';
-    if(vw==='t'&&L.length){$('#lc').innerHTML=acuiListas.tabla('clientes',[{t:'Cliente',v:f=>`<button type="button" class="lkT" data-ab="${h(claveF(f))}"><b>${h(f.nombre)}</b></button>`,o:f=>f.nombre},{t:'Granjas',v:f=>h(f.G.map(g=>g.nombre||'Granja').join(', ')||'—'),o:f=>f.G.length},{t:'Municipio',v:f=>h([...new Set(f.G.map(g=>g.municipio).filter(Boolean))].join(', ')||(f.cli&&f.cli.municipio)||'—'),o:f=>(f.G[0]&&f.G[0].municipio)||(f.cli&&f.cli.municipio)||''},{t:'Estanques',v:f=>ne(f)||'—',o:ne,n:1},{t:'m³',v:f=>sm(f,'m3')?acuiEst.nf(sm(f,'m3')):'—',o:f=>sm(f,'m3'),n:1},{t:'Informes',v:f=>sm(f,'informes'),o:f=>sm(f,'informes'),n:1},{t:'Muestreos',v:f=>sm(f,'muestreos'),o:f=>sm(f,'muestreos'),n:1},{t:'Última visita',v:f=>uv(f)?corta(uv(f)):'—',o:uv,no:1},{t:'Acceso',v:f=>tagAcceso(f)+(f.c&&f.c.plan?tagPlan(f.c):'')},{t:'',v:f=>accionesF(f)}],L,f=>`data-fl="${h(claveF(f))}"`);return}
-    $('#lc').innerHTML=L.length?(li?CABL+L.map(filaCliente).join(''):L.map(tarjetaCliente).join('')):`<p class="empty">${FA.length?(q?'No hay clientes con ese nombre.':'No hay clientes aquí.'):'Aún no hay clientes. Toca <b>＋ Nueva cuenta</b>, o créalos en Visita o en Monitoreo.'}</p>`;paginarE();document.querySelectorAll('#lc .gjs.va').forEach(paginarG)};
+    const L=FI.filter(f=>estadoF(f)===fC&&(!q||f.busca.includes(q))),R=listaFichas(L,'clientes');$('#lc').className=R.cls;
+    $('#lc').innerHTML=L.length?R.html:`<p class="empty">${FA.length?(q?'No hay clientes con ese nombre.':'No hay clientes aquí.'):'Aún no hay clientes. Toca <b>＋ Nueva cuenta</b>, o márcalos como «Cliente de AcuiSuite» en Visita.'}</p>`;paginarE();document.querySelectorAll('#lc .gjs.va').forEach(paginarG)};
   pintar();
   acuiListas.al('clientes',()=>{if($('#lc'))pintar()});
   $('#qC').oninput=e=>{qC=e.target.value;pintar()};
@@ -625,6 +623,21 @@ function tarjetaCliente(f){const {c,cli,G}=f,ni=G.reduce((a,g)=>a+g.informes,0),
    <div class="pie"><div class="row" style="gap:6px">${tagAcceso(f)}${c&&c.plan?tagPlan(c):''}${G.some(g=>g.prueba)?'<span class="tag a" title="Tiene informes o muestreos inventados">Datos de prueba</span>':''}</div><div class="accs">${accionesF(f)}</div></div></div>`}
 /* lo que se puede hacer con el cliente según su estado; igual en la ficha y en el listado */
 function accionesF(f){const {c,cli}=f;return estadoF(f)!=='activo'?`<button type="button" class="btn sm" data-r="${h(claveF(f))}">${estadoF(f)==='borrado'?'Recuperar':sinU(c)?(c.usuarios>1?'Elegir usuarios':'Activar usuario'):'Reactivar'}</button>${c&&c.borrada?`<small>Se borra del todo el ${corta(c.borraEl)}. Tus informes se conservan.</small>`:estadoF(f)==='borrado'?'<small>Sus informes y muestreos se conservan.</small>':''}`:c?(cli?'':`<button type="button" class="btn sm" data-ev="${c.id}" title="Para hacerle informes y muestreos desde tu cuenta">Agregar a mi Visita y Monitoreo</button>`):`<button type="button" class="btn sm" data-nc="${h(cli.id)}">Crearle su cuenta</button>`}
+/* 1.5.108: la misma lista (Cuadrícula · Lista · Tabla, con «Ordenar por») para Clientes y para Asesoría técnica */
+function listaFichas(L,key){const vw=acuiListas.vista(key),oc=acuiListas.orden(key),
+     uv=f=>f.G.map(g=>g.ultimaVisita).sort().pop()||'',ne=f=>f.G.reduce((a,g)=>a+nEstG(g),0)||(f.c&&f.c.estanques)||0,sm=(f,k)=>f.G.reduce((a,g)=>a+(+g[k]||0),0);
+    if(oc==='por')L.sort((a,b)=>acuiListas.cmp((a.cli&&a.cli.por)||'',(b.cli&&b.cli.por)||'')||acuiListas.cmp(a.nombre,b.nombre));else if(oc!=='az')L.sort((a,b)=>oc==='vis'?uv(b).localeCompare(uv(a)):oc==='est'?ne(b)-ne(a):sm(b,'informes')-sm(a,'informes'));else L.sort((a,b)=>acuiListas.cmp(a.nombre,b.nombre));
+    const li=vw==='l',cls=li&&L.length?'lcl':'vcards';
+    if(vw==='t'&&L.length)return {cls,html:acuiListas.tabla(key,[{t:key==='asesoria'?'Productor':'Cliente',v:f=>`<button type="button" class="lkT" data-ab="${h(claveF(f))}"><b>${h(f.nombre)}</b></button>`,o:f=>f.nombre},{t:'Granjas',v:f=>h(f.G.map(g=>g.nombre||'Granja').join(', ')||'—'),o:f=>f.G.length},{t:'Municipio',v:f=>h([...new Set(f.G.map(g=>g.municipio).filter(Boolean))].join(', ')||(f.cli&&f.cli.municipio)||'—'),o:f=>(f.G[0]&&f.G[0].municipio)||(f.cli&&f.cli.municipio)||''},{t:'Estanques',v:f=>ne(f)||'—',o:ne,n:1},{t:'m³',v:f=>sm(f,'m3')?acuiEst.nf(sm(f,'m3')):'—',o:f=>sm(f,'m3'),n:1},{t:'Informes',v:f=>sm(f,'informes'),o:f=>sm(f,'informes'),n:1},{t:'Muestreos',v:f=>sm(f,'muestreos'),o:f=>sm(f,'muestreos'),n:1},{t:'Última visita',v:f=>uv(f)?corta(uv(f)):'—',o:uv,no:1},key==='asesoria'?{t:'Creada por',v:f=>f.cli&&f.cli.por?h(f.cli.por):'—',o:f=>(f.cli&&f.cli.por)||''}:{t:'Acceso',v:f=>tagAcceso(f)+(f.c&&f.c.plan?tagPlan(f.c):'')},{t:'',v:f=>accionesF(f)}],L,f=>`data-fl="${h(claveF(f))}"`)};
+    return {cls,html:li?CABL+L.map(filaCliente).join(''):L.map(tarjetaCliente).join('')}}
+/* 1.5.108: «Clientes» = clientes de AcuiSuite (tienen cuenta, o están marcados «Cliente de AcuiSuite»); los demás van en Mi granja › Asesoría técnica */
+const esCliF=f=>!!f.c||!!(f.cli&&f.cli.cliente===true),esMiaF=f=>!!(f.cli&&f.cli.propio&&!f.c);
+/* una sola vez: los clientes de Visita que ya tienen su cuenta, y «Cliente de prueba», pasan a «Clientes» (pedido del dueño, 1.5.108). Solo toca los que nunca se marcaron */
+async function migraClientes108(FI){const nor=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  const T=FI.filter(f=>f.cli&&f.cli.cliente==null&&!esMiaF(f)&&(f.c||nor(f.cli.nombre)==='cliente de prueba'));if(!T.length)return;
+  try{const it=((await api('pull',{since:0,tipo:'cliente'})).items||[]).filter(x=>!x.del&&x.json),out=[];
+    T.forEach(f=>{const x=it.find(y=>y.id===f.cli.id);if(!x)return;let o;try{o=JSON.parse(x.json)}catch(e){return}if(o.cliente!=null)return;o.cliente=true;o.upd=Date.now();out.push({id:o.id,tipo:'cliente',upd:o.upd,json:JSON.stringify(o)});f.cli.cliente=true});
+    if(out.length)await api('push',{items:out})}catch(e){console.warn('migraClientes108',e)}}
 /* un cliente en una línea (vista de listado) */
 const CABL='<div class="lfi cb"><span>Cliente y granja</span><span>Estanques</span><span>Informes y muestreos</span><span>Acceso</span><span></span><span></span></div>';
 function filaCliente(f){const {c,cli,G}=f,s=k=>G.reduce((a,g)=>a+(+g[k]||0),0),ul=G.map(g=>g.ultimaVisita).sort().pop(),ne=G.reduce((a,g)=>a+nEstG(g),0)||(c&&c.estanques)||0,m3=s('m3'),mu=s('muestreos'),fa=G.reduce((a,g)=>a+acuiEst.lista(g).filter(n=>acuiEst.falta(acuiEst.de(g,n))).length,0);
@@ -876,7 +889,7 @@ async function vUsuarios(){
   mensajeEquipo();
 }
 /* 1.5.75: la granja del dueño de la plataforma. Es un cliente de la cuenta principal marcado como propio: sale en Visita y en Monitoreo como los demás, sin plan ni límite de estanques.
-   1.5.107: dos fichas arriba que nunca se mezclan: «Mis granjas» (las propias) y «Granjas que asesoro» (las de los clientes, las haya creado el dueño o su socio: cada una dice quién la creó) */
+   1.5.107: dos fichas arriba que nunca se mezclan: «Mis granjas» (las propias) y «Asesoría técnica» (antes «Granjas que asesoro»; las haya creado el dueño o su socio: cada una dice quién la creó). 1.5.108: los clientes con cuenta van en Clientes */
 const MGI={mias:'<path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',ase:'<circle cx="8" cy="7.5" r="3"/><path d="M2.5 19c0-3.2 2.5-5.3 5.5-5.3 1.4 0 2.700.4 3.700 1.200"/><path d="M13 14.5l4.5-3.5 4.5 3.5M14.3 13.6V20h6.4v-6.4"/><path d="M16.5 20v-2.600h2V20"/>'};
 const mgSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${MGI[k]}</svg>`;
 let MGV=(()=>{try{return localStorage.getItem('acuipanel:mgV')==='ase'?'ase':'mias'}catch(e){return 'mias'}})();
@@ -887,18 +900,21 @@ async function vMiGranja(){const A=$('#app');A.innerHTML='<p class="empty">Carga
   const guarda=c=>{c.upd=Date.now();return api('push',{items:[{id:c.id,tipo:'cliente',upd:c.upd,json:JSON.stringify(c)}]})};
   const crear=async()=>{let c=yo;if(!c){c={id:'c'+Math.random().toString(36).slice(2,12),creado:Date.now(),nombre:YO().nombre||'Mi granja',correo:YO().correo||'',telefono:YO().whatsapp||'',documento:'',municipio:'',propia:YO().usuario}}dlgGranja({cuenta:0,cliente:c.id,nombre:c.nombre,antes:yo?null:()=>guarda(c),propia:1},vMiGranja)};
   /* las de los clientes: las mismas fichas de Clientes, sin las propias (las marcadas «Mías» en Visita también van con las mías) */
-  const FA=fichasClientes().filter(f=>estadoF(f)!=='borrado'),esMia=f=>f.cli&&f.cli.propio&&!f.c,MI=FA.filter(esMia),AS=FA.filter(f=>!esMia(f)),
+  const FA=fichasClientes().filter(f=>estadoF(f)!=='borrado'),esMia=esMiaF,MI=FA.filter(esMia),AS=FA.filter(f=>!esMia(f)&&!esCliF(f)),
     nE=L=>L.reduce((a,f)=>a+f.G.reduce((b,g)=>b+nEstG(g),0),0),nG=L=>L.reduce((a,f)=>a+f.G.length,0),
     m3M=mias.reduce((a,g)=>a+acuiEst.total(g),0),nEM=mias.reduce((a,g)=>a+acuiEst.lista(g).length,0)+nE(MI),nGM=mias.length+nG(MI),
     fic=(k,t,d,n)=>`<button type="button" class="mgF${MGV===k?' on':''}" data-mg="${k}" aria-pressed="${MGV===k}"><span class="mgIc ${k}">${mgSvg(k)}</span><span class="tx"><b>${t}</b><small>${d}</small><em>${n}</em></span></button>`;
-  const cab=`<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Mis granjas y las que asesoro</h2><p class="help">Toca una ficha para ver sus granjas. Las dos nunca se mezclan.</p></div><button class="btn pri" id="mgN">＋ Agregar granja</button></div>
-    <div class="mgFs">${fic('mias','Mis granjas','Las que manejas tú: tu propia producción.',[pl(nGM,'granja'),pl(nEM,'estanque'),m3M?acuiEst.nf(m3M)+'\u00a0m³':''].filter(Boolean).join(' · '))}${fic('ase','Granjas que asesoro','Las de los clientes que contratan tu asesoría, las crees tú o tu socio.',[pl(AS.length,'cliente'),pl(nG(AS),'granja'),pl(nE(AS),'estanque')].join(' · '))}</div></div>`;
+  const cab=`<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Mis granjas y Asesoría técnica</h2><p class="help">Toca una ficha para ver sus granjas. Las dos nunca se mezclan.</p></div><button class="btn pri" id="mgN">＋ Agregar granja</button></div>
+    <div class="mgFs">${fic('mias','Mis granjas','Las que manejas tú: tu propia producción.',[pl(nGM,'granja'),pl(nEM,'estanque'),m3M?acuiEst.nf(m3M)+'\u00a0m³':''].filter(Boolean).join(' · '))}${fic('ase','Asesoría técnica','Las granjas de los productores que contratan tu asesoría, las crees tú o tu socio.',[pl(AS.length,'productor'),pl(nG(AS),'granja'),pl(nE(AS),'estanque')].join(' · '))}</div></div>`;
   const agregar=()=>pregDe(yo,AS,crear,guarda);
   const enlaza=()=>{A.querySelector('.mgFs').onclick=e=>{const b=e.target.closest('[data-mg]');if(!b||b.dataset.mg===MGV)return;MGV=b.dataset.mg;try{localStorage.setItem('acuipanel:mgV',MGV)}catch(x){}vMiGranja()};$('#mgN').onclick=agregar};
   if(MGV==='ase'){
-    A.innerHTML=cab+`<div class="card"><h2>Granjas que asesoro</h2><p class="help">${AS.length?'Cada ficha dice quién la creó. Toca una para ver sus estanques, informes y muestreos.':''}</p><div class="vcards" id="mgL">${AS.length?AS.sort((a,b)=>acuiListas.cmp(a.nombre,b.nombre)).map(f=>tarjetaCliente(f)).join(''):'<p class="empty">Todavía no tienes granjas de clientes. Toca <b>＋ Agregar granja</b> y escoge «De un cliente que asesoro».</p>'}</div></div>`;
+    const qA=(window.QASE||'').toLowerCase().trim(),LA=AS.filter(f=>!qA||f.busca.includes(qA)),RA=listaFichas(LA,'asesoria');
+    A.innerHTML=cab+`<div class="card"><h2>Asesoría técnica</h2><p class="help">${AS.length?'Las granjas de los productores que contratan tu asesoría. Cada una dice quién la creó. Toca una para ver sus estanques, informes y muestreos. Los clientes con cuenta en AcuiSuite están en Gestión de usuarios › Clientes.':''}</p>${AS.length?`<input class="inp search" id="qA" placeholder="Buscar productor, granja o municipio…" value="${h(window.QASE||'')}">`+acuiListas.barra('asesoria',{o:[['az','Nombre A–Z'],['vis','Visita más reciente'],['est','Más estanques'],['inf','Más informes'],['por','Quién la creó']]}):''}<div class="${RA.cls}" id="mgL">${AS.length?(LA.length?RA.html:'<p class="empty">No hay granjas con ese nombre.</p>'):'<p class="empty">Todavía no tienes granjas en Asesoría técnica. Toca <b>＋ Agregar granja</b> y escoge «De un productor que asesoro».</p>'}</div></div>`;
+    if($('#qA')){$('#qA').oninput=e=>{window.QASE=e.target.value;clearTimeout(window.__qAT);window.__qAT=setTimeout(()=>{vMiGranja().then(()=>{const i=$('#qA');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}})},250)}}
+    acuiListas.al('asesoria',()=>{if(TAB==='migranja'&&MGV==='ase')vMiGranja()});
     enlaza();document.querySelectorAll('#mgL .gjs.va').forEach(paginarG);
-    $('#mgL').onclick=async e=>{const es=e.target.closest('[data-est]'),ab=e.target.closest('[data-ab],[data-m]');
+    $('#mgL').onclick=async e=>{const es=e.target.closest('[data-est]'),ab=e.target.closest('[data-ab],[data-m]')||(!e.target.closest('button,a')&&(t=>t&&{dataset:{ab:t.dataset.fl}})(e.target.closest('[data-fl]')));
       if(es||ab){const t=es&&es.closest('[data-cf]'),f=AS.find(x=>claveF(x)===(t?t.dataset.cf:ab.dataset.ab||ab.dataset.m));if(f)abrirF(f,t?{g:t.dataset.ge,e:es.dataset.est}:{g:ab.dataset.gr||''});return}
       const n=e.target.closest('[data-nc]'),v=e.target.closest('[data-ev]'),r=e.target.closest('[data-r]');
       if(n){const f=AS.find(x=>x.cli&&x.cli.id===n.dataset.nc);if(f)dlgNuevaCuenta(0,preCliente(f.cli,f.G));return}
@@ -917,7 +933,7 @@ async function vMiGranja(){const A=$('#app');A.innerHTML='<p class="empty">Carga
 function pregDe(yo,AS,crear,guarda){const cl=AS.filter(f=>f.cli).sort((a,b)=>acuiListas.cmp(a.nombre,b.nombre));
   modal(`<div class="dlgCab">${SIL()}<div style="flex:1;min-width:0"><h2>Agregar granja</h2><p>¿De quién es esta granja?</p></div></div><div class="dlgCu">
    <div class="mgFs dlg"><label class="mgF on"><input type="radio" name="de" value="mia" checked><span class="mgIc mias">${mgSvg('mias')}</span><span class="tx"><b>Es mía</b><small>La manejo yo. Sale en «Mis granjas».</small></span></label>
-   <label class="mgF"><input type="radio" name="de" value="ase"><span class="mgIc ase">${mgSvg('ase')}</span><span class="tx"><b>De un cliente que asesoro</b><small>Sale en «Granjas que asesoro», con su cliente.</small></span></label></div>
+   <label class="mgF"><input type="radio" name="de" value="ase"><span class="mgIc ase">${mgSvg('ase')}</span><span class="tx"><b>De un productor que asesoro</b><small>Sale en «Asesoría técnica», con su productor.</small></span></label></div>
    <div id="deC" hidden style="margin-top:12px"><div class="grid">${cl.length?`<label class="fl"><span>Cliente</span><select class="inp" name="cli"><option value="">Un cliente nuevo…</option>${cl.map(f=>`<option value="${h(f.cli.id)}">${h(f.nombre)}</option>`).join('')}</select></label>`:''}<label class="fl" id="deN"><span>Nombre del cliente nuevo *</span><input class="inp" name="nuevo" maxlength="120" autocomplete="off" placeholder="ej. Juan Pérez o Asociación Los Peces"></label></div></div>
    <div id="st"></div><div class="pieDlg"><p class="nt">Después escribes el nombre de la granja y sus estanques.</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Seguir</button></div></div>`,d=>{
     const de=()=>$('[name=de]:checked',d).value,sc=$('[name=cli]',d),pinta=()=>{d.querySelectorAll('.mgF').forEach(x=>x.classList.toggle('on',x.querySelector('input').checked));$('#deC',d).hidden=de()!=='ase';$('#deN',d).hidden=!!(sc&&sc.value)};
