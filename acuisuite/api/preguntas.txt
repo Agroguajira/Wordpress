@@ -504,6 +504,13 @@
 ✏️ Al crear o editar un cliente, en **¿De quién son estas granjas?** escoge **Mías**, **Cliente de AcuiSuite** o **Asesoría técnica**.
 🧾 En el Panel, **Gestión de usuarios › Clientes** muestra solo los clientes de AcuiSuite. En **Mi granja** hay dos fichas: **Mis granjas** y **Asesoría técnica**. Cada granja dice quién la creó («Creada por…»), tú o tu socio.
 ➕ Al tocar **＋ Agregar granja** te pregunta primero si **es tuya** o **de un productor que asesoras**.
+? tomas-dia | ¿Cómo hago las 3 tomas del día en Monitoreo? | tomas dia pestañas toma 1 toma 2 toma 3 otra toma registro del dia
+💧 En **Monitoreo › Evaluar**, escoge la granja y el estanque. Arriba de los cuadros sale **Registro del día** con una pestaña por toma: **Toma 1 · mañana**, **Toma 2 · mediodía**, **Toma 3 · tarde**.
+✅ Las guardadas dicen ✓ y su hora. Toca una para abrirla. **＋ Otra toma** abre una nueva del mismo día.
+📊 Cada cuadro muestra el valor de la toma anterior, para comparar.
+? cam-proy | ¿Puedo hacer la proyección de camarón? | camaron proyeccion presupuesto postlarvas vannamei
+🦐 Sí. En **Presupuesto y Proyección**, en **Especie a cultivar**, escoge **Camarón**. Los textos dicen postlarvas y camarones.
+⚖️ La curva llega a unos 23 g en 24 semanas: ajusta el peso de cosecha y la mortalidad a tu granja.
 ? act-sesion | ¿Cómo veo lo que hizo alguien en el Panel? | registro actividades sesion entro hizo quien cambios
 📋 En el Panel, **Sistema › Registro de actividades**. Cada «Entró · Sesión» es una fila que se abre.
 👆 Tócala y ves todo lo que esa persona hizo en esa sesión, hasta que volvió a entrar.

@@ -17,11 +17,15 @@
 | Panel › Mi granja › Asesoría técnica: buscador, Cuadrícula · Lista · Tabla y «Ordenar por» (también «Quién la creó»); `listaFichas()` compartida con Clientes | ✅ hecho |
 | Registro de actividades: cada «Entró · Sesión» se abre y muestra lo que esa persona hizo en esa sesión (`agrupaSes`) | ✅ hecho |
 | Íconos de colores en la fila de abajo del Panel; AcuiSoft Fish con su logo (`iconos/suite/acuisoft-fish.webp`) | ✅ hecho |
+| Monitoreo › Evaluar: **registro del día** con pestañas Toma 1 · mañana / Toma 2 · mediodía / Toma 3 · tarde / ＋ Otra toma (`pintaTomas`, `tomasDelDia`, `abrirToma`, `#tomasDia`); cada cuadro dice el valor de la toma anterior (`.antes`). Cada toma sigue siendo su propio registro | ✅ hecho |
+| Visita › Ajustes: «Rangos de referencia · Camarón» propios (`ajustes.rangosCam`, `PCAM()`) | ✅ hecho |
+| Presupuesto y Proyección: especie **Camarón** (curva de referencia semi-intensiva: 0,05 → 23,4 g en 24 semanas, alimento 12 % → 1,9 % de la biomasa); textos con postlarvas/camarones (`PAL_CAM`); colores en PDF/Excel | ✅ hecho |
+| App Android preparada: versionName 1.5.108, versionCode 25 en la rama `claude/project-thread-qhb47i` de `Agroguajira/acuisuite-android` (se compila al publicar) | ⏳ en curso |
 | Manual, AcuiBoot y novedades | ✅ hecho |
 
 **Le toca al usuario:**
 1. 👤 Ver las imágenes de muestra y escribir «Publica».
-2. 👤 Ver la imagen del registro del día con pestañas de tomas y escribir «Programa» si le gusta.
+2. 👤 Revisar la curva de camarón (peso por semana y % de alimento) y decir si la ajusto a sus datos.
 3. 👤 Crear la clave en Panel › Gestión de usuarios › AcuiSoft Fish y dársela al desarrollador de AcuiSoft Fish con el paquete (trae el traslado de las cuentas que ya existen, `acuisuite_traslado.php`).
 4. 👤 Definir si con 6 meses de AcuiSoft Fish va AcuiSuite de obsequio (hoy solo con 1 año).
 5. 👤 Cambiar la clave de la base de datos de AcuiSoft Fish (el zip la traía escrita).
@@ -30,12 +34,10 @@
 8. 👤 Pegar el token de solo lectura de `Agroguajira/acuisuite` en Panel › Sistema › Actualizaciones.
 
 **Falta (pendiente):**
-- ⬜ Registro por estanque y día con pestañas Toma 1 · Toma 2 · Toma 3 · + Otra toma (imagen de muestra lista, espera «Programa»).
 - ⬜ Restringir herramientas de la suite para cuentas Fish de 6 meses, si el usuario lo decide.
-- ⬜ Camarón en las demás herramientas (Presupuesto y Proyección, Feed, Volumen…).
-- Los rangos propios del usuario («Mis rangos» de Visita) no se aplican a Camarón.
+- ⬜ Camarón en Feed (tabla de proteína: necesita los alimentos de camarón que usa el usuario). Volumen ya usa la especie del estanque.
 - Quitar `acuisuite/` y sus zips del repositorio `wordpress` cuando el sitio lea del repositorio nuevo.
-- App Android todavía en la 1.5.56.
+- App Android: la 1.5.108 se compila y se sube a `descargas/` al publicar (antes 1.5.56).
 - El repositorio privado `Agroguajira/Acuisoft-Fish` existe; no está conectado aquí (no hace falta para la conexión).
 - Los puntos de la sección 4.
 
