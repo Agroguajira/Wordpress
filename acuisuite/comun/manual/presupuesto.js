@@ -202,7 +202,7 @@ ACUI_MAN.presupuesto = { titulo: 'Presupuesto y Proyección', cats: [
 <p>Toca <b>Exportar</b> y escoge el formato.</p><ul><li><b>PDF</b>: sale la pestaña en la que estás. Eliges carta o tabloide, horizontal o vertical, y con <b>Vista previa</b> lo ves antes. El documento entra completo en cualquier tamaño: si se pasa por poco, se ajusta a una hoja; si es largo, sigue en más hojas. El encabezado lleva el logo de Agroindustriales de la Guajira.</li>
 <li><b>Excel</b>: hojas PRESUPUESTO, Costos Insumos, Proyección Cosecha y Cronograma de inversión, con los colores de la plantilla y fórmulas.</li>
 <li><b>Descargar</b> o <b>Compartir</b> (WhatsApp, correo, Drive).</li></ul>
-<div class="ojo">Costos de insumos y Ciclos no se exportan mientras estén vacíos.</div>` }
+<div class="ojo">Costos de insumos y Ciclos no se exportan mientras estén vacíos. Si hay ítems sin cantidad o sin precio, sale el aviso <b>Faltan: …</b> con <b>Completar ahora</b>: la vista previa se ve, pero Descargar y Compartir quedan en gris hasta completarlos.</div>` }
 ]},
 { n: 'Preguntas frecuentes', a: [
 { id: 'p-faq', t: 'Preguntas frecuentes del presupuesto', k: 'dudas bultos no cuadra', h: `
