@@ -2303,7 +2303,7 @@ function vistaSeguimiento(btn, modo){
     // detalle de cada estanque
     dets.forEach(function(x){ var K = x.kd, pf = hjA ? 5 : 3, cw = (AN-(pf-1)*3)/pf, dh = cw*316/360; var fr0 = PH-13-y-12.5; if (dh > fr0 && fr0 > dh*.8){ dh = fr0; cw = dh*360/316; } sec(x.e+' en detalle'+(x.h.etapa ? ' · '+x.h.etapa : ''), dh+3);
       K.forEach(function(k,i){ var c = i%pf; if (!c && i){ y += dh+2.5; cabe(dh); } img('d|'+x.e+'|'+k, M+c*(cw+3), y, cw); }); y += dh+3; tDia(x.e); /* 1.5.103: tomas del día del estanque, junto a su detalle */
-      x.evk.forEach(function(k,i){ var ew = x.evw, eh = x.evh, c = i%x.evn, solo = x.evn === 2 && !c && i === x.evk.length-1; if (!c) cabe(eh+(solo?5:16)); var bx = M+c*(ew+5); fn(1,8.5); col(NV); doc.text(txtPdf((D.U.length > 1 ? x.e+' · ' : '')+nomP(k)+' en el tiempo'), bx, y+3); img('e|'+x.e+'|'+k, bx, y+4, ew); var hx = x.evd[k].h, yt = y+eh+7, xt = bx, wt = ew; if (solo){ xt = bx+ew+5; yt = y+12; }
+      /* 1.5.107: si las gráficas «en el tiempo» casi caben en la hoja, se achican un poco en vez de dejar la hoja medio vacía */ (function(){ var lf = PH-13-y, nd = x.evh+16; x.evf = nd > lf && lf >= x.evh*.55+16 ? (lf-16)/x.evh : 1; })(); x.evk.forEach(function(k,i){ var ew = x.evw*x.evf, eh = x.evh*x.evf, c = i%x.evn, solo = x.evn === 2 && !c && i === x.evk.length-1; if (!c) cabe(eh+(solo?5:16)); var bx = M+c*(ew+5); fn(1,8.5); col(NV); doc.text(txtPdf((D.U.length > 1 ? x.e+' · ' : '')+nomP(k)+' en el tiempo'), bx, y+3); img('e|'+x.e+'|'+k, bx, y+4, ew); var hx = x.evd[k].h, yt = y+eh+7, xt = bx, wt = ew; if (solo){ xt = bx+ew+5; yt = y+12; }
         fn(1,8.5); col(NV); doc.text(txtPdf(hx[0]), xt, yt); fn(0,7.3); col(SU); doc.text(doc.splitTextToSize(txtPdf(hx[1]), wt).slice(0,4), xt, yt+3.4); if (c === x.evn-1 || i === x.evk.length-1) y += eh+(solo?6:18); }); });
     if (!mapaPrimero) mapaF();
     tDia();
@@ -2325,7 +2325,10 @@ function vistaSeguimiento(btn, modo){
     y = doc.lastAutoTable.finalY+3;
     // por verificar
     if (D.ver.length){ var vw = (AN-8)/2, hv = D.ver.map(function(x){ fn(0,8.3); return 6+doc.splitTextToSize(txtPdf(x[1]), vw).length*3.6; }); sec('Por verificar antes de decidir', Math.max(hv[0], hv[1]||0)); for (var i=0;i<D.ver.length;i+=2){ var hh = Math.max(hv[i], hv[i+1]||0)+2.5; cabe(hh); [i,i+1].forEach(function(q,c){ var x = D.ver[q]; if (!x) return; var bx = M+c*(vw+8); raya(bx, y-1, bx+vw); fn(1,9); col(NV); doc.text(txtPdf(x[0]), bx, y+3.2); fn(0,8.3); col(SU); doc.text(doc.splitTextToSize(txtPdf(x[1]), vw), bx, y+7.2); }); y += hh; } }
-    y += 2; cabe(22); raya(M, y, PW-M); y += 4; metodo(D).forEach(function(t){ parr(t, M, AN, 7.4, SU, 3.2); y += 1; });
+    /* 1.5.107: la nota final no deja una hoja casi vacía: si no cabe en la hoja, se achica un poco la letra; solo si aun así no cabe pasa a otra */
+    var MT = metodo(D), altoM = function(fz, lh){ fn(0, fz); return 6+MT.reduce(function(a,t){ return a+doc.splitTextToSize(txtPdf(String(t).replace(/<[^>]+>/g,'')), AN).length*lh+1; }, 0); }, quedaM = PH-13-y-2, fzM = 7.4, lhM = 3.2;
+    if (altoM(7.4, 3.2) > quedaM && altoM(6.4, 2.75) <= quedaM){ fzM = 6.4; lhM = 2.75; }
+    y += 2; cabe(Math.min(altoM(fzM, lhM), 60)); raya(M, y, PW-M); y += 4; MT.forEach(function(t){ parr(t, M, AN, fzM, SU, lhM); y += 1; });
     var np = doc.internal.getNumberOfPages();
     for (var i=1;i<=np;i++){ doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(120,130,150); doc.text(txtPdf('© AcuiSuite 2026 · Agroindustriales de la Guajira'), M, PH-6); doc.text('Página '+i+' de '+np, PW-M, PH-6, {align:'right'}); }
     var blob = doc.output('blob'); fin();
