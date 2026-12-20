@@ -20,11 +20,11 @@
 | Monitoreo › Evaluar: **registro del día** con pestañas Toma 1 · mañana / Toma 2 · mediodía / Toma 3 · tarde / ＋ Otra toma (`pintaTomas`, `tomasDelDia`, `abrirToma`, `#tomasDia`); cada cuadro dice el valor de la toma anterior (`.antes`). Cada toma sigue siendo su propio registro | ✅ hecho |
 | Visita › Ajustes: «Rangos de referencia · Camarón» propios (`ajustes.rangosCam`, `PCAM()`) | ✅ hecho |
 | Presupuesto y Proyección: especie **Camarón** (curva de referencia semi-intensiva: 0,05 → 23,4 g en 24 semanas, alimento 12 % → 1,9 % de la biomasa); textos con postlarvas/camarones (`PAL_CAM`); colores en PDF/Excel | ✅ hecho |
-| App Android preparada: versionName 1.5.108, versionCode 25 en la rama `claude/project-thread-qhb47i` de `Agroguajira/acuisuite-android` (se compila al publicar) | ⏳ en curso |
+| App Android **1.5.108** (versionCode 25): release v1.5.108 de `Agroguajira/acuisuite-android`, `descargas/AcuiSuite-1.5.108.apk` y `descargas/app.json` (las tabletas con la app vieja ven el aviso «Actualizar app») | ✅ hecho |
 | Manual, AcuiBoot y novedades | ✅ hecho |
 
 **Le toca al usuario:**
-1. 👤 Ver las imágenes de muestra y escribir «Publica».
+1. ✅ Publicada el 20 de diciembre (el usuario escribió «Publica»).
 2. 👤 Revisar la curva de camarón (peso por semana y % de alimento) y decir si la ajusto a sus datos.
 3. 👤 Crear la clave en Panel › Gestión de usuarios › AcuiSoft Fish y dársela al desarrollador de AcuiSoft Fish con el paquete (trae el traslado de las cuentas que ya existen, `acuisuite_traslado.php`).
 4. 👤 Definir si con 6 meses de AcuiSoft Fish va AcuiSuite de obsequio (hoy solo con 1 año).
@@ -35,9 +35,8 @@
 
 **Falta (pendiente):**
 - ⬜ Restringir herramientas de la suite para cuentas Fish de 6 meses, si el usuario lo decide.
-- ⬜ Camarón en Feed (tabla de proteína: necesita los alimentos de camarón que usa el usuario). Volumen ya usa la especie del estanque.
+- 👤 Camarón en Feed: el usuario está desarrollando la tabla de camarón; cuando la mande, se programa. Volumen ya usa la especie del estanque.
 - Quitar `acuisuite/` y sus zips del repositorio `wordpress` cuando el sitio lea del repositorio nuevo.
-- App Android: la 1.5.108 se compila y se sube a `descargas/` al publicar (antes 1.5.56).
 - El repositorio privado `Agroguajira/Acuisoft-Fish` existe; no está conectado aquí (no hace falta para la conexión).
 - Los puntos de la sección 4.
 
@@ -70,7 +69,7 @@
 - **Código fuente:** repositorio privado `Agroguajira/acuisuite`, carpeta `acuisuite/` (los archivos van en la raíz del sitio). Hasta que el usuario pegue el token, `Agroguajira/wordpress` tiene una copia igual de respaldo: publica en los dos.
 - **Publicar una versión:** subir `AV_VERSION` en `acuisuite/api/index.php` y los `?v=` de los archivos (y `VERSION` de `sw.js`), agregar la entrada en `acuisuite/novedades.json`, actualizar el manual (`acuisuite/comun/manual/`), ejecutar `python3 herramientas/empaquetar-acuisuite.py`, dejar en `dist/` solo los 3 últimos zips, actualizar este informe y subir todo en un commit a `main`. La acción de GitHub crea el *release* con el zip.
 - **Instalación en Hostinger:** Panel › Sistema › Actualizaciones (solo el dueño). Busca la versión nueva cada 15 minutos, revisa la huella de cada archivo (`acuisuite.json`), guarda copia, instala y vuelve sola a la anterior si algo falla. Nunca toca `api/config.php`, `api/respaldos/` ni `api/archivos/`. Con token lee `Agroguajira/acuisuite`; sin token, `Agroguajira/wordpress`.
-- **App de Android:** repositorio `Agroguajira/acuisuite-android`. Última APK: **1.5.56, versionCode 24**.
+- **App de Android:** repositorio `Agroguajira/acuisuite-android`. Última APK: **1.5.108, versionCode 25**.
 
 ## 2. Historial reciente
 
@@ -101,7 +100,7 @@
 4. (D) App de computador sin los íconos del navegador (activar una vez la flecha de la barra de título).
 5. (E/G) Cliente de Visita que no salía en el Panel y lista que solo se refrescaba con F5.
 6. (H) Registro de actividades con Vista previa en PDF.
-7. App de Android sigue en 1.5.56: decidir APK nueva y Play Store.
+7. App de Android en 1.5.108: falta decidir la publicación en Play Store.
 
 ## 5. Qué hacer a continuación
 
