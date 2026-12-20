@@ -11,6 +11,7 @@ ACUI_MAN.vol = { titulo: 'AcuiVol', cats: [
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
 <tr><td><b>Rectangular · Circular · Artesanal</b></td><td>Elige la forma del estanque. Cambian las medidas que debes escribir.</td></tr>
 <tr><td><b>Metros / Centímetros</b></td><td>Elige en qué unidad vas a escribir las medidas.</td></tr>
+<tr><td><b>Letras del dibujo (A, B, H1, H2…)</b></td><td>Toca una letra y se abre un cuadrito para escribir esa medida. Toca <b>Listo</b> o Enter: el campo de abajo se llena solo.</td></tr>
 <tr><td><b>Pausar giro</b></td><td>Detiene o reanuda el giro del dibujo en 3D. También lo puedes girar con el dedo o el mouse.</td></tr>
 <tr><td><b>Exportar</b></td><td>Envía las medidas y los resultados como texto por WhatsApp, correo, o para copiar.</td></tr>
 <tr><td><b>Agregar a una granja</b></td><td>Pasa la forma y las medidas a los estanques de un cliente. Eliges el cliente, la granja y qué estanques son así.</td></tr>

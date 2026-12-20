@@ -1,4 +1,4 @@
-/* AcuiSuite 1.5.106 · Cuadro de cada parámetro (diseño del usuario): borde azul, franja del título,
+/* AcuiSuite 1.5.107 · Cuadro de cada parámetro (diseño del usuario): borde azul, franja del título,
    ícono a la izquierda, línea, estado → unidad → valor a la derecha, barra rojo-naranja-verde-naranja-rojo
    y leyenda Óptimo / Aceptable. Lo usan Monitoreo (Evaluar, Seguimiento) y Visita.
    © AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados. */

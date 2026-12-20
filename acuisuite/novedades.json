@@ -1,5 +1,51 @@
 [
  {
+  "v": "1.5.107",
+  "fecha": "2026-12-20",
+  "notas": [
+   "Panel › Mi granja: dos fichas, «Mis granjas» y «Granjas que asesoro», con «Creada por…». Al agregar una granja te pregunta de quién es.",
+   "Las advertencias del plan llegan también por la campana y el correo, y en Volumen puedes tocar la letra del dibujo para escribir la medida.",
+   "El PDF de Visita trae las «Tomas del día en Monitoreo» y el de Monitoreo ya no deja hojas medio vacías."
+  ],
+  "detalle": [
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "Mi granja tiene dos fichas con ícono y descripción: Mis granjas (las tuyas) y Granjas que asesoro (las de tus clientes, las crees tú o tu socio). Cada una dice quién la creó."
+   },
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "＋ Agregar granja pregunta primero si es tuya o de un cliente que asesoras (uno que ya tienes o uno nuevo)."
+   },
+   {
+    "h": "Visita y Monitoreo",
+    "t": "mejora",
+    "x": "Informes de Visita y los selectores de cliente salen separados en Mis granjas y Granjas que asesoro."
+   },
+   {
+    "h": "Planes",
+    "t": "nuevo",
+    "x": "Advertencias por campana, celular y correo: 7 días antes, al vencer, al pasar a solo ver, el último día y al cerrarse. Al dueño y al socio les llega cuando una cuenta se cierra."
+   },
+   {
+    "h": "Volumen",
+    "t": "nuevo",
+    "x": "Toca la letra del dibujo (A, B, H1, H2…) y escribe la medida en el cuadrito que se abre."
+   },
+   {
+    "h": "Visita",
+    "t": "nuevo",
+    "x": "El PDF del informe trae la tabla «Tomas del día en Monitoreo», con la hora de cada toma y sus valores."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "mejora",
+    "x": "El PDF ya no deja hojas medio vacías: las gráficas «en el tiempo» y la nota final se ajustan a la hoja."
+   }
+  ]
+ },
+ {
   "v": "1.5.106",
   "fecha": "2026-12-20",
   "notas": [

@@ -100,6 +100,7 @@
 2️⃣ Después tienes **5 días para solo ver**: ves y exportas todo, pero no haces cambios.
 3️⃣ Pasados esos 5 días la cuenta se cierra hasta que renueves.
 ⚠️ Arriba te sale una advertencia desde 7 días antes, con la fecha y la hora en que se cierra.
+🔔 También te llega a la campana, al celular y al correo: 7 días antes, cuando vence, cuando pasa a solo ver, el último día y si se cierra.
 4️⃣ Al renovar vuelves a entrar y sigues donde ibas.
 🔒 Tu información **no se borra**.
 ? como-compro | ¿Cómo compro o renuevo? | comprar pagar pago transferencia nequi tarjeta factura renovar adquirir contratar
@@ -501,8 +502,14 @@
 ? est-mias | ¿Cómo separo mis granjas de las de mis clientes? | mis granjas mias propias clientes asesoria asesoro separar mezclar
 🏡 En Visita y Monitoreo las granjas salen en dos partes: **Mis granjas** (las tuyas) y **Granjas que asesoro** (las de tus clientes). Nunca se mezclan.
 ✏️ Al crear o editar un cliente, en **¿De quién son estas granjas?** escoge **Mías** o **De un cliente que asesoro**.
-🐠 Las que llegan de **AcuiSoft Fish** llevan la marca «Viene de AcuiSoft Fish».
+🧾 En el Panel, en **Mi granja**, hay dos fichas: **Mis granjas** y **Granjas que asesoro**. Cada granja de un cliente dice quién la creó («Creada por…»), tú o tu socio.
+➕ Al tocar **＋ Agregar granja** te pregunta primero si **es tuya** o **de un cliente que asesoras**.
+📝 Los informes de Visita también salen separados, y al escoger el cliente del informe o del muestreo salen en dos grupos.
+🐠 Las granjas de **AcuiSoft Fish** no van aquí: son cuentas aparte y se ven en Panel › AcuiSoft Fish.
 👨‍🌾 Si tu cuenta es de una granja (Plan Estándar o Premium), solo ves **Mis granjas**.
+? vol-letra | ¿Puedo escribir la medida tocando el dibujo del estanque? | tocar letra dibujo a h1 h2 medida volumen 3d escribir
+✅ Sí. En **Volumen**, toca la letra del dibujo (**A**, **B**, **H1**, **H2**…) y se abre un cuadrito para escribir esa medida.
+✍️ Toca **Listo** o la tecla Enter. El campo de abajo se llena solo y el volumen se calcula al momento.
 ? est-clientes | ¿Puedo crear clientes? | crear cliente clientes nuevo agregar asesorar productores
 👨‍🔬 Con el **Plan Profesional**, sí, sin límite: en **Visita › Clientes** toca **＋ Nuevo cliente**. Cada uno tiene sus granjas, informes y muestreos.
 🏡 Las cuentas de una granja, como las que vienen con AcuiSoft Fish de 1 año, trabajan con sus propias granjas y sus trabajadores.

@@ -45,7 +45,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Parte de arriba de la tarjeta, o su granja</b></td><td>Abre al cliente dentro del Panel: sus datos, sus granjas con los estanques, sus informes de Visita y sus muestreos de Monitoreo. Con <b>‹ Todos los clientes</b> regresas.</td></tr>
 <tr><td><b>⋮</b></td><td>Abre las opciones del cliente: abrir, agregar granja, standby o borrar.</td></tr>
 <tr><td><b>Configurar estanques</b></td><td>Dentro del cliente. Toca un estanque para poner la especie y la cantidad sembrada, la fecha de siembra, el tipo, el material y las medidas, agrega estanques o borra el que tengas marcado.</td></tr>
-<tr><td><b>Mi granja</b></td><td>Para el dueño y los súper usuarios: registra tu propia granja con sus estanques, sin plan ni límite. Sale también en Visita, Monitoreo y Presupuesto.</td></tr>
+<tr><td><b>Mi granja</b></td><td>Para el dueño y los súper usuarios. Dos fichas que nunca se mezclan: <b>Mis granjas</b> (las tuyas, sin plan ni límite) y <b>Granjas que asesoro</b> (las de tus clientes, con «Creada por…» para saber si la creaste tú o tu socio). <b>＋ Agregar granja</b> pregunta primero de quién es.</td></tr>
 <tr><td><b>Ordenar por · Cuadrícula · Lista · Tabla</b></td><td>Cómo se ordenan y se ven los clientes, los usuarios y los estanques. En la tabla, toca un título para ordenar.</td></tr>
 <tr><td><b>Mis estanques</b></td><td>En el panel del cliente: cuántos estanques tiene, sus tipos y m³, y el cuadro de cada uno. El administrador de la cuenta puede tocarlos para poner sus medidas y su siembra.</td></tr>
 <tr><td><b>Fotos 1, 2, 3… de la tarjeta</b></td><td>Son los estanques de la granja. Al tocar uno se abre el cliente con ese estanque señalado; ahí se configura. Con <b>?</b> es que falta configurarlo. Si no caben todos, pasa con <b>‹ ›</b>.</td></tr>
@@ -133,6 +133,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <li>Pasados esos 5 días la cuenta se <b>cierra</b>: ya no puede entrar y le sale el mensaje «Tu plan venció… Renuévalo para volver a entrar». <b>Su información no se borra.</b></li>
 <li>Al renovar, vuelve a entrar y sigue donde iba.</li></ol>
 <p>El cliente ve una franja de advertencia arriba: <b>7 días antes</b> («Tu plan vence el…»), en las <b>48 horas</b> (cuántas horas le quedan), en los <b>5 días de solo ver</b> (fecha y hora en que se cierra y cuántos días quedan) y el <b>último día</b>, con el botón <b>Escríbenos para renovar</b>.</p>
+<p>Cada paso le llega también al cliente por la <b>campana</b>, el <b>celular</b> y el <b>correo</b>: 7 días antes, cuando vence, cuando pasa a solo ver, el último día y cuando se cierra. Cuando una cuenta se cierra, te llega un aviso a ti y a tu socio.</p>
 <p>La regla es la misma para las cuentas de AcuiSuite y las que llegan de AcuiSoft Fish.</p>
 <p>En Clientes, la tarjeta dice <b>Vence en…</b> (cuando faltan 30 días), <b>Vencido: en las 48 horas</b>, <b>Solo ver (5 días)</b> o <b>Cerrada: debe renovar</b>. Las demos son distintas: se cierran al vencer.</p>
 <p>El plan de <b>1 mes</b> ya no existe: los planes son de <b>6 meses</b> o <b>1 año</b>. Las cuentas que tenían 1 mes conservan su fecha hasta que renueven.</p>` },
