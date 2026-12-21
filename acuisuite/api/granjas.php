@@ -116,6 +116,13 @@ function cliPropio(array $cli, array $cp): bool {
     foreach ([(string)$cp['nombre'], (string)($d['cliente'] ?? '')] as $x) if ($x !== '' && mb_strtolower(trim($x)) === $n) return true;
     return false;
 }
+/* 1.5.112: ¿la granja es del cliente propio de la cuenta? */
+function granjaPropiaDe(int $cu, array $cp, array $g): bool {
+    global $P; $ci = (string)($g['clienteId'] ?? ''); if ($ci === '') return true;
+    $s = db()->prepare("SELECT json FROM {$P}datos WHERE cuenta_id=? AND tipo='cliente' AND borrado=0"); $s->execute([$cu]);
+    foreach ($s as $x) { $j = json_decode((string)$x['json'], true); if (is_array($j) && ($j['id'] ?? '') === $ci) return cliPropio($j, $cp); }
+    return false;
+}
 /* cuántas granjas propias tendría la cuenta si se guardan estos clientes y granjas (los que vienen reemplazan a los guardados) */
 function propiasPro(int $cu, array $cp, array $nuevosC, array $nuevasG): int {
     global $P;

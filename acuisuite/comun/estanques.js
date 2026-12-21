@@ -460,7 +460,7 @@
 (function () {
   function ses() { try { return JSON.parse(localStorage.getItem('acuisuite:sesion') || 'null') || {}; } catch (e) { return {}; } }
   function nor(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
-  function soloMias() { var s = ses(), c = s.cuenta || {}, id = +(c.id || (s.user && s.user.cuenta) || 0); return id > 1 && (c.plan === 'estandar' || c.plan === 'premium' || c.plan === 'honoraria'); }   // 1.5.111: la cuenta de colaborador solo tiene «Mi granja»
+  function soloMias() { var s = ses(), c = s.cuenta || {}, id = +(c.id || (s.user && s.user.cuenta) || 0); return id > 1 && (c.plan === 'estandar' || c.plan === 'premium'); }
   function es(c) {
     if (!c) return false; if (c.propia) return true; if (c.propio === true) return true; if (c.propio === false) return false; if (soloMias()) return true;
     var s = ses(), n = nor(c.nombre); if (!n) return false;

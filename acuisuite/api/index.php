@@ -16,7 +16,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const AV_VERSION = '1.5.111';
+const AV_VERSION = '1.5.112';
 const SUITE_COOKIE = 'acuisuite';
 const ESQUEMA = 'v18';
 
@@ -1455,7 +1455,7 @@ function push(array $items, array $yo): array {
         $antes = $db->prepare("SELECT tipo, borrado, json FROM {$P}datos WHERE cuenta_id=? AND id=?");
         $agua = $db->prepare("SELECT borrado, json, autor FROM {$P}datos WHERE cuenta_id=? AND id=?");
         $anotar = []; $nope = []; $ubic = []; $no = []; $estq = []; $datG = [];
-        $cp = $c !== 1 ? cuenta($c) : null; $tope = $cp ? estanquesPlan((string)($cp['plan'] ?? ''), (int)($cp['extra'] ?? 0)) : 0; $conPlan = $tope > 0; $nuevasG = []; $pro = $cp && (string)($cp['plan'] ?? '') === 'profesional'; $hon = $cp && (string)($cp['plan'] ?? '') === 'honoraria';   // Plan Profesional: maneja sus propios clientes y granjas, sin límite
+        $cp = $c !== 1 ? cuenta($c) : null; $tope = $cp ? estanquesPlan((string)($cp['plan'] ?? ''), (int)($cp['extra'] ?? 0)) : 0; $conPlan = $tope > 0; $nuevasG = []; $hon = $cp && (string)($cp['plan'] ?? '') === 'honoraria'; $pro = $cp && ((string)($cp['plan'] ?? '') === 'profesional' || $hon);   // 1.5.112: la cuenta de colaborador funciona igual que la Profesional (1 granja propia + Asesoría técnica sin límite) · Plan Profesional: maneja sus propios clientes y granjas, sin límite
         $up = $db->prepare("INSERT INTO {$P}datos (cuenta_id,id,tipo,upd,borrado,seq,json,autor,cambiado) VALUES (?,?,?,?,?,?,?,?,?)
             ON DUPLICATE KEY UPDATE tipo=VALUES(tipo), upd=VALUES(upd), borrado=VALUES(borrado), seq=VALUES(seq), json=VALUES(json), autor=VALUES(autor), cambiado=VALUES(cambiado)");
         $n = 0;
@@ -1516,8 +1516,6 @@ function push(array $items, array $yo): array {
                     $json = json_encode($jn, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 }
             }
-            /* 1.5.111: la cuenta de colaborador (honoraria) solo tiene su granja: una sola */
-            if ($hon && !$del && !empty($yo['web']) && $tipo === 'granja') { $jp = json_decode($json, true); if (is_array($jp) && empty($jp['estado'])) { $og = array_filter(granjasActivas($c), fn($x) => $x['id'] !== $id); if (count($og) >= 1) { $antes->execute([$c, $id]); $vh = $antes->fetch(PDO::FETCH_ASSOC) ?: null; $eraA = $vh && !(int)$vh['borrado'] && empty((json_decode((string)$vh['json'], true) ?: [])['estado']); if (!$eraA) { $seq++; $no[] = $id; $nope['propia'] = ($nope['propia'] ?? 0) + 1; continue; } } } }
             /* 1.5.110: con Plan Profesional, una sola granja propia (las de Asesoría técnica, sin límite) */
             if ($pro && !$del && !empty($yo['web']) && ($tipo === 'cliente' || $tipo === 'granja')) { $jp = json_decode($json, true); if (is_array($jp) && isset($jp['id'])) { $pa = propiasPro($c, $cp, [], []); $pd = propiasPro($c, $cp, $tipo === 'cliente' ? [$jp] : [], $tipo === 'granja' ? [$jp] : []); if ($pd > PRO_PROPIAS && $pd > $pa) { $seq++; $no[] = $id; $nope['propia'] = ($nope['propia'] ?? 0) + 1; continue; } } }
             // 1.5.76: si de un estanque salen más peces de los sembrados, ese estanque queda como estaba
@@ -1555,7 +1553,7 @@ function push(array $items, array $yo): array {
         foreach ($ubic as [$a1, $a0]) { try { ubicarDesdeGranja($yo, $c, json_decode($a1, true) ?: [], json_decode($a0, true) ?: []); } catch (Throwable $e) {} }
         foreach ($estq as $g) { try { espejarEstanques($yo, $c, $g); } catch (Throwable $e) {} }
         // la granja que crea el administrador de la cuenta también sale en la ficha de ese cliente, en la cuenta principal
-        if ($nuevasG && $cp && !$pro) { try { $o = espejoDe($cp); if ($o !== '') foreach ($nuevasG as $g) { $ida = (string)$g['id']; $g['id'] = 'g' . bin2hex(random_bytes(5)); $g['clienteId'] = $o; $g['par'] = $c . ':' . $ida; unset($g['creadoPor'], $g['creadoNom']);
+        if ($nuevasG && $cp && (!$pro || $hon)) { try { $o = espejoDe($cp); if ($o !== '') foreach ($nuevasG as $g) { if ($hon && !granjaPropiaDe($c, $cp, $g)) continue;   /* 1.5.112: del colaborador solo su granja propia sale en su ficha de la cuenta principal; las de Asesoría técnica no */ $ida = (string)$g['id']; $g['id'] = 'g' . bin2hex(random_bytes(5)); $g['clienteId'] = $o; $g['par'] = $c . ':' . $ida; unset($g['creadoPor'], $g['creadoNom']);
             push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => (int)($g['upd'] ?? 0), 'json' => json_encode($g, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => 1, 'sinEspejo' => true]);
             if ($ga = leerGranja($c, $ida)) { $g2 = $ga; $g2['par'] = '1:' . $g['id']; guardarGranja($yo + ['callado' => true], $c, $ga, $g2); } } } catch (Throwable $e) {} }
         /* 1.5.110: cambió el nombre o el lugar de una granja: la otra copia cambia igual */
