@@ -1015,7 +1015,7 @@ function saveCuenta(array $yo, array $n): array {
     if (($n['espejo'] ?? false)) { try { clienteEspejo($yo, $nuevo, true); ubicarCuenta($yo, $nuevo, []); } catch (Throwable $e) {} }
     $res = ['ok' => true, 'cuenta' => pubCuenta(cuenta($nuevo)), 'user' => $r['user']];
     $aj = ajustesCorreo();
-    $res['resumen'] = ['vence' => (string)(cuenta($nuevo)['vence'] ?? ''), 'url' => urlSuite(), 'asunto' => (string)$aj['asunto'], 'mensaje' => (string)$aj['mensaje'], 'remitente' => (string)$aj['remitente'], 'nivel' => nivelTxt('super', $nuevo)];
+    $res['resumen'] = ['vence' => (string)(cuenta($nuevo)['vence'] ?? ''), 'url' => urlSuite(), 'asunto' => (string)$aj['asunto'], 'mensaje' => mensajeBienvenida((string)$aj['mensaje'], $nuevo), 'remitente' => (string)$aj['remitente'], 'nivel' => nivelTxt('super', $nuevo)];
     if (!empty($n['enviar'])) {
         $mail = (string)($r['user']['correo'] ?? '');
         if ($mail === '') $res['correo'] = 'El super usuario no tiene correo: no se envió la bienvenida.';
@@ -1054,8 +1054,26 @@ function fechaCorta(string $utc): string {
     $h = (int)gmdate('G', $t);
     return gmdate('j', $t) . " $m " . gmdate('Y', $t) . ', ' . (($h % 12) ?: 12) . gmdate(':i', $t) . ($h < 12 ? ' a. m.' : ' p. m.');
 }
+/* 1.5.109: el mensaje de bienvenida es el mismo para todos; la línea del regalo de AcuiSoft Fish solo va a quien la tiene,
+   y cada tipo de cuenta lleva su propia línea (honoraria = cortesía, profesional, obsequio o AcuiSoft Fish) */
+function mensajeBienvenida(string $base, int $cid): string {
+    $c = $cid > 1 ? cuenta($cid) : null;
+    $plan = (string)($c['plan'] ?? '');
+    $demo = $c && (string)($c['vence'] ?? '') !== '';
+    $regalo = $c && !$demo && $plan !== 'honoraria' && (esDeFish($cid) || esObsequio($plan, (int)($c['meses'] ?? 0)));
+    $esRegalo = fn(string $l) => preg_match('/acuisoft\s*fish/iu', $l) && preg_match('/🎁|obsequi|beneficio|gratis|gratuit|regalo|incluid/iu', $l);
+    $L = preg_split('/\R/u', $base); $suyas = [];
+    foreach ($L as $i => $l) if ($esRegalo($l)) { $suyas[] = $l; unset($L[$i]); }
+    $m = trim(preg_replace("/\n{3,}/", "\n\n", implode("\n", $L)));
+    if ($regalo) $extra = $suyas ? implode("\n", $suyas) : (esDeFish($cid) ? '🎁 Esta suite completa es un beneficio incluido de forma gratuita con tu suscripción activa a AcuiSoft Fish.' : '🎁 AcuiSuite va de obsequio durante todo el año de tu plan.');
+    elseif ($c && $plan === 'honoraria') $extra = '🤝 Tu cuenta es de cortesía como colaborador: no tiene ningún costo.';
+    elseif ($c && $plan === 'profesional' && !$demo) $extra = '💼 Con tu Plan Profesional manejas tus clientes y sus granjas sin límite.';
+    else $extra = '';
+    return $extra !== '' ? $m . "\n\n" . $extra : $m;
+}
 function bienvenida(string $para, string $nombre, string $usuario, string $clave, string $rol, string $cuenta, string $vence = '', int $cid = 1): void {
     $a = ajustesCorreo();
+    $a['mensaje'] = mensajeBienvenida((string)$a['mensaje'], $cid);
     $url = urlSuite();
     $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
     $nivel = nivelTxt($rol, $cid);

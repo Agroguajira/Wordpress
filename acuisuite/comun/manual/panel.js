@@ -21,7 +21,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Copias de seguridad</b></td><td>Descargar y restaurar copias de todo el sitio o de una cuenta. Recordatorio semanal.</td></tr>
 <tr><td><b>Buzón de sugerencias</b></td><td>Las mejoras y errores que envían los usuarios con el botón 💡.</td></tr>
 <tr><td><b>Registro de actividades</b></td><td>Quién creó, cambió, borró o entró, y cuándo.</td></tr>
-<tr><td><b>Correo de bienvenida</b></td><td>Desde qué correo salen los datos de acceso y qué dice el mensaje.</td></tr></table>` },
+<tr><td><b>Correo de bienvenida</b></td><td>Desde qué correo salen los datos de acceso y qué dice el mensaje. La línea del regalo de AcuiSoft Fish (🎁) solo les llega a quienes tienen ese beneficio; las cuentas honorarias reciben «cuenta de cortesía como colaborador».</td></tr></table>` },
 { id: 'p-roles', t: 'Roles y permisos', k: 'super usuario administrador operador tecnico empleado nivel rol trabajador', h: `
 <h3>En la cuenta de un cliente</h3>
 <table><tr><th>Nivel</th><th>Puede</th></tr>

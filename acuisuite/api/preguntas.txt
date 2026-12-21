@@ -83,6 +83,8 @@
 🙋 Los datos para entrar llegan al correo. Si no te han llegado, toca **Hablar con un asesor**.
 ? obsequio | ¿AcuiSuite es gratis con AcuiSoft Fish? | gratis obsequio regalo incluida acuisoft bienvenida
 🎁 Sí, con el plan de **1 año**. Si compras el Estándar o el Premium de AcuiSoft Fish por un año, AcuiSuite va de **obsequio** durante todo ese año, para tu propia granja.
+? honoraria | ¿Qué es una cuenta honoraria o de colaborador? | honoraria honorifica colaborador cortesia gratis sin costo
+🤝 Es una **cuenta de cortesía** que Agroguajira les da a sus colaboradores: no tiene ningún costo. En su correo de bienvenida dice eso; la línea del regalo de AcuiSoft Fish solo les llega a las cuentas que vienen de AcuiSoft Fish o tienen AcuiSuite de obsequio.
 ? ahorro | ¿Qué duración sale mejor? | ahorro descuento mejor precio año mensual conviene duracion
 💡 El plan de **1 año** es el que menos cuesta por mes:
 {porMes}

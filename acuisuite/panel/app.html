@@ -1113,7 +1113,7 @@ async function vCorreo(){
     <div class="grid" style="margin-top:12px">${fl('Correo remitente','remitente',a.remitente,'email','placeholder="acuisuite@agroguajira.com" autocapitalize="none"')}
      ${fl('Contraseña de ese correo','clave','','password',`autocomplete="new-password" placeholder="${a.tieneClave?'•••••••• (guardada; escribe para cambiarla)':'contraseña del buzón'}"`)}
      ${fl('Nombre que verán','nombre',a.nombre)}${fl('Asunto','asunto',a.asunto)}</div>
-    <label class="fl" style="margin-top:10px"><span>Mensaje de bienvenida (los datos de acceso y el enlace se agregan solos)</span><textarea name="mensaje">${h(a.mensaje)}</textarea></label>
+    <label class="fl" style="margin-top:10px"><span>Mensaje de bienvenida (los datos de acceso y el enlace se agregan solos)</span><textarea name="mensaje">${h(a.mensaje)}</textarea></label><p class="help" style="margin:4px 0 0">La línea del regalo de AcuiSoft Fish (🎁) solo les llega a las cuentas que vienen de AcuiSoft Fish o tienen AcuiSuite de obsequio. Las cuentas honorarias reciben «Tu cuenta es de cortesía como colaborador» y las de Plan Profesional, su propia línea.</p>
     <details style="margin-top:10px"><summary class="help" style="cursor:pointer">Servidor de correo (ya viene listo para Hostinger)</summary>
      <div class="grid" style="margin-top:8px">${fl('Servidor SMTP','servidor',a.servidor)}${fl('Puerto','puerto',a.puerto,'number')}
       <label class="fl"><span>Seguridad</span><select name="seguridad">${[['ssl','SSL (puerto 465)'],['tls','TLS (puerto 587)']].map(([k,t])=>`<option value="${k}" ${a.seguridad===k?'selected':''}>${t}</option>`).join('')}</select></label></div></details>
