@@ -3,7 +3,7 @@ Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
 Requires Plugins: elementor
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 
 Widget de Elementor "MP Categorías": tarjetas con imagen que cambia al pasar el cursor, enlace "Ver más", y bordes y sombras configurables.
@@ -14,6 +14,9 @@ Panel: menú lateral "mp Categorías" (pestañas Inicio y Actualizaciones).
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-categorias-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.1.1 =
+* Logo propio del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.
 
 = 1.1.0 =
 * Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.

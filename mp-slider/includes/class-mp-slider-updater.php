@@ -346,7 +346,6 @@ class MP_Slider_Updater {
 			'icons'         => array(
 				'1x'  => MP_SLIDER_URL . 'assets/images/mp-slider-logo-128.png',
 				'2x'  => MP_SLIDER_URL . 'assets/images/mp-slider-logo-256.png',
-				'svg' => MP_SLIDER_URL . 'assets/images/mp-slider-logo.svg',
 			),
 			'tested'        => '',
 		);

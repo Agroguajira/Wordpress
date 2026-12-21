@@ -3,7 +3,7 @@
  * Plugin Name:       mp Equipo
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Gestiona y muestra a los miembros de tu equipo de trabajo con un shortcode [equipo] o con el widget "Equipo" de Elementor.
- * Version:           1.7.0
+ * Version:           1.7.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MPEQ_VERSION', '1.7.0' );
+define( 'MPEQ_VERSION', '1.7.1' );
 define( 'MPEQ_FILE', __FILE__ );
 
 /* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */
