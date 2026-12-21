@@ -680,7 +680,7 @@ function filaCliente(f){const {c,cli,G}=f,s=k=>G.reduce((a,g)=>a+(+g[k]||0),0),u
     <span class="tg">${tagAcceso(f)}${c&&c.plan?tagPlan(c):''}${G.some(g=>g.prueba)?'<span class="tag a">Datos de prueba</span>':''}</span>
     <span class="accs">${accionesF(f)}</span>${estadoF(f)==='borrado'?'<span></span>':`<button type="button" class="mas" data-m="${h(claveF(f))}" aria-label="Más opciones de ${h(f.nombre)}" title="Más opciones">⋮</button>`}</div>`}
 /* estanques de una granja: la misma ventana de Volumen, Visita y Monitoreo */
-async function verEstanques(g,cuenta,cliente,listo,foco){try{const r=await api('granjaVer',{cuenta,id:g.id});acuiEst.abrir({granja:r.granja,cliente,cuenta,listo,foco})}catch(e){alert(e.message)}}
+async function verEstanques(g,cuenta,cliente,listo,foco,propia){try{const r=await api('granjaVer',{cuenta,id:g.id});acuiEst.abrir({granja:r.granja,cliente,cuenta,listo,foco,propia})}catch(e){alert(e.message)}}
 /* ---------- un cliente por dentro: sus datos, sus granjas con los estanques, sus informes y muestreos ---------- */
 function abrirF(f,foco){FOCO=foco||null;const k=claveF(f);history.pushState({cli:k},'',location.pathname);irF(k)}
 function irF(k){k[0]==='c'?ir('usuarios',+k.slice(1)):ir('cliente',k.slice(1));scrollTo(0,0)}
@@ -1028,7 +1028,7 @@ async function vMiGranjaCta(){const A=$('#app'),cu=+YO().cuenta,pro=['profesiona
     if(e.target.closest('[data-ec]'))return dlgEditCliente(c,vMiGranjaCta);if(e.target.closest('[data-ng]')){if(mio(c)&&lleno&&pro)return toastP('Tu plan trae una sola granja propia.');return nuevaG(c)}
     if(e.target.closest('[data-bc]')){if(!(await confirmarB({titulo:'Borrar cliente',que:h(c.nombre),texto:'No tiene granjas. Sale de tus listas.',boton:'Borrar cliente'})))return;try{await api('push',{items:[{id:c.id,tipo:'cliente',upd:Date.now(),del:true}]});vMiGranjaCta()}catch(er){alert(er.message)}return}
     if(!g)return;if(e.target.closest('[data-eg]'))return dlgEditGranja(g,cu,vMiGranjaCta);if(e.target.closest('[data-qg]'))return quitarGranja(g,cu,vMiGranjaCta);
-    if(e.target.closest('[data-ce]'))return verEstanques(g,cu,c.nombre,vMiGranjaCta)}}}
+    if(e.target.closest('[data-ce]'))return verEstanques(g,cu,c.nombre,vMiGranjaCta,undefined,mio(c))}}}
 /* 1.5.107: «＋ Agregar granja» pregunta primero de quién es */
 function pregDe(yo,AS,crear,guarda){const cl=AS.filter(f=>f.cli).sort((a,b)=>acuiListas.cmp(a.nombre,b.nombre));
   modal(`<div class="dlgCab">${SIL()}<div style="flex:1;min-width:0"><h2>Agregar granja</h2><p>¿De quién es esta granja?</p></div></div><div class="dlgCu">
