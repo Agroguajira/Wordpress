@@ -57,6 +57,7 @@ require_once __DIR__ . '/clave.php';
 require_once __DIR__ . '/juntos.php';
 require_once __DIR__ . '/planes.php';
 require_once __DIR__ . '/fish.php';
+require_once __DIR__ . '/granjas.php';
 require_once __DIR__ . '/chat.php';
 require_once __DIR__ . '/bot.php';
 require_once __DIR__ . '/chatact.php';
@@ -391,7 +392,7 @@ function granjaDe(int $cuenta, string $cliente, string $nombre): ?array {
 function guardarGranja(array $yo, int $cuenta, array $vieja, array $g): void {
     if ($g === $vieja) return;
     $t = (int)round(microtime(true) * 1000); $g['upd'] = $t;
-    push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => $t, 'json' => json_encode($g, JSON_UNESCAPED_UNICODE)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => $cuenta, 'sinEspejo' => true]);
+    push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => $t, 'json' => json_encode($g, JSON_UNESCAPED_UNICODE)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => $cuenta, 'sinEspejo' => true] + (!empty($yo['callado']) ? ['callado' => true] : []));
 }
 /* el cliente de la cuenta principal que corresponde a una cuenta (el enlace guardado solo vale si el nombre o la granja coinciden) */
 function espejoDe(array $c): string {
@@ -406,9 +407,7 @@ function espejoDe(array $c): string {
 function ubicarCuenta(array $yo, int $id, array $antes): void {
     $c = cuenta($id); if (!$c || $id === 1) return;
     $d = leerDatos($c['datos'] ?? ''); $nom = (string)($c['finca'] ?: $c['nombre']);
-    if ($g = granjaDe($id, '', $nom)) guardarGranja($yo, $id, $g, ubicarGranja($g, $d, $antes));
-    $o = espejoDe($c);
-    if ($o !== '' && ($g = granjaDe(1, $o, $nom))) guardarGranja($yo, 1, $g, ubicarGranja($g, $d, $antes));
+    if ($g = granjaDe($id, '', $nom)) { guardarGranja($yo, $id, $g, ubicarGranja($g, $d, $antes)); if ($p = parDe($id, $g)) guardarGranja($yo, $p[0], $p[1], ubicarGranja($p[1], $d, $antes)); }
 }
 /* el cliente puso o cambió las coordenadas de su finca en Visita: quedan en su ficha y en la cuenta principal */
 function ubicarDesdeGranja(array $yo, int $id, array $g, array $vieja): void {
@@ -422,8 +421,8 @@ function ubicarDesdeGranja(array $yo, int $id, array $g, array $vieja): void {
         $d['lat'] = $n['lat']; $d['lon'] = $n['lon'];
         db()->prepare("UPDATE {$P}cuentas SET datos=? WHERE id=?")->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $id]);
     }
-    $o = espejoDe($c);
-    if ($o !== '' && ($m = granjaDe(1, $o, (string)($g['nombre'] ?? '')))) guardarGranja($yo, 1, $m, ubicarGranja($m, $n, $a));
+    $p = parDe($id, $g);   // 1.5.110: la otra copia, por el enlace
+    if ($p && $p[0] === 1) guardarGranja($yo, 1, $p[1], ubicarGranja($p[1], $n, $a));
 }
 /* foto de perfil: data URL de una imagen pequeña (la app la reduce a 192 px antes de enviarla) */
 function leerFoto(array $antes, array $n): array {
@@ -732,6 +731,7 @@ function cuentas(array $yo): array {
     global $P;
     soloDueno($yo);
     asegurarGranjas($yo, 0);
+    try { enlazarGranjas($yo); } catch (Throwable $e) {}   // 1.5.110: las dos copias de la granja de cada cliente quedan enlazadas
     $L = [];
     foreach (db()->query("SELECT c.*, (SELECT COUNT(*) FROM {$P}usuarios u WHERE u.cuenta_id=c.id) AS usuarios,
             (SELECT COUNT(*) FROM {$P}datos d WHERE d.cuenta_id=c.id AND d.tipo='informe' AND d.borrado=0) AS informes
@@ -760,7 +760,7 @@ function cuentas(array $yo): array {
             $gid = (string)($j['id'] ?? ''); $cu = $usoG[(int)$d['cuenta_id']][$gid] ?? [];
             $L[$i]['granjas']++;
             $L[$i]['listaGranjas'][] = ['id' => $gid, 'cliente' => (string)($j['clienteId'] ?? ''), 'nombre' => (string)($j['nombre'] ?? ''), 'municipio' => (string)($j['municipio'] ?? ''), 'estanques' => (string)($j['estanques'] ?? ''), 'lat' => (string)($j['lat'] ?? ''), 'lon' => (string)($j['lon'] ?? ''), 'vereda' => (string)($j['vereda'] ?? ''), 'prueba' => $cu['prueba'][0] ?? 0, 'm3' => round(array_sum(array_map(fn($e) => (float)($e['v'] ?? 0), is_array($j['est'] ?? null) ? $j['est'] : [])), 1), 'est' => is_array($j['est'] ?? null) && $j['est'] ? $j['est'] : new stdClass(), 'conTipo' => count(array_filter(is_array($j['est'] ?? null) ? $j['est'] : [], fn($e) => !empty($e['f']) && !empty($e['v']))),
-                'informes' => $cu['informe'][0] ?? 0, 'ultimaVisita' => $cu['informe'][1] ?? '', 'muestreos' => $cu['agua'][0] ?? 0, 'ultimoMuestreo' => $cu['agua'][1] ?? '', 'por' => $porDe($j, (string)$d['autor']), 'creada' => !empty($j['creadoPor'])];
+                'informes' => $cu['informe'][0] ?? 0, 'ultimaVisita' => $cu['informe'][1] ?? '', 'muestreos' => $cu['agua'][0] ?? 0, 'ultimoMuestreo' => $cu['agua'][1] ?? '', 'por' => $porDe($j, (string)$d['autor']), 'creada' => !empty($j['creadoPor']), 'par' => (string)($j['par'] ?? '')];
             continue;
         }
         $L[$i]['clientes'][] = ['id' => (string)($j['id'] ?? ''), 'nombre' => (string)($j['nombre'] ?? ''), 'telefono' => (string)($j['telefono'] ?? ''), 'correo' => (string)($j['correo'] ?? ''),
@@ -824,10 +824,12 @@ function granjaNueva(array $yo, array $r, bool $sistema = false): array {
     $id = (int)($r['cuenta'] ?? 0); $cli = mb_substr((string)($r['cliente'] ?? ''), 0, 100);
     $nom = trim(mb_substr((string)($r['nombre'] ?? ''), 0, 120)); if ($nom === '') throw new Falla('Escribe el nombre de la granja');
     $ne = max(0, min(500, (int)($r['estanques'] ?? 0))); $t = (int)round(microtime(true) * 1000);
-    $hacer = function (int $cu, string $cid, array $d) use ($yo, $nom, $ne, $t, $r): void {
+    $hacer = function (int $cu, string $cid, array $d, string $par = '') use ($yo, $nom, $ne, $t, $r): array {
         $g = ['id' => 'g' . bin2hex(random_bytes(5)), 'clienteId' => $cid, 'creado' => $t, 'upd' => $t, 'nombre' => $nom, 'vereda' => trim(mb_substr((string)($r['zona'] ?? ''), 0, 160)), 'municipio' => trim(mb_substr((string)(($r['municipio'] ?? '') ?: ($d['municipio'] ?? '')), 0, 80)), 'departamento' => trim(mb_substr((string)(($r['departamento'] ?? '') ?: ($d['departamento'] ?? '')), 0, 80)), 'pais' => trim(mb_substr((string)(($r['pais'] ?? '') ?: ($d['pais'] ?? '')), 0, 60)), 'especie' => '', 'estanques' => $ne ? (string)$ne : '',
               'lat' => coord((string)($r['lat'] ?? ''), 90), 'lon' => coord((string)($r['lon'] ?? ''), 180), 'msnm' => ''];
+        if ($par !== '') $g['par'] = $par;   // 1.5.110: enlazada con su otra copia
         push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => $t, 'json' => json_encode($g, JSON_UNESCAPED_UNICODE)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => $cu, 'sinEspejo' => true]);
+        return $g;
     };
     if ($id > 1) {
         $c = cuenta($id); if (!$c) throw new Falla('La cuenta no existe');
@@ -842,8 +844,8 @@ function granjaNueva(array $yo, array $r, bool $sistema = false): array {
             $o = ['id' => $cid, 'creado' => $t, 'upd' => $t, 'nombre' => (string)(($d['cliente'] ?? '') ?: (($u['nombre'] ?? '') ?: $c['nombre'])), 'documento' => (string)($d['nit'] ?? ''), 'telefono' => (string)($d['whatsapp'] ?? ''), 'correo' => (string)($u['correo'] ?? $c['correo']), 'municipio' => (string)($d['municipio'] ?? ''), 'notas' => '', 'plan' => (string)$c['plan'], 'extra' => (int)$c['extra']];
             push([['id' => $cid, 'tipo' => 'cliente', 'upd' => $t, 'json' => json_encode($o, JSON_UNESCAPED_UNICODE)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => $id]);
         }
-        $hacer($id, $cid, $d);
-        if (!$sistema) { $o = espejoDe($c); if ($o !== '') $hacer(1, $o, $d); }
+        $ga = $hacer($id, $cid, $d);
+        if (!$sistema) { $o = espejoDe($c); if ($o !== '') { $gm = $hacer(1, $o, $d, $id . ':' . $ga['id']); $ga2 = $ga; $ga2['par'] = '1:' . $gm['id']; guardarGranja($yo + ['callado' => true], $id, $ga, $ga2); } }
     } elseif ($cli !== '') {
         $s = db()->prepare("SELECT json FROM {$P}datos WHERE cuenta_id=1 AND borrado=0 AND tipo='cliente' AND id=?"); $s->execute([$cli]);
         $j = json_decode((string)$s->fetchColumn(), true); if (!$j) throw new Falla('El cliente no existe');
@@ -933,9 +935,11 @@ function clienteEspejo(array $yo, int $cuenta, bool $estanques = false): void {
         $cli = ['id' => $id, 'creado' => $t, 'upd' => $t, 'nombre' => (string)(($d['cliente'] ?? '') ?: $c['nombre']), 'documento' => (string)($d['nit'] ?? ''), 'telefono' => (string)(($d['whatsapp'] ?? '') ?: ($d['telefono'] ?? '')), 'correo' => (string)$c['correo'], 'municipio' => $mun, 'notas' => '', 'plan' => (string)$c['plan'], 'extra' => (int)$c['extra']];
         $gra = ['id' => 'g' . bin2hex(random_bytes(5)), 'clienteId' => $id, 'creado' => $t, 'upd' => $t, 'nombre' => (string)($c['finca'] ?: $c['nombre']), 'vereda' => '', 'municipio' => (string)($d['municipio'] ?? ''), 'especie' => '', 'estanques' => $n ? (string)$n : '', 'lat' => '', 'lon' => '', 'msnm' => ''];
         $gra = ubicarGranja($gra, $d);
+        $ga = granjaDe($cuenta, '', (string)$gra['nombre']); if ($ga && count(granjasActivas($cuenta)) === 1) $gra['par'] = $cuenta . ':' . $ga['id'];   // 1.5.110
         push([['id' => $id, 'tipo' => 'cliente', 'upd' => $t, 'json' => json_encode($cli, JSON_UNESCAPED_UNICODE)], ['id' => $gra['id'], 'tipo' => 'granja', 'upd' => $t, 'json' => json_encode($gra, JSON_UNESCAPED_UNICODE)]], $yo1);
     }
     if (($d['origen'] ?? '') !== $id) { $d['origen'] = $id; db()->prepare("UPDATE {$P}cuentas SET datos=? WHERE id=?")->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $cuenta]); }
+    try { foreach (granjasActivas($cuenta) as $g) if ($p = parDe($cuenta, $g)) enlazarPar($yo, $cuenta, $g, $p[0], $p[1], false); } catch (Throwable $e) {}
 }
 /* El dueño crea cuentas nuevas (con su super usuario) y edita cualquiera; el super usuario solo cambia el nombre de la suya */
 function saveCuenta(array $yo, array $n): array {
@@ -1387,7 +1391,7 @@ function pull(array $yo, int $since, string $tipo = ''): array {
 }
 
 /* ---------- registro de actividades ---------- */
-const TIPO_TXT = ['cliente' => 'Cliente', 'granja' => 'Granja', 'informe' => 'Informe de visita', 'presupuesto' => 'Presupuesto', 'agua' => 'Muestreo de agua',
+const TIPO_TXT = ['propia' => 'Segunda granja propia (el Plan Profesional trae 1)', 'cliente' => 'Cliente', 'granja' => 'Granja', 'informe' => 'Informe de visita', 'presupuesto' => 'Presupuesto', 'agua' => 'Muestreo de agua',
     'aguarangos' => 'Rangos de agua', 'ajustes' => 'Ajustes', 'usuario' => 'Usuario', 'respaldo' => 'Copia de seguridad', 'sugerencia' => 'Sugerencia', 'sesion' => 'Sesión', 'equipo' => 'Copia del equipo', 'mensaje' => 'Mensaje', 'acuisuite' => 'Actualización de AcuiSuite', 'herramienta' => 'Herramienta', 'permiso' => 'Sin permiso'];
 function nombreDato(string $tipo, string $json): string {
     $o = json_decode($json, true); if (!is_array($o)) return '';
@@ -1450,7 +1454,7 @@ function push(array $items, array $yo): array {
         $jsonDe = $db->prepare("SELECT json FROM {$P}datos WHERE cuenta_id=? AND id=? AND tipo='informe' AND borrado=0");
         $antes = $db->prepare("SELECT tipo, borrado, json FROM {$P}datos WHERE cuenta_id=? AND id=?");
         $agua = $db->prepare("SELECT borrado, json, autor FROM {$P}datos WHERE cuenta_id=? AND id=?");
-        $anotar = []; $nope = []; $ubic = []; $no = []; $estq = [];
+        $anotar = []; $nope = []; $ubic = []; $no = []; $estq = []; $datG = [];
         $cp = $c !== 1 ? cuenta($c) : null; $tope = $cp ? estanquesPlan((string)($cp['plan'] ?? ''), (int)($cp['extra'] ?? 0)) : 0; $conPlan = $tope > 0; $nuevasG = []; $pro = $cp && (string)($cp['plan'] ?? '') === 'profesional';   // Plan Profesional: maneja sus propios clientes y granjas, sin límite
         $up = $db->prepare("INSERT INTO {$P}datos (cuenta_id,id,tipo,upd,borrado,seq,json,autor,cambiado) VALUES (?,?,?,?,?,?,?,?,?)
             ON DUPLICATE KEY UPDATE tipo=VALUES(tipo), upd=VALUES(upd), borrado=VALUES(borrado), seq=VALUES(seq), json=VALUES(json), autor=VALUES(autor), cambiado=VALUES(cambiado)");
@@ -1512,6 +1516,8 @@ function push(array $items, array $yo): array {
                     $json = json_encode($jn, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 }
             }
+            /* 1.5.110: con Plan Profesional, una sola granja propia (las de Asesoría técnica, sin límite) */
+            if ($pro && !$del && !empty($yo['web']) && ($tipo === 'cliente' || $tipo === 'granja')) { $jp = json_decode($json, true); if (is_array($jp) && isset($jp['id'])) { $pa = propiasPro($c, $cp, [], []); $pd = propiasPro($c, $cp, $tipo === 'cliente' ? [$jp] : [], $tipo === 'granja' ? [$jp] : []); if ($pd > PRO_PROPIAS && $pd > $pa) { $seq++; $no[] = $id; $nope['propia'] = ($nope['propia'] ?? 0) + 1; continue; } } }
             // 1.5.76: si de un estanque salen más peces de los sembrados, ese estanque queda como estaba
             if ($tipo === 'granja' && !$del && !empty($yo['web']) && strpos($json, '"pa"') + strpos($json, '"sie"') > 0) { $antes->execute([$c, $id]); $v0 = $antes->fetch(PDO::FETCH_ASSOC) ?: []; $j1 = json_decode($json, true); if (is_array($j1)) { [$j1, $ex] = frenaExceso(json_decode((string)($v0['json'] ?? ''), true) ?: [], $j1); if ($ex) { $json = (string)json_encode($j1, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); $no[] = $id; } } }
             // 1.5.107: quién creó el cliente o la granja (no cambia aunque otro la edite): «Creada por…» en el Panel
@@ -1536,6 +1542,7 @@ function push(array $items, array $yo): array {
             }
             if ($tp === 'granja' && !$del && empty($yo['sinEspejo'])) { $ga = json_decode((string)($prev['json'] ?? ''), true) ?: []; $gn = json_decode($json, true) ?: []; if ((($gn['est'] ?? null) != ($ga['est'] ?? null) && !empty($gn['est'])) || ($gn['sie'] ?? null) != ($ga['sie'] ?? null)) $estq[] = $gn; }
             if ($tp === 'granja' && !$del && $c !== 1 && empty($yo['sinEspejo'])) $ubic[] = [$json, (string)($prev['json'] ?? '')];
+            if ($tp === 'granja' && !$del && $prev && !(int)$prev['borrado'] && empty($yo['sinEspejo'])) { $ga = json_decode((string)$prev['json'], true) ?: []; $gn = json_decode($json, true) ?: []; foreach (array_keys(GRANJA_DATOS) as $k) if ((string)($gn[$k] ?? '') !== (string)($ga[$k] ?? '')) { $datG[] = [$gn, $ga]; break; } }
             $up->execute([$c, $id, $tipo, (int)($it['upd'] ?? 0), $del ? 1 : 0, $seq++, $json, $yo['usuario'], ahora()]);
             $n++;
         }
@@ -1546,8 +1553,11 @@ function push(array $items, array $yo): array {
         foreach ($ubic as [$a1, $a0]) { try { ubicarDesdeGranja($yo, $c, json_decode($a1, true) ?: [], json_decode($a0, true) ?: []); } catch (Throwable $e) {} }
         foreach ($estq as $g) { try { espejarEstanques($yo, $c, $g); } catch (Throwable $e) {} }
         // la granja que crea el administrador de la cuenta también sale en la ficha de ese cliente, en la cuenta principal
-        if ($nuevasG && $cp && !$pro) { try { $o = espejoDe($cp); if ($o !== '') foreach ($nuevasG as $g) { $g['id'] = 'g' . bin2hex(random_bytes(5)); $g['clienteId'] = $o;
-            push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => (int)($g['upd'] ?? 0), 'json' => json_encode($g, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => 1, 'sinEspejo' => true]); } } catch (Throwable $e) {} }
+        if ($nuevasG && $cp && !$pro) { try { $o = espejoDe($cp); if ($o !== '') foreach ($nuevasG as $g) { $ida = (string)$g['id']; $g['id'] = 'g' . bin2hex(random_bytes(5)); $g['clienteId'] = $o; $g['par'] = $c . ':' . $ida; unset($g['creadoPor'], $g['creadoNom']);
+            push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => (int)($g['upd'] ?? 0), 'json' => json_encode($g, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => 1, 'sinEspejo' => true]);
+            if ($ga = leerGranja($c, $ida)) { $g2 = $ga; $g2['par'] = '1:' . $g['id']; guardarGranja($yo + ['callado' => true], $c, $ga, $g2); } } } catch (Throwable $e) {} }
+        /* 1.5.110: cambió el nombre o el lugar de una granja: la otra copia cambia igual */
+        foreach ($datG as [$a1, $a0]) { try { espejarDatosGranja($yo, $c, $a1, $a0); } catch (Throwable $e) {} }
         return ['ok' => true, 'n' => $n] + ($no ? ['rechazados' => $no] : []);
     } catch (Throwable $e) {
         $db->rollBack();
@@ -1965,11 +1975,15 @@ function mlVista(string $url): ?array {
     if ($item === '' && preg_match('/(?:wid|item_id)=([A-Z]{3})-?(\d{6,})/', $fr, $x)) $item = $x[1] . $x[2];
     if (preg_match('#/p/([A-Z]{3})(\d{5,})#', $path, $x)) $prod = $x[1] . $x[2];
     elseif ($item === '' && preg_match('#/([A-Z]{3})-?(\d{6,})#', $path, $x)) $item = $x[1] . $x[2];
-    $pedir = function (string $u): ?array {
+    /* 1.5.110: Mercado Libre ya no responde sin clave (403): se usa el token de la aplicación del dueño (Panel › Sistema › Mercado Libre) */
+    $tk = mlToken();
+    $pedir = function (string $u, bool $otra = true) use (&$pedir, &$tk): ?array {
         $ch = curl_init($u);
         curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 7, CURLOPT_CONNECTTIMEOUT => 4,
-            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_HTTPHEADER => ['Accept: application/json']]);
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_HTTPHEADER => array_merge(['Accept: application/json'], $tk !== '' ? ['Authorization: Bearer ' . $tk] : [])]);
         $t = (string)curl_exec($ch); $cod = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE); curl_close($ch);
+        if ($cod === 401 && $tk !== '' && $otra) { $tk = mlToken(true); return $tk !== '' ? $pedir($u, false) : null; }   // el token venció antes de tiempo: se pide otro una vez
+        if (($cod === 401 || $cod === 403) && $otra) setMeta('mlError', ($tk === '' ? 'Falta la clave de la aplicación de Mercado Libre' : 'Mercado Libre no dejó ver el producto (' . $cod . ')') . '|' . time());
         $j = $cod === 200 ? json_decode($t, true) : null;
         return is_array($j) ? $j : null;
     };
@@ -1994,8 +2008,14 @@ function ogVista(string $url): array {
     $u = parse_url($url);
     if (!$u || !in_array(strtolower($u['scheme'] ?? ''), ['http', 'https'], true) || empty($u['host']) || strlen($url) > 2000) return ['ok' => false, 'error' => 'Enlace no válido'];
     $k = 'og3:' . md5($url);
+    /* 1.5.110: si alguien ya le puso foto a este enlace, esa sale para todos */
+    $fp = fotoEnlaceDe($url);
     $c = json_decode(meta($k, '') ?? '', true);
-    if (is_array($c) && ($c['t'] ?? 0) > time() - 7 * 86400) return ['ok' => true] + $c['d'];
+    if (is_array($c) && ($c['t'] ?? 0) > time() - 7 * 86400) return ['ok' => true] + ($fp !== '' ? ['imagen' => $fp, 'puesta' => true] : []) + $c['d'];
+    if ($fp !== '') { $o = ogVistaLeer($url, $k); return ['ok' => true, 'imagen' => $fp, 'puesta' => true] + $o + ['titulo' => '', 'precio' => '', 'moneda' => '', 'sitio' => (string)parse_url($url, PHP_URL_HOST)]; }
+    return ogVistaLeer($url, $k);
+}
+function ogVistaLeer(string $url, string $k): array {
     // Mercado Libre no entrega la página del producto a los servidores (manda a verificación o a la portada): se usa su API pública con el código del artículo
     $ml = mlVista($url);
     if ($ml) { try { setMeta($k, json_encode(['t' => time(), 'd' => $ml], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); } catch (Throwable $e) {} return ['ok' => true] + $ml; }
@@ -2154,6 +2174,11 @@ try {
         case 'clienteEstado': out(clienteEstado($yo, $r));
         case 'granjaNueva':   out(granjaNueva($yo, $r));
         case 'granjaVer':       out(granjaVer($yo, $r));
+        case 'granjaEditar':    out(granjaEditar($yo, $r));
+        case 'granjaQuitar':    out(granjaQuitar($yo, $r));
+        case 'granjasEnlazar':  soloDueno($yo); out(['ok' => true, 'n' => enlazarGranjas($yo, true)]);
+        case 'mlAjustes':       out(mlAjustes($yo, $r));
+        case 'fotoEnlace':      out(fotoEnlace($yo, $r));
         case 'granjaEstanques': out(granjaEstanques($yo, $r));
         case 'pruebaEstado':    out(pruebaEstado($yo));
         case 'pruebaCrear':     out(pruebaCrear($yo));

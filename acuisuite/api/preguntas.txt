@@ -88,6 +88,15 @@
 ✍️ Con otro país escribes el estado o la provincia y la ciudad.
 ? visita-parametros | ¿Tengo que medir todos los parámetros para descargar el informe de Visita? | parametros todos faltan datos descargar compartir visita uno
 ✅ No. Basta con **un parámetro medido en cada estanque**. Lo que sí debe estar es el propietario y la finca, la fecha y la firma.
+? configurar-granjas | ¿Dónde edito o borro un cliente o una granja? | editar borrar quitar eliminar granja cliente nombre cambiar configurar panel
+⚙️ En el **Panel de administración**: en la ficha del cliente están **Editar datos**, **Editar granja** y **Quitar**. Visita y Monitoreo solo usan los clientes y granjas; sus botones te llevan al Panel.
+🧾 Al quitar una granja, sus informes y muestreos **se conservan**.
+? granja-doble | ¿Por qué una granja salía dos veces? | doble dos veces repetida duplicada granja estanques duplicados
+🔗 La granja de un cliente con cuenta está en su cuenta y en tu Visita. Antes, si se cambiaba el nombre de una sola, salían dos. Desde la 1.5.110 las dos copias quedan **enlazadas**: el nombre cambia en las dos y sale una sola vez.
+? profesional-granjas | ¿Cuántas granjas tiene el Plan Profesional? | profesional plan granjas propia asesoria limite cuantas
+🏡 **1 granja propia** (Mis granjas) y **todas las que quieras** en **Asesoría técnica**. Se manejan en el Panel › Mi granja.
+? foto-producto | ¿Por qué no sale la foto del producto en Presupuesto? | foto imagen producto mercado libre tienda no sale presupuesto enlace
+🛒 Algunas tiendas no la dejan ver. Toca **Buscar foto**, copia una igual y toca **Pegar foto**: queda para ese enlace y les sale a todos. Para Mercado Libre, el dueño pega la clave de su aplicación en el Panel › Sistema › Mercado Libre.
 ? honoraria | ¿Qué es una cuenta honoraria o de colaborador? | honoraria honorifica colaborador cortesia gratis sin costo
 🤝 Es una **cuenta de cortesía** que Agroguajira les da a sus colaboradores: no tiene ningún costo. En el Panel se crea con el botón **🤝 Cuenta de colaborador**. En su correo de bienvenida dice eso; la línea del regalo de AcuiSoft Fish solo les llega a las cuentas que vienen de AcuiSoft Fish o tienen AcuiSuite de obsequio.
 ? ahorro | ¿Qué duración sale mejor? | ahorro descuento mejor precio año mensual conviene duracion

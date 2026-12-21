@@ -62,6 +62,8 @@ function espejarEstanques(array $yo, int $cu, array $g): void {
         if (!empty($g['posE'])) $n['posE'] = $g['posE']; else unset($n['posE']);
         guardarGranja($yo, $c2, $m, $n);
     };
+    /* 1.5.110: la otra copia se busca por el enlace (antes solo por el nombre: si se renombraba una, no se encontraba) */
+    $p = parDe($cu, $g); if ($p) { $pon($p[0], $p[1]); return; }
     if ($cu !== 1) { $c = cuenta($cu); if ($c && ($o = espejoDe($c)) !== '') $pon(1, granjaDe(1, $o, $nom)); return; }
     $cli = (string)($g['clienteId'] ?? ''); if ($cli === '') return;
     foreach (db()->query("SELECT * FROM {$P}cuentas WHERE id>1 AND borrada IS NULL") as $c) if ((string)(leerDatos($c['datos'] ?? '')['origen'] ?? '') === $cli && espejoDe($c) === $cli) $pon((int)$c['id'], granjaDe((int)$c['id'], '', $nom));

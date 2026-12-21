@@ -2648,7 +2648,11 @@ function abrirPrueba(){ acuiPrueba(function(){
 }); }
 /* planes de acuisoft.com: al crear el cliente se crean los estanques del plan que adquirió */
 var PLANES = [{id:'estandar', n:'Plan Estándar', e:6}, {id:'premium', n:'Plan Premium', e:12}];
+/* 1.5.110 (regla del dueño): los clientes y las granjas se crean y editan en el Panel de administración; aquí solo se usan */
+function enPanelA(){ var s = sesionA() || {}, u = s.user || {}; return esDuenoA() || (cuentaA() > 1 && (u.rol === 'super' || u.rol === 'admin') && ['profesional','honoraria'].indexOf((s.cuenta||{}).plan) >= 0); }
+function irPanelA(q){ if (!navigator.onLine){ toast('Los clientes y las granjas se configuran en el Panel, y el Panel necesita internet.'); return; } try{ persist(); }catch(e){} location.href = '../panel/' + (q || '?t=migranja'); }
 function nuevoClienteGranja(soloGranja){
+  if (enPanelA()) return irPanelA(soloGranja && S.cli ? '?cliente=' + encodeURIComponent(S.cli) : '?t=migranja&nuevo=1');
   var cli = soloGranja ? cliDe(S.cli) : null;
   if (soloGranja && !cli){ soloGranja = false; }
   var opEsp = ['troja','tnil','cachama','basa'].map(function(k){ return '<option value="'+k+'"'+(k===S.sp?' selected':'')+'>'+ESP_TXT[k]+'</option>'; }).join('');

@@ -3259,6 +3259,10 @@ const ctaCli=()=>{try{const s=JSON.parse(localStorage.getItem('acuisuite:sesion'
 /* 1.5.69: en la cuenta de un cliente, el administrador maneja la granja y los estanques; los demás niveles crean informes */
 const ctaPro=()=>{try{return ctaCli()&&(JSON.parse(localStorage.getItem('acuisuite:sesion')||'null')||{}).cuenta.plan==='profesional'}catch(e){return false}};   // Plan Profesional: crea sus clientes
 const basCta=()=>ctaCli()&&!Sync.esAdmin();
+/* 1.5.110 (regla del dueño): los clientes y las granjas se crean, editan y borran en el Panel de administración; aquí solo se usan.
+   Vale para el dueño y sus socios, y para el administrador de una cuenta con Plan Profesional o de colaborador. Los estanques y la siembra siguen aquí */
+const enPanel=()=>{try{const s=JSON.parse(localStorage.getItem('acuisuite:sesion')||'null')||{};return Sync.esDueno()||(ctaCli()&&!basCta()&&['profesional','honoraria'].includes((s.cuenta||{}).plan))}catch(e){return false}};
+function irPanel(q){if(!navigator.onLine){toast('Los clientes y las granjas se configuran en el Panel, y el Panel necesita internet.',6000);return}try{save()}catch(e){}location.href='../panel/'+(q||'?t=migranja')}
 const ctaPlan=()=>{try{return +((JSON.parse(localStorage.getItem('acuisuite:sesion')||'null')||{}).cuenta||{}).estanques||0}catch(e){return 0}};
 const granjasTodas=cid=>D.granjas.filter(g=>g.clienteId===cid);   // incluye las que se quitaron: sus informes se conservan
 const granjasDe=cid=>D.granjas.filter(g=>g.clienteId===cid&&!g.estado).sort((a,b)=>a.nombre.localeCompare(b.nombre));
@@ -3412,7 +3416,7 @@ function vCliente(c){
  const gs=granjasDe(c.id);
  const tel=(c.telefono||'').replace(/[^\d+]/g,'');
  $('#app').innerHTML=`
-  <div class="card"><div class="sec"><div class="ic">${ic('user')}</div><h2>${h(c.nombre)}</h2><div class="r"><button class="btn sm" id="edC">${ic('edit')} Editar</button></div></div>
+  <div class="card"><div class="sec"><div class="ic">${ic('user')}</div><h2>${h(c.nombre)}</h2><div class="r"><button class="btn sm" id="edC">${ic('edit')} ${enPanel()?'Editar en el Panel':'Editar'}</button></div></div>
    <dl class="kv">
     ${c.documento?`<dt>Cédula / NIT</dt><dd>${h(c.documento)}</dd>`:''}
     ${c.telefono?`<dt>Teléfono</dt><dd>${h(c.telefono)}</dd>`:''}
@@ -3429,13 +3433,13 @@ function vCliente(c){
     <div class="estC"><h4>Estanques${estanquesDe(g).length?` (${estanquesDe(g).length})${acuiEst.total(g)?' · '+acuiEst.nf(acuiEst.total(g))+' m³':''}`:''}</h4>${acuiEst.fichas(g,{ver:basCta()})||'<p class="help">Sin estanques todavía.</p>'}<button type="button" class="btn sm" data-ce="${g.id}">${ic('edit')} ${estanquesDe(g).length?'Configurar estanques':'Agregar estanques'}</button></div>
     <h4 class="infC">Informes (${is.length})</h4><div class="icards">${is.length?is.map(itemInforme).join(''):'<p class="help">Sin informes todavía.</p>'}</div></div>`}).join('')
    :`<div class="empty">${ic('farm')}<p>Este cliente aún no tiene granjas.</p><button class="btn pri" id="edC2">${ic('plus')} Agregar granja</button></div>`}
-  <div class="row" style="margin-top:22px"><button class="btn red sm" id="delC">${ic('trash')} Eliminar cliente</button></div>`;
+  <div class="row" style="margin-top:22px">${enPanel()?`<p class="help">Para cambiar o borrar este cliente y sus granjas, toque <b>Editar en el Panel</b>.</p>`:`<button class="btn red sm" id="delC">${ic('trash')} Eliminar cliente</button>`}</div>`;
  $('#edC').onclick=()=>dlgCliente(c);
  if($('#edC2'))$('#edC2').onclick=()=>dlgCliente(c,true);
  $$('[data-ce]').forEach(b=>{const g=gra(b.dataset.ce),ab=foco=>acuiEst.abrir({granja:g,foco,cliente:c.nombre,guardar:(n,q)=>{if(!n.posE)delete g.posE;if(!n.sie)delete g.sie;Object.assign(g,n);if(c.plan&&q.ahora!==q.antes){c.extra=Math.max(0,(+c.extra||0)+q.ahora-q.antes);c.upd=Date.now()}save(true)},listo:()=>render()});
   b.onclick=()=>ab();b.parentNode.addEventListener('click',e=>{const x=e.target.closest('[data-est]');if(x&&!basCta())ab(x.dataset.est)})});
  $$('[data-ni]').forEach(b=>b.onclick=()=>{const i=crearInforme(gra(b.dataset.ni));go('#/visita/'+i.id)});
- $('#delC').onclick=async()=>{
+ if($('#delC'))$('#delC').onclick=async()=>{
   const n=informesCli(c.id).length;
   // en la cuenta principal no se borra el trabajo hecho: el cliente pasa a la papelera y sus informes se conservan
   if(+(Sync.yo()?.cuenta||0)===1){
@@ -3540,6 +3544,7 @@ function granjaBlock(g,k){
  </div>`;
 }
 function dlgCliente(c,focusGranja,onSaved){
+ if(enPanel())return irPanel(c&&c.id?'?cliente='+encodeURIComponent(c.id)+(focusGranja?'':'&editar=1'):'?t=migranja&nuevo=1');
  const n=!c;c=c||{};
  if(n){try{const ct=(JSON.parse(localStorage.getItem('acuisuite:sesion')||'null')||{}).cuenta||{};if(ct.plan==='premium'||ct.plan==='estandar'){c.plan=ct.plan;c.extra=ct.extra||0}}catch(e){}}
  const gs=n?[{}]:granjasDe(c.id);if(!gs.length)gs.push({municipio:c.municipio||'',departamento:c.departamento||'',pais:c.pais||''});

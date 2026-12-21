@@ -239,6 +239,20 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <li>En <b>Repository permissions</b> pon <b>Contents: Read-only</b>. Ponle vencimiento de un año.</li>
 <li>En <b>Sistema › Actualizaciones › Repositorio de AcuiSuite</b> pega el token y toca <b>Guardar y probar</b>.</li></ol>
 <p>Mientras no pongas el token, las actualizaciones siguen llegando del repositorio de antes. Cuando el token venza, crea otro y pégalo igual.</p>` },
+{ id: 'p-configurar', t: 'Clientes y granjas se configuran aquí, en el Panel', k: 'editar borrar quitar granja cliente configurar nombre cambiar duplicada dos veces repetida panel', h: `
+<p>Desde la versión 1.5.110 los clientes y las granjas se <b>crean, editan y quitan en el Panel</b>. Visita y Monitoreo solo los usan. Allí, los botones <b>Nuevo cliente</b>, <b>Editar</b> y <b>Agregar granja</b> lo traen aquí (necesita internet).</p>
+<ul><li><b>Editar datos</b> (en la ficha del cliente): nombre, cédula, teléfono, correo, departamento, municipio, notas y de quién son sus granjas.</li>
+<li><b>Editar granja</b>: nombre, departamento, municipio, zona y GPS.</li>
+<li><b>Quitar</b>: la granja deja de salir en las listas. Sus informes y muestreos <b>no se borran</b>.</li>
+<li>Los estanques y la siembra se cambian en <b>Configurar estanques</b>, aquí o en Visita y Monitoreo.</li></ul>
+<p>Cuando el cliente tiene cuenta, su granja está en dos lugares: en su cuenta y en tu Visita. Las dos copias quedan <b>enlazadas</b>: si le cambias el nombre a una, la otra cambia igual, y la granja nunca sale dos veces.</p>` },
+{ id: 'p-profesional', t: 'Plan Profesional: Mis granjas y Asesoría técnica', k: 'profesional plan asesoria tecnica mi granja una sola propia limite colaborador', h: `
+<p>Las cuentas con <b>Plan Profesional</b> (y las de colaborador) tienen en su Panel la pestaña <b>Mi granja</b> con dos fichas:</p>
+<ul><li><b>Mis granjas</b>: su propia producción. El Plan Profesional trae <b>1 granja propia</b>.</li><li><b>Asesoría técnica</b>: las granjas de los productores que contratan su asesoría, <b>sin límite</b>.</li></ul>
+<p><b>＋ Agregar granja</b> pregunta de quién es. Si ya tiene su granja propia, «Es mía» sale apagado. El servidor tampoco deja guardar una segunda granja propia (queda en el Registro como «Intentó guardar sin permiso»). Si una cuenta ya tenía más de una, no se borra nada: sale un aviso para pasar las otras a Asesoría técnica.</p>` },
+{ id: 'p-ml', t: 'Mercado Libre: clave de la aplicación', k: 'mercado libre app id clave secreta foto presupuesto producto devcenter', h: `
+<p>Mercado Libre ya no deja ver sus productos sin la clave de una aplicación. En <b>Sistema › Mercado Libre</b> pegas el <b>App ID</b> y la <b>Clave secreta</b> de tu aplicación (developers.mercadolibre.com.co › DevCenter) y tocas <b>Guardar y probar</b>. Con «✓ Conectada», Presupuesto vuelve a mostrar la foto, el nombre y el precio de los enlaces de Mercado Libre de <b>todos los productores</b>.</p>
+<p>La clave queda en tu servidor, nunca en el código. Si Mercado Libre no la acepta, dice el motivo (por ejemplo, si la aplicación sigue en revisión).</p>` },
 { id: 'p-clientes', t: 'Clientes de Visita y Monitoreo, y los que tienen cuenta', k: 'clientes visita agua crear cuenta para el cliente agregar', h: `
 <ul><li><b>Crearle su cuenta</b>: para un cliente que registraste en Visita o en Monitoreo y que ahora va a entrar por su lado. Se abre la ficha con sus datos.</li>
 <li><b>Agregar a mi Visita y Monitoreo</b>: para un cliente que tiene cuenta pero no está en tus listas. Si ya estaba, no le cambia los estanques ni el plan.</li></ul>
