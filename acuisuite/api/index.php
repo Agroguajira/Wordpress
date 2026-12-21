@@ -16,7 +16,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const AV_VERSION = '1.5.112';
+const AV_VERSION = '1.5.113';
 const SUITE_COOKIE = 'acuisuite';
 const ESQUEMA = 'v18';
 
@@ -1507,9 +1507,9 @@ function push(array $items, array $yo): array {
                         if ($j2 == $jv) { if ($jn != $jv) { $no[] = $id; $nope[$tipo] = ($nope[$tipo] ?? 0) + 1; } $seq++; continue; }
                         $j2['upd'] = $jn['upd'] ?? ($jv['upd'] ?? 0); $jn = $j2;
                     } elseif ($tipo === 'cliente' && !$pro) { foreach (['plan', 'extra'] as $k) if (array_key_exists($k, $jv)) $jn[$k] = $jv[$k]; else unset($jn[$k]); }
-                    elseif ($conPlan && cuantosEst($jn['estanques'] ?? '') > cuantosEst($jv['estanques'] ?? '')) {
+                    elseif ($conPlan && cuantosEst($jn['estanques'] ?? '') > cuantosEst($jv['estanques'] ?? '') && (!$pro || granjaPropiaDe($c, $cp, $jn))) {   // 1.5.113: en Asesoría técnica no hay tope
                         $otras = $db->prepare("SELECT json FROM {$P}datos WHERE cuenta_id=? AND tipo='granja' AND borrado=0 AND id<>?"); $otras->execute([$c, $id]); $hay = 0;
-                        foreach ($otras->fetchAll(PDO::FETCH_COLUMN) as $x) { $x = json_decode((string)$x, true) ?: []; if (empty($x['estado'])) $hay += cuantosEst($x['estanques'] ?? ''); }
+                        foreach ($otras->fetchAll(PDO::FETCH_COLUMN) as $x) { $x = json_decode((string)$x, true) ?: []; if (empty($x['estado']) && (!$pro || granjaPropiaDe($c, $cp, $x))) $hay += cuantosEst($x['estanques'] ?? ''); }
                         if ($hay + cuantosEst($jn['estanques']) > $tope) { $jn['estanques'] = (string)($jv['estanques'] ?? ''); $no[] = $id; }
                     }
                     if ($tipo === 'granja' && !$esta) $nuevasG[] = $jn;

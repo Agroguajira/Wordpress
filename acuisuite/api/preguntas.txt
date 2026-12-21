@@ -95,6 +95,8 @@
 🔗 La granja de un cliente con cuenta está en su cuenta y en tu Visita. Antes, si se cambiaba el nombre de una sola, salían dos. Desde la 1.5.110 las dos copias quedan **enlazadas**: el nombre cambia en las dos y sale una sola vez.
 ? profesional-granjas | ¿Cuántas granjas tiene el Plan Profesional o la cuenta de colaborador? | profesional colaborador honoraria plan granjas propia asesoria limite cuantas
 🏡 **1 granja propia** (Mis granjas) y **todas las que quieras** en **Asesoría técnica**. Se manejan en el Panel › Mi granja.
+? nombre-estanque | ¿Cómo le cambio el nombre o el orden a un estanque? | nombre renombrar cambiar estanque orden ordenar subir bajar primero numero estanque 7 tope limite
+✎ En **Configurar estanques**, el lápiz junto a «Configurando» cambia el nombre. Las flechas **▲ ▼** de la lista lo suben o bajan, y **Ordenar por número** vuelve al orden de siempre. **+ Agregar** usa el número libre más bajo y no pasa de los estanques que trae la cuenta.
 ? quitar-siembra | ¿Cómo quito una siembra que anoté por error? | quitar borrar resetear reiniciar siembra error prueba estanque vacio kilos
 🗑 En la configuración de estanques, en el cuadro **Cultivo**, toca el botón rojo de la caneca (**Quitar siembra**). No pide kilos: el estanque queda **Disponible** y esa siembra no pasa al Historial. Los informes y muestreos no se borran. También está abajo en **Finalizar siembra**.
 ? foto-producto | ¿Por qué no sale la foto del producto en Presupuesto? | foto imagen producto mercado libre tienda no sale presupuesto enlace

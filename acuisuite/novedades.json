@@ -1,5 +1,25 @@
 [
  {
+  "v": "1.5.113",
+  "fecha": "2026-12-21",
+  "notas": [
+   "Estanques: cambiar el nombre (lápiz ✎), ordenar con ▲ ▼ y «Ordenar por número».",
+   "«+ Agregar» usa el número libre más bajo y no pasa de los estanques que trae la cuenta."
+  ],
+  "detalle": [
+   {
+    "h": "Estanques",
+    "t": "nuevo",
+    "x": "Lápiz ✎ junto a «Configurando» para cambiar el nombre del estanque; flechas ▲ ▼ en la lista para ordenarlos; «Ordenar por número» vuelve al orden de siempre. El orden queda guardado en la granja."
+   },
+   {
+    "h": "Estanques",
+    "t": "arreglo",
+    "x": "«+ Agregar» usa el número libre más bajo (si borró el 3, el nuevo es el 3) y se detiene en los estanques que trae la cuenta («6 de 6»). En Asesoría técnica no hay tope."
+   }
+  ]
+ },
+ {
   "v": "1.5.112",
   "fecha": "2026-12-21",
   "notas": [

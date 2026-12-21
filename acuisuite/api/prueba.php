@@ -83,14 +83,16 @@ function granjaEstanques(array $yo, array $r): array {
     $g0 = leerGranja($cu, mb_substr((string)($r['id'] ?? ''), 0, 100)); if (!$g0) throw new Falla('No se encontró la granja');
     $g = $g0; $antes = count(nombresEstanques($g0)); $c = $cu !== 1 ? cuenta($cu) : null;
     $fijo = $mia !== 1 && $c && estanquesPlan((string)($c['plan'] ?? ''), (int)($c['extra'] ?? 0)) > 0;
+    $proH = $c && in_array((string)($c['plan'] ?? ''), ['profesional', 'honoraria'], true); if ($fijo && $proH && !granjaPropiaDe($cu, $c, $g0)) $fijo = false;   // 1.5.113: en Asesoría técnica no hay tope; el tope es para su granja propia
     $pide = mb_substr(trim((string)($r['estanques'] ?? '')), 0, 4000);
     if ($fijo && cuantosEst($pide) > $antes) {   // con plan: la suma de sus granjas no pasa de los estanques del plan
         global $P; $s = db()->prepare("SELECT json FROM {$P}datos WHERE cuenta_id=? AND tipo='granja' AND borrado=0 AND id<>?"); $s->execute([$cu, (string)$g0['id']]); $hay = 0; $tope = estanquesPlan((string)($c['plan'] ?? ''), (int)($c['extra'] ?? 0));
-        foreach ($s->fetchAll(PDO::FETCH_COLUMN) as $x) { $x = json_decode((string)$x, true) ?: []; if (empty($x['estado'])) $hay += cuantosEst($x['estanques'] ?? ''); }
+        foreach ($s->fetchAll(PDO::FETCH_COLUMN) as $x) { $x = json_decode((string)$x, true) ?: []; if (empty($x['estado']) && (!$proH || granjaPropiaDe($cu, $c, $x))) $hay += cuantosEst($x['estanques'] ?? ''); }
         if ($hay + cuantosEst($pide) > $tope) throw new Falla("Tu plan es de $tope estanques. Baja la cantidad, o pide más estanques.");
     }
     $g['estanques'] = $pide;
     $L = nombresEstanques($g); $pos = lugaresEst($r['posE'] ?? null, $L); if ($pos) $g['posE'] = $pos; else unset($g['posE']); $g['est'] = limpiarEst($r['est'] ?? null, $pos ?: $L); if (!$g['est']) unset($g['est']);
+    if (!empty($r['ordM'])) $g['ordM'] = 1; elseif (array_key_exists('ordM', $r)) unset($g['ordM']);   // 1.5.113: orden manual de los estanques
     if (array_key_exists('sie', $r)) { $g['sie'] = limpiarSie($r['sie'], $pos ?: $L); if (!$g['sie']) unset($g['sie']); }
     [, $mal] = frenaExceso($g0, $g); if ($mal) throw new Falla('En ' . implode(', ', $mal) . ' salen más peces de los que hay. Revisa la cantidad.');
     guardarGranja($yo, $cu, $g0, $g); espejarEstanques($yo, $cu, $g);
