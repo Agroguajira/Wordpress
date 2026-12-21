@@ -1,5 +1,31 @@
 [
  {
+  "v": "1.5.111",
+  "fecha": "2026-12-21",
+  "notas": [
+   "Cuenta de colaborador: solo «Mi granja», con 1 granja.",
+   "Estanques: se siembran Tilapia roja, Tilapia nilótica, Cachama blanca, Basa y Camarón; las demás especies salen como «Pronto».",
+   "Nuevo botón «Quitar siembra» en el cuadro Cultivo: borra una siembra anotada por error sin pedir kilos."
+  ],
+  "detalle": [
+   {
+    "h": "Panel",
+    "t": "cambio",
+    "x": "La cuenta de colaborador (honoraria) tiene solo «Mi granja» con 1 granja. Cuando ya la tiene, no sale el botón para agregar otra y el servidor tampoco la deja guardar."
+   },
+   {
+    "h": "Estanques",
+    "t": "cambio",
+    "x": "Especies activas: Tilapia roja, Tilapia nilótica, Cachama blanca, Basa y Camarón. Cachama negra, Bocachico, Trucha y Policultivo salen apagadas con «Pronto». Un estanque que ya tenía una de ellas la conserva."
+   },
+   {
+    "h": "Estanques",
+    "t": "nuevo",
+    "x": "Botón rojo «Quitar siembra» en el cuadro Cultivo y abajo en «Finalizar siembra». El estanque queda Disponible y la siembra no pasa al Historial. Los informes y muestreos no se borran."
+   }
+  ]
+ },
+ {
   "v": "1.5.110",
   "fecha": "2026-12-21",
   "notas": [
