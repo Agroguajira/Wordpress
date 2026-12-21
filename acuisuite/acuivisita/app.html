@@ -3528,7 +3528,7 @@ function granjaBlock(g,k){
   <div class="grid">
    ${field('Nombre de la granja o finca *','g_nombre',g.nombre,'text','autocomplete="off"')}
    ${field('Vereda / sector','g_vereda',g.vereda)}
-   ${window.acuiLugar?acuiLugar.html({pais:'g_pais',dep:'g_departamento',mun:'g_municipio',v:{pais:g.pais,dep:g.departamento,mun:g.municipio}}):field('Municipio','g_municipio',g.municipio)}
+   ${window.acuiLugar?acuiLugar.html({pais:'g_pais',dep:'g_departamento',mun:'g_municipio',v:{pais:g.pais,dep:g.departamento,mun:g.municipio},sinPais:1}):field('Municipio','g_municipio',g.municipio)}
    <label class="fl"><span>Especie principal</span><input class="inp" name="g_especie" list="dlEsp" value="${h(g.especie||'')}"></label>
    ${field('Estanques (cantidad o nombres)','g_estanques',g.estanques)}
    ${field('Latitud','g_lat',g.lat,'text','inputmode="decimal" placeholder="11.5444"')}
@@ -3551,7 +3551,7 @@ function dlgCliente(c,focusGranja,onSaved){
     ${field('Cédula / NIT','documento',c.documento)}
     ${field('Teléfono / celular','telefono',c.telefono,'tel')}
     ${field('Correo','correo',c.correo,'email')}
-    ${window.acuiLugar?acuiLugar.html({v:{pais:c.pais,dep:c.departamento,mun:c.municipio}}):field('Municipio','municipio',c.municipio)}
+    ${window.acuiLugar?acuiLugar.html({v:{pais:c.pais,dep:c.departamento,mun:c.municipio},sinPais:1}):field('Municipio','municipio',c.municipio)}
     <label class="fl"><span>Estanques: plan o cantidad</span><select class="inp" name="plan"><option value="estandar"${c.plan==='estandar'||(n&&c.plan!=='premium')?' selected':''}>Plan Estándar · 6 estanques</option><option value="premium"${c.plan==='premium'?' selected':''}>Plan Premium · 12 estanques</option><option value=""${!n&&c.plan!=='premium'&&c.plan!=='estandar'?' selected':''}>Sin plan</option></select></label>
     ${field('Estanques adicionales comprados','extra',c.extra||0,'number','min="0" max="200" inputmode="numeric"')}
     <div class="totPlan totG" id="totPlan"></div>

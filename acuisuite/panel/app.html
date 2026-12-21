@@ -709,7 +709,7 @@ async function informesF(f){const b=$('#infV');if(!b)return;const ids=new Map(f.
   lista($('#liA'),S,m=>`<div class="lnI"><span><b>${corta(m.d)} · ${m.P.length===1?'Estanque '+h(m.P[0]):pl(m.P.length,'estanque')}</b><small>${[m.P.length>1?'Estanques '+[...new Set(m.P)].sort((a,c)=>a.localeCompare(c,'es',{numeric:true})).join(', '):'',[...m.et].join(', '),va?ids.get(m.g):''].filter(Boolean).map(h).join(' · ')}</small></span>${m.demo?pr:''}</div>`,'Sin muestreos todavía.')}
 /* otra granja para un cliente (los clientes no las pueden crear) */
 function dlgGranja(o,listo){modal(`<div class="dlgCab">${SIL()}<div style="flex:1;min-width:0"><h2>Agregar granja</h2><p>${h(o.nombre||'')}</p></div></div><div class="dlgCu"><div class="fic">
-   ${fl('Nombre de la granja *','nombre','','text','autocomplete="off"').replace('class="fl"','class="fl c6"')}${fl('Estanques','estanques','','number','min="0" max="500" inputmode="numeric"').replace('class="fl"','class="fl c6"')}${acuiLugar.html({v:o.lugar||{},cls:'c4'})}
+   ${fl('Nombre de la granja *','nombre','','text','autocomplete="off"').replace('class="fl"','class="fl c6"')}${fl('Estanques','estanques','','number','min="0" max="500" inputmode="numeric"').replace('class="fl"','class="fl c6"')}${acuiLugar.html({v:o.lugar||{},cls:'c6',sinPais:1})}
    ${fl('Zona o dirección rural','zona','','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"')}${camposGPS({},'Opcional. Sale sola en Visita.')}</div><div id="st"></div>
    <div class="pieDlg"><p class="nt">${o.propia?'Queda también en Visita y en Monitoreo.':'Queda en su cuenta y en tu Visita y Monitoreo.'}</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Agregar granja</button></div></div>`,d=>{activarGPS(d);acuiLugar.activar(d);$('[name=nombre]',d).focus();$('#cx',d).onclick=cerrar;
    $('#ok',d).onclick=async()=>{const v=n=>$(`[name=${n}]`,d).value.trim();if(!v('nombre'))return msg($('#st',d),'Escribe el nombre de la granja.','bad');const mg=malGPS(d);if(mg)return msg($('#st',d),mg,'bad');$('#ok',d).disabled=true;
@@ -757,14 +757,14 @@ function camposCliente(c,nota){c=c||{};const D=c.datos||{},T=AcuiTel.partir(D.wh
    +c3(fl('Entidad','entidad',D.entidad||c.nombre||'','text','placeholder="Finca, granja o empresa" autocomplete="off"'))
    +c3(fl('Número de documento','nit',D.nit||'','text','autocomplete="off"'))
    +`<div class="fl c3"><span>Celular (WhatsApp) *</span>${AcuiTel.html('tel',D.whatsapp||D.telefono||'')}</div>`
-   +acuiLugar.html({v:{pais:D.pais||(col||!D.whatsapp?'Colombia':T.p.n),dep:D.departamento,mun:D.municipio},cls:'c3'})
+   +acuiLugar.html({v:{pais:D.pais||(col||!D.whatsapp?'Colombia':T.p.n),dep:D.departamento,mun:D.municipio},cls:'c3',sinPais:1})
    +c3(fl('Zona o dirección rural','zona',/^(rural|urbana)$/i.test(D.zona||'')?'':D.zona||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"'))
    +camposGPS(D,nota||'Opcional. El cliente también las puede poner después.')}
 /* estanques: del plan (6 o 12, más los adicionales) o la cantidad escrita */
 function campoEstanques(){return `<label class="fl c3"><span>Estanques</span><select name="plan">${[['estandar','Plan Estándar: 6'],['premium','Plan Premium: 12'],['profesional','Plan Profesional'],['mano','Sin plan'],['honoraria','Honoraria (colaborador)'],['','Sin estanques']].map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</select></label>
    <label class="fl c2" id="lEx"><span></span><input class="inp" name="extra" type="number" min="0" max="500" inputmode="numeric"></label>`}
 function activarCliente(d,c){c=c||{};AcuiTel.activar(d);activarGPS(d);
-  acuiLugar.activar(d);
+  acuiLugar.activar(d);const tl=$('.acTel',d);tl&&tl.addEventListener('pais',()=>acuiLugar.pais(d,AcuiTel.leer(d,'tel').pais));
   const sp=$('[name=plan]',d),ex=$('[name=extra]',d);let m=c.plan||(c.extra>0?'mano':'');sp.value=m;ex.value=c.extra||(m==='mano'?1:0);
   const pin=()=>{const base=(PLANES[m]||['',0])[1],n=Math.max(0,parseInt(ex.value,10)||0);
     $('#lEx',d).classList.toggle('hide',m===''||m==='profesional');d.dispatchEvent(new CustomEvent('plan',{detail:m}));$('#lEx span',d).textContent=base?'Adicionales':'¿Cuántos?';
@@ -963,7 +963,7 @@ function pregDe(yo,AS,crear,guarda){const cl=AS.filter(f=>f.cli).sort((a,b)=>acu
 /* editar mi granja: nombre, lugar y coordenadas. Antes de guardar se vuelve a leer, para no pisar los estanques que otro haya cambiado */
 function dlgMiGranja(g,yo,lee,guarda){const c6=x=>x.replace('class="fl"','class="fl c6"');modal(`<div class="dlgCab">${SIL()}<div style="flex:1;min-width:0"><h2>Editar mi granja</h2><p>${h(g.nombre||'')}</p></div></div><div class="dlgCu"><div class="fic">
    ${c6(fl('Nombre de la granja *','nombre',g.nombre||'','text','maxlength="120" autocomplete="off"'))}${c6(fl('A nombre de *','dueno',yo.nombre||'','text','maxlength="120" autocomplete="off"'))}
-   ${acuiLugar.html({v:{pais:g.pais,dep:g.departamento,mun:g.municipio},cls:'c4'})}${fl('Zona o dirección rural','zona',g.vereda||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"')}${camposGPS(g,'Opcional. Sale sola en Visita.')}</div><div id="st"></div>
+   ${acuiLugar.html({v:{pais:g.pais,dep:g.departamento,mun:g.municipio},cls:'c6',sinPais:1})}${fl('Zona o dirección rural','zona',g.vereda||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"')}${camposGPS(g,'Opcional. Sale sola en Visita.')}</div><div id="st"></div>
    <div class="pieDlg"><p class="nt">Cambia también en Visita, Monitoreo y Presupuesto. Los estanques se cambian en Configurar estanques.</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Guardar</button></div></div>`,d=>{activarGPS(d);acuiLugar.activar(d);$('#cx',d).onclick=cerrar;
    $('#ok',d).onclick=async()=>{const v=n=>$(`[name=${n}]`,d).value.trim();if(!v('nombre'))return msg($('#st',d),'Escribe el nombre de la granja.','bad');if(!v('dueno'))return msg($('#st',d),'Escribe a nombre de quién está.','bad');const mg=malGPS(d);if(mg)return msg($('#st',d),mg,'bad');$('#ok',d).disabled=true;
      try{const n=(await lee('granja')).find(x=>x.id===g.id);if(!n)throw new Error('Esa granja ya no está');Object.assign(n,{nombre:v('nombre'),municipio:v('municipio'),departamento:v('departamento'),pais:v('pais'),vereda:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.'),upd:Date.now()});await api('push',{items:[{id:n.id,tipo:'granja',upd:n.upd,json:JSON.stringify(n)}]});

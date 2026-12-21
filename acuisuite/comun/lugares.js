@@ -29,7 +29,7 @@
     o = o || {}; var v = leerViejo(o.v), c = o.cls ? ' ' + o.cls : '', col = v.pais === 'Colombia' && !v.raro;
     return '<div class="acLug" data-lug>' +
       '<input type="hidden" name="' + esc(o.pais || 'pais') + '" value="' + esc(v.pais) + '"><input type="hidden" name="' + esc(o.dep || 'departamento') + '" value="' + esc(v.dep) + '"><input type="hidden" name="' + esc(o.mun || 'municipio') + '" value="' + esc(v.mun) + '">' +
-      '<label class="fl' + c + '"><span>País</span><select class="inp" data-lp aria-label="País">' + ['Colombia'].concat(OTROS).map(function (x) { return '<option' + (x === v.pais ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fl' + c + (o.sinPais ? ' hide' : '') + '"><span>País</span><select class="inp" data-lp aria-label="País">' + ['Colombia'].concat(OTROS).map(function (x) { return '<option' + (x === v.pais ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
       '<label class="fl' + c + '"><span>Departamento</span><select class="inp' + (col ? '' : ' hide') + '" data-ld aria-label="Departamento">' + opc(DEP, col ? v.dep : '', 'Elija el departamento…') + '</select><input class="inp' + (col ? ' hide' : '') + '" data-ldt aria-label="Departamento, estado o provincia" placeholder="Estado o provincia" value="' + esc(col ? '' : v.dep) + '" autocomplete="off"></label>' +
       '<label class="fl' + c + '"><span>' + esc(o.tMun || 'Municipio') + '</span><select class="inp' + (col ? '' : ' hide') + '" data-lm aria-label="Municipio"' + (col && !v.dep ? ' disabled' : '') + '>' + opc(MUN[v.dep] || [], col ? v.mun : '', v.dep ? 'Elija el municipio…' : 'Primero el departamento') + '</select><input class="inp' + (col ? ' hide' : '') + '" data-lmt aria-label="Ciudad o municipio" placeholder="Ciudad o municipio" value="' + esc(col ? '' : v.mun) + '" autocomplete="off"></label>' +
       '</div>';
@@ -47,8 +47,11 @@
       sp.onchange = function () { var c = col(); sd.classList.toggle('hide', !c); sm.classList.toggle('hide', !c); td.classList.toggle('hide', c); tm.classList.toggle('hide', c); sync(); };
       sd.onchange = function () { munis(); sync(); if (!sm.disabled) sm.focus(); };
       sm.onchange = sync; td.oninput = sync; tm.oninput = sync;
+      w._pais = function (n) { if (!n || n === sp.value) return; if (![].some.call(sp.options, function (x) { return x.value === n; })) return; sp.value = n; sp.onchange(); };
     });
   }
+  /* 1.5.109: el país sale de la bandera del celular (el campo País no se muestra) */
+  function pais(caja, n) { (caja || document).querySelectorAll('[data-lug]').forEach(function (w) { if (w._pais) w._pais(n); }); }
   function texto(v) { v = leerViejo(v); return [v.mun, v.dep, v.pais && v.pais !== 'Colombia' ? v.pais : ''].filter(Boolean).join(', '); }
-  window.acuiLugar = { html: html, activar: activar, leer: leerViejo, texto: texto, departamentos: DEP, municipios: function (d) { return (MUN[d] || []).slice(); } };
+  window.acuiLugar = { html: html, activar: activar, pais: pais, leer: leerViejo, texto: texto, departamentos: DEP, municipios: function (d) { return (MUN[d] || []).slice(); } };
 })();

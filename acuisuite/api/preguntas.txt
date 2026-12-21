@@ -83,9 +83,9 @@
 🙋 Los datos para entrar llegan al correo. Si no te han llegado, toca **Hablar con un asesor**.
 ? obsequio | ¿AcuiSuite es gratis con AcuiSoft Fish? | gratis obsequio regalo incluida acuisoft bienvenida
 🎁 Sí, con el plan de **1 año**. Si compras el Estándar o el Premium de AcuiSoft Fish por un año, AcuiSuite va de **obsequio** durante todo ese año, para tu propia granja.
-? ubicacion | ¿Cómo pongo el país, el departamento y el municipio? | pais departamento municipio ciudad ubicacion lugar dane
-🗺️ Son tres listas en cadena: primero el **país**; con Colombia salen sus **33 departamentos**, y al elegir uno, **solo sus municipios**.
-✍️ En otros países escribes el estado o la provincia y la ciudad.
+? ubicacion | ¿Cómo pongo el departamento y el municipio? | pais departamento municipio ciudad ubicacion lugar dane
+🗺️ El país sale de la **bandera del celular**. Con Colombia salen sus **33 departamentos**, y al elegir uno, **solo sus municipios**.
+✍️ Con otro país escribes el estado o la provincia y la ciudad.
 ? visita-parametros | ¿Tengo que medir todos los parámetros para descargar el informe de Visita? | parametros todos faltan datos descargar compartir visita uno
 ✅ No. Basta con **un parámetro medido en cada estanque**. Lo que sí debe estar es el propietario y la finca, la fecha y la firma.
 ? honoraria | ¿Qué es una cuenta honoraria o de colaborador? | honoraria honorifica colaborador cortesia gratis sin costo
