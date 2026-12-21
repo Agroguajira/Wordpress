@@ -177,9 +177,9 @@ html.soloChat body>header,html.soloChat #tabs,html.soloChat #subt,html.soloChat 
   <nav class="subt" id="subt" aria-label="Partes"></nav>
   <div id="app"><p class="empty">Cargando…</p></div>
 </main>
-<footer class="acuiPie"><img src="../iconos/suite/agroguajira.png?v=3" alt="Agroindustriales de la Guajira" width="36" height="36"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.113</span></span></footer>
+<footer class="acuiPie"><img src="../iconos/suite/agroguajira.png?v=3" alt="Agroindustriales de la Guajira" width="36" height="36"><span class="tx">© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados<br><span class="acuiV">Versión 1.5.114</span></span></footer>
 <div id="modal"></div>
-<script src="../comun/vistas.js?v=1.5.113"></script><script src="../comun/estanques.js?v=1.5.113"></script><script src="../comun/prospectos.js?v=1.5.113"></script><script src="../comun/registro.js?v=1.5.113"></script><script src="../comun/chatajustes.js?v=1.5.113"></script>
+<script src="../comun/vistas.js?v=1.5.114"></script><script src="../comun/estanques.js?v=1.5.114"></script><script src="../comun/prospectos.js?v=1.5.114"></script><script src="../comun/registro.js?v=1.5.114"></script><script src="../comun/chatajustes.js?v=1.5.114"></script>
 <script>/* si ese archivo no llegó (señal mala), la página igual abre, sin las fotos de los estanques */
 window.acuiEst||(window.acuiEst={sin:1,img:()=>'',nombre:()=>'',medidas:()=>'',falta:()=>'',medir:()=>null,lista:()=>[],de:()=>null,total:()=>0,grupos:()=>[],siembra:()=>'',etapa:()=>null,cultivo:()=>({}),densidad:()=>0,fichas:()=>'<p class="help">No se cargaron los estanques. Recarga la página.</p>',png:()=>Promise.resolve(null),nf:(v,d)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d==null?1:d}).format(v),abrir:()=>alert('No se cargó esta parte. Recarga la página con internet.'),elegir:()=>alert('No se cargó esta parte. Recarga la página con internet.')});</script>
 <script>
@@ -1229,9 +1229,9 @@ async function vCorreo(){
   ir(t0&&['copias','actividad','sugerencias','usuarios','mensajes','versiones','fish','migranja','tiendas'].includes(t0)&&(t0!=='tiendas'||DUENO())&&(t0!=='versiones'||veV())&&(t0!=='sugerencias'||DUENO())&&(t0!=='fish'||DUENO())&&(t0!=='migranja'||DUENO()||PROCTA())?t0:(DUENO()?'cuentas':'usuarios'));
 })();
 </script>
-<script src="../comun/paises.js?v=1.5.113" defer></script>
-<script src="../comun/lugares.js?v=1.5.113" defer></script>
-<script src="../inicio.js?v=1.5.113" defer>
+<script src="../comun/paises.js?v=1.5.114" defer></script>
+<script src="../comun/lugares.js?v=1.5.114" defer></script>
+<script src="../inicio.js?v=1.5.114" defer>
 /* 1.5.104: al tocar la foto de un usuario se abre en grande, en una ventana emergente */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.sil,.av');if(!a)return;const m=/url\(["']?([^"')]+)["']?\)/.exec(a.style.backgroundImage||'');if(!m)return;e.preventDefault();e.stopPropagation();
  if(!document.getElementById('pfVerCss')){const st=document.createElement('style');st.id='pfVerCss';st.textContent='#pfVer{position:fixed;inset:0;z-index:2147483100;background:rgba(5,18,38,.8);display:grid;place-items:center;padding:16px}#pfVer .pfC{position:relative;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}#pfVer img{display:block;width:min(360px,78vw);height:min(360px,78vw);border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px #c9dbee}#pfVer .pfX{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#eef3f8;color:#0b2554;font-size:22px;cursor:pointer}';document.head.appendChild(st)}

@@ -170,7 +170,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <div class="nota"><b>FCA</b> = kilos de alimento ÷ kilos que ganaron los peces. Mientras más bajo, mejor se aprovechó el alimento.</div>` },
 { id: 'a-informe', t: 'Entender el seguimiento de una granja', k: 'resumen nota estanques plan que hacer orden mapa agua ideal detalle proyeccion tendencia amonio verificar', h: `
 <ol><li><b>Arriba</b>: qué pasa, en una frase, y por cuál estanque empezar. El que tiene muy poco oxígeno va primero.</li>
-<li><b>Qué hacer hoy</b>: las alertas de la última toma, de la más urgente a la menos urgente, y la gráfica del parámetro que elijas.</li>
+<li><b>Qué hacer hoy</b>: las alertas de la última toma, de la más urgente a la menos urgente, y la gráfica <b>Cómo va el agua</b>. Arriba escoges el parámetro. Con un solo estanque, la gráfica muestra el valor de cada toma y hacia dónde va.</li>
 <li><b>Tarjeta de cada estanque</b>: la nota de 0 a 100, la especie, 5 parámetros con su zona de color, y abajo la foto del tipo de estanque, los m³ y la etapa. Toca una para ver su detalle.</li>
 <li><b>Qué hacer y en qué orden</b>: <b>Hoy mismo</b>, <b>En 24 a 48 horas</b> y <b>Cada semana</b>. Marca lo que vayas haciendo: queda marcado en ese equipo hasta el próximo muestreo.</li>
 <li><b>Recomendaciones y observaciones</b>: las de la última visita técnica a esa granja.</li>
@@ -209,7 +209,7 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <ul><li>El arco <b>verde</b> es lo ideal, el <b>amarillo</b> es cuidado y el <b>rojo</b> es mal. La <b>aguja</b> marca la última toma.</li>
 <li>Debajo dice si <b>Mejoró</b>, <b>Empeoró</b> o <b>Sigue igual</b> frente a la toma anterior.</li></ul>
 <h3>Hacia dónde va</h3>
-<p>Toca un medidor: queda con borde azul y abajo sale cómo ha cambiado ese parámetro en el mismo estanque. Si cambias de estanque, sigues viendo el mismo parámetro. Con <b>5 tomas o más en días distintos</b> sale el estimado a 7 días: la línea punteada es el valor más probable y la franja azul, entre dónde podría quedar (80 %).</p>
+<p>Toca un medidor: queda con borde azul y sale cómo ha cambiado ese parámetro en el mismo estanque. Si ves un solo estanque, se muestra arriba, en <b>Cómo va el agua</b> (no hay una segunda gráfica igual). Si ves todos los estanques, sale abajo, en el detalle del estanque. Si cambias de estanque, sigues viendo el mismo parámetro. Con <b>5 tomas o más en días distintos</b> sale el estimado a 7 días: la línea punteada es el valor más probable y la franja azul, entre dónde podría quedar (80 %).</p>
 <ul><li><b>Sin tendencia</b>: sube y baja sin dirección clara; no conviene confiar en un pronóstico.</li><li><b>Cerca de…</b>: hay una tendencia clara si no se hace nada.</li></ul>
 <div class="ojo">Es una estimación para estar alerta, no una medición.</div>` },
 { id: 'a-pdf', t: 'Vista previa y PDF del informe de seguimiento', k: 'pdf vista previa informe de seguimiento compartir qr encabezado', h: `

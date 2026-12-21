@@ -457,6 +457,8 @@
 💧 Para cada granja: qué estanque necesita atención, qué hacer hoy y en qué orden, la nota de 0 a 100 de cada estanque, cómo ha cambiado cada parámetro y un estimado a 7 días cuando hay suficientes tomas.
 ? agu-proyeccion | ¿Cómo funciona el estimado a 7 días? | estimado pronostico 7 dias proyeccion hacia donde va
 🔮 Con 5 tomas o más, en días distintos, calcula hacia dónde va el parámetro. La línea punteada es lo más probable y la franja azul, entre dónde podría quedar. Es una ayuda para estar alerta, no reemplaza la medición.
+? agu-una-grafica | ¿Por qué hay una sola gráfica del estanque? | una grafica sola repetida como va el agua cambiado hacia donde va valores puntos
+📈 Cuando ves un solo estanque, **Cómo va el agua** ya trae todo: escoges el parámetro arriba, cada punto dice su valor y al final sale hacia dónde va (por ejemplo «Cerca de 7,3»). Antes salía otra gráfica igual más abajo y se quitó. Si tocas una ficha del detalle, la gráfica cambia a ese parámetro. Si ves todos los estanques, arriba los comparas y abajo ves el detalle de uno.
 ? agu-rangos | ¿Puedo cambiar los rangos? | cambiar rangos propios editar personalizar
 🎚️ Sí. En **Mis rangos** toca **✎ Editar rangos**, cambia los números y guarda. Quedan para toda tu cuenta. Puedes volver a los originales cuando quieras.
 ? agu-biofloc | ¿Sirve para biofloc? | biofloc bft floculos imhoff ras jaulas acuaponia

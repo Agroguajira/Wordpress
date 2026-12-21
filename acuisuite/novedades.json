@@ -1,5 +1,19 @@
 [
  {
+  "v": "1.5.114",
+  "fecha": "2026-12-21",
+  "notas": [
+   "Monitoreo: con un solo estanque queda una sola gráfica, «Cómo va el agua», con el valor de cada toma y hacia dónde va."
+  ],
+  "detalle": [
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "Con un solo estanque, «Cómo va el agua» y «cómo ha cambiado y hacia dónde va» mostraban la misma línea. Queda «Cómo va el agua» con sus pestañas de parámetros, el valor escrito en cada punto, el estimado a 7 días (línea punteada y franja del 80 %) y la frase «Cerca de…». Las fichas del detalle cambian el parámetro de la gráfica. Con todos los estanques no cambia nada."
+   }
+  ]
+ },
+ {
   "v": "1.5.113",
   "fecha": "2026-12-21",
   "notas": [
