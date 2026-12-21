@@ -21,7 +21,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Copias de seguridad</b></td><td>Descargar y restaurar copias de todo el sitio o de una cuenta. Recordatorio semanal.</td></tr>
 <tr><td><b>Buzón de sugerencias</b></td><td>Las mejoras y errores que envían los usuarios con el botón 💡.</td></tr>
 <tr><td><b>Registro de actividades</b></td><td>Quién creó, cambió, borró o entró, y cuándo.</td></tr>
-<tr><td><b>Correo de bienvenida</b></td><td>Desde qué correo salen los datos de acceso y qué dice el mensaje.</td></tr></table>` },
+<tr><td><b>Correo de bienvenida</b></td><td>Desde qué correo salen los datos de acceso y qué dice el mensaje. La línea del regalo de AcuiSoft Fish (🎁) solo les llega a quienes tienen ese beneficio; las cuentas honorarias reciben «cuenta de cortesía como colaborador».</td></tr></table>` },
 { id: 'p-roles', t: 'Roles y permisos', k: 'super usuario administrador operador tecnico empleado nivel rol trabajador', h: `
 <h3>En la cuenta de un cliente</h3>
 <table><tr><th>Nivel</th><th>Puede</th></tr>
@@ -102,10 +102,10 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <tr><td><b>Nombre, Correo y Entidad</b></td><td>La persona responsable, su correo y el nombre de la finca, granja, asociación o empresa.</td></tr>
 <tr><td><b>Número de documento</b></td><td>Cédula, NIT o el documento que tenga.</td></tr>
 <tr><td><b>Celular (WhatsApp)</b></td><td>Toca la <b>bandera</b> para elegir el país (puedes buscarlo por nombre o indicativo) y escribe el número al lado. Sale Colombia de primera.</td></tr>
-<tr><td><b>Municipio y Departamento</b></td><td>En otros países escribes el estado o la provincia.</td></tr>
+<tr><td><b>Departamento y Municipio</b></td><td>Listas en cadena: el país sale de la bandera del celular. Con Colombia salen sus 33 departamentos y, al elegir uno, solo sus municipios (división del DANE). Con otro país escribes el estado o la provincia y la ciudad.</td></tr>
 <tr><td><b>Zona o dirección rural</b></td><td>Vereda, corregimiento, kilómetro o la indicación para llegar.</td></tr>
 <tr><td><b>Latitud y Longitud</b></td><td>Las coordenadas de la finca (opcional). Escríbelas, pégalas juntas en Latitud (11.5444, -72.9072) o toca <b>Tomar ubicación GPS</b> si estás en la finca. Salen solas en Visita cuando eliges esa finca.</td></tr>
-<tr><td><b>Estanques</b></td><td>Plan Estándar (6), Plan Premium (12), <b>Plan Profesional</b> (solo AcuiSuite, para asesores, técnicos y formuladores: clientes y granjas sin límite), <b>Sin plan</b> (escribes cuántos tiene), Honoraria (colaborador sin costo) o sin estanques. En los planes puedes sumar estanques adicionales.</td></tr>
+<tr><td><b>Estanques</b></td><td>Plan Estándar (6), Plan Premium (12), <b>Plan Profesional</b> (solo AcuiSuite, para asesores, técnicos y formuladores: clientes y granjas sin límite), <b>Sin plan</b> (escribes cuántos tiene), Honoraria (colaborador sin costo) o sin estanques. En los planes puedes sumar estanques adicionales.</td></tr><tr><td><b>🤝 Cuenta de colaborador</b></td><td>Botón junto a <b>＋ Nueva cuenta</b>: abre el mismo formulario con el plan <b>Honoraria (colaborador)</b> ya elegido. Es una cuenta de cortesía, sin costo. En la lista, el filtro <b>🤝 Colaboradores</b> las muestra juntas.</td></tr>
 <tr><td><b>Tipo de acceso</b></td><td>Cuenta normal, o demostración de 1, 3 o 7 días.</td></tr>
 <tr><td><b>Duración del plan</b></td><td>6 meses o 1 año (también el Profesional). Con <b>Sin fecha</b> no se vence.</td></tr>
 <tr><td><b>Correo del usuario y Contraseña</b></td><td>Con ese correo entra el cliente. Se copia del correo de arriba, y lo puedes cambiar.</td></tr></table>
@@ -288,7 +288,7 @@ ACUI_MAN.panel = { titulo: 'Panel de administración', cats: [
 <p>Al cambiar el estado, escribir una respuesta y tocar <b>Guardar</b>, el usuario ve el aviso al entrar a AcuiSuite (y le llega por correo si tiene).</p>` },
 { id: 'p-actividad', t: 'Registro de actividades', k: 'registro actividades quien borro creo cambio entro sesion csv excel paginas', h: `
 <p>Muestra todo lo que los usuarios <b>crean, cambian o borran</b> en la nube y cuándo <b>entran</b>, con la fecha, la hora y la conexión. Filtra por cuenta, acción, usuario y fechas. Se muestran <b>10 filas por página</b>.</p>
-<p><b>Por sesión:</b> cada fila «Entró · Sesión» guarda adentro lo que esa persona hizo hasta que volvió a entrar, y dice cuántas actividades son. Tócala para verlas (▸ Ver lo que hizo) y otra vez para ocultarlas. Lo que no tiene sesión, como las actualizaciones automáticas, sale suelto.</p>
+<p><b>Por sesión:</b> cada fila «Entró · Sesión» guarda adentro lo que esa persona hizo hasta que volvió a entrar, y dice cuántas actividades son. Tócala para verlas (▸ Ver lo que hizo) y otra vez para ocultarlas. Lo que no tiene sesión, como las actualizaciones automáticas, sale suelto.</p><p>Cada sesión dice cuántos <b>cambios</b> hubo y qué herramientas <b>abrió</b> (Visita, Monitoreo…). Si no cambió nada dice <b>«Sin cambios · solo consultó»</b>. Dos entradas seguidas sin nada entre ellas se juntan en una («entró 2 veces seguidas»). Si alguien quiso guardar algo que su rol no permite, sale <b>«Intentó · Sin permiso»</b>: no se guardó.</p>
 <p><b>Descargar (Excel CSV)</b> baja todas las filas del filtro. Se guarda 2 años.</p>` },
 { id: 'p-correo', t: 'Correo de bienvenida', k: 'correo remitente smtp hostinger asunto mensaje prueba', h: `
 <p>Escribe el correo desde el que salen los mensajes (por ejemplo <b>acuisuite@agroguajira.com</b>), su contraseña, el nombre que verán, el asunto y el mensaje. Los datos de acceso y el enlace se agregan solos. Con <b>Enviar prueba</b> ves cómo llega.</p>` }

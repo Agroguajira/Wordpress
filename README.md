@@ -5,7 +5,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
 | mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.3 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.3.zip`](dist/mp-slider-1.9.3.zip) |
-| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.108 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.108.zip`](dist/acuisuite-1.5.108.zip) |
+| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.109 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.109.zip`](dist/acuisuite-1.5.109.zip) |
 | mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual) | 1.4.0 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.4.0.zip`](dist/mp-tabla-de-precios-1.4.0.zip) |
 | mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.0 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.0.zip`](dist/mp-categorias-1.1.0.zip) |
 | mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.2 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.2.zip`](dist/mp-chat-acuisoft-2.3.2.zip) |
@@ -68,6 +68,6 @@ AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + 
 
 Para publicar una versión nueva: sube el número en `AV_VERSION` de `acuisuite/api/index.php` y en los `?v=` de los archivos, añade la entrada en `acuisuite/novedades.json`, ejecuta `python3 herramientas/empaquetar-acuisuite.py` y sube todo (incluido el `.zip` de `dist/`) en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior).
 
-**Informe de avances y pendientes:** [`informes/AcuiSuite-avances-2026-12-20-v1.5.108.md`](informes/AcuiSuite-avances-2026-12-20-v1.5.108.md) · **Reglas de trabajo y diseño:** [`informes/reglas-de-trabajo.md`](informes/reglas-de-trabajo.md). En cada versión nueva se crea uno con fecha y versión en el nombre (`informes/AcuiSuite-avances-AAAA-MM-DD-vX.Y.Z.md`), en el mismo commit (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
+**Informe de avances y pendientes:** [`informes/AcuiSuite-avances-2026-12-21-v1.5.109.md`](informes/AcuiSuite-avances-2026-12-21-v1.5.109.md) · **Reglas de trabajo y diseño:** [`informes/reglas-de-trabajo.md`](informes/reglas-de-trabajo.md). En cada versión nueva se crea uno con fecha y versión en el nombre (`informes/AcuiSuite-avances-AAAA-MM-DD-vX.Y.Z.md`), en el mismo commit (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
 
 Instalación manual: descomprime el `.zip` dentro de la carpeta de AcuiSuite del servidor (los archivos van en la raíz; `config.php` y los datos se conservan).

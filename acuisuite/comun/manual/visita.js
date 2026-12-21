@@ -14,7 +14,7 @@ ACUI_MAN.visita = { titulo: 'AcuiVisita', cats: [
 <li>Llena <b>Datos generales</b>: fecha, hora de medición, especie, etapa, densidad, volumen y número de estanques.</li>
 <li>Toca <b>Tomar ubicación actual</b> para la georreferenciación.</li><li>Escribe los <b>parámetros de agua</b> de cada estanque (<b>＋ Agregar estanque</b> si falta).</li>
 <li>Marca la <b>evaluación visual</b> de cada estanque.</li><li>Agrega las <b>recomendaciones</b> y las <b>fotos</b>.</li><li><b>Firma</b> y toca <b>Guardar</b>.</li>
-<li>Toca <b>Exportar</b>: ahí están <b>Vista previa</b>, <b>Compartir</b> y <b>Descargar</b>.</li></ol>` }
+<li>Toca <b>Exportar</b>: ahí están <b>Vista previa</b>, <b>Compartir</b> y <b>Descargar</b>. Para descargar o compartir, el informe debe tener el propietario y la finca, la fecha, la firma y <b>al menos un parámetro medido en cada estanque</b> (no hace falta medirlos todos). El dueño de la plataforma puede descargar siempre.</li></ol>` }
 ]},
 { n: 'Botones, uno por uno', a: [
 { id: 'v-bt-mon', t: 'Botones de Formato', k: 'botones formato monitoreo guardar nuevo limpiar vista previa compartir estanque recomendacion foto firma', h: `

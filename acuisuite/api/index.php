@@ -16,7 +16,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const AV_VERSION = '1.5.108';
+const AV_VERSION = '1.5.109';
 const SUITE_COOKIE = 'acuisuite';
 const ESQUEMA = 'v18';
 
@@ -357,7 +357,7 @@ function cuenta(int $id): ?array {
     $r = $s->fetch();
     return $r ?: null;
 }
-const DATOS_CUENTA = ['cliente' => 80, 'tipo' => 30, 'entidad' => 120, 'tipoDoc' => 40, 'zona' => 160, 'lat' => 20, 'lon' => 20, 'origen' => 100, 'telefono' => 30, 'whatsapp' => 30, 'nit' => 40, 'municipio' => 80, 'departamento' => 80, 'direccion' => 160];
+const DATOS_CUENTA = ['cliente' => 80, 'tipo' => 30, 'entidad' => 120, 'tipoDoc' => 40, 'zona' => 160, 'lat' => 20, 'lon' => 20, 'origen' => 100, 'telefono' => 30, 'whatsapp' => 30, 'nit' => 40, 'municipio' => 80, 'departamento' => 80, 'pais' => 60, 'direccion' => 160];
 const DATOS_USUARIO = ['profesion' => 80, 'whatsapp' => 30, 'telefono' => 30];
 /* 1.5.57: el cargo y la profesión son solo del equipo de trabajo (la cuenta principal). En las cuentas de clientes no se muestran ni se cambian. */
 function conCargo(int $cuenta): bool { return $cuenta === 1; }
@@ -825,7 +825,7 @@ function granjaNueva(array $yo, array $r, bool $sistema = false): array {
     $nom = trim(mb_substr((string)($r['nombre'] ?? ''), 0, 120)); if ($nom === '') throw new Falla('Escribe el nombre de la granja');
     $ne = max(0, min(500, (int)($r['estanques'] ?? 0))); $t = (int)round(microtime(true) * 1000);
     $hacer = function (int $cu, string $cid, array $d) use ($yo, $nom, $ne, $t, $r): void {
-        $g = ['id' => 'g' . bin2hex(random_bytes(5)), 'clienteId' => $cid, 'creado' => $t, 'upd' => $t, 'nombre' => $nom, 'vereda' => trim(mb_substr((string)($r['zona'] ?? ''), 0, 160)), 'municipio' => trim(mb_substr((string)(($r['municipio'] ?? '') ?: ($d['municipio'] ?? '')), 0, 80)), 'especie' => '', 'estanques' => $ne ? (string)$ne : '',
+        $g = ['id' => 'g' . bin2hex(random_bytes(5)), 'clienteId' => $cid, 'creado' => $t, 'upd' => $t, 'nombre' => $nom, 'vereda' => trim(mb_substr((string)($r['zona'] ?? ''), 0, 160)), 'municipio' => trim(mb_substr((string)(($r['municipio'] ?? '') ?: ($d['municipio'] ?? '')), 0, 80)), 'departamento' => trim(mb_substr((string)(($r['departamento'] ?? '') ?: ($d['departamento'] ?? '')), 0, 80)), 'pais' => trim(mb_substr((string)(($r['pais'] ?? '') ?: ($d['pais'] ?? '')), 0, 60)), 'especie' => '', 'estanques' => $ne ? (string)$ne : '',
               'lat' => coord((string)($r['lat'] ?? ''), 90), 'lon' => coord((string)($r['lon'] ?? ''), 180), 'msnm' => ''];
         push([['id' => $g['id'], 'tipo' => 'granja', 'upd' => $t, 'json' => json_encode($g, JSON_UNESCAPED_UNICODE)]], ['usuario' => $yo['usuario'], 'nombre' => $yo['nombre'] ?? '', 'rol' => 'super', 'cuenta' => $cu, 'sinEspejo' => true]);
     };
@@ -1015,7 +1015,7 @@ function saveCuenta(array $yo, array $n): array {
     if (($n['espejo'] ?? false)) { try { clienteEspejo($yo, $nuevo, true); ubicarCuenta($yo, $nuevo, []); } catch (Throwable $e) {} }
     $res = ['ok' => true, 'cuenta' => pubCuenta(cuenta($nuevo)), 'user' => $r['user']];
     $aj = ajustesCorreo();
-    $res['resumen'] = ['vence' => (string)(cuenta($nuevo)['vence'] ?? ''), 'url' => urlSuite(), 'asunto' => (string)$aj['asunto'], 'mensaje' => (string)$aj['mensaje'], 'remitente' => (string)$aj['remitente'], 'nivel' => nivelTxt('super', $nuevo)];
+    $res['resumen'] = ['vence' => (string)(cuenta($nuevo)['vence'] ?? ''), 'url' => urlSuite(), 'asunto' => (string)$aj['asunto'], 'mensaje' => mensajeBienvenida((string)$aj['mensaje'], $nuevo), 'remitente' => (string)$aj['remitente'], 'nivel' => nivelTxt('super', $nuevo)];
     if (!empty($n['enviar'])) {
         $mail = (string)($r['user']['correo'] ?? '');
         if ($mail === '') $res['correo'] = 'El super usuario no tiene correo: no se envió la bienvenida.';
@@ -1054,8 +1054,26 @@ function fechaCorta(string $utc): string {
     $h = (int)gmdate('G', $t);
     return gmdate('j', $t) . " $m " . gmdate('Y', $t) . ', ' . (($h % 12) ?: 12) . gmdate(':i', $t) . ($h < 12 ? ' a. m.' : ' p. m.');
 }
+/* 1.5.109: el mensaje de bienvenida es el mismo para todos; la línea del regalo de AcuiSoft Fish solo va a quien la tiene,
+   y cada tipo de cuenta lleva su propia línea (honoraria = cortesía, profesional, obsequio o AcuiSoft Fish) */
+function mensajeBienvenida(string $base, int $cid): string {
+    $c = $cid > 1 ? cuenta($cid) : null;
+    $plan = (string)($c['plan'] ?? '');
+    $demo = $c && (string)($c['vence'] ?? '') !== '';
+    $regalo = $c && !$demo && $plan !== 'honoraria' && (esDeFish($cid) || esObsequio($plan, (int)($c['meses'] ?? 0)));
+    $esRegalo = fn(string $l) => preg_match('/acuisoft\s*fish/iu', $l) && preg_match('/🎁|obsequi|beneficio|gratis|gratuit|regalo|incluid/iu', $l);
+    $L = preg_split('/\R/u', $base); $suyas = [];
+    foreach ($L as $i => $l) if ($esRegalo($l)) { $suyas[] = $l; unset($L[$i]); }
+    $m = trim(preg_replace("/\n{3,}/", "\n\n", implode("\n", $L)));
+    if ($regalo) $extra = $suyas ? implode("\n", $suyas) : (esDeFish($cid) ? '🎁 Esta suite completa es un beneficio incluido de forma gratuita con tu suscripción activa a AcuiSoft Fish.' : '🎁 AcuiSuite va de obsequio durante todo el año de tu plan.');
+    elseif ($c && $plan === 'honoraria') $extra = '🤝 Tu cuenta es de cortesía como colaborador: no tiene ningún costo.';
+    elseif ($c && $plan === 'profesional' && !$demo) $extra = '💼 Con tu Plan Profesional manejas tus clientes y sus granjas sin límite.';
+    else $extra = '';
+    return $extra !== '' ? $m . "\n\n" . $extra : $m;
+}
 function bienvenida(string $para, string $nombre, string $usuario, string $clave, string $rol, string $cuenta, string $vence = '', int $cid = 1): void {
     $a = ajustesCorreo();
+    $a['mensaje'] = mensajeBienvenida((string)$a['mensaje'], $cid);
     $url = urlSuite();
     $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
     $nivel = nivelTxt($rol, $cid);
@@ -1370,7 +1388,7 @@ function pull(array $yo, int $since, string $tipo = ''): array {
 
 /* ---------- registro de actividades ---------- */
 const TIPO_TXT = ['cliente' => 'Cliente', 'granja' => 'Granja', 'informe' => 'Informe de visita', 'presupuesto' => 'Presupuesto', 'agua' => 'Muestreo de agua',
-    'aguarangos' => 'Rangos de agua', 'ajustes' => 'Ajustes', 'usuario' => 'Usuario', 'respaldo' => 'Copia de seguridad', 'sugerencia' => 'Sugerencia', 'sesion' => 'Sesión', 'equipo' => 'Copia del equipo', 'mensaje' => 'Mensaje', 'acuisuite' => 'Actualización de AcuiSuite'];
+    'aguarangos' => 'Rangos de agua', 'ajustes' => 'Ajustes', 'usuario' => 'Usuario', 'respaldo' => 'Copia de seguridad', 'sugerencia' => 'Sugerencia', 'sesion' => 'Sesión', 'equipo' => 'Copia del equipo', 'mensaje' => 'Mensaje', 'acuisuite' => 'Actualización de AcuiSuite', 'herramienta' => 'Herramienta', 'permiso' => 'Sin permiso'];
 function nombreDato(string $tipo, string $json): string {
     $o = json_decode($json, true); if (!is_array($o)) return '';
     switch ($tipo) {
@@ -1386,9 +1404,9 @@ function actividad(array $yo, int $cuenta, string $accion, string $tipo, string 
     try {
         $db = db();
         // los cambios repetidos del mismo dato por el mismo usuario se anotan una vez cada 30 minutos (la nube guarda muy seguido)
-        if ($accion === 'Cambió') {
-            $s = $db->prepare("SELECT COUNT(*) FROM {$P}actividad WHERE ref=? AND usuario=? AND accion='Cambió' AND cuenta_id=? AND fecha > ?");
-            $s->execute([$ref, (string)$yo['usuario'], $cuenta, gmdate('Y-m-d H:i:s', time() - 1800)]);
+        if ($accion === 'Cambió' || $accion === 'Abrió' || $accion === 'Intentó') {
+            $s = $db->prepare("SELECT COUNT(*) FROM {$P}actividad WHERE ref=? AND usuario=? AND accion=? AND cuenta_id=? AND fecha > ?");
+            $s->execute([$ref, (string)$yo['usuario'], $accion, $cuenta, gmdate('Y-m-d H:i:s', time() - 1800)]);
             if ((int)$s->fetchColumn() > 0) return;
         }
         $db->prepare("INSERT INTO {$P}actividad (cuenta_id,usuario,nombre,accion,tipo,ref,detalle,ip,fecha) VALUES (?,?,?,?,?,?,?,?,?)")
@@ -1403,14 +1421,14 @@ function verActividad(array $yo, array $r): array {
     if (esDueno($yo) && isset($r['cuenta'])) $c = (int)$r['cuenta'];
     $w = ['cuenta_id=?']; $a = [$c];
     $acc = (string)($r['accion'] ?? '');
-    if (in_array($acc, ['Borró', 'Creó', 'Cambió', 'Entró', 'Restauró', 'Envió'], true)) { $w[] = 'accion=?'; $a[] = $acc; }
+    if (in_array($acc, ['Borró', 'Creó', 'Cambió', 'Entró', 'Restauró', 'Envió', 'Abrió', 'Intentó'], true)) { $w[] = 'accion=?'; $a[] = $acc; }
     if (($u = (string)($r['usuario'] ?? '')) !== '') { $w[] = 'usuario=?'; $a[] = $u; }
     if (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($r['desde'] ?? ''))) { $w[] = 'fecha >= ?'; $a[] = $r['desde'] . ' 00:00:00'; }
     if (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($r['hasta'] ?? ''))) { $w[] = 'fecha <= ?'; $a[] = $r['hasta'] . ' 23:59:59'; }
-    $s = db()->prepare("SELECT usuario,nombre,accion,tipo,ref,detalle,ip,fecha FROM {$P}actividad WHERE " . implode(' AND ', $w) . " ORDER BY id DESC LIMIT 1000");
+    $s = db()->prepare("SELECT id,usuario,nombre,accion,tipo,ref,detalle,ip,fecha FROM {$P}actividad WHERE " . implode(' AND ', $w) . " ORDER BY id DESC LIMIT 1000");
     $s->execute($a);
     $L = [];
-    foreach ($s as $x) $L[] = ['usuario' => $x['usuario'], 'nombre' => $x['nombre'], 'accion' => $x['accion'], 'tipo' => $x['tipo'], 'que' => TIPO_TXT[$x['tipo']] ?? $x['tipo'],
+    foreach ($s as $x) $L[] = ['id' => (int)$x['id'], 'usuario' => $x['usuario'], 'nombre' => $x['nombre'], 'accion' => $x['accion'], 'tipo' => $x['tipo'], 'que' => TIPO_TXT[$x['tipo']] ?? $x['tipo'],
         'detalle' => $x['detalle'], 'ip' => $x['ip'], 'fecha' => $x['fecha']];
     $us = db()->prepare("SELECT DISTINCT usuario, nombre FROM {$P}actividad WHERE cuenta_id=? ORDER BY nombre");
     $us->execute([$c]);
@@ -1432,7 +1450,7 @@ function push(array $items, array $yo): array {
         $jsonDe = $db->prepare("SELECT json FROM {$P}datos WHERE cuenta_id=? AND id=? AND tipo='informe' AND borrado=0");
         $antes = $db->prepare("SELECT tipo, borrado, json FROM {$P}datos WHERE cuenta_id=? AND id=?");
         $agua = $db->prepare("SELECT borrado, json, autor FROM {$P}datos WHERE cuenta_id=? AND id=?");
-        $anotar = []; $ubic = []; $no = []; $estq = [];
+        $anotar = []; $nope = []; $ubic = []; $no = []; $estq = [];
         $cp = $c !== 1 ? cuenta($c) : null; $tope = $cp ? estanquesPlan((string)($cp['plan'] ?? ''), (int)($cp['extra'] ?? 0)) : 0; $conPlan = $tope > 0; $nuevasG = []; $pro = $cp && (string)($cp['plan'] ?? '') === 'profesional';   // Plan Profesional: maneja sus propios clientes y granjas, sin límite
         $up = $db->prepare("INSERT INTO {$P}datos (cuenta_id,id,tipo,upd,borrado,seq,json,autor,cambiado) VALUES (?,?,?,?,?,?,?,?,?)
             ON DUPLICATE KEY UPDATE tipo=VALUES(tipo), upd=VALUES(upd), borrado=VALUES(borrado), seq=VALUES(seq), json=VALUES(json), autor=VALUES(autor), cambiado=VALUES(cambiado)");
@@ -1468,21 +1486,21 @@ function push(array $items, array $yo): array {
             // muestreos de agua en las cuentas de clientes: el administrador edita todos; los demás, los suyos
             if ($c !== 1 && !empty($yo['web']) && $tipo === 'agua' && basico((string)$yo['rol'])) {
                 $agua->execute([$c, $id]); $va = $agua->fetch(PDO::FETCH_ASSOC) ?: null;
-                if ($va && !(int)$va['borrado'] && autorAgua((string)$va['json'], (string)$va['autor']) !== $yo['usuario']) { if ((string)$va['json'] !== $json) $no[] = $id; $seq++; continue; }
+                if ($va && !(int)$va['borrado'] && autorAgua((string)$va['json'], (string)$va['autor']) !== $yo['usuario']) { if ((string)$va['json'] !== $json) { $no[] = $id; $nope['agua'] = ($nope['agua'] ?? 0) + 1; } $seq++; continue; }
             }
             // en las cuentas de clientes: el cliente es uno solo y no se crea ni se borra desde ahí, y su plan no cambia.
             // 1.5.69: la granja y sus estanques los maneja el administrador de la cuenta, sin pasar los estanques de su plan; los demás solo anotan la siembra
             if ($c !== 1 && !empty($yo['web']) && ($tipo === 'cliente' || $tipo === 'granja')) {
                 $antes->execute([$c, $id]); $va = $antes->fetch(PDO::FETCH_ASSOC) ?: null;
                 $esta = $va && !(int)$va['borrado']; $bas = basico((string)$yo['rol']);
-                if (!$esta && (($tipo === 'cliente' && !$pro) || $bas)) { $seq++; $no[] = $id; continue; }
-                if ($del && $tipo === 'cliente' && !$pro) { $seq++; $no[] = $id; continue; }
+                if (!$esta && (($tipo === 'cliente' && !$pro) || $bas)) { $seq++; $no[] = $id; $nope[$tipo] = ($nope[$tipo] ?? 0) + 1; continue; }
+                if ($del && $tipo === 'cliente' && !$pro) { $seq++; $no[] = $id; $nope[$tipo] = ($nope[$tipo] ?? 0) + 1; continue; }
                 if (!$del) {
                     $jn = json_decode($json, true); $jv = $esta ? (json_decode((string)$va['json'], true) ?: []) : [];
                     if (!is_array($jn)) { $seq++; continue; }
                     if ($bas) {
                         $j2 = $jv; if ($tipo === 'granja' && is_array($jv['est'] ?? null)) foreach ($jv['est'] as $k => $e) { $s = $jn['est'][$k]['s'] ?? null; if (is_array($e) && is_string($s) && preg_match('/^(\d{4}-\d{2}-\d{2})?$/', $s)) $j2['est'][$k]['s'] = $s; }
-                        if ($j2 == $jv) { if ($jn != $jv) $no[] = $id; $seq++; continue; }
+                        if ($j2 == $jv) { if ($jn != $jv) { $no[] = $id; $nope[$tipo] = ($nope[$tipo] ?? 0) + 1; } $seq++; continue; }
                         $j2['upd'] = $jn['upd'] ?? ($jv['upd'] ?? 0); $jn = $j2;
                     } elseif ($tipo === 'cliente' && !$pro) { foreach (['plan', 'extra'] as $k) if (array_key_exists($k, $jv)) $jn[$k] = $jv[$k]; else unset($jn[$k]); }
                     elseif ($conPlan && cuantosEst($jn['estanques'] ?? '') > cuantosEst($jv['estanques'] ?? '')) {
@@ -1523,6 +1541,8 @@ function push(array $items, array $yo): array {
         }
         $db->commit();
         foreach ($anotar as $x) actividad($yo, $c, $x[0], $x[1], $x[2], $x[3]);
+        /* 1.5.109: lo que alguien quiso guardar y su rol no le permite también queda anotado */
+        if ($nope && empty($yo['callado'])) actividad($yo, $c, 'Intentó', 'permiso', 'nope', 'Intentó guardar sin permiso: ' . implode(', ', array_map(fn($t, $n) => mb_strtolower(TIPO_TXT[$t] ?? $t) . ($n > 1 ? ' (' . $n . ' veces)' : ''), array_keys($nope), $nope)));
         foreach ($ubic as [$a1, $a0]) { try { ubicarDesdeGranja($yo, $c, json_decode($a1, true) ?: [], json_decode($a0, true) ?: []); } catch (Throwable $e) {} }
         foreach ($estq as $g) { try { espejarEstanques($yo, $c, $g); } catch (Throwable $e) {} }
         // la granja que crea el administrador de la cuenta también sale en la ficha de ese cliente, en la cuenta principal
@@ -2105,6 +2125,9 @@ try {
         case 'claveCambiar': out(claveCambiar($yo, $r));
         case 'perfil':     out(perfil($yo, (is_array($r['perfil'] ?? null) ? $r['perfil'] : []) + ['token' => (string)($r['token'] ?? '')]));
         case 'actividad':  out(verActividad($yo, $r));
+        /* 1.5.109: qué herramienta abrió cada quien (una vez cada 30 minutos por herramienta) */
+        case 'abrio':      $hz = ['visita' => 'Visita', 'monitoreo' => 'Monitoreo', 'feed' => 'Feed', 'volumen' => 'Volumen', 'formula' => 'Formula', 'presupuesto' => 'Presupuesto y Proyección', 'panel' => 'Panel'];
+                           $hk = (string)($r['herramienta'] ?? ''); if (isset($hz[$hk])) actividad($yo, (int)$yo['cuenta'], 'Abrió', 'herramienta', 'h:' . $hk, 'Abrió ' . $hz[$hk]); out(['ok' => true]);
         case 'delUser':    out(delUser($yo, (string)($r['usuario'] ?? '')));
         case 'mensajeEquipo': out(mensajeEquipo($yo, $r));
         case 'mensajesDestinos': out(mensajesDestinos($yo));
