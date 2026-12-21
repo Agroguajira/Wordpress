@@ -50,7 +50,7 @@ ACUI_MAN.visita = { titulo: 'AcuiVisita', cats: [
 <p>El PDF del informe trae la tabla <b>Tomas del día en Monitoreo</b> cuando ese día hubo tomas guardadas en Monitoreo para esos estanques. Las cuentas de una granja (Plan Estándar o Premium) solo ven <b>Mis granjas</b>; la cuenta principal, el Plan Profesional y el Plan Honorario ven las tres.</p>` },
 { id: 'v-bt-cli', t: 'Botones de Clientes', k: 'botones clientes nuevo editar llamar whatsapp granja eliminar plan estanques', h: `
 <table><tr><th>Botón</th><th>Qué hace</th></tr>
-<tr><td><b>＋ Nuevo cliente</b></td><td>Abre el formulario con los datos del cliente, sus estanques y sus granjas.</td></tr>
+<tr><td><b>＋ Nuevo cliente</b></td><td>Abre el formulario con los datos del cliente, sus estanques y sus granjas. Desde la 1.5.110, para el dueño y las cuentas con Plan Profesional, abre el <b>Panel</b>: allí se crean, editan y quitan clientes y granjas.</td></tr>
 <tr><td><b>Tarjeta del cliente</b></td><td>Abre su ficha, con sus granjas y sus informes.</td></tr>
 <tr><td><b>Editar</b></td><td>Cambia los datos del cliente, el plan o las granjas.</td></tr>
 <tr><td><b>Llamar / WhatsApp</b></td><td>Llama al cliente o le abre un chat.</td></tr>
