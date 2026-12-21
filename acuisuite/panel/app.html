@@ -282,7 +282,8 @@ const fDia=f=>f.split('-').reverse().join('/');
 /* ---------- registro de actividades: quién creó, cambió o borró qué, y cuándo ---------- */
 const ACTAB=new Set();
 /* L viene de la más reciente a la más vieja. Cada acción de un usuario va dentro de su última «Entró» anterior; lo que no tiene sesión (actualizaciones automáticas…) queda suelto */
-function agrupaSes(L){const T=[],abierta={};L.slice().reverse().forEach(x=>{const u=x.usuario||'';if(x.accion==='Entró'){const s=Object.assign({},x,{k:'s'+(x.id||x.fecha+u),hijos:[]});abierta[u]=s;T.push(s);return}const s=abierta[u];if(s)s.hijos.push(x);else T.push(x)});
+/* 1.5.109: dos entradas seguidas del mismo usuario sin nada entre ellas se juntan en una («Entró 2 veces») */
+function agrupaSes(L){const T=[],abierta={};L.slice().reverse().forEach((x,i)=>{const u=x.usuario||'';if(x.accion==='Entró'){const a=abierta[u];if(a&&!a.hijos.length){a.veces=(a.veces||1)+1;a.fecha=x.fecha;a.ip=x.ip||a.ip;return}const s=Object.assign({},x,{k:'s'+(x.id||x.fecha+u+i),hijos:[]});abierta[u]=s;T.push(s);return}const s=abierta[u];if(s)s.hijos.push(x);else T.push(x)});
   T.forEach(s=>{if(s.hijos)s.hijos.reverse()});return T.reverse()}
 async function vActividad(){
   const D=DUENO();let CU=[];
@@ -292,7 +293,7 @@ async function vActividad(){
    <p class="help">Todo lo que los usuarios crean, cambian o borran en la nube (clientes, granjas, informes, presupuestos, muestreos de agua, usuarios), con la fecha, la hora y desde qué conexión. Sirve como respaldo si alguien borra algo. Se guarda 2 años.</p>
    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap;align-items:flex-end">
     ${D?`<label style="flex:1 1 220px">Cuenta<select class="inp" id="aC">${CU.map(c=>`<option value="${c.id}">${h(c.nombre||('Cuenta '+c.id))}</option>`).join('')}</select></label>`:''}
-    <label style="flex:1 1 160px">Acción<select class="inp" id="aA"><option value="">Todas</option><option value="Borró">Borrados</option><option value="Creó">Creados</option><option value="Cambió">Cambios</option><option value="Entró">Entradas a la suite</option><option value="Envió">Mensajes enviados</option></select></label>
+    <label style="flex:1 1 160px">Acción<select class="inp" id="aA"><option value="">Todas</option><option value="Borró">Borrados</option><option value="Creó">Creados</option><option value="Cambió">Cambios</option><option value="Entró">Entradas a la suite</option><option value="Envió">Mensajes enviados</option><option value="Abrió">Herramientas abiertas</option><option value="Intentó">Sin permiso</option></select></label>
     <label style="flex:1 1 180px">Usuario<select class="inp" id="aU"><option value="">Todos</option></select></label>
     <label style="flex:1 1 140px">Desde<input class="inp" type="date" id="aD" value="${f(hace)}"></label>
     <label style="flex:1 1 140px">Hasta<input class="inp" type="date" id="aH" value="${f(hoy)}"></label>
@@ -305,14 +306,17 @@ async function vActividad(){
     /* 1.5.108: cada «Entró · Sesión» guarda adentro lo que esa persona hizo hasta que volvió a entrar (la lista queda más corta) */
     const T=agrupaSes(L),G=pagina(T,PG);PG=G.p;
     const n={Borró:0,Creó:0,Cambió:0,Entró:0};L.forEach(x=>n[x.accion]=(n[x.accion]||0)+1);
-    const col=document.documentElement.classList.contains('acuiOscuro')?{Borró:'#ff9a92',Creó:'#6fdc93',Cambió:'#8cc2ff',Entró:'#b4c3d2',Restauró:'#f4c95a',Envió:'#d3adff'}:{Borró:'#c62828',Creó:'#1e7a3c',Cambió:'#0d58b0',Entró:'#5c6b80',Restauró:'#8a5a00',Envió:'#7a33b8'},nomA={Borró:'Borrados',Creó:'Creados',Cambió:'Cambios',Entró:'Entradas',Restauró:'Restaurados',Envió:'Mensajes enviados'};
+    const col=document.documentElement.classList.contains('acuiOscuro')?{Borró:'#ff9a92',Creó:'#6fdc93',Cambió:'#8cc2ff',Entró:'#b4c3d2',Restauró:'#f4c95a',Envió:'#d3adff',Abrió:'#6fd6e0',Intentó:'#ffb36b'}:{Borró:'#c62828',Creó:'#1e7a3c',Cambió:'#0d58b0',Entró:'#5c6b80',Restauró:'#8a5a00',Envió:'#7a33b8',Abrió:'#0a7e8c',Intentó:'#b35c00'},nomA={Borró:'Borrados',Creó:'Creados',Cambió:'Cambios',Entró:'Entradas',Restauró:'Restaurados',Envió:'Mensajes enviados',Abrió:'Herramientas abiertas',Intentó:'Sin permiso'};
+    /* 1.5.109: cuántos cambios hizo en la sesión; si solo abrió herramientas, «Sin cambios · solo consultó» */
+    const resSes=x=>{const H=x.hijos||[],c=H.filter(y=>y.accion!=='Abrió').length,ab=[...new Set(H.filter(y=>y.accion==='Abrió').map(y=>String(y.detalle||'').replace(/^Abrió /,'')))],ve=x.veces>1?` · entró ${x.veces} veces seguidas`:'';
+      return c?`<b>${c} ${c===1?'cambio':'cambios'}</b>${ab.length?' · abrió '+h(ab.join(', ')):''}${ve}`:`<b>Sin cambios · solo consultó</b>${ab.length?' ('+h(ab.join(', '))+')':''}${ve}`};
     $('#aR').innerHTML=`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">${Object.entries(n).map(([k,v])=>`<span class="tag" style="background:${col[k]}18;color:${col[k]};font-weight:700">${h(nomA[k]||k)}: ${v}</span>`).join('')}</div>
      <div style="overflow:auto;border:1px solid var(--line);border-radius:12px"><table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px">
      <thead><tr style="background:var(--bg)">${['Fecha y hora','Usuario','Acción','Qué','Detalle','Conexión'].map(t=>`<th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">${t}</th>`).join('')}</tr></thead><tbody>
      ${G.V.map((x,i)=>{const td='padding:7px 10px;border-bottom:1px solid var(--line)',fila=(x,sub)=>`<tr${x.accion==='Borró'?' style="background:#c6282810"':sub?' class="aSub"':''}><td style="${td};white-space:nowrap">${sub?'<span class="aRam">└</span> ':''}${h(fechaLocal(x.fecha))}</td><td style="${td}"><b>${h(x.nombre||x.usuario)}</b><br><small style="color:var(--muted)">${h(x.usuario)}</small></td>
-      <td style="${td};font-weight:700;color:${col[x.accion]||'inherit'}">${h(x.accion)}</td><td style="${td}">${h(x.que)}</td><td style="${td}">${h(x.detalle)||'—'}</td><td style="${td};color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`;
-       if(!x.hijos||!x.hijos.length)return fila(x);const ab=ACTAB.has(x.k);
-       return `<tr class="aSes${ab?' ab2':''}" data-ses="${h(x.k)}" style="cursor:pointer"><td style="${td};white-space:nowrap"><span class="aFl">${ab?'▾':'▸'}</span> ${h(fechaLocal(x.fecha))}</td><td style="${td}"><b>${h(x.nombre||x.usuario)}</b><br><small style="color:var(--muted)">${h(x.usuario)}</small></td><td style="${td};font-weight:700;color:${col.Entró}">Entró</td><td style="${td}">Sesión</td><td style="${td}">Inició sesión · <b>${x.hijos.length} ${x.hijos.length===1?'actividad':'actividades'}</b> <span class="aVer">${ab?'Ocultar':'Ver lo que hizo'}</span></td><td style="${td};color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`+(ab?x.hijos.map(y=>fila(y,1)).join(''):'')}).join('')}
+      <td style="${td};font-weight:700;color:${col[x.accion]||'inherit'}">${h(x.accion)}</td><td style="${td}">${h(x.que)}</td><td style="${td}">${h(x.detalle)||'—'}${x._res||''}</td><td style="${td};color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`;
+       if(x.hijos&&!x.hijos.length)return fila(Object.assign({},x,{detalle:'Inició sesión · ',_res:resSes(x)}));if(!x.hijos)return fila(x);const ab=ACTAB.has(x.k);
+       return `<tr class="aSes${ab?' ab2':''}" data-ses="${h(x.k)}" style="cursor:pointer"><td style="${td};white-space:nowrap"><span class="aFl">${ab?'▾':'▸'}</span> ${h(fechaLocal(x.fecha))}</td><td style="${td}"><b>${h(x.nombre||x.usuario)}</b><br><small style="color:var(--muted)">${h(x.usuario)}</small></td><td style="${td};font-weight:700;color:${col.Entró}">Entró</td><td style="${td}">Sesión</td><td style="${td}">Inició sesión · ${resSes(x)} <span class="aVer">${ab?'Ocultar':'Ver lo que hizo'}</span></td><td style="${td};color:var(--muted);font-size:12px">${h(x.ip)}</td></tr>`+(ab?x.hijos.map(y=>fila(y,1)).join(''):'')}).join('')}
      </tbody></table></div>${pagHtml(T.length,G.p,G.n)}${L.length>=1000?'<p class="help">Se muestran las 1.000 más recientes. Acorte las fechas para ver las anteriores.</p>':''}`;
   };
   const carga=async()=>{$('#aR').innerHTML='Cargando…';
@@ -545,6 +549,8 @@ async function vFish(){
   $('#fkN').onclick=async()=>{if(r.activa&&!confirm('La clave anterior dejará de servir. ¿Crear una clave nueva?'))return;try{const j=await api('fishClaveNueva');$('#fkK').value=j.clave;$('#fkC').hidden=false;$('#fkC').onclick=async()=>{try{await navigator.clipboard.writeText(j.clave);$('#fkC').textContent='✓ Copiada'}catch(e){prompt('Copia la clave:',j.clave)}};toastP('Clave creada. Cópiala ahora: después no se vuelve a mostrar.')}catch(e){toastP(e.message)}};
   const q=$('#fkQ');if(q)q.onclick=async()=>{if(!confirm('¿Apagar la conexión? AcuiSuite dejará de recibir cuentas de AcuiSoft Fish.'))return;try{await api('fishClaveQuitar');vFish()}catch(e){toastP(e.message)}};
 }
+/* 1.5.109: cuentas honorarias (colaboradores): botón propio y filtro en Clientes */
+const esHonF=f=>((f.c&&f.c.plan)||(f.cli&&f.cli.plan))==='honoraria';
 async function vCuentas(){
   $('#app').innerHTML='<p class="empty">Cargando cuentas…</p>';
   try{const rc=await api('cuentas');CUENTAS=rc.cuentas;CDEMO=rc.contactoDemo||{}}catch(e){$('#app').innerHTML=`<div class="msg bad">${h(e.message)}</div>`;return}
@@ -552,7 +558,7 @@ async function vCuentas(){
   const FI=F0.filter(esCliF),FA=FI.filter(f=>estadoF(f)!=='borrado'),nG=FA.reduce((a,f)=>a+f.G.length,0),nAs=F0.filter(f=>!esCliF(f)&&!esMiaF(f)&&estadoF(f)!=='borrado').length;
   $('#app').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h2>Mis clientes</h2>
     <p class="help">${pl(FA.length,'cliente')} · ${pl(nG,'granja')}. Los que dicen <b>Con acceso</b> entran a AcuiSuite con su propia cuenta.${nAs?` Las granjas de ${pl(nAs,'productor')} que asesoras están en <a href="#" id="irAse">Mi granja › Asesoría técnica</a>.`:''}</p></div>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="prueba">Datos de prueba</button><button class="btn" id="nuevaD">⏱ Acceso demo</button><button class="btn pri" id="nuevaC">＋ Nueva cuenta</button></div></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="prueba">Datos de prueba</button><button class="btn" id="nuevaD">⏱ Acceso demo</button><button class="btn" id="nuevaH" title="Cuenta de cortesía, sin costo">🤝 Cuenta de colaborador</button><button class="btn pri" id="nuevaC">＋ Nueva cuenta</button></div></div>
     <input class="inp search" id="qC" placeholder="Buscar cliente, granja, correo o municipio…" value="${h(qC)}">
     ${FA.length&&!FA.some(f=>f.G.some(g=>g.prueba))&&!noPrueba()?'<div class="msg avP" id="avP"><span><b>Aún no hay datos de prueba.</b> Crea 6 meses de informes de Visita y muestreos de Monitoreo inventados en todos tus clientes. Los reales no se tocan.</span><button type="button" class="btn sm" data-p="1">Crear datos de prueba</button><button type="button" class="btn sm" data-p="0">Ahora no</button></div>':''}
     <div class="filC"><div class="filt" id="fC" role="tablist"></div></div>
@@ -564,9 +570,9 @@ async function vCuentas(){
     <div class="card"><h2>Roles y permisos</h2>${NIVELES}</div>`;
   $('#irAse')?.addEventListener('click',e=>{e.preventDefault();MGV='ase';try{localStorage.setItem('acuipanel:mgV','ase')}catch(x){}ir('migranja')});
   $('#dgu').onclick=async()=>{const q=n=>$(`[name=${n}]`).value.trim();try{CDEMO=(await api('contactoDemo',{contacto:{correo:q('dc'),mensaje:q('dm')}})).contactoDemo;msg($('#dst'),'✓ Guardado','ok')}catch(e){msg($('#dst'),h(e.message),'bad')}};
-  const pintar=()=>{const q=qC.toLowerCase().trim();const N={activo:0,standby:0,borrado:0};FI.forEach(f=>N[estadoF(f)]++);if(fC!=='activo'&&!N[fC])fC='activo';
-    $('#fC').innerHTML=[['activo','Activos'],['standby','En standby'],['borrado','Papelera']].map(([k,t])=>`<button type="button" role="tab" data-f="${k}" aria-selected="${fC===k}">${t} <b>${N[k]}</b></button>`).join('');
-    const L=FI.filter(f=>estadoF(f)===fC&&(!q||f.busca.includes(q))),R=listaFichas(L,'clientes');$('#lc').className=R.cls;
+  const pintar=()=>{const q=qC.toLowerCase().trim();const N={activo:0,standby:0,borrado:0,hon:0};FI.forEach(f=>{N[estadoF(f)]++;if(esHonF(f)&&estadoF(f)!=='borrado')N.hon++});if(fC!=='activo'&&!N[fC])fC='activo';
+    $('#fC').innerHTML=[['activo','Activos'],['standby','En standby'],['hon','🤝 Colaboradores'],['borrado','Papelera']].filter(([k])=>k!=='hon'||N.hon).map(([k,t])=>`<button type="button" role="tab" data-f="${k}" aria-selected="${fC===k}">${t} <b>${N[k]}</b></button>`).join('');
+    const L=FI.filter(f=>(fC==='hon'?esHonF(f)&&estadoF(f)!=='borrado':estadoF(f)===fC)&&(!q||f.busca.includes(q))),R=listaFichas(L,'clientes');$('#lc').className=R.cls;
     $('#lc').innerHTML=L.length?R.html:`<p class="empty">${FA.length?(q?'No hay clientes con ese nombre.':'No hay clientes aquí.'):'Aún no hay clientes. Toca <b>＋ Nueva cuenta</b>, o márcalos como «Cliente de AcuiSuite» en Visita.'}</p>`;paginarE();document.querySelectorAll('#lc .gjs.va').forEach(paginarG)};
   pintar();
   acuiListas.al('clientes',()=>{if($('#lc'))pintar()});
@@ -599,7 +605,7 @@ async function vCuentas(){
   };
   $('#avP')?.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='1')return acuiPrueba(()=>vCuentas());try{localStorage.setItem('acuisuite:noPrueba','1')}catch(x){}$('#avP').remove()});
   $('#prueba').onclick=()=>acuiPrueba(()=>vCuentas());
-  $('#nuevaC').onclick=()=>dlgNuevaCuenta(0);
+  $('#nuevaC').onclick=()=>dlgNuevaCuenta(0);$('#nuevaH').onclick=()=>dlgNuevaCuenta(0,{plan:'honoraria',estanques:6});
   $('#nuevaD').onclick=()=>dlgNuevaCuenta(3);
 }
 /* ---------- tarjetas como las de Visita y Monitoreo: encabezado azul y una fila por granja ---------- */
@@ -703,11 +709,11 @@ async function informesF(f){const b=$('#infV');if(!b)return;const ids=new Map(f.
   lista($('#liA'),S,m=>`<div class="lnI"><span><b>${corta(m.d)} · ${m.P.length===1?'Estanque '+h(m.P[0]):pl(m.P.length,'estanque')}</b><small>${[m.P.length>1?'Estanques '+[...new Set(m.P)].sort((a,c)=>a.localeCompare(c,'es',{numeric:true})).join(', '):'',[...m.et].join(', '),va?ids.get(m.g):''].filter(Boolean).map(h).join(' · ')}</small></span>${m.demo?pr:''}</div>`,'Sin muestreos todavía.')}
 /* otra granja para un cliente (los clientes no las pueden crear) */
 function dlgGranja(o,listo){modal(`<div class="dlgCab">${SIL()}<div style="flex:1;min-width:0"><h2>Agregar granja</h2><p>${h(o.nombre||'')}</p></div></div><div class="dlgCu"><div class="fic">
-   ${fl('Nombre de la granja *','nombre','','text','autocomplete="off"').replace('class="fl"','class="fl c6"')}${fl('Municipio','municipio','','text','placeholder="ej. Maicao" autocomplete="off"').replace('class="fl"','class="fl c3 m6"')}${fl('Estanques','estanques','','number','min="0" max="500" inputmode="numeric"').replace('class="fl"','class="fl c3 m6"')}
+   ${fl('Nombre de la granja *','nombre','','text','autocomplete="off"').replace('class="fl"','class="fl c6"')}${fl('Estanques','estanques','','number','min="0" max="500" inputmode="numeric"').replace('class="fl"','class="fl c6"')}${acuiLugar.html({v:o.lugar||{},cls:'c4'})}
    ${fl('Zona o dirección rural','zona','','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"')}${camposGPS({},'Opcional. Sale sola en Visita.')}</div><div id="st"></div>
-   <div class="pieDlg"><p class="nt">${o.propia?'Queda también en Visita y en Monitoreo.':'Queda en su cuenta y en tu Visita y Monitoreo.'}</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Agregar granja</button></div></div>`,d=>{activarGPS(d);$('[name=nombre]',d).focus();$('#cx',d).onclick=cerrar;
+   <div class="pieDlg"><p class="nt">${o.propia?'Queda también en Visita y en Monitoreo.':'Queda en su cuenta y en tu Visita y Monitoreo.'}</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Agregar granja</button></div></div>`,d=>{activarGPS(d);acuiLugar.activar(d);$('[name=nombre]',d).focus();$('#cx',d).onclick=cerrar;
    $('#ok',d).onclick=async()=>{const v=n=>$(`[name=${n}]`,d).value.trim();if(!v('nombre'))return msg($('#st',d),'Escribe el nombre de la granja.','bad');const mg=malGPS(d);if(mg)return msg($('#st',d),mg,'bad');$('#ok',d).disabled=true;
-     try{if(o.antes)await o.antes();await api('granjaNueva',{cuenta:o.cuenta,cliente:o.cliente,nombre:v('nombre'),municipio:v('municipio'),estanques:+v('estanques')||0,zona:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.')});cerrar();listo&&listo()}catch(e){msg($('#st',d),h(e.message),'bad');$('#ok',d).disabled=false}}},'ancho eq')}
+     try{if(o.antes)await o.antes();await api('granjaNueva',{cuenta:o.cuenta,cliente:o.cliente,nombre:v('nombre'),municipio:v('municipio'),departamento:v('departamento'),pais:v('pais'),estanques:+v('estanques')||0,zona:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.')});cerrar();listo&&listo()}catch(e){msg($('#st',d),h(e.message),'bad');$('#ok',d).disabled=false}}},'ancho eq')}
 function preCliente(x,G){const m=String(x.municipio||'').split(','),g=(G||[])[0]||{};return{origen:x.id,lat:g.lat||'',lon:g.lon||'',zona:g.vereda||'',cliente:x.nombre,nit:x.documento,whatsapp:x.telefono,municipio:(m[0]||'').trim(),departamento:(m[1]||'').trim(),correo:x.correo,entidad:g.nombre||'',plan:x.plan||'',estanques:nEstG(g)}}
 /* clientes que una cuenta creó en Visita y Monitoreo. Los de la cuenta principal se abren en Visita; los de otras cuentas solo se ven (sus datos están en su propia cuenta) */
 function clientesEn(box,c,titulo,ayuda,busca){
@@ -751,23 +757,22 @@ function camposCliente(c,nota){c=c||{};const D=c.datos||{},T=AcuiTel.partir(D.wh
    +c3(fl('Entidad','entidad',D.entidad||c.nombre||'','text','placeholder="Finca, granja o empresa" autocomplete="off"'))
    +c3(fl('Número de documento','nit',D.nit||'','text','autocomplete="off"'))
    +`<div class="fl c3"><span>Celular (WhatsApp) *</span>${AcuiTel.html('tel',D.whatsapp||D.telefono||'')}</div>`
-   +c3(fl('Municipio','municipio',D.municipio||'','text','placeholder="ej. Maicao" autocomplete="off"'))
-   +`<div class="fl c3"><span>Departamento</span><select name="depSel" aria-label="Departamento" class="${col&&!otro?'':'hide'}"><option value="">Elige…</option>${op(DEPTOS,dep)}</select><input class="inp ${col&&!otro?'hide':''}" name="depTx" aria-label="Departamento, estado o provincia" placeholder="Estado o provincia" value="${h(dep)}"></div>`
+   +acuiLugar.html({v:{pais:D.pais||(col||!D.whatsapp?'Colombia':T.p.n),dep:D.departamento,mun:D.municipio},cls:'c3'})
    +c3(fl('Zona o dirección rural','zona',/^(rural|urbana)$/i.test(D.zona||'')?'':D.zona||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"'))
    +camposGPS(D,nota||'Opcional. El cliente también las puede poner después.')}
 /* estanques: del plan (6 o 12, más los adicionales) o la cantidad escrita */
 function campoEstanques(){return `<label class="fl c3"><span>Estanques</span><select name="plan">${[['estandar','Plan Estándar: 6'],['premium','Plan Premium: 12'],['profesional','Plan Profesional'],['mano','Sin plan'],['honoraria','Honoraria (colaborador)'],['','Sin estanques']].map(([k,x])=>`<option value="${k}">${x}</option>`).join('')}</select></label>
    <label class="fl c2" id="lEx"><span></span><input class="inp" name="extra" type="number" min="0" max="500" inputmode="numeric"></label>`}
 function activarCliente(d,c){c=c||{};AcuiTel.activar(d);activarGPS(d);
-  const tl=$('.acTel',d),dep=()=>{const col=tl.dataset.iso==='CO';$('[name=depSel]',d).classList.toggle('hide',!col);$('[name=depTx]',d).classList.toggle('hide',col)};tl.addEventListener('pais',dep);
+  acuiLugar.activar(d);
   const sp=$('[name=plan]',d),ex=$('[name=extra]',d);let m=c.plan||(c.extra>0?'mano':'');sp.value=m;ex.value=c.extra||(m==='mano'?1:0);
   const pin=()=>{const base=(PLANES[m]||['',0])[1],n=Math.max(0,parseInt(ex.value,10)||0);
     $('#lEx',d).classList.toggle('hide',m===''||m==='profesional');d.dispatchEvent(new CustomEvent('plan',{detail:m}));$('#lEx span',d).textContent=base?'Adicionales':'¿Cuántos?';
     $('#pvx',d).textContent=m==='profesional'?'Para asesores, técnicos y formuladores: clientes y granjas sin límite.':m===''?'La granja queda sin número de estanques. Se pueden poner después.':`En Visita y Monitoreo salen ${pl(base+n,'estanque')}.${m==='honoraria'?' Cuenta de cortesía, sin costo.':''}`};
   sp.onchange=()=>{const a=m;m=sp.value;if(m==='mano'&&!(+ex.value>0))ex.value=1;if((PLANES[m]||['',0])[1]&&a==='mano')ex.value=0;pin()};ex.oninput=pin;pin();
   return()=>({plan:m==='mano'?'':m,extra:m===''||m==='profesional'?0:Math.max(0,parseInt(ex.value,10)||0)})}
-function leerCuenta(d){const v=n=>($(`[name=${n}]`,d)?.value||'').trim(),tel=AcuiTel.leer(d,'tel').tel,ent=v('entidad'),dep=$('[name=depSel]',d).classList.contains('hide')?v('depTx'):v('depSel');
-  return{nombre:ent||v('cliente'),correo:v('correo').toLowerCase(),datos:{cliente:v('cliente'),entidad:ent,nit:v('nit'),telefono:tel,whatsapp:tel,municipio:v('municipio'),departamento:dep,zona:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.')}}}
+function leerCuenta(d){const v=n=>($(`[name=${n}]`,d)?.value||'').trim(),tel=AcuiTel.leer(d,'tel').tel,ent=v('entidad'),dep=v('departamento');
+  return{nombre:ent||v('cliente'),correo:v('correo').toLowerCase(),datos:{cliente:v('cliente'),entidad:ent,nit:v('nit'),telefono:tel,whatsapp:tel,municipio:v('municipio'),departamento:dep,pais:v('pais'),zona:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.')}}}
 const masMes=m=>{const d=new Date(),x=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(x,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d.toISOString().slice(0,19)};
 function dlgNuevaCuenta(dias0,pre){pre=pre||{};
   const c3=(x,k)=>x.replace('class="fl"',`class="fl ${k}"`);
@@ -789,7 +794,7 @@ function dlgNuevaCuenta(dias0,pre){pre=pre||{};
     d.addEventListener('plan',e=>{planN=e.detail;pD()});
     const pD=()=>{dias=+v('dias');duraOp();const me=+v('meses');
       $('#dvx',d).textContent=!dias&&DURAC[planN]&&me?`Hasta el ${fDiaP(masMes(me))}.${obseq(planN,me)?' AcuiSuite va de obsequio todo el año.':''}`:dias?`Vence el ${fVence(new Date(Date.now()+dias*864e5).toISOString().slice(0,19).replace('T',' ')).replace(/\.$/,'')}.`:'';
-      $('#ok',d).textContent=dias?'Crear demo y enviar datos':'Crear cuenta y enviar datos';$('#dtit',d).textContent=dias?'Nuevo acceso de demostración':'Nueva cuenta'};
+      $('#ok',d).textContent=dias?'Crear demo y enviar datos':'Crear cuenta y enviar datos';$('#dtit',d).textContent=dias?'Nuevo acceso de demostración':planN==='honoraria'?'Nueva cuenta de colaborador':'Nueva cuenta'};
     $('[name=dias]',d).onchange=pD;$('[name=meses]',d).onchange=pD;pD();
     const leerP=activarCliente(d,pre.plan||pre.estanques?(PLANES[pre.plan]&&pre.plan?{plan:pre.plan,extra:Math.max(0,(pre.estanques||0)-PLANES[pre.plan][1])}:{plan:'',extra:pre.estanques}):{plan:dias0?'':'estandar',extra:0});
     const sc=$('[name=scorreo]',d);let toc=!!(pre.correo&&0);sc.addEventListener('input',()=>toc=!!sc.value);$('[name=correo]',d).addEventListener('input',e=>{if(!toc)sc.value=e.target.value.trim().toLowerCase()});
@@ -958,10 +963,10 @@ function pregDe(yo,AS,crear,guarda){const cl=AS.filter(f=>f.cli).sort((a,b)=>acu
 /* editar mi granja: nombre, lugar y coordenadas. Antes de guardar se vuelve a leer, para no pisar los estanques que otro haya cambiado */
 function dlgMiGranja(g,yo,lee,guarda){const c6=x=>x.replace('class="fl"','class="fl c6"');modal(`<div class="dlgCab">${SIL()}<div style="flex:1;min-width:0"><h2>Editar mi granja</h2><p>${h(g.nombre||'')}</p></div></div><div class="dlgCu"><div class="fic">
    ${c6(fl('Nombre de la granja *','nombre',g.nombre||'','text','maxlength="120" autocomplete="off"'))}${c6(fl('A nombre de *','dueno',yo.nombre||'','text','maxlength="120" autocomplete="off"'))}
-   ${c6(fl('Municipio','municipio',g.municipio||'','text','maxlength="120" placeholder="ej. Maicao, La Guajira" autocomplete="off"'))}${c6(fl('Zona o dirección rural','zona',g.vereda||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"'))}${camposGPS(g,'Opcional. Sale sola en Visita.')}</div><div id="st"></div>
-   <div class="pieDlg"><p class="nt">Cambia también en Visita, Monitoreo y Presupuesto. Los estanques se cambian en Configurar estanques.</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Guardar</button></div></div>`,d=>{activarGPS(d);$('#cx',d).onclick=cerrar;
+   ${acuiLugar.html({v:{pais:g.pais,dep:g.departamento,mun:g.municipio},cls:'c4'})}${fl('Zona o dirección rural','zona',g.vereda||'','text','placeholder="Vereda, corregimiento, km…" maxlength="160" autocomplete="off"')}${camposGPS(g,'Opcional. Sale sola en Visita.')}</div><div id="st"></div>
+   <div class="pieDlg"><p class="nt">Cambia también en Visita, Monitoreo y Presupuesto. Los estanques se cambian en Configurar estanques.</p><button class="btn" id="cx">Cancelar</button><button class="btn pri" id="ok">Guardar</button></div></div>`,d=>{activarGPS(d);acuiLugar.activar(d);$('#cx',d).onclick=cerrar;
    $('#ok',d).onclick=async()=>{const v=n=>$(`[name=${n}]`,d).value.trim();if(!v('nombre'))return msg($('#st',d),'Escribe el nombre de la granja.','bad');if(!v('dueno'))return msg($('#st',d),'Escribe a nombre de quién está.','bad');const mg=malGPS(d);if(mg)return msg($('#st',d),mg,'bad');$('#ok',d).disabled=true;
-     try{const n=(await lee('granja')).find(x=>x.id===g.id);if(!n)throw new Error('Esa granja ya no está');Object.assign(n,{nombre:v('nombre'),municipio:v('municipio'),vereda:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.'),upd:Date.now()});await api('push',{items:[{id:n.id,tipo:'granja',upd:n.upd,json:JSON.stringify(n)}]});
+     try{const n=(await lee('granja')).find(x=>x.id===g.id);if(!n)throw new Error('Esa granja ya no está');Object.assign(n,{nombre:v('nombre'),municipio:v('municipio'),departamento:v('departamento'),pais:v('pais'),vereda:v('zona'),lat:v('lat').replace(',','.'),lon:v('lon').replace(',','.'),upd:Date.now()});await api('push',{items:[{id:n.id,tipo:'granja',upd:n.upd,json:JSON.stringify(n)}]});
        if(v('dueno')!==yo.nombre){const c=(await lee('cliente')).find(x=>x.id===yo.id);if(c){c.nombre=v('dueno');await guarda(c)}}cerrar();toastP('✓ Granja guardada');vMiGranja()}catch(e){msg($('#st',d),h(e.message),'bad');$('#ok',d).disabled=false}}},'ancho eq')}
 /* en el panel del cliente: cuántos estanques tiene, sus m³ y cada uno con su tipo, especie y etapa */
 async function misEstanques(){const b=$('#estV');if(!b)return;let G=[];
@@ -1141,6 +1146,7 @@ async function vCorreo(){
 })();
 </script>
 <script src="../comun/paises.js?v=1.5.108" defer></script>
+<script src="../comun/lugares.js?v=1.5.108" defer></script>
 <script src="../inicio.js?v=1.5.108" defer>
 /* 1.5.104: al tocar la foto de un usuario se abre en grande, en una ventana emergente */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.sil,.av');if(!a)return;const m=/url\(["']?([^"')]+)["']?\)/.exec(a.style.backgroundImage||'');if(!m)return;e.preventDefault();e.stopPropagation();

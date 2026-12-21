@@ -83,8 +83,13 @@
 🙋 Los datos para entrar llegan al correo. Si no te han llegado, toca **Hablar con un asesor**.
 ? obsequio | ¿AcuiSuite es gratis con AcuiSoft Fish? | gratis obsequio regalo incluida acuisoft bienvenida
 🎁 Sí, con el plan de **1 año**. Si compras el Estándar o el Premium de AcuiSoft Fish por un año, AcuiSuite va de **obsequio** durante todo ese año, para tu propia granja.
+? ubicacion | ¿Cómo pongo el país, el departamento y el municipio? | pais departamento municipio ciudad ubicacion lugar dane
+🗺️ Son tres listas en cadena: primero el **país**; con Colombia salen sus **33 departamentos**, y al elegir uno, **solo sus municipios**.
+✍️ En otros países escribes el estado o la provincia y la ciudad.
+? visita-parametros | ¿Tengo que medir todos los parámetros para descargar el informe de Visita? | parametros todos faltan datos descargar compartir visita uno
+✅ No. Basta con **un parámetro medido en cada estanque**. Lo que sí debe estar es el propietario y la finca, la fecha y la firma.
 ? honoraria | ¿Qué es una cuenta honoraria o de colaborador? | honoraria honorifica colaborador cortesia gratis sin costo
-🤝 Es una **cuenta de cortesía** que Agroguajira les da a sus colaboradores: no tiene ningún costo. En su correo de bienvenida dice eso; la línea del regalo de AcuiSoft Fish solo les llega a las cuentas que vienen de AcuiSoft Fish o tienen AcuiSuite de obsequio.
+🤝 Es una **cuenta de cortesía** que Agroguajira les da a sus colaboradores: no tiene ningún costo. En el Panel se crea con el botón **🤝 Cuenta de colaborador**. En su correo de bienvenida dice eso; la línea del regalo de AcuiSoft Fish solo les llega a las cuentas que vienen de AcuiSoft Fish o tienen AcuiSuite de obsequio.
 ? ahorro | ¿Qué duración sale mejor? | ahorro descuento mejor precio año mensual conviene duracion
 💡 El plan de **1 año** es el que menos cuesta por mes:
 {porMes}
@@ -516,6 +521,7 @@
 ? act-sesion | ¿Cómo veo lo que hizo alguien en el Panel? | registro actividades sesion entro hizo quien cambios
 📋 En el Panel, **Sistema › Registro de actividades**. Cada «Entró · Sesión» es una fila que se abre.
 👆 Tócala y ves todo lo que esa persona hizo en esa sesión, hasta que volvió a entrar.
+🔎 Si solo miró, dice **«Sin cambios · solo consultó»** y qué herramientas abrió. Si quiso guardar algo que su rol no permite, sale **«Intentó · Sin permiso»**.
 📝 Los informes de Visita también salen separados, y al escoger el cliente del informe o del muestreo salen en dos grupos.
 🐠 Las granjas de **AcuiSoft Fish** no van aquí: son cuentas aparte y se ven en Panel › AcuiSoft Fish.
 👨‍🌾 Si tu cuenta es de una granja (Plan Estándar o Premium), solo ves **Mis granjas**.

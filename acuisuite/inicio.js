@@ -1044,6 +1044,13 @@
   }
   appAvisos();
   /* al tocar la notificación se abre AcuiSuite en los mensajes */
+  /* 1.5.109: anota qué herramienta abrió cada quien, para el Registro de actividades del Panel (una vez cada 30 minutos) */
+  (function () {
+    var m = { acuivisita: 'visita', acuiagua: 'monitoreo', acuifeed: 'feed', acuivol: 'volumen', acuiform: 'formula', acuipresupuesto: 'presupuesto', panel: 'panel' }, k = m[(location.pathname.match(/\/(acui[a-z]+|panel)\/[^/]*$/) || [])[1]];
+    if (!k || !navigator.onLine || window.top !== window) return; releer(); if (!ses || !ses.token) return;
+    var c = 'acuisuite:abrio:' + k; try { if (Date.now() - (+sessionStorage.getItem(c) || 0) < 18e5) return; sessionStorage.setItem(c, String(Date.now())); } catch (e) {}
+    setTimeout(function () { postMsj({ action: 'abrio', herramienta: k }).catch(function () {}); }, 1500);
+  })();
   if (/[?&]mensajes=1/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} if (ses && ses.token) setTimeout(abrirMensajes, 600); }
   botonMensajes();
   /* Visita usa su propia sincronización: aquí se consulta aparte si hay mensajes */

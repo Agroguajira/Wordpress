@@ -601,6 +601,8 @@ footer b{color:#fff;font-weight:700}
 .sgReg tr.dia.diaAb td{background:#e3f1fc}
 .tomaV{font:inherit;border:1.5px solid var(--line,#d3e0ea);background:var(--card,#fff);color:inherit;border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}.tomaV .fl{display:inline-block;transition:transform .2s}.tomaV[aria-expanded="true"] .fl{transform:rotate(180deg)}
 td.acc .tomaM{width:auto!important;padding:0 10px;font:inherit;font-size:13px;font-weight:700;color:#0b4f96;white-space:nowrap}
+/* 1.5.109: en tablet y celular «+ Toma» sale junto a las tomas del día, sin rodar la fila hacia el lado */
+.tomaM2{display:none}@media (max-width:1180px),(pointer:coarse){.sgT .tomaM2{display:inline-flex;align-items:center;margin:2px 0 2px 6px;height:30px;padding:0 12px;border:1.5px solid #0b57b8;border-radius:8px;background:#0b57b8;color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;vertical-align:middle}.sgT td.acc .tomaM{display:none}}
 tr.diaD>td{padding:8px 10px 12px!important;background:#f3f9fe}
 .sgT tr.diaD>td{position:static;text-align:left}.tomasW{position:sticky;left:10px;max-width:calc(100vw - 64px);overflow:auto;border:1.5px solid var(--line,#d3e0ea);border-radius:12px;background:var(--card,#fff)}
 .sgT .sgReg .tomasT td{min-width:0!important;padding:4px 8px}.sgT .sgReg .tomasT td:not(.ok):not(.warn):not(.bad){background:transparent}.sgT .sgReg .tomasT tbody tr:nth-child(even) td:not(.warn):not(.bad){background:rgba(11,79,150,.04)}.tomasT th{background:var(--inset,#eef4fa);position:static}.tomasT td:first-child{position:sticky;left:0;background:var(--card,#fff)!important}
@@ -1533,9 +1535,9 @@ function filaDia(g){
   var T = g.T, u = T[T.length-1], n = T.length, cl = claseRegistro(u), F = {}, ab = !!SEG.ab[g.k];
   T.forEach(function(x){ fueraDe(x).forEach(function(f){ F[f] = 1; }); }); var fuera = Object.keys(F);
   var hs = T.map(function(x){ return horaMini(cuando(x)); }), txH = n <= 3 ? hs.join(', ') : hs[0]+' a '+hs[n-1];
-  var mas = '<button type="button" class="tomaM" data-a="toma" data-id="'+escA(u.id)+'" title="Agregar otra toma de este día">+ Toma</button>';
+  var mas = '<button type="button" class="tomaM" data-a="toma" data-id="'+escA(u.id)+'" title="Agregar otra toma de este día">+ Toma</button>', mas2 = mas.replace('class="tomaM"', 'class="tomaM tomaM2"');
   var h = '<tr class="dia'+(ab?' diaAb':'')+'"><td><b>'+escA(fCorta(g.d))+'</b></td><td>'+escA(g.pond||'—')+'</td><td>'+selEtapa(u)+'</td>'+
-    '<td style="text-align:left">'+(n > 1 ? '<button type="button" class="tomaV" data-a="dia" data-k="'+escA(g.k)+'" aria-expanded="'+ab+'"><b>'+n+(n<3?' de 3':'')+' tomas</b> · '+escA(txH)+' <span class="fl">▾</span></button>' : '<b>1 de 3 tomas</b> · '+escA(hs[0])+(u.vis?' · Visita':''))+'</td>'+
+    '<td style="text-align:left">'+(n > 1 ? '<button type="button" class="tomaV" data-a="dia" data-k="'+escA(g.k)+'" aria-expanded="'+ab+'"><b>'+n+(n<3?' de 3':'')+' tomas</b> · '+escA(txH)+' <span class="fl">▾</span></button>' : '<b>1 de 3 tomas</b> · '+escA(hs[0])+(u.vis?' · Visita':''))+mas2+'</td>'+
     '<td class="'+cl.c+'">'+(cl.c?PAL[cl.c]+' ('+cl.sc+'/100)'+(n>1?'<small> última</small>':''):'—')+'</td><td style="white-space:normal;text-align:left">'+(fuera.length?escA(fuera.join(', ')):'—')+'</td>'+
     '<td class="acc">'+(n === 1 ? accToma(u) : '<span class="accV" aria-hidden="true"></span><span class="accV" aria-hidden="true"></span>')+mas+'</td></tr>';
   if (n > 1 && ab){
