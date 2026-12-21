@@ -1,5 +1,19 @@
 [
  {
+  "v": "1.5.112",
+  "fecha": "2026-12-21",
+  "notas": [
+   "La cuenta de colaborador vuelve a tener «Mis granjas» (1 granja propia) y «Asesoría técnica» sin límite, igual que el Plan Profesional."
+  ],
+  "detalle": [
+   {
+    "h": "Panel",
+    "t": "arreglo",
+    "x": "Cuenta de colaborador (honoraria): Mi granja con «Mis granjas» (1 propia) y «Asesoría técnica» (sin límite), igual que el Plan Profesional. Sus granjas de asesoría no salen en la ficha de la cuenta principal."
+   }
+  ]
+ },
+ {
   "v": "1.5.111",
   "fecha": "2026-12-21",
   "notas": [
