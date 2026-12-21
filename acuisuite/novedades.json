@@ -1,5 +1,51 @@
 [
  {
+  "v": "1.5.109",
+  "fecha": "2026-12-21",
+  "notas": [
+   "Departamento y municipio en listas: al elegir el departamento salen solo sus municipios (Colombia, DANE). El país sale de la bandera del celular.",
+   "Panel: botón «🤝 Cuenta de colaborador» y filtro de colaboradores. El correo de bienvenida ya no habla del regalo de AcuiSoft Fish a quien no lo tiene.",
+   "Visita: basta un parámetro por estanque para descargar. Monitoreo: «+ Toma» visible en la tablet. Registro de actividades más claro."
+  ],
+  "detalle": [
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "Gestión de usuarios › Clientes: botón «🤝 Cuenta de colaborador» (cuenta de cortesía, sin costo) y filtro «🤝 Colaboradores»."
+   },
+   {
+    "h": "Panel y Visita",
+    "t": "nuevo",
+    "x": "Departamento y Municipio en cadena con los 33 departamentos y los municipios de Colombia (DANE). Con otro país (bandera del celular) se escriben a mano. Lo que ya estaba guardado se reconoce."
+   },
+   {
+    "h": "Correo de bienvenida",
+    "t": "arreglo",
+    "x": "La línea del regalo de AcuiSoft Fish solo les llega a las cuentas que vienen de AcuiSoft Fish o tienen AcuiSuite de obsequio. Las cuentas de colaborador dicen «cuenta de cortesía»."
+   },
+   {
+    "h": "Visita",
+    "t": "mejora",
+    "x": "Para descargar o compartir el informe basta con un parámetro medido en cada estanque. El dueño de la plataforma puede descargar siempre."
+   },
+   {
+    "h": "Monitoreo",
+    "t": "arreglo",
+    "x": "En la tablet y el celular, «+ Toma» sale al lado de las tomas del día en Muestreos guardados: ya no hay que rodar la fila."
+   },
+   {
+    "h": "Registro de actividades",
+    "t": "mejora",
+    "x": "Cada sesión dice cuántos cambios hubo y qué herramientas abrió; «Sin cambios · solo consultó»; entradas seguidas se juntan; «Intentó · Sin permiso» cuando el rol no deja guardar."
+   },
+   {
+    "h": "Estanques",
+    "t": "arreglo",
+    "x": "El aviso «Configura las medidas de tus estanques» se ve bien (antes salía angosto y con una bandera) y con los colores de la suite."
+   }
+  ]
+ },
+ {
   "v": "1.5.108",
   "fecha": "2026-12-20",
   "notas": [
