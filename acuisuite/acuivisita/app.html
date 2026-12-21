@@ -3158,6 +3158,7 @@ const PARAMS_DEF=[
 ];
 const ASPECTOS=['Color del agua','Olor del agua','Presencia de espuma','Presencia de algas','Mortalidad','Consumo de alimento','Func. de aireadores','Estado general'];
 const ESPECIES=['Tilapia roja','Tilapia nilótica','Cachama blanca','Cachama negra','Bocachico','Basa','Trucha','Camarón','Policultivo'];
+const ESPECIES_ON=['Tilapia roja','Tilapia nilótica','Cachama blanca','Basa','Camarón'];   // 1.5.111: las demás salen como «Pronto» en Configurar estanques
 const ETAPAS=['Inicio','Levante','Pre-engorde','Engorde','Alevinaje','Precría','Reproductores','Cosecha'];
 const ST_TXT={o:'Óptimo',a:'Aceptable',c:'Crítico'};
 
@@ -3566,7 +3567,7 @@ function dlgCliente(c,focusGranja,onSaved){
    <div class="fsec" style="margin-top:16px">${ic('farm')} Granjas / fincas</div>
    <div id="gbs">${gs.map(granjaBlock).join('')}</div>
    <button type="button" class="btn sm" id="addGb" style="margin-top:8px">${ic('plus')} Agregar otra granja</button>
-   <datalist id="dlEsp">${ESPECIES.map(e=>`<option value="${e}">`).join('')}</datalist>
+   <datalist id="dlEsp">${ESPECIES_ON.map(e=>`<option value="${e}">`).join('')}</datalist>
    <div class="acts"><button type="button" class="btn gh" id="cx">Cancelar</button><button class="btn pri">${ic('save')} Guardar</button></div>
   </form>`);
  d.classList.add('wide');window.acuiLugar&&acuiLugar.activar(d);
@@ -3726,7 +3727,7 @@ function vVisita(i){
      <div class="dr">${lbl('volumen','Volumen (m³):')}<input class="inp" name="volumen" data-f inputmode="decimal" aria-label="Volumen en m³" value="${h(i.volumen)}"></div>
     </div>
    </div>
-   <datalist id="dlEsp">${ESPECIES.map(e=>`<option value="${e}">`).join('')}</datalist>
+   <datalist id="dlEsp">${ESPECIES_ON.map(e=>`<option value="${e}">`).join('')}</datalist>
    <datalist id="dlEta">${ETAPAS.map(e=>`<option value="${e}">`).join('')}</datalist>
   </section>
 

@@ -156,6 +156,8 @@ ACUI_MAN.agua = { titulo: 'AcuiMonitoreo', cats: [
 <tr><td><b>¿Anotaste mal una salida?</b></td><td>En los tres puntos toca <b>Corregir siembra</b>. Abajo salen las cosechas y la mortalidad: toca <b>Quitar</b> y guarda.</td></tr>
 <tr><td><b>Finalizar siembra</b></td><td>Cierra el ciclo por cosecha total, mortalidad, traslado u otro motivo. El estanque queda <b>Disponible</b>.</td></tr>
 <tr><td><b>Corregir siembra</b> (en los tres puntos)</td><td>Arregla un dato de la siembra. Adentro está <b>Quitar esta siembra</b>, si se anotó por error.</td></tr>
+<tr><td><b>🗑 Quitar siembra</b> (cuadro Cultivo)</td><td>Para una siembra que se anotó por error o de prueba. No pide kilos: el estanque queda <b>Disponible</b> y la siembra no pasa al Historial. Los informes y muestreos no se borran. También sale abajo en <b>Finalizar siembra</b>.</td></tr>
+<tr><td><b>Especies</b></td><td>Se siembran <b>Tilapia roja, Tilapia nilótica, Cachama blanca, Basa y Camarón</b>. Las demás salen apagadas con la etiqueta <b>Pronto</b>. Un estanque que ya tenía otra especie la conserva.</td></tr>
 <tr><td><b>Historial</b> (en los tres puntos)</td><td>Todos los ciclos del estanque, con sus resultados. Señala el que más kilos dio por m³.</td></tr></table>
 <ul><li>Al finalizar salen los <b>días de cultivo</b>, la <b>supervivencia</b>, el <b>peso promedio</b>, los <b>kg/m³</b>, el <b>crecimiento</b> y la <b>conversión (FCA)</b>, si escribes el alimento usado.</li>
 <li><b>Calcular por muestra</b>: si no contaste todos los peces, cuenta y pesa una canasta. Con 20 peces en 8 kg, cada uno pesa 400 g, y 162 kg son unos 405 peces. En el Historial esa cantidad sale con el signo <b>≈</b>.</li>
