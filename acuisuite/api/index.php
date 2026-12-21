@@ -16,7 +16,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const AV_VERSION = '1.5.110';
+const AV_VERSION = '1.5.111';
 const SUITE_COOKIE = 'acuisuite';
 const ESQUEMA = 'v18';
 
@@ -1391,7 +1391,7 @@ function pull(array $yo, int $since, string $tipo = ''): array {
 }
 
 /* ---------- registro de actividades ---------- */
-const TIPO_TXT = ['propia' => 'Segunda granja propia (el Plan Profesional trae 1)', 'cliente' => 'Cliente', 'granja' => 'Granja', 'informe' => 'Informe de visita', 'presupuesto' => 'Presupuesto', 'agua' => 'Muestreo de agua',
+const TIPO_TXT = ['propia' => 'Segunda granja propia (el plan trae 1)', 'cliente' => 'Cliente', 'granja' => 'Granja', 'informe' => 'Informe de visita', 'presupuesto' => 'Presupuesto', 'agua' => 'Muestreo de agua',
     'aguarangos' => 'Rangos de agua', 'ajustes' => 'Ajustes', 'usuario' => 'Usuario', 'respaldo' => 'Copia de seguridad', 'sugerencia' => 'Sugerencia', 'sesion' => 'Sesión', 'equipo' => 'Copia del equipo', 'mensaje' => 'Mensaje', 'acuisuite' => 'Actualización de AcuiSuite', 'herramienta' => 'Herramienta', 'permiso' => 'Sin permiso'];
 function nombreDato(string $tipo, string $json): string {
     $o = json_decode($json, true); if (!is_array($o)) return '';
@@ -1455,7 +1455,7 @@ function push(array $items, array $yo): array {
         $antes = $db->prepare("SELECT tipo, borrado, json FROM {$P}datos WHERE cuenta_id=? AND id=?");
         $agua = $db->prepare("SELECT borrado, json, autor FROM {$P}datos WHERE cuenta_id=? AND id=?");
         $anotar = []; $nope = []; $ubic = []; $no = []; $estq = []; $datG = [];
-        $cp = $c !== 1 ? cuenta($c) : null; $tope = $cp ? estanquesPlan((string)($cp['plan'] ?? ''), (int)($cp['extra'] ?? 0)) : 0; $conPlan = $tope > 0; $nuevasG = []; $pro = $cp && (string)($cp['plan'] ?? '') === 'profesional';   // Plan Profesional: maneja sus propios clientes y granjas, sin límite
+        $cp = $c !== 1 ? cuenta($c) : null; $tope = $cp ? estanquesPlan((string)($cp['plan'] ?? ''), (int)($cp['extra'] ?? 0)) : 0; $conPlan = $tope > 0; $nuevasG = []; $pro = $cp && (string)($cp['plan'] ?? '') === 'profesional'; $hon = $cp && (string)($cp['plan'] ?? '') === 'honoraria';   // Plan Profesional: maneja sus propios clientes y granjas, sin límite
         $up = $db->prepare("INSERT INTO {$P}datos (cuenta_id,id,tipo,upd,borrado,seq,json,autor,cambiado) VALUES (?,?,?,?,?,?,?,?,?)
             ON DUPLICATE KEY UPDATE tipo=VALUES(tipo), upd=VALUES(upd), borrado=VALUES(borrado), seq=VALUES(seq), json=VALUES(json), autor=VALUES(autor), cambiado=VALUES(cambiado)");
         $n = 0;
@@ -1516,6 +1516,8 @@ function push(array $items, array $yo): array {
                     $json = json_encode($jn, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 }
             }
+            /* 1.5.111: la cuenta de colaborador (honoraria) solo tiene su granja: una sola */
+            if ($hon && !$del && !empty($yo['web']) && $tipo === 'granja') { $jp = json_decode($json, true); if (is_array($jp) && empty($jp['estado'])) { $og = array_filter(granjasActivas($c), fn($x) => $x['id'] !== $id); if (count($og) >= 1) { $antes->execute([$c, $id]); $vh = $antes->fetch(PDO::FETCH_ASSOC) ?: null; $eraA = $vh && !(int)$vh['borrado'] && empty((json_decode((string)$vh['json'], true) ?: [])['estado']); if (!$eraA) { $seq++; $no[] = $id; $nope['propia'] = ($nope['propia'] ?? 0) + 1; continue; } } } }
             /* 1.5.110: con Plan Profesional, una sola granja propia (las de Asesoría técnica, sin límite) */
             if ($pro && !$del && !empty($yo['web']) && ($tipo === 'cliente' || $tipo === 'granja')) { $jp = json_decode($json, true); if (is_array($jp) && isset($jp['id'])) { $pa = propiasPro($c, $cp, [], []); $pd = propiasPro($c, $cp, $tipo === 'cliente' ? [$jp] : [], $tipo === 'granja' ? [$jp] : []); if ($pd > PRO_PROPIAS && $pd > $pa) { $seq++; $no[] = $id; $nope['propia'] = ($nope['propia'] ?? 0) + 1; continue; } } }
             // 1.5.76: si de un estanque salen más peces de los sembrados, ese estanque queda como estaba
