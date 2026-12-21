@@ -1,5 +1,41 @@
 [
  {
+  "v": "1.5.110",
+  "fecha": "2026-12-21",
+  "notas": [
+   "Los clientes y las granjas se crean, editan y quitan en el Panel. Una granja ya no sale dos veces: sus dos copias quedan enlazadas.",
+   "Plan Profesional: «Mis granjas» (1 granja propia) y «Asesoría técnica» (sin límite) en el Panel.",
+   "Presupuesto: clave de Mercado Libre en el Panel, y botones «Buscar foto» y «Pegar foto» cuando la tienda no deja ver la foto."
+  ],
+  "detalle": [
+   {
+    "h": "Panel",
+    "t": "nuevo",
+    "x": "En la ficha del cliente: «Editar datos», y en cada granja «Editar granja» y «Quitar» (sus informes y muestreos se conservan)."
+   },
+   {
+    "h": "Panel",
+    "t": "arreglo",
+    "x": "La granja de un cliente con cuenta ya no sale dos veces: la copia de su cuenta y la de Visita quedan enlazadas, y el nombre cambia en las dos."
+   },
+   {
+    "h": "Visita y Monitoreo",
+    "t": "mejora",
+    "x": "«Nuevo cliente», «Editar» y «Agregar granja» llevan al Panel (necesita internet). Los estanques se siguen configurando aquí."
+   },
+   {
+    "h": "Plan Profesional",
+    "t": "nuevo",
+    "x": "Pestaña Mi granja en el Panel: «Mis granjas» con 1 granja propia y «Asesoría técnica» sin límite."
+   },
+   {
+    "h": "Presupuesto",
+    "t": "nuevo",
+    "x": "Panel › Sistema › Mercado Libre: App ID y clave secreta para ver los productos. Sin foto: «Buscar foto» y «Pegar foto»; la foto queda para ese enlace y les sale a todos."
+   }
+  ]
+ },
+ {
   "v": "1.5.109",
   "fecha": "2026-12-21",
   "notas": [
