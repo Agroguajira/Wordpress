@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/familia-menu.php'; // Menú común «Agroguajira».
+
 if ( ! class_exists( 'MPEQ_Familia' ) ) :
 
 final class MPEQ_Familia {
@@ -48,7 +50,8 @@ final class MPEQ_Familia {
 	 *  zip       Prefijo del paquete en dist/ (dist/{zip}-{versión}.zip).
 	 *  pagina    Slug de la página del panel (admin.php?page=…).
 	 *  menu      Slug del elemento del menú lateral que lleva el globo (por defecto, pagina).
-	 *  padre     Si el panel va como submenú: slug del menú padre (edit.php?post_type=…).
+	 *  padre     Menú padre del panel. Por defecto AGROGUAJIRA_MENU (menú común de la familia).
+ *            Vacío: el panel va como elemento propio del menú lateral.
 	 *  panel     true: crea el panel en pestañas de la familia. false: el plugin tiene el suyo.
  *  enlaces   false: no añade «Configuración» y «Actualizaciones» en la lista de plugins (el plugin pone los suyos).
 	 *  titulo_menu, icono, posicion, descripcion, inicio (callable), pestanas (array id => [icono, título, callable]).
@@ -73,7 +76,7 @@ final class MPEQ_Familia {
 			$c,
 			array(
 				'menu'        => '',
-				'padre'       => '',
+				'padre'       => AGROGUAJIRA_MENU,
 				'panel'       => true,
 				'titulo_menu' => '',
 				'icono'       => '', // Vacío: silueta AG de la familia (marca/ag-menu.svg).
@@ -116,6 +119,7 @@ final class MPEQ_Familia {
 		// Detectar versiones nuevas sin pulsar «Buscar actualizaciones ahora»,
 		// antes de dibujar el menú para que el globo salga en la misma carga.
 		add_action( 'admin_menu', array( $this, 'quizas_revisar' ), 1 );
+		add_action( 'admin_menu', array( $this, 'anotar' ) );
 		if ( $this->c['panel'] ) {
 			add_action( 'admin_menu', array( $this, 'menu' ) );
 		}
@@ -158,9 +162,8 @@ final class MPEQ_Familia {
 
 	/** Dirección del panel (con la pestaña opcional). */
 	public function url_panel( $pestana = '', $args = array() ) {
-		$base = $this->c['padre']
-			? admin_url( add_query_arg( 'page', $this->c['pagina'], $this->c['padre'] ) )
-			: admin_url( 'admin.php?page=' . $this->c['pagina'] );
+		$padre = ( $this->c['padre'] && false !== strpos( $this->c['padre'], '.php' ) ) ? $this->c['padre'] : 'admin.php';
+		$base  = admin_url( add_query_arg( 'page', $this->c['pagina'], $padre ) );
 		if ( $args ) {
 			$base = add_query_arg( $args, $base );
 		}
@@ -222,6 +225,23 @@ final class MPEQ_Familia {
 	 * Menú y panel
 	 * ------------------------------------------------------------------ */
 
+	/** Se anota en la página «Inicio» del menú común. */
+	public function anotar() {
+		if ( AGROGUAJIRA_MENU === $this->c['padre'] ) {
+			agroguajira_menu_anotar(
+				array(
+					'id'          => $this->c['pagina'],
+					'nombre'      => $this->c['nombre'],
+					'version'     => $this->c['version'],
+					'url'         => $this->url_panel(),
+					'logo'        => $this->url_logo( 128 ),
+					'descripcion' => $this->c['descripcion'],
+					'nueva'       => current_user_can( 'update_plugins' ) && $this->hay_nueva(),
+				)
+			);
+		}
+	}
+
 	public function menu() {
 		if ( $this->c['padre'] ) {
 			$this->gancho = add_submenu_page( $this->c['padre'], $this->c['nombre'], $this->c['titulo_menu'], $this->c['capacidad'], $this->c['pagina'], array( $this, 'pagina' ) );
@@ -237,7 +257,7 @@ final class MPEQ_Familia {
 			return;
 		}
 		$globo = ' <span class="update-plugins count-1"><span class="plugin-count">1</span></span>';
-		foreach ( (array) $menu as $i => $item ) {
+		foreach ( $this->c['padre'] ? array() : (array) $menu as $i => $item ) {
 			if ( isset( $item[2] ) && $item[2] === $this->c['menu'] && false === strpos( $item[0], 'update-plugins' ) ) {
 				$menu[ $i ][0] .= $globo; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
@@ -523,7 +543,8 @@ final class MPEQ_Familia {
 	 */
 	public function quizas_revisar() {
 		global $pagenow;
-		if ( ! in_array( $pagenow, array( 'index.php', 'plugins.php', 'update-core.php' ), true ) && ! $this->es_mi_pagina() ) {
+		$inicio = isset( $_GET['page'] ) && AGROGUAJIRA_MENU === $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! in_array( $pagenow, array( 'index.php', 'plugins.php', 'update-core.php' ), true ) && ! $this->es_mi_pagina() && ! $inicio ) {
 			return;
 		}
 		if ( ! current_user_can( 'update_plugins' ) || empty( $this->ajustes()['enabled'] ) ) {

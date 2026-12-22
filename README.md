@@ -4,12 +4,12 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.5 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.5.zip`](dist/mp-slider-1.9.5.zip) |
-| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual, y formulario de prueba gratis) | 1.7.2 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.7.2.zip`](dist/mp-tabla-de-precios-1.7.2.zip) |
-| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.2 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.2.zip`](dist/mp-categorias-1.1.2.zip) |
-| mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.3 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.3.zip`](dist/mp-chat-acuisoft-2.3.3.zip) |
-| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.3 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.3.zip`](dist/mp-equipo-1.7.3.zip) |
-| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.3 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.3.zip`](dist/mp-imagen-descripcion-1.5.3.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.6 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.6.zip`](dist/mp-slider-1.9.6.zip) |
+| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual, y formulario de prueba gratis) | 1.7.3 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.7.3.zip`](dist/mp-tabla-de-precios-1.7.3.zip) |
+| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.3 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.3.zip`](dist/mp-categorias-1.1.3.zip) |
+| mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.4 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.4.zip`](dist/mp-chat-acuisoft-2.3.4.zip) |
+| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.4 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.4.zip`](dist/mp-equipo-1.7.4.zip) |
+| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.4 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.4.zip`](dist/mp-imagen-descripcion-1.5.4.zip) |
 
 ## Instalar un plugin
 
@@ -40,7 +40,7 @@ Estándar para todos los plugins de este repositorio:
 - Buscan versiones nuevas aquí solos, al abrir el escritorio, Plugins, Actualizaciones o su panel (como máximo cada 15 minutos). También tienen el botón «Buscar actualizaciones ahora».
 - Se actualizan con un clic dentro de su panel, sin salir a otras pantallas.
 - Tienen el interruptor «Actualizar automáticamente» (actualizaciones automáticas de WordPress).
-- Su menú en el escritorio muestra el globo naranja de WordPress (como «Plugins 1») cuando hay una versión nueva.
+- Todos se agrupan en un solo elemento de la barra lateral, **Plugins AG** (ícono: logo AG completo en blanco), con cada plugin como submenú y una página Inicio que los lista. Cada submenú muestra el globo naranja de WordPress (como «Plugins 1») cuando hay una versión nueva, y «Plugins AG» muestra el total. El menú común está en `herramientas/familia/familia-menu.php` (lo crea el primer plugin de la familia que carga; las direcciones `admin.php?page=…` de cada panel no cambian).
 
 Para publicar una versión nueva: sube el número en `Version:` de `mp-slider/mp-slider.php` (y en `MP_SLIDER_VERSION`), añade la entrada en el Changelog de `readme.txt` y sube `dist/mp-slider-{versión}.zip`, todo en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior), para que un aviso de actualización antiguo siempre encuentre su archivo.
 

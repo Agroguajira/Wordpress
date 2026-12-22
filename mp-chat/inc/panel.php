@@ -3,10 +3,10 @@
 if (!defined('ABSPATH')) exit;
 
 function mpchat_url($t = '') { return admin_url('admin.php?page=mp-chat' . ($t !== '' ? '#' . $t : '')); }
+/* submenú «AcuiBoot» dentro del menú común «Plugins AG» de la familia */
 add_action('admin_menu', function () {
-    add_menu_page('AcuiBoot', 'AcuiBoot', 'manage_options', 'mp-chat', 'mpchat_pagina', plugins_url('img/menu.png', MPCHAT_FILE), 58);
+    add_submenu_page(AGROGUAJIRA_MENU, 'AcuiBoot', 'AcuiBoot', 'manage_options', 'mp-chat', 'mpchat_pagina');
 });
-add_action('admin_head', function () { echo '<style>#toplevel_page_mp-chat .wp-menu-image img{width:22px;height:22px;padding:6px 0 0;opacity:1!important;box-sizing:content-box}</style>'; });
 /* la versión junto al nombre en la lista de plugins */
 add_filter('all_plugins', function ($L) { global $pagenow; $k = plugin_basename(MPCHAT_FILE); if ($pagenow === 'plugins.php' && isset($L[$k])) $L[$k]['Name'] .= ' ' . MPCHAT_VER; return $L; });
 add_filter('plugin_action_links_' . plugin_basename(MPCHAT_FILE), function ($l) { array_unshift($l, '<a href="' . esc_url(mpchat_url()) . '">Ajustes</a>', '<a href="' . esc_url(mpchat_url('actualizaciones')) . '">Actualizaciones</a>'); return $l; });
@@ -14,7 +14,7 @@ add_filter('plugin_row_meta', function ($l, $f) { if ($f === plugin_basename(MPC
 // la dirección de la versión 1 (Ajustes › mp-Chat) sigue sirviendo
 add_action('admin_init', function () { global $pagenow; if ($pagenow === 'options-general.php' && ($_GET['page'] ?? '') === 'mp-chat') { wp_safe_redirect(mpchat_url()); exit; } }, 1);   // phpcs:ignore WordPress.Security.NonceVerification
 add_action('admin_enqueue_scripts', function ($h) {
-    if ($h !== 'toplevel_page_mp-chat') return;
+    if (($_GET['page'] ?? '') !== 'mp-chat') return;   // phpcs:ignore WordPress.Security.NonceVerification
     wp_enqueue_style('wp-color-picker'); wp_enqueue_style('mpchat-panel', plugins_url('admin/panel.css', MPCHAT_FILE), array(), MPCHAT_VER);
     wp_enqueue_script('mpchat-panel', plugins_url('admin/panel.js', MPCHAT_FILE), array('jquery', 'wp-color-picker'), MPCHAT_VER, true);
     wp_localize_script('mpchat-panel', 'mpchatP', array('ajax' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('mpchat_ajax'), 'vista' => mpchat_mi_vista()));

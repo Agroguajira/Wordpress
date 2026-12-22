@@ -1,6 +1,6 @@
 <?php
 /**
- * Pestaña «Inicio» del panel de mp Equipo (Equipo › Ajustes y actualizaciones).
+ * Pestaña «Inicio» del panel de mp Equipo (Plugins AG › mp Equipo).
  *
  * © mp Equipo · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
@@ -30,7 +30,7 @@ function mpeq_panel_inicio() {
 		<h2>Cómo mostrarlo</h2>
 		<ol class="agf-pasos">
 			<li><strong>Con Elementor:</strong> busca el widget <strong>«MP Equipo»</strong> y escribe los perfiles directamente en el panel de Contenido.</li>
-			<li><strong>Con el shortcode:</strong> pega <code>[equipo]</code> en cualquier página. Muestra los miembros que creaste en Equipo.</li>
+			<li><strong>Con el shortcode:</strong> pega <code>[equipo]</code> en cualquier página. Muestra los miembros que creaste en Plugins AG › mp Equipo.</li>
 		</ol>
 		<h3>Opciones del shortcode</h3>
 		<p><code>[equipo columnas="3" departamento="ventas" limite="-1" biografia="si" contacto="si" color="#6366f1" color2="#ec4899" tema="claro" animacion="si"]</code></p>

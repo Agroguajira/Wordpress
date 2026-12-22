@@ -39,18 +39,31 @@ class MP_Slider_Admin {
 	public function menu() {
 		// Globo naranja de WordPress cuando hay una versión nueva (como en «Plugins»).
 		$menu_title = __( 'mp Slider', 'mp-slider' );
-		if ( current_user_can( 'update_plugins' ) && MP_Slider_Updater::instance()->has_update() ) {
+		$nueva      = current_user_can( 'update_plugins' ) && MP_Slider_Updater::instance()->has_update();
+		if ( $nueva ) {
 			$menu_title .= ' <span class="update-plugins count-1"><span class="plugin-count">1</span></span>';
 		}
 
-		$this->hook = add_menu_page(
+		// Submenú dentro del menú común «Plugins AG» de la familia Agroindustriales de la Guajira.
+		$this->hook = add_submenu_page(
+			AGROGUAJIRA_MENU,
 			__( 'mp Slider', 'mp-slider' ),
 			$menu_title,
 			'manage_options',
 			self::PAGE,
-			array( $this, 'render' ),
-			self::menu_icon(),
-			58
+			array( $this, 'render' )
+		);
+
+		agroguajira_menu_anotar(
+			array(
+				'id'          => self::PAGE,
+				'nombre'      => 'mp Slider',
+				'version'     => MP_SLIDER_VERSION,
+				'url'         => admin_url( 'admin.php?page=' . self::PAGE ),
+				'logo'        => MP_SLIDER_URL . 'assets/images/mp-slider-logo-128.png',
+				'descripcion' => 'Slider para Elementor con efectos de transición y panel de configuración global.',
+				'nueva'       => $nueva,
+			)
 		);
 	}
 
