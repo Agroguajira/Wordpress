@@ -411,12 +411,29 @@ final class MPEQ_Familia {
 	}
 
 	/**
-	 * Lee un archivo del repositorio. Sin token usa primero raw.githubusercontent.com
-	 * (sin límite de consultas) y si falla, la API de GitHub.
+	 * Lee un archivo del repositorio.
+	 *
+	 * Con $fresco (botón «Buscar actualizaciones ahora» y revisión automática) usa
+	 * primero la API de GitHub, que ve al instante lo recién publicado; si falla
+	 * (por ejemplo, por el límite de consultas) usa raw.githubusercontent.com,
+	 * con un parámetro para saltarse su caché de 5 minutos.
+	 * Sin $fresco usa primero raw (sin límite de consultas) y luego la API.
+	 *
+	 * @param string $ruta   Ruta en el repositorio.
+	 * @param bool   $fresco Buscar la versión recién publicada.
 	 */
-	private function leer( $ruta ) {
-		$c     = $this->ajustes();
-		$urls  = empty( $c['token'] ) ? array( $this->url_raw( $ruta ), $this->url_api( $ruta ) ) : array( $this->url_api( $ruta ) );
+	private function leer( $ruta, $fresco = false ) {
+		$c   = $this->ajustes();
+		$api = $this->url_api( $ruta );
+		$raw = $this->url_raw( $ruta );
+		if ( $fresco ) {
+			$raw = add_query_arg( 'agf', time(), $raw );
+		}
+		if ( ! empty( $c['token'] ) ) {
+			$urls = array( $api ); // Repositorio privado: solo la API acepta el token.
+		} else {
+			$urls = $fresco ? array( $api, $raw ) : array( $raw, $api );
+		}
 		$error = null;
 		foreach ( $urls as $u ) {
 			$es_api = 0 === strpos( $u, 'https://api.github.com/' );
@@ -450,7 +467,7 @@ final class MPEQ_Familia {
 			return $cache;
 		}
 
-		$principal = $this->leer( $this->ruta_repo() . '/' . basename( $this->c['archivo'] ) );
+		$principal = $this->leer( $this->ruta_repo() . '/' . basename( $this->c['archivo'] ), $forzar );
 		if ( is_wp_error( $principal ) ) {
 			$info = array( 'error' => $principal->get_error_message(), 'checked' => time() );
 			if ( is_array( $cache ) && ! empty( $cache['version'] ) ) {
@@ -468,7 +485,7 @@ final class MPEQ_Familia {
 		$cambios = ( is_array( $cache ) && isset( $cache['version'], $cache['changelog'] ) && $cache['version'] === $version ) ? $cache['changelog'] : null;
 		if ( null === $cambios ) {
 			$cambios = '';
-			$readme  = $this->leer( $this->ruta_repo() . '/readme.txt' );
+			$readme  = $this->leer( $this->ruta_repo() . '/readme.txt', $forzar );
 			if ( ! is_wp_error( $readme ) && preg_match( '/==\s*(Changelog|Cambios)\s*==(.*?)(\n==\s|\z)/si', $readme, $m ) ) {
 				$cambios = trim( $m[2] );
 			}
