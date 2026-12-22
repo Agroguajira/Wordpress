@@ -205,10 +205,25 @@ class MPTP_Widget extends Widget_Base {
 			'separator' => 'before',
 		] );
 		$r->add_control( 'button_link', [
-			'label'       => __( 'Enlace del botón', $d ),
+			'label'       => __( 'Enlace del botón (mensual)', $d ),
+			'description' => __( 'Si la tabla muestra un solo periodo y ese periodo no tiene enlace propio, se usa este.', $d ),
 			'type'        => Controls_Manager::URL,
 			'dynamic'     => [ 'active' => true ],
 			'placeholder' => 'https://tusitio.com',
+		] );
+		$r->add_control( 'button_link_s', [
+			'label'       => __( 'Enlace del botón (semestral)', $d ),
+			'description' => __( 'Pega aquí el link de pago con el valor semestral. Vacío: se usa el enlace mensual, salvo que sea un link de pago y el precio semestral sea otro; en ese caso el botón sale como «No disponible» para no cobrar un valor equivocado.', $d ),
+			'type'        => Controls_Manager::URL,
+			'dynamic'     => [ 'active' => true ],
+			'placeholder' => 'https://checkout.wompi.co/l/…',
+		] );
+		$r->add_control( 'button_link_a', [
+			'label'       => __( 'Enlace del botón (anual)', $d ),
+			'description' => __( 'Pega aquí el link de pago con el valor anual. Vacío: se usa el enlace mensual, salvo que sea un link de pago y el precio anual sea otro; en ese caso el botón sale como «No disponible» para no cobrar un valor equivocado.', $d ),
+			'type'        => Controls_Manager::URL,
+			'dynamic'     => [ 'active' => true ],
+			'placeholder' => 'https://checkout.wompi.co/l/…',
 		] );
 
 		$r->add_control( 'h_btn_colors', [
@@ -855,6 +870,33 @@ class MPTP_Widget extends Widget_Base {
 		return $o;
 	}
 
+	/* ¿El enlace cobra un valor fijo en una pasarela de pagos? */
+	private function es_link_de_pago( $url ) {
+		$host = strtolower( (string) wp_parse_url( trim( (string) $url ), PHP_URL_HOST ) );
+		return (bool) preg_match( '/(^|\.)(wompi\.co|bold\.co|epayco\.(co|com)|payulatam\.com|payco\.link|mpago\.(la|li)|mercadopago\.com(\.co)?|paypal\.(com|me)|stripe\.com)$/', $host );
+	}
+
+	/*
+	 * Enlace del botón en un periodo: [ enlace, falta ].
+	 * El propio del periodo o, si está vacío, el mensual. Nunca un link de pago mensual
+	 * en un periodo con otro precio: cobraría un valor distinto al que se ve.
+	 */
+	private function enlace_periodo( $p, $k, $con_selector ) {
+		$base = isset( $p['button_link'] ) && is_array( $p['button_link'] ) ? $p['button_link'] : [];
+		if ( 'm' === $k ) {
+			return [ $base, false ];
+		}
+		$propio = isset( $p[ 'button_link_' . $k ] ) && is_array( $p[ 'button_link_' . $k ] ) ? $p[ 'button_link_' . $k ] : [];
+		if ( ! empty( $propio['url'] ) ) {
+			return [ $propio, false ];
+		}
+		$precio_propio = isset( $p[ 'price_' . $k ] ) && '' !== trim( (string) $p[ 'price_' . $k ] );
+		if ( $con_selector && $precio_propio && ! empty( $base['url'] ) && $this->es_link_de_pago( $base['url'] ) ) {
+			return [ [], true ];
+		}
+		return [ $base, false ];
+	}
+
 	private function lista( $feats ) {
 		$lines = preg_split( '/\r\n|\r|\n/', (string) $feats );
 		$items = [];
@@ -1101,14 +1143,21 @@ class MPTP_Widget extends Widget_Base {
 
 
 			if ( '' !== $btn ) {
-				$btn_key = 'btn_' . $i;
-				$tag     = 'span';
-				$this->add_render_attribute( $btn_key, 'class', 'mpt-btn' );
-				if ( ! empty( $p['button_link']['url'] ) ) {
-					$tag = 'a';
-					$this->add_link_attributes( $btn_key, $p['button_link'] );
-				}
-				echo '<div class="mpt-footer"><' . $tag . ' ' . $this->get_render_attribute_string( $btn_key ) . '>' . esc_html( $btn ) . '</' . $tag . '></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo $this->por_periodo( $variants, function ( $k ) use ( $p, $i, $btn, $show_sel, $edit, $labels ) { // phpcs:ignore WordPress.Security.EscapeOutput
+					list( $link, $falta ) = $this->enlace_periodo( $p, $k, $show_sel );
+					if ( $falta ) {
+						$aviso = $edit ? '<div class="mpt-aviso">' . esc_html( sprintf( 'Falta el enlace del botón para el periodo «%s».', $labels[ $k ] ) ) . '</div>' : '';
+						return '<div class="mpt-footer@C@"><span class="mpt-btn mpt-btn-off" aria-disabled="true">' . esc_html__( 'No disponible', 'mp-tabla-de-precios' ) . '</span>' . $aviso . '</div>';
+					}
+					$btn_key = 'btn_' . $i . '_' . $k;
+					$tag     = 'span';
+					$this->add_render_attribute( $btn_key, 'class', 'mpt-btn' );
+					if ( ! empty( $link['url'] ) ) {
+						$tag = 'a';
+						$this->add_link_attributes( $btn_key, $link );
+					}
+					return '<div class="mpt-footer@C@"><' . $tag . ' ' . $this->get_render_attribute_string( $btn_key ) . '>' . esc_html( $btn ) . '</' . $tag . '></div>';
+				} );
 			}
 
 			echo '</div>'; // .mpt-body

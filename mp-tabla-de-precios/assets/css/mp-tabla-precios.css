@@ -236,6 +236,8 @@
 	transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
 }
 span.mpt-btn { cursor: default; }
+.mpt-wrap .mpt-btn.mpt-btn-off { opacity: .55; pointer-events: none; }
+.mpt-aviso { margin-top: 10px; padding: 6px 10px; border-radius: 6px; background: #fff3cd; color: #664d03; font-size: .8rem; line-height: 1.35; }
 .mpt-btnh-lift .mpt-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0, 0, 0, .22); }
 .mpt-btnh-scale .mpt-btn:hover { transform: scale(1.07); }
 .mpt-btnh-glow .mpt-btn:hover { box-shadow: 0 0 0 3px rgba(255, 255, 255, .5), 0 0 18px rgba(255, 255, 255, .85); }

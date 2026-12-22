@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,12 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio y Actualizaciones).
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.5.0 =
+* Enlace del botón distinto por periodo en cada plan (mensual, semestral y anual): sirve para pegar un link de pago de Wompi por periodo. El botón cambia con el selector.
+* Los enlaces ya configurados se conservan como enlace mensual.
+* Protección: si un periodo tiene otro precio y no tiene enlace propio, no se usa el link de pago mensual; el botón sale como "No disponible" y el editor de Elementor avisa.
+* Nueva pestaña "Enlaces de pago" en el panel con los pasos.
 
 = 1.4.1 =
 * Logo propio del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.
