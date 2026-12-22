@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -17,11 +17,18 @@ Características: una por línea; empieza con "-" para marcarla como no incluida
 Novedades 1.2.0: borde por plan y general, tipo de relleno (degradado / sólido / sin relleno); si se quitan los colores de un plan ya no se aplican colores predefinidos.
 Novedades 1.2.1: colores del botón independientes por plan (fondo, texto y hover).
 
-Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio y Actualizaciones).
+Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, Prueba gratis y Actualizaciones).
 
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.6.0 =
+* Formulario emergente para solicitar el período de prueba: nombre, correo, teléfono, empresa o finca, mensaje y autorización de datos.
+* El plan sin enlaces que dice "gratis" o "prueba" lo abre solo; en Elementor se puede elegir con "Al pulsar el botón".
+* Nueva pestaña "Prueba gratis" en el panel: correos que reciben las solicitudes (hasta 10), textos del formulario y botón para enviar un correo de prueba.
+* Cada solicitud queda guardada en el panel, aunque el correo falle.
+* Los enlaces de pago por periodo no cambian.
 
 = 1.5.0 =
 * Enlace del botón distinto por periodo en cada plan (mensual, semestral y anual): sirve para pegar un link de pago de Wompi por periodo. El botón cambia con el selector.

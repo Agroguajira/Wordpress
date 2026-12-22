@@ -204,6 +204,17 @@ class MPTP_Widget extends Widget_Base {
 			'dynamic'   => [ 'active' => true ],
 			'separator' => 'before',
 		] );
+		$r->add_control( 'button_action', [
+			'label'       => __( 'Al pulsar el botón', $d ),
+			'description' => __( 'Automático: abre el formulario si el plan no tiene ningún enlace y dice «gratis» o «prueba» en su nombre o en su botón. Los correos se ponen en mp Tabla de Precios › Prueba gratis.', $d ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'auto',
+			'options'     => [
+				'auto' => __( 'Automático', $d ),
+				'link' => __( 'Abrir el enlace', $d ),
+				'form' => __( 'Abrir el formulario de prueba gratis', $d ),
+			],
+		] );
 		$r->add_control( 'button_link', [
 			'label'       => __( 'Enlace del botón (mensual)', $d ),
 			'description' => __( 'Si la tabla muestra un solo periodo y ese periodo no tiene enlace propio, se usa este.', $d ),
@@ -998,6 +1009,8 @@ class MPTP_Widget extends Widget_Base {
 			echo '</div></div>';
 		}
 
+		$con_formulario = false;
+
 		echo '<div class="mpt-grid">';
 
 		foreach ( $plans as $i => $p ) {
@@ -1142,7 +1155,10 @@ class MPTP_Widget extends Widget_Base {
 			} );
 
 
-			if ( '' !== $btn ) {
+			if ( '' !== $btn && MPTP_Prueba::aplica( $p ) ) {
+				$con_formulario = true;
+				echo '<div class="mpt-footer"><a class="mpt-btn" href="#" role="button" aria-haspopup="dialog" data-mpt-prueba="' . esc_attr( $name ) . '">' . esc_html( $btn ) . '</a></div>';
+			} elseif ( '' !== $btn ) {
 				echo $this->por_periodo( $variants, function ( $k ) use ( $p, $i, $btn, $show_sel, $edit, $labels ) { // phpcs:ignore WordPress.Security.EscapeOutput
 					list( $link, $falta ) = $this->enlace_periodo( $p, $k, $show_sel );
 					if ( $falta ) {
@@ -1164,6 +1180,10 @@ class MPTP_Widget extends Widget_Base {
 			echo '</div></div>'; // .mpt-plan .mpt-col
 		}
 
-		echo '</div></div>'; // .mpt-grid .mpt-wrap
+		echo '</div>'; // .mpt-grid
+		if ( $con_formulario ) {
+			echo MPTP_Prueba::ventana( $this->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		echo '</div>'; // .mpt-wrap
 	}
 }
