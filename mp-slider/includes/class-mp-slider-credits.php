@@ -49,7 +49,7 @@ class MP_Slider_Credits {
 	 */
 	public static function html( $context = 'admin' ) {
 		// Logo de la familia de plugins de Agroindustriales de la Guajira (AG + WordPress).
-		$logo = MP_SLIDER_URL . 'assets/images/logo-familia-80.png';
+		$logo = MP_Slider_Admin::imagen( 'logo-familia-80.png' );
 
 		return sprintf(
 			'<div class="mp-credits mp-credits--%1$s"><img class="mp-credits__logo" src="%2$s" alt="%3$s" width="40" height="40" /><div class="mp-credits__text"><span class="mp-credits__line">%4$s</span><span class="mp-credits__version">%5$s</span></div></div>',

@@ -22,7 +22,7 @@ PLUGINS = {
     'mp-imagen-descripcion': 'MPID',
 }
 # carpeta del plugin: nombre de su logo en marca/
-LOGOS = {'mi-servicios': 'mp-categorias', 'mi-equipo': 'mp-equipo'}
+LOGOS = {'mi-servicios': 'mp-categorias', 'mi-equipo': 'mp-equipo', 'mp-chat': 'acuiboot'}
 ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png', 'ag-menu.svg', 'plugins-ag-wordpress-256.png']
 
 elegidos = sys.argv[1:] or list(PLUGINS)

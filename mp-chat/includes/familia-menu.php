@@ -116,7 +116,7 @@ function agroguajira_menu_pagina() {
 	?>
 	<?php
 	$logo = agroguajira_menu_archivo( 'plugins-ag-wordpress-256.png' );
-	$logo = $logo ? plugins_url( basename( $logo ), $logo ) : '';
+	$logo = $logo ? add_query_arg( 'v', filemtime( $logo ), plugins_url( basename( $logo ), $logo ) ) : '';
 	?>
 	<div class="wrap agm">
 		<hr class="wp-header-end">
