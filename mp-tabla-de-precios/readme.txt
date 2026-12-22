@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,14 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.7.0 =
+* Nuevo diseño del formulario de prueba gratis: logo, insignia del plan, íconos, ondas azules y ejemplos en cada campo.
+* Selector de país con bandera e indicativo; el teléfono llega con el indicativo (+57 …) y el país aparece en el correo y en el panel.
+* El logo del formulario se puede cambiar en la pestaña "Prueba gratis".
+* Los correos que reciben las solicitudes ahora también se pueden escribir dentro del plan, en Elementor. Si se dejan vacíos, se usan los de la pestaña "Prueba gratis".
+* Botón "Guardar correos" justo debajo de los correos en la pestaña "Prueba gratis".
+* Los correos, los textos y las solicitudes guardadas se conservan.
 
 = 1.6.0 =
 * Formulario emergente para solicitar el período de prueba: nombre, correo, teléfono, empresa o finca, mensaje y autorización de datos.

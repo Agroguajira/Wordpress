@@ -59,10 +59,10 @@
 		var dlg = wrap && wrap.querySelector('.mpt-modal');
 		if (!dlg) { return; }
 		var plan = btn.getAttribute('data-mpt-prueba') || '';
-		var color = getComputedStyle(btn.closest('.mpt-col')).getPropertyValue('--mpt-fg2').trim();
-		if (color) { dlg.style.setProperty('--mpt-m-color', color); }
 		dlg.querySelector('.mpt-m-plan').textContent = plan;
+		dlg.querySelector('.mpt-m-insignia').hidden = !plan;
 		dlg.querySelector('[name="plan"]').value = plan;
+		dlg.querySelector('[name="ref"]').value = btn.getAttribute('data-mpt-ref') || '';
 		dlg.querySelector('.mpt-m-form').hidden = false;
 		dlg.querySelector('.mpt-m-listo').hidden = true;
 		aviso(dlg, '');
@@ -80,14 +80,23 @@
 		e.hidden = !texto;
 	}
 
+	function bandera(sel) {
+		var img = sel.parentNode.querySelector('img');
+		var otro = sel.value === 'xx';
+		img.hidden = otro;
+		if (!otro) { img.src = img.getAttribute('data-base') + sel.value + '.png'; }
+		sel.form.querySelector('[name="telefono"]').placeholder = otro ? 'Ej. +44 7400 123456' : (sel.value === 'co' ? 'Ej. 300 123 4567' : 'Número sin indicativo');
+	}
+
 	function enviar(form) {
 		var dlg = form.closest('.mpt-modal');
 		var btn = form.querySelector('.mpt-m-enviar');
 		if (btn.disabled) { return; }
-		var texto = btn.textContent;
+		var rotulo = btn.querySelector('span');
+		var texto = rotulo.textContent;
 		var falla = 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.';
 		btn.disabled = true;
-		btn.textContent = 'Enviando…';
+		rotulo.textContent = 'Enviando…';
 		aviso(dlg, '');
 		fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
 			.then(function (r) { return r.json(); })
@@ -97,6 +106,7 @@
 					return;
 				}
 				form.reset();
+				bandera(form.querySelector('[name="pais"]'));
 				form.hidden = true;
 				var listo = dlg.querySelector('.mpt-m-listo');
 				listo.hidden = false;
@@ -105,7 +115,7 @@
 			.catch(function () { aviso(dlg, falla); })
 			.then(function () {
 				btn.disabled = false;
-				btn.textContent = texto;
+				rotulo.textContent = texto;
 			});
 	}
 
@@ -129,6 +139,9 @@
 			e.preventDefault();
 			abrir(e.target);
 		}
+	});
+	document.addEventListener('change', function (e) {
+		if (e.target.matches && e.target.matches('.mpt-m-sel select')) { bandera(e.target); }
 	});
 	document.addEventListener('submit', function (e) {
 		if (e.target.matches && e.target.matches('.mpt-m-form')) {
