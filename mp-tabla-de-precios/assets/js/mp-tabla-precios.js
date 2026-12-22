@@ -53,6 +53,90 @@
 		initEntrance(wrap);
 	}
 
+	/* ---------- Formulario de prueba gratis ---------- */
+	function abrir(btn) {
+		var wrap = btn.closest('.mpt-wrap');
+		var dlg = wrap && wrap.querySelector('.mpt-modal');
+		if (!dlg) { return; }
+		var plan = btn.getAttribute('data-mpt-prueba') || '';
+		var color = getComputedStyle(btn.closest('.mpt-col')).getPropertyValue('--mpt-fg2').trim();
+		if (color) { dlg.style.setProperty('--mpt-m-color', color); }
+		dlg.querySelector('.mpt-m-plan').textContent = plan;
+		dlg.querySelector('[name="plan"]').value = plan;
+		dlg.querySelector('.mpt-m-form').hidden = false;
+		dlg.querySelector('.mpt-m-listo').hidden = true;
+		aviso(dlg, '');
+		if (dlg.open) { return; }
+		if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+	}
+
+	function cerrar(dlg) {
+		if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); }
+	}
+
+	function aviso(dlg, texto) {
+		var e = dlg.querySelector('.mpt-m-error');
+		e.textContent = texto;
+		e.hidden = !texto;
+	}
+
+	function enviar(form) {
+		var dlg = form.closest('.mpt-modal');
+		var btn = form.querySelector('.mpt-m-enviar');
+		if (btn.disabled) { return; }
+		var texto = btn.textContent;
+		var falla = 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.';
+		btn.disabled = true;
+		btn.textContent = 'Enviando…';
+		aviso(dlg, '');
+		fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(function (j) {
+				if (!j || !j.success) {
+					aviso(dlg, (j && j.data && j.data.mensaje) || falla);
+					return;
+				}
+				form.reset();
+				form.hidden = true;
+				var listo = dlg.querySelector('.mpt-m-listo');
+				listo.hidden = false;
+				listo.focus();
+			})
+			.catch(function () { aviso(dlg, falla); })
+			.then(function () {
+				btn.disabled = false;
+				btn.textContent = texto;
+			});
+	}
+
+	document.addEventListener('click', function (e) {
+		if (!e.target.closest) { return; }
+		var btn = e.target.closest('[data-mpt-prueba]');
+		if (btn) {
+			e.preventDefault();
+			abrir(btn);
+			return;
+		}
+		var dlg = e.target.closest('.mpt-modal');
+		if (dlg && e.target.closest('[data-mpt-cerrar]')) { cerrar(dlg); }
+	});
+	// Clic en el fondo: se mira dónde empieza, para no cerrar al seleccionar texto.
+	document.addEventListener('mousedown', function (e) {
+		if (e.target.classList && e.target.classList.contains('mpt-modal')) { cerrar(e.target); }
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === ' ' && e.target.matches && e.target.matches('[data-mpt-prueba]')) {
+			e.preventDefault();
+			abrir(e.target);
+		}
+	});
+	document.addEventListener('submit', function (e) {
+		if (e.target.matches && e.target.matches('.mpt-m-form')) {
+			e.preventDefault();
+			enviar(e.target);
+		}
+	});
+
 	function register() {
 		if (!window.elementorFrontend || !elementorFrontend.hooks) { return; }
 		elementorFrontend.hooks.addAction(

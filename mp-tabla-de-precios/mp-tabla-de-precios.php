@@ -3,7 +3,7 @@
  * Plugin Name:       mp Tabla de Precios
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: tablas de precios con tantas columnas como quieras, colores por plan, selector de periodo (mensual, semestral y anual), efectos y muchas opciones de estilo.
- * Version:           1.5.0
+ * Version:           1.6.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPTP_VERSION', '1.5.0' );
+define( 'MPTP_VERSION', '1.6.0' );
 define( 'MPTP_FILE', __FILE__ );
 define( 'MPTP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPTP_URL', plugin_dir_url( __FILE__ ) );
@@ -27,6 +27,7 @@ define( 'MPTP_URL', plugin_dir_url( __FILE__ ) );
 /* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */
 require_once MPTP_PATH . 'includes/familia.php';
 require_once MPTP_PATH . 'includes/panel.php';
+require_once MPTP_PATH . 'includes/prueba.php';
 MPTP_Familia::iniciar(
 	[
 		'archivo'     => MPTP_FILE,
@@ -37,7 +38,10 @@ MPTP_Familia::iniciar(
 		'posicion'    => 58.2,
 		'descripcion' => 'Tablas de precios para Elementor: planes ilimitados, colores por plan, periodos mensual, semestral y anual, efectos y estilos.',
 		'inicio'      => 'mptp_panel_inicio',
-		'pestanas'    => [ 'pagos' => [ 'dashicons-money-alt', 'Enlaces de pago', 'mptp_panel_pagos' ] ],
+		'pestanas'    => [
+			'pagos'  => [ 'dashicons-money-alt', 'Enlaces de pago', 'mptp_panel_pagos' ],
+			'prueba' => [ 'dashicons-email-alt', 'Prueba gratis', [ 'MPTP_Prueba', 'pestana' ] ],
+		],
 	]
 );
 
@@ -51,7 +55,7 @@ if ( is_admin() || wp_doing_ajax() ) {
 		'version'   => MPTP_VERSION,
 		'constante' => 'MPTP_VERSION',
 		'dominio'   => 'mp-tabla-de-precios',
-		'archivos'  => [ 'readme.txt', 'includes/class-mptp-widget.php', 'includes/mp-actualizar.php', 'includes/familia.php', 'assets/css/mp-tabla-precios.css', 'assets/js/mp-tabla-precios.js' ],
+		'archivos'  => [ 'readme.txt', 'includes/class-mptp-widget.php', 'includes/mp-actualizar.php', 'includes/familia.php', 'includes/prueba.php', 'assets/css/mp-tabla-precios.css', 'assets/js/mp-tabla-precios.js' ],
 	] );
 }
 
