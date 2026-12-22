@@ -5,7 +5,6 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
 | mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.3 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.3.zip`](dist/mp-slider-1.9.3.zip) |
-| AcuiSuite (suite de herramientas acuícolas con su propio servidor PHP + MySQL) | 1.5.110 | [`acuisuite/`](acuisuite/) | [`dist/acuisuite-1.5.110.zip`](dist/acuisuite-1.5.110.zip) |
 | mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual) | 1.4.0 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.4.0.zip`](dist/mp-tabla-de-precios-1.4.0.zip) |
 | mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.0 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.0.zip`](dist/mp-categorias-1.1.0.zip) |
 | mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.2 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.2.zip`](dist/mp-chat-acuisoft-2.3.2.zip) |
@@ -55,19 +54,4 @@ Los plugins mp Tabla de Precios, mp Categorías, mp-Chat AcuiSoft, mp Equipo y m
 
 ## AcuiSuite
 
-> **Mudanza (1.5.96):** AcuiSuite ahora vive en su propio repositorio privado **`Agroguajira/acuisuite`**. Esta carpeta queda de respaldo hasta que el sitio tenga el token de lectura (Panel › Sistema › Actualizaciones › Repositorio de AcuiSuite); después se quita de aquí y este repositorio queda solo con los plugins de WordPress. Mientras tanto, cada versión se publica en los dos.
-
-AcuiSuite no es un plugin: es una aplicación web con su propio servidor (PHP + MySQL). Se actualiza igual que los plugins, desde su **Panel › Sistema › Actualizaciones** (solo el dueño de la plataforma):
-
-- Busca sola la versión nueva cada 15 minutos (al abrir el panel y cuando cualquier navegador, computador o la app de Android pregunta la versión) y avisa con «Sistema (1)». También tiene «Buscar actualizaciones ahora».
-- «Actualizar ahora» descarga `dist/acuisuite-{versión}.zip`, revisa la huella de cada archivo, guarda copia de lo que cambia, instala y comprueba que el servidor responde; si falla, vuelve solo a la versión anterior. Nunca toca `api/config.php`, `api/respaldos/` ni la carpeta de archivos.
-- Interruptor «Actualizar automáticamente» y botón «Volver a la versión anterior».
-- Globo rojo con «1» (como «Plugins 1» de WordPress) en el botón de perfil del dueño, en su menú «Actualizaciones» y en las pestañas Sistema y Actualizaciones del panel.
-- Descarga por raw.githubusercontent.com y, si falla, por la API de GitHub; si la versión anunciada ya no está, vuelve a consultar y baja la última publicada.
-- Los equipos abiertos notan la versión nueva del servidor en pocos minutos y cargan los archivos nuevos (la app de Android limpia su caché).
-
-Para publicar una versión nueva: sube el número en `AV_VERSION` de `acuisuite/api/index.php` y en los `?v=` de los archivos, añade la entrada en `acuisuite/novedades.json`, ejecuta `python3 herramientas/empaquetar-acuisuite.py` y sube todo (incluido el `.zip` de `dist/`) en el mismo commit en `main`. Conserva en `dist/` los paquetes de las 3 últimas versiones (no borres el anterior).
-
-**Informe de avances y pendientes:** [`informes/AcuiSuite-avances-2026-12-21-v1.5.113.md`](informes/AcuiSuite-avances-2026-12-21-v1.5.113.md) · **Reglas de trabajo y diseño:** [`informes/reglas-de-trabajo.md`](informes/reglas-de-trabajo.md). En cada versión nueva se crea uno con fecha y versión en el nombre (`informes/AcuiSuite-avances-AAAA-MM-DD-vX.Y.Z.md`), en el mismo commit (qué se hizo, qué falta y qué sigue), para que cualquier cuenta que trabaje en AcuiSuite sepa cómo vamos.
-
-Instalación manual: descomprime el `.zip` dentro de la carpeta de AcuiSuite del servidor (los archivos van en la raíz; `config.php` y los datos se conservan).
+AcuiSuite no es un plugin de la web: su código, sus versiones y sus informes están en el repositorio privado **`Agroguajira/acuisuite`**. Este repositorio guarda solo los plugins de la web.
