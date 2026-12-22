@@ -146,6 +146,12 @@ final class MPTP_Familia {
 		return $this->id( 'familia_info' );
 	}
 
+	/** Logo propio del plugin (assets/familia/logo-plugin-*.png) o, si no tiene, el de la familia. */
+	public function url_logo( $tam = 256 ) {
+		$f = 'logo-plugin-' . (int) $tam . '.png';
+		return is_readable( dirname( $this->c['archivo'] ) . '/assets/familia/' . $f ) ? $this->url( $f ) : $this->url( 'logo-familia-256.png' );
+	}
+
 	public function url( $archivo ) {
 		return plugins_url( 'assets/familia/' . $archivo, $this->c['archivo'] );
 	}
@@ -277,7 +283,7 @@ final class MPTP_Familia {
 		<div class="wrap agf-panel">
 			<hr class="wp-header-end">
 			<header class="agf-cabecera">
-				<img src="<?php echo esc_url( $this->url( 'logo-familia-256.png' ) ); ?>" alt="<?php echo esc_attr( self::DESARROLLADOR ); ?>" width="64" height="64" />
+				<img src="<?php echo esc_url( $this->url_logo( 256 ) ); ?>" alt="<?php echo esc_attr( $this->c['nombre'] ); ?>" width="64" height="64" />
 				<div>
 					<h1><?php echo esc_html( $this->c['nombre'] ); ?> <span class="agf-insignia"><?php echo esc_html( 'v' . $this->c['version'] ); ?></span></h1>
 					<?php if ( $this->c['descripcion'] ) : ?><p><?php echo esc_html( $this->c['descripcion'] ); ?></p><?php endif; ?>
@@ -578,7 +584,7 @@ final class MPTP_Familia {
 			'package'      => $info['package'],
 			'requires'     => $info['requires'],
 			'requires_php' => $info['requires_php'],
-			'icons'        => array( '1x' => $this->url( 'logo-familia-256.png' ), '2x' => $this->url( 'logo-familia-256.png' ) ),
+			'icons'        => array( '1x' => $this->url_logo( 128 ), '2x' => $this->url_logo( 256 ) ),
 			'tested'       => '',
 		);
 		if ( version_compare( $info['version'], $this->c['version'], '>' ) ) {

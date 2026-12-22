@@ -4,12 +4,12 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.3 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.3.zip`](dist/mp-slider-1.9.3.zip) |
-| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual) | 1.4.0 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.4.0.zip`](dist/mp-tabla-de-precios-1.4.0.zip) |
-| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.0 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.0.zip`](dist/mp-categorias-1.1.0.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.4 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.4.zip`](dist/mp-slider-1.9.4.zip) |
+| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual) | 1.4.1 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.4.1.zip`](dist/mp-tabla-de-precios-1.4.1.zip) |
+| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.1 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.1.zip`](dist/mp-categorias-1.1.1.zip) |
 | mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.2 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.2.zip`](dist/mp-chat-acuisoft-2.3.2.zip) |
-| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.0 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.0.zip`](dist/mp-equipo-1.7.0.zip) |
-| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.0 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.0.zip`](dist/mp-imagen-descripcion-1.5.0.zip) |
+| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.1 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.1.zip`](dist/mp-equipo-1.7.1.zip) |
+| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.1 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.1.zip`](dist/mp-imagen-descripcion-1.5.1.zip) |
 
 ## Instalar un plugin
 
@@ -31,7 +31,7 @@ Estándar para todos los plugins y aplicativos de este repositorio. Los archivos
 | AG a color | [`ag-color.svg`](marca/ag-color.svg) | Usos libres de marca. |
 | Logo propio de cada plugin | `marca/{plugin}-logo.svg` + PNG de 128 y 256 px | Cabecera del panel del plugin (64 px) e ícono en la pantalla de actualizaciones (`icons` 1x, 2x y svg). Misma pieza de rompecabezas de plugin, con el color y el símbolo de cada plugin. |
 
-Logos de plugin existentes: [mp Slider](marca/mp-slider-logo.svg) (azul, pantalla con flechas y puntos) y [AcuiSuite](marca/acuisuite-logo.svg) (azul marino, pez y agua). Cada plugin copia los archivos que usa a su propia carpeta (por ejemplo `assets/images/`), porque se instala por separado.
+Logos de plugin existentes (PNG de 512, 256 y 128 px): [mp Slider](marca/mp-slider-logo.png), [mp Tabla de Precios](marca/mp-tabla-de-precios-logo.png), [mp Categorías](marca/mp-categorias-logo.png), [mp Equipo](marca/mp-equipo-logo.png), [mp Imagen Descripción](marca/mp-imagen-descripcion-logo.png) y [AcuiSuite](marca/acuisuite-logo.svg). mp-Chat AcuiSoft aún no tiene logo propio (usa el de la familia). Los plugins con el kit de `herramientas/familia/` toman su logo de `marca/` al ejecutar `aplicar.py`. Cada plugin copia los archivos que usa a su propia carpeta (por ejemplo `assets/images/`), porque se instala por separado.
 
 ## Actualizaciones automáticas
 

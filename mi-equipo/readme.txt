@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 
 Gestiona y muestra a los miembros de tu equipo de trabajo con el shortcode [equipo] o con el widget "MP Equipo" de Elementor.
@@ -13,6 +13,9 @@ Panel: Equipo > Ajustes y actualizaciones (pestañas Inicio y Actualizaciones).
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En Equipo > Ajustes y actualizaciones, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-equipo-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.7.1 =
+* Logo propio del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.
 
 = 1.7.0 =
 * Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.

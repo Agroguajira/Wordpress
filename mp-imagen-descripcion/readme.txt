@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -17,6 +17,9 @@ Vistas: Mosaico (1 grande + 2 pequeños), Destacado, Cuadrícula, Masonry, Carru
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-imagen-descripcion-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.5.1 =
+* Logo propio del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.
 
 = 1.5.0 =
 * Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.

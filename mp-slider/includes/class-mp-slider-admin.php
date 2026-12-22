@@ -242,7 +242,7 @@ class MP_Slider_Admin {
 			<?php endif; ?>
 
 			<header class="mp-admin__header">
-				<img src="<?php echo esc_url( MP_SLIDER_URL . 'assets/images/mp-slider-logo.svg' ); ?>" alt="<?php esc_attr_e( 'mp Slider', 'mp-slider' ); ?>" width="64" height="64" />
+				<img src="<?php echo esc_url( MP_SLIDER_URL . 'assets/images/mp-slider-logo-256.png' ); ?>" alt="<?php esc_attr_e( 'mp Slider', 'mp-slider' ); ?>" width="64" height="64" />
 				<div>
 					<h1><?php esc_html_e( 'mp Slider', 'mp-slider' ); ?> <span class="mp-badge"><?php echo esc_html( 'v' . MP_SLIDER_VERSION ); ?></span></h1>
 					<p><?php esc_html_e( 'Configuración global. Cada widget de Elementor puede usar estos valores o sobrescribirlos.', 'mp-slider' ); ?></p>

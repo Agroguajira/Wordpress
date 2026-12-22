@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,9 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio y Actualizaciones).
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.4.1 =
+* Logo propio del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.
 
 = 1.4.0 =
 * Se une a la familia de plugins de Agroindustriales de la Guajira: créditos con el logo de la familia y la versión.

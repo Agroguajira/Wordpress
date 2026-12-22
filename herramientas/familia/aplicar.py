@@ -21,6 +21,8 @@ PLUGINS = {
     'mi-equipo': 'MPEQ',
     'mp-imagen-descripcion': 'MPID',
 }
+# carpeta del plugin: nombre de su logo en marca/
+LOGOS = {'mi-servicios': 'mp-categorias', 'mi-equipo': 'mp-equipo'}
 ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png', 'ag-menu.svg']
 
 elegidos = sys.argv[1:] or list(PLUGINS)
@@ -34,4 +36,9 @@ for carpeta in elegidos:
     open(os.path.join(base, 'includes', 'familia.php'), 'w', encoding='utf-8').write(php)
     for a in ASSETS:
         shutil.copyfile(os.path.join(AQUI, a), os.path.join(base, 'assets', 'familia', a))
+    # Logo propio del plugin (marca/{logo}-logo-128.png y -256.png), si existe.
+    for tam in (128, 256):
+        origen = os.path.join(RAIZ, 'marca', f'{LOGOS.get(carpeta, carpeta)}-logo-{tam}.png')
+        if os.path.exists(origen):
+            shutil.copyfile(origen, os.path.join(base, 'assets', 'familia', f'logo-plugin-{tam}.png'))
     print(f'{carpeta}: familia aplicada ({pfx}_Familia)')
