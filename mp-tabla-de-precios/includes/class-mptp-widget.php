@@ -13,6 +13,9 @@ use Elementor\Widget_Base;
 
 class MPTP_Widget extends Widget_Base {
 
+	/* Cuántas filas de características se pueden colorear una por una. */
+	const FILAS = 10;
+
 	public function get_name() {
 		return 'mp_tabla_precios';
 	}
@@ -229,6 +232,45 @@ class MPTP_Widget extends Widget_Base {
 			'dynamic'     => [ 'active' => true ],
 			'separator'   => 'before',
 		] );
+
+		/* Colores de las filas de características. La fila propia va después de las alternadas: gana sobre ellas. */
+		$fila = '{{WRAPPER}} {{CURRENT_ITEM}} .mpt-feat:nth-child';
+		$r->add_control( 'h_filas', [
+			'label'       => __( 'Colores de las filas de características', $d ),
+			'description' => __( 'Aplican solo a este plan. Vacío: queda el color de siempre.', $d ),
+			'type'        => Controls_Manager::HEADING,
+			'separator'   => 'before',
+		] );
+		$r->add_control( 'fila_impar_bg', [
+			'label'     => __( 'Fondo de las filas 1, 3, 5…', $d ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ $fila . '(odd)' => 'background-color: {{VALUE}};' ],
+		] );
+		$r->add_control( 'fila_par_bg', [
+			'label'     => __( 'Fondo de las filas 2, 4, 6…', $d ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ $fila . '(even)' => 'background-color: {{VALUE}};' ],
+		] );
+		$r->add_control( 'filas_propias', [
+			'label'       => __( 'Escoger el color fila por fila', $d ),
+			'description' => sprintf( __( 'Fondo y texto propios para cada una de las primeras %d filas. El color del texto también cambia el icono.', $d ), self::FILAS ),
+			'type'        => Controls_Manager::SWITCHER,
+		] );
+		for ( $n = 1; $n <= self::FILAS; $n++ ) {
+			$r->add_control( 'fila_' . $n . '_bg', [
+				'label'     => sprintf( __( 'Fila %d: fondo', $d ), $n ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $fila . '(' . $n . ')' => 'background-color: {{VALUE}};' ],
+				'condition' => [ 'filas_propias' => 'yes' ],
+				'separator' => 'before',
+			] );
+			$r->add_control( 'fila_' . $n . '_color', [
+				'label'     => sprintf( __( 'Fila %d: texto', $d ), $n ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $fila . '(' . $n . ')' => 'color: {{VALUE}}; --mpt-icon: {{VALUE}};' ],
+				'condition' => [ 'filas_propias' => 'yes' ],
+			] );
+		}
 
 		$r->add_control( 'button_text', [
 			'label'     => __( 'Texto del botón', $d ),
