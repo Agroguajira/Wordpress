@@ -52,9 +52,11 @@ class MP_Slider_Updater {
 		add_action( 'admin_post_mp_slider_check_update', array( $this, 'handle_check' ) );
 
 		// Detectar versiones nuevas sin pulsar «Buscar actualizaciones ahora».
-		foreach ( array( 'load-plugins.php', 'load-update-core.php', 'load-index.php', 'load-toplevel_page_' . MP_Slider_Admin::PAGE ) as $screen_hook ) {
+		foreach ( array( 'load-plugins.php', 'load-update-core.php', 'load-index.php' ) as $screen_hook ) {
 			add_action( $screen_hook, array( $this, 'maybe_refresh' ) );
 		}
+		// En el panel (Plugins AG › mp Slider) y en el Inicio del menú común, antes de dibujar el menú y su globo.
+		add_action( 'admin_menu', array( $this, 'maybe_refresh_panel' ), 1 );
 		add_action( 'admin_notices', array( $this, 'dashboard_notice' ) );
 
 		// Actualización automática opcional (usa el sistema de WordPress).
@@ -242,6 +244,13 @@ class MP_Slider_Updater {
 	 * vuelve a consultar GitHub si la última consulta tiene más de 15 minutos y
 	 * refresca el aviso de actualización de WordPress.
 	 */
+	public function maybe_refresh_panel() {
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( in_array( $page, array( MP_Slider_Admin::PAGE, AGROGUAJIRA_MENU ), true ) ) {
+			$this->maybe_refresh();
+		}
+	}
+
 	public function maybe_refresh() {
 		if ( ! current_user_can( 'update_plugins' ) || empty( self::get()['enabled'] ) ) {
 			return;

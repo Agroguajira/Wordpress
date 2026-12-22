@@ -2,17 +2,22 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.7.3
+Stable tag: 1.7.4
 License: GPLv2 or later
 
 Gestiona y muestra a los miembros de tu equipo de trabajo con el shortcode [equipo] o con el widget "MP Equipo" de Elementor.
 
-Uso: menú lateral "Equipo" para añadir miembros y departamentos; shortcode [equipo] o widget "MP Equipo" en Elementor.
-Panel: Equipo > Ajustes y actualizaciones (pestañas Inicio y Actualizaciones).
+Uso: Plugins AG > mp Equipo para añadir miembros y departamentos; shortcode [equipo] o widget "MP Equipo" en Elementor.
+Panel: Plugins AG > mp Equipo (pestañas Inicio y Actualizaciones).
 
-Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En Equipo > Ajustes y actualizaciones, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-equipo-versión.zip en Plugins > Añadir nuevo > Subir plugin.
+Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En Plugins AG > mp Equipo, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-equipo-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.7.4 =
+* Menú agrupado: el plugin aparece dentro del elemento «Plugins AG» de la barra lateral, junto a los demás plugins de Agroindustriales de la Guajira. «Plugins AG» muestra el globo con el total de actualizaciones y una página Inicio con todos los plugins instalados.
+* Ícono de la barra lateral nuevo: el logo AG completo, en blanco y sin borde.
+* Miembros, departamentos y ajustes se abren desde Plugins AG › mp Equipo (ya no hay un elemento «Equipo» aparte). La dirección anterior del panel sigue funcionando.
 
 = 1.7.3 =
 * Ícono nuevo del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.

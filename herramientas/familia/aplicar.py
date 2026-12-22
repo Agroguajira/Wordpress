@@ -23,7 +23,7 @@ PLUGINS = {
 }
 # carpeta del plugin: nombre de su logo en marca/
 LOGOS = {'mi-servicios': 'mp-categorias', 'mi-equipo': 'mp-equipo'}
-ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png', 'ag-menu.svg']
+ASSETS = ['familia.css', 'familia.js', 'logo-familia-256.png', 'logo-familia-80.png', 'ag-menu.svg', 'plugins-ag-wordpress-256.png']
 
 elegidos = sys.argv[1:] or list(PLUGINS)
 plantilla = open(os.path.join(AQUI, 'familia.php'), encoding='utf-8').read()
@@ -34,6 +34,7 @@ for carpeta in elegidos:
     os.makedirs(os.path.join(base, 'assets', 'familia'), exist_ok=True)
     php = plantilla.replace('AGF_PFX', pfx).replace('agf_pfx', pfx.lower())
     open(os.path.join(base, 'includes', 'familia.php'), 'w', encoding='utf-8').write(php)
+    shutil.copyfile(os.path.join(AQUI, 'familia-menu.php'), os.path.join(base, 'includes', 'familia-menu.php'))
     for a in ASSETS:
         shutil.copyfile(os.path.join(AQUI, a), os.path.join(base, 'assets', 'familia', a))
     # Logo propio del plugin (marca/{logo}-logo-128.png y -256.png), si existe.

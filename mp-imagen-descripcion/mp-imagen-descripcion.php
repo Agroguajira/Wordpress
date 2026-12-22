@@ -3,7 +3,7 @@
  * Plugin Name:       mp Imagen Descripción
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: agrega imágenes con título y descripción dentro de la imagen (arriba, centro, abajo, izquierda, derecha), con múltiples diseños (mosaico, destacado, cuadrícula, masonry, carrusel), efectos y opciones de estilo.
- * Version:           1.5.3
+ * Version:           1.5.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPID_VERSION', '1.5.3' );
+define( 'MPID_VERSION', '1.5.4' );
 define( 'MPID_FILE', __FILE__ );
 define( 'MPID_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPID_URL', plugin_dir_url( __FILE__ ) );

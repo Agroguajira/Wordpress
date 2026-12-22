@@ -3,7 +3,7 @@
  * Plugin Name:       mp Equipo
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Gestiona y muestra a los miembros de tu equipo de trabajo con un shortcode [equipo] o con el widget "Equipo" de Elementor.
- * Version:           1.7.3
+ * Version:           1.7.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MPEQ_VERSION', '1.7.3' );
+define( 'MPEQ_VERSION', '1.7.4' );
 define( 'MPEQ_FILE', __FILE__ );
 
 /* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */
@@ -32,8 +32,6 @@ MPEQ_Familia::iniciar(
 		'nombre'      => 'mp Equipo',
 		'zip'         => 'mp-equipo',
 		'pagina'      => 'mp-equipo',
-		'padre'       => 'edit.php?post_type=miembro_equipo',
-		'titulo_menu' => 'Ajustes y actualizaciones',
 		'descripcion' => 'Miembros de tu equipo de trabajo con el shortcode [equipo] o el widget «MP Equipo» de Elementor.',
 		'inicio'      => 'mpeq_panel_inicio',
 	)
@@ -62,6 +60,8 @@ final class Mi_Equipo {
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'registrar' ) );
+		add_filter( 'parent_file', array( __CLASS__, 'menu_activo' ) );
+		add_action( 'admin_init', array( __CLASS__, 'direccion_antigua' ), 1 );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'meta_box' ) );
 		add_action( 'save_post_' . self::CPT, array( __CLASS__, 'guardar' ) );
 		add_shortcode( 'equipo', array( __CLASS__, 'shortcode' ) );
@@ -94,8 +94,8 @@ final class Mi_Equipo {
 				),
 				'public'       => true,
 				'has_archive'  => false,
-				'menu_icon'    => 'dashicons-groups',
-				'menu_position'=> 25,
+				// Sin elemento propio en la barra: se entra por Plugins AG › mp Equipo.
+				'show_in_menu' => false,
 				'show_in_rest' => true,
 				'supports'     => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
 				'rewrite'      => array( 'slug' => 'equipo' ),
@@ -117,6 +117,26 @@ final class Mi_Equipo {
 				'rewrite'      => array( 'slug' => 'departamento' ),
 			)
 		);
+	}
+
+	/** En la lista, el editor y los departamentos queda marcado Plugins AG › mp Equipo. */
+	public static function menu_activo( $parent_file ) {
+		global $submenu_file;
+		$pantalla = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $pantalla && self::CPT === $pantalla->post_type ) {
+			$submenu_file = 'mp-equipo'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			return AGROGUAJIRA_MENU;
+		}
+		return $parent_file;
+	}
+
+	/** La dirección de la versión anterior (Equipo › Ajustes y actualizaciones) sigue sirviendo. */
+	public static function direccion_antigua() {
+		global $pagenow;
+		if ( 'edit.php' === $pagenow && isset( $_GET['page'] ) && 'mp-equipo' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_safe_redirect( admin_url( 'admin.php?page=mp-equipo' ) );
+			exit;
+		}
 	}
 
 	/* ---------- Campos en el editor ---------- */
