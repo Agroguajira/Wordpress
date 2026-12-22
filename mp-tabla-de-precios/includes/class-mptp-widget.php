@@ -78,6 +78,36 @@ class MPTP_Widget extends Widget_Base {
 			'placeholder' => __( 'Ej: Más popular', $d ),
 		] );
 
+		$r->add_control( 'h_titulo', [
+			'label'       => __( 'Título y etiqueta de este plan', $d ),
+			'description' => __( 'Tienen prioridad sobre Estilo → Nombre del plan y Estilo → Insignia. Vacío: queda como los demás planes.', $d ),
+			'type'        => Controls_Manager::HEADING,
+			'separator'   => 'before',
+		] );
+		$r->add_control( 'titulo_color', [
+			'label'     => __( 'Color del título', $d ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} {{CURRENT_ITEM}} .mpt-name' => 'color: {{VALUE}};' ],
+		] );
+		$r->add_responsive_control( 'titulo_tam', [
+			'label'       => __( 'Tamaño del título', $d ),
+			'description' => __( 'Bájalo si el nombre ocupa dos líneas y el precio queda más abajo que en los demás planes.', $d ),
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ 'px' ],
+			'range'       => [ 'px' => [ 'min' => 12, 'max' => 60 ] ],
+			'selectors'   => [ '{{WRAPPER}} {{CURRENT_ITEM}} .mpt-name' => 'font-size: {{SIZE}}{{UNIT}};' ],
+		] );
+		$r->add_control( 'etiqueta_color', [
+			'label'     => __( 'Etiqueta de arriba: color del texto', $d ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} {{CURRENT_ITEM}} .mpt-badge' => 'color: {{VALUE}};' ],
+		] );
+		$r->add_control( 'etiqueta_bg', [
+			'label'     => __( 'Etiqueta de arriba: color de fondo', $d ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} {{CURRENT_ITEM}} .mpt-badge' => 'background-color: {{VALUE}};' ],
+		] );
+
 		$r->add_control( 'h_form', [
 			'label'     => __( 'Formulario de prueba gratis', $d ),
 			'type'      => Controls_Manager::HEADING,
