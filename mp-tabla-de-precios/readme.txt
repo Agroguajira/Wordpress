@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.7.4
+Stable tag: 1.8.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,11 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.8.0 =
+* Colores de las filas de características, en cada plan: un fondo para las filas 1, 3, 5… y otro para las filas 2, 4, 6…
+* Interruptor "Escoger el color fila por fila": fondo y texto propios para cada una de las primeras 10 filas. El color del texto también cambia el icono de esa fila.
+* Si no se escoge ningún color, la tabla queda igual que antes. Los planes, enlaces y ajustes se conservan.
 
 = 1.7.4 =
 * Los logos del panel llevan la versión en su dirección, así el navegador muestra siempre el logo nuevo y no una copia guardada de antes.
