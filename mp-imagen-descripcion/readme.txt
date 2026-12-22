@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -17,6 +17,9 @@ Vistas: Mosaico (1 grande + 2 pequeños), Destacado, Cuadrícula, Masonry, Carru
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-imagen-descripcion-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.5.3 =
+* Ícono nuevo del plugin en la cabecera del panel y en la pantalla de actualizaciones de WordPress.
 
 = 1.5.2 =
 * "Buscar actualizaciones ahora" encuentra al instante la versión recién publicada: consulta primero la API de GitHub (antes leía una copia que GitHub guarda hasta 5 minutos).
