@@ -19,6 +19,7 @@ Las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En 
 
 == Cambios ==
 = 2.3.5 =
+* La mascota de AcuiBoot es el logo del plugin en la página Inicio de Plugins AG y en la pantalla de actualizaciones de WordPress.
 * Los logos del panel llevan la versión en su dirección, así el navegador muestra siempre el logo nuevo y no una copia guardada de antes.
 
 = 2.3.4 =
