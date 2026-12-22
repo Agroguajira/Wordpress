@@ -353,8 +353,8 @@ class MP_Slider_Updater {
 			'requires'      => $info['requires'],
 			'requires_php'  => $info['requires_php'],
 			'icons'         => array(
-				'1x'  => MP_SLIDER_URL . 'assets/images/mp-slider-logo-128.png',
-				'2x'  => MP_SLIDER_URL . 'assets/images/mp-slider-logo-256.png',
+				'1x'  => MP_Slider_Admin::imagen( 'mp-slider-logo-128.png' ),
+				'2x'  => MP_Slider_Admin::imagen( 'mp-slider-logo-256.png' ),
 			),
 			'tested'        => '',
 		);

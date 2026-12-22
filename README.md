@@ -4,12 +4,12 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 
 | Plugin | Versión | Carpeta | Instalable |
 |---|---|---|---|
-| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.6 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.6.zip`](dist/mp-slider-1.9.6.zip) |
-| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual, y formulario de prueba gratis) | 1.7.3 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.7.3.zip`](dist/mp-tabla-de-precios-1.7.3.zip) |
-| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.3 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.3.zip`](dist/mp-categorias-1.1.3.zip) |
-| mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.4 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.4.zip`](dist/mp-chat-acuisoft-2.3.4.zip) |
-| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.4 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.4.zip`](dist/mp-equipo-1.7.4.zip) |
-| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.4 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.4.zip`](dist/mp-imagen-descripcion-1.5.4.zip) |
+| mp Slider (slider para Elementor con múltiples efectos y panel de configuración) | 1.9.7 | [`mp-slider/`](mp-slider/) | [`dist/mp-slider-1.9.7.zip`](dist/mp-slider-1.9.7.zip) |
+| mp Tabla de Precios (tablas de precios para Elementor con periodos mensual, semestral y anual, y formulario de prueba gratis) | 1.7.4 | [`mp-tabla-de-precios/`](mp-tabla-de-precios/) | [`dist/mp-tabla-de-precios-1.7.4.zip`](dist/mp-tabla-de-precios-1.7.4.zip) |
+| mp Categorías (tarjetas de categorías para Elementor con imagen al pasar el cursor) | 1.1.4 | [`mi-servicios/`](mi-servicios/) | [`dist/mp-categorias-1.1.4.zip`](dist/mp-categorias-1.1.4.zip) |
+| mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.5 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.5.zip`](dist/mp-chat-acuisoft-2.3.5.zip) |
+| mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.5 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.5.zip`](dist/mp-equipo-1.7.5.zip) |
+| mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.5 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.5.zip`](dist/mp-imagen-descripcion-1.5.5.zip) |
 
 ## Instalar un plugin
 

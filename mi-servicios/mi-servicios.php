@@ -3,7 +3,7 @@
  * Plugin Name:       mp Categorías
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget de Elementor "MP Categorías": tarjetas con imagen que cambia al pasar el cursor, enlace "Ver más", y bordes y sombras configurables.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MPCAT_VERSION', '1.1.3' );
+define( 'MPCAT_VERSION', '1.1.4' );
 define( 'MPCAT_FILE', __FILE__ );
 
 /* Créditos, actualizaciones desde GitHub y panel en pestañas (familia Agroindustriales de la Guajira). */

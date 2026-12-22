@@ -156,8 +156,11 @@ final class MPCHAT_Familia {
 		return is_readable( dirname( $this->c['archivo'] ) . '/assets/familia/' . $f ) ? $this->url( $f ) : $this->url( 'logo-familia-256.png' );
 	}
 
+	/** Dirección de un archivo de assets/familia/, con su fecha para que el navegador no muestre una copia vieja. */
 	public function url( $archivo ) {
-		return plugins_url( 'assets/familia/' . $archivo, $this->c['archivo'] );
+		$ruta = dirname( $this->c['archivo'] ) . '/assets/familia/' . $archivo;
+		$url  = plugins_url( 'assets/familia/' . $archivo, $this->c['archivo'] );
+		return is_readable( $ruta ) ? add_query_arg( 'v', $this->c['version'] . '-' . filemtime( $ruta ), $url ) : $url;
 	}
 
 	/** Dirección del panel (con la pestaña opcional). */

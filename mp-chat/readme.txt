@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv2 or later
 
 AcuiBoot, el asistente de chat de AcuiSoft Fish y AcuiSuite, para WordPress.
@@ -18,6 +18,9 @@ Las preguntas, las respuestas y los precios llegan solos desde AcuiSuite. El plu
 Las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En AcuiBoot > Actualizaciones pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir ahí el zip mp-chat-acuisoft-versión.zip, o usar Plugins > Añadir nuevo > Subir plugin.
 
 == Cambios ==
+= 2.3.5 =
+* Los logos del panel llevan la versión en su dirección, así el navegador muestra siempre el logo nuevo y no una copia guardada de antes.
+
 = 2.3.4 =
 * Menú agrupado: AcuiBoot aparece dentro del elemento «Plugins AG» de la barra lateral, junto a los demás plugins de Agroindustriales de la Guajira. «Plugins AG» muestra el globo con el total de actualizaciones y una página Inicio con todos los plugins instalados.
 * Ícono de la barra lateral nuevo: el logo AG completo, en blanco y sin borde.
