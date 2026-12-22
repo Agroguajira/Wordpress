@@ -75,6 +75,38 @@ class MPTP_Widget extends Widget_Base {
 			'placeholder' => __( 'Ej: Más popular', $d ),
 		] );
 
+		$r->add_control( 'h_form', [
+			'label'     => __( 'Formulario de prueba gratis', $d ),
+			'type'      => Controls_Manager::HEADING,
+			'separator' => 'before',
+		] );
+		$r->add_control( 'button_action', [
+			'label'       => __( 'Al pulsar el botón', $d ),
+			'description' => __( 'Automático: abre el formulario si el plan no tiene ningún enlace y dice «gratis» o «prueba» en su nombre o en su botón.', $d ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'auto',
+			'options'     => [
+				'auto' => __( 'Automático', $d ),
+				'link' => __( 'Abrir el enlace', $d ),
+				'form' => __( 'Abrir el formulario de prueba gratis', $d ),
+			],
+		] );
+		$r->add_control( 'form_correos', [
+			'label'       => __( 'Correos que reciben las solicitudes', $d ),
+			'description' => __( 'Uno por línea o separados por comas, hasta 10. Los visitantes no los ven. Solo se usan si este plan abre el formulario.', $d ),
+			'type'        => Controls_Manager::TEXTAREA,
+			'rows'        => 4,
+			'placeholder' => 'ventas@tusitio.com',
+			'ai'          => [ 'active' => false ],
+			'condition'   => [ 'button_action!' => 'link' ],
+		] );
+		$r->add_control( 'form_aviso', [
+			'type'            => Controls_Manager::RAW_HTML,
+			'raw'             => MPTP_Prueba::aviso_editor(),
+			'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			'condition'       => [ 'button_action!' => 'link' ],
+		] );
+
 		$r->add_control( 'h_price', [
 			'label'     => __( 'Precio (mensual)', $d ),
 			'type'      => Controls_Manager::HEADING,
@@ -203,17 +235,6 @@ class MPTP_Widget extends Widget_Base {
 			'type'      => Controls_Manager::TEXT,
 			'dynamic'   => [ 'active' => true ],
 			'separator' => 'before',
-		] );
-		$r->add_control( 'button_action', [
-			'label'       => __( 'Al pulsar el botón', $d ),
-			'description' => __( 'Automático: abre el formulario si el plan no tiene ningún enlace y dice «gratis» o «prueba» en su nombre o en su botón. Los correos se ponen en mp Tabla de Precios › Prueba gratis.', $d ),
-			'type'        => Controls_Manager::SELECT,
-			'default'     => 'auto',
-			'options'     => [
-				'auto' => __( 'Automático', $d ),
-				'link' => __( 'Abrir el enlace', $d ),
-				'form' => __( 'Abrir el formulario de prueba gratis', $d ),
-			],
 		] );
 		$r->add_control( 'button_link', [
 			'label'       => __( 'Enlace del botón (mensual)', $d ),
@@ -1157,7 +1178,11 @@ class MPTP_Widget extends Widget_Base {
 
 			if ( '' !== $btn && MPTP_Prueba::aplica( $p ) ) {
 				$con_formulario = true;
-				echo '<div class="mpt-footer"><a class="mpt-btn" href="#" role="button" aria-haspopup="dialog" data-mpt-prueba="' . esc_attr( $name ) . '">' . esc_html( $btn ) . '</a></div>';
+				echo '<div class="mpt-footer"><a class="mpt-btn" href="#" role="button" aria-haspopup="dialog" data-mpt-prueba="' . esc_attr( $name ) . '" data-mpt-ref="' . esc_attr( MPTP_Prueba::referencia( $this->get_id(), $p['_id'] ) ) . '">' . esc_html( $btn ) . '</a>';
+				if ( $edit && MPTP_Prueba::separar_correos( isset( $p['form_correos'] ) ? $p['form_correos'] : '' )[1] ) {
+					echo '<div class="mpt-aviso">Revisa los correos del formulario: hay alguno que no es válido o pasan de 10.</div>';
+				}
+				echo '</div>';
 			} elseif ( '' !== $btn ) {
 				echo $this->por_periodo( $variants, function ( $k ) use ( $p, $i, $btn, $show_sel, $edit, $labels ) { // phpcs:ignore WordPress.Security.EscapeOutput
 					list( $link, $falta ) = $this->enlace_periodo( $p, $k, $show_sel );

@@ -50,10 +50,11 @@ final class MPTP_Prueba {
 			'correos'  => [],
 			'titulo'   => 'Solicita tu prueba gratis',
 			'texto'    => 'Déjanos tus datos y te contactamos para activar tu período de prueba.',
-			'boton'    => 'Solicitar prueba',
+			'boton'    => 'Enviar solicitud',
 			'exito'    => '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.',
 			'permiso'  => 'Autorizo el tratamiento de mis datos para gestionar esta solicitud.',
 			'politica' => '',
+			'logo'     => '',
 		];
 	}
 
@@ -66,7 +67,99 @@ final class MPTP_Prueba {
 				$o[ $k ] = $g[ $k ];
 			}
 		}
+		if ( 'Solicitar prueba' === $o['boton'] ) {
+			$o['boton'] = 'Enviar solicitud'; // Texto de fábrica de la 1.6.0.
+		}
 		return $o;
+	}
+
+	/** Países del selector: código => [ nombre, indicativo ]. La bandera es assets/img/paises/{código}.png. */
+	public static function paises() {
+		return [
+			'co' => [ 'Colombia', '57' ],
+			'ar' => [ 'Argentina', '54' ],
+			'bo' => [ 'Bolivia', '591' ],
+			'br' => [ 'Brasil', '55' ],
+			'cl' => [ 'Chile', '56' ],
+			'cr' => [ 'Costa Rica', '506' ],
+			'cu' => [ 'Cuba', '53' ],
+			'ec' => [ 'Ecuador', '593' ],
+			'sv' => [ 'El Salvador', '503' ],
+			'es' => [ 'España', '34' ],
+			'us' => [ 'Estados Unidos', '1' ],
+			'gt' => [ 'Guatemala', '502' ],
+			'hn' => [ 'Honduras', '504' ],
+			'mx' => [ 'México', '52' ],
+			'ni' => [ 'Nicaragua', '505' ],
+			'pa' => [ 'Panamá', '507' ],
+			'py' => [ 'Paraguay', '595' ],
+			'pe' => [ 'Perú', '51' ],
+			'pr' => [ 'Puerto Rico', '1' ],
+			'do' => [ 'Rep. Dominicana', '1' ],
+			'uy' => [ 'Uruguay', '598' ],
+			've' => [ 'Venezuela', '58' ],
+			'xx' => [ 'Otro país', '' ],
+		];
+	}
+
+	/** Correos escritos uno por línea o separados por comas: [ válidos, cuántos se descartan ]. */
+	public static function separar_correos( $texto ) {
+		$ok    = [];
+		$malos = 0;
+		foreach ( preg_split( '/[\s,;]+/', (string) $texto, -1, PREG_SPLIT_NO_EMPTY ) as $c ) {
+			$k = strtolower( $c );
+			if ( isset( $ok[ $k ] ) ) {
+				continue;
+			}
+			if ( is_email( $c ) && count( $ok ) < self::MAX_CORREO ) {
+				$ok[ $k ] = $c;
+			} else {
+				$malos++;
+			}
+		}
+		return [ array_values( $ok ), $malos ];
+	}
+
+	/** Aviso en el editor de Elementor: a qué correos llegan las solicitudes si el plan no tiene los suyos. */
+	public static function aviso_editor() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return 'Si dejas los correos vacíos, se usan los que puso el administrador en mp Tabla de Precios › Prueba gratis.';
+		}
+		return 'Si dejas los correos vacíos, las solicitudes llegan a: <strong>' . esc_html( implode( ', ', self::destinos() ) ) . '</strong>.<br><a href="' . esc_url( admin_url( 'admin.php?page=mp-tabla-de-precios#prueba' ) ) . '" target="_blank" rel="noopener"><strong>Cambiar esos correos y los textos del formulario</strong></a>';
+	}
+
+	/** Referencia pública del plan (documento:widget:plan). No lleva los correos: el servidor los busca con ella. */
+	public static function referencia( $widget, $plan ) {
+		$doc = \Elementor\Plugin::$instance->documents->get_current();
+		return ( $doc ? $doc->get_main_id() : get_the_ID() ) . ':' . $widget . ':' . $plan;
+	}
+
+	/** Correos escritos en el plan de Elementor al que apunta la referencia, leídos de la base de datos. */
+	private static function correos_del_plan( $ref ) {
+		if ( ! preg_match( '/^(\d+):([a-z0-9]+):([a-z0-9]+)$/i', $ref, $m ) ) {
+			return [];
+		}
+		$datos = get_post_meta( (int) $m[1], '_elementor_data', true );
+		$datos = is_string( $datos ) ? json_decode( $datos, true ) : $datos;
+		$pila  = is_array( $datos ) ? $datos : [];
+		while ( $pila ) {
+			$e = array_pop( $pila );
+			if ( ! is_array( $e ) ) {
+				continue;
+			}
+			if ( isset( $e['id'], $e['widgetType'] ) && $m[2] === (string) $e['id'] && 'mp_tabla_precios' === $e['widgetType'] ) {
+				foreach ( isset( $e['settings']['plans'] ) ? (array) $e['settings']['plans'] : [] as $p ) {
+					if ( isset( $p['_id'] ) && $m[3] === (string) $p['_id'] && self::aplica( $p ) ) {
+						return self::separar_correos( isset( $p['form_correos'] ) ? $p['form_correos'] : '' )[0];
+					}
+				}
+				return [];
+			}
+			foreach ( isset( $e['elements'] ) ? (array) $e['elements'] : [] as $h ) {
+				$pila[] = $h;
+			}
+		}
+		return [];
 	}
 
 	/** Correos configurados o, si no hay ninguno, el del administrador del sitio. */
@@ -100,42 +193,99 @@ final class MPTP_Prueba {
 	 * Ventana emergente
 	 * ------------------------------------------------------------------ */
 
+	private static function icono( $k ) {
+		$linea = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+		$i     = [
+			'persona'    => [ $linea, '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>' ],
+			'correo'     => [ $linea, '<path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>' ],
+			'finca'      => [ $linea, '<path d="M2 21h20M4 21V9l3-4 5-3 5 3 3 4v12"/><path d="M8 21v-8h8v8M8 13l8 8M16 13l-8 8"/><circle cx="12" cy="8" r="1.2"/>' ],
+			'mensaje'    => [ $linea, '<path d="M3 16.3a2 2 0 0 1 .1 1.2l-1.1 3.3a1 1 0 0 0 1.2 1.2l3.4-1a2 2 0 0 1 1.1.1 10 10 0 1 0-4.7-4.8"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>' ],
+			'calendario' => [ $linea, '<path d="M8 2v3M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/>' ],
+			'enviar'     => [ 'viewBox="0 0 24 24" fill="currentColor"', '<path d="M23 1 1 10.5l6.2 2.6zM23 1 8.6 14.2V22l3.6-5.2 5.6 3z"/>' ],
+			'whatsapp'   => [ 'viewBox="0 0 24 24" fill="currentColor"', '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>' ],
+		];
+		return '<svg ' . $i[ $k ][0] . ' aria-hidden="true" focusable="false">' . $i[ $k ][1] . '</svg>';
+	}
+
+	/** Título con las dos últimas palabras subrayadas, como en el diseño. */
+	private static function titulo_html( $t ) {
+		$p = preg_split( '/\s+/', trim( $t ) );
+		if ( count( $p ) < 3 ) {
+			return esc_html( $t );
+		}
+		$fin = array_splice( $p, -2 );
+		return esc_html( implode( ' ', $p ) ) . ' <span class="mpt-m-subraya">' . esc_html( implode( ' ', $fin ) ) . '</span>';
+	}
+
 	public static function ventana( $id ) {
-		$a  = self::ajustes();
-		$id = 'mptp-prueba-' . sanitize_html_class( $id );
+		$a    = self::ajustes();
+		$id   = 'mptp-prueba-' . sanitize_html_class( $id );
+		$logo = $a['logo'] ? $a['logo'] : MPTP_URL . 'assets/img/acuisoft-fish.png';
+		$req  = ' <b class="mpt-m-req" aria-hidden="true">*</b>';
+		// phpcs:disable WordPress.Security.EscapeOutput -- Íconos y marcas fijas de esta clase.
 		ob_start();
 		?>
 		<dialog class="mpt-modal" id="<?php echo esc_attr( $id ); ?>" aria-labelledby="<?php echo esc_attr( $id ); ?>-t">
+			<button type="button" class="mpt-m-x" data-mpt-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 			<div class="mpt-m-caja">
-				<button type="button" class="mpt-m-x" data-mpt-cerrar aria-label="Cerrar">&times;</button>
-				<p class="mpt-m-plan"></p>
-				<h3 class="mpt-m-titulo" tabindex="-1" autofocus id="<?php echo esc_attr( $id ); ?>-t"><?php echo esc_html( $a['titulo'] ); ?></h3>
+				<div class="mpt-m-marca">
+					<img class="mpt-m-logo" src="<?php echo esc_url( $logo ); ?>" alt="" />
+					<span class="mpt-m-insignia"><?php echo self::icono( 'calendario' ); ?><span class="mpt-m-plan"></span></span>
+				</div>
+				<h3 class="mpt-m-titulo" tabindex="-1" autofocus id="<?php echo esc_attr( $id ); ?>-t"><?php echo self::titulo_html( $a['titulo'] ); ?></h3>
 				<form class="mpt-m-form" method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
 					<p class="mpt-m-texto"><?php echo nl2br( esc_html( $a['texto'] ) ); ?></p>
 					<input type="hidden" name="action" value="mptp_prueba" />
 					<input type="hidden" name="plan" value="" />
-					<label class="mpt-m-campo"><span>Nombre completo *</span><input type="text" name="nombre" required maxlength="100" autocomplete="name" /></label>
-					<label class="mpt-m-campo"><span>Correo electrónico *</span><input type="email" name="correo" required maxlength="150" autocomplete="email" /></label>
-					<label class="mpt-m-campo"><span>Teléfono o WhatsApp *</span><input type="tel" name="telefono" required maxlength="30" autocomplete="tel" /></label>
-					<label class="mpt-m-campo"><span>Empresa o finca</span><input type="text" name="empresa" maxlength="120" autocomplete="organization" /></label>
-					<label class="mpt-m-campo"><span>Mensaje</span><textarea name="mensaje" rows="3" maxlength="1000"></textarea></label>
+					<input type="hidden" name="ref" value="" />
+					<div class="mpt-m-fila">
+						<span class="mpt-m-icono"><?php echo self::icono( 'persona' ); ?></span>
+						<label class="mpt-m-campo"><span>Nombre completo<?php echo $req; ?></span><input type="text" name="nombre" required maxlength="100" autocomplete="name" placeholder="Ej. Juan Pérez" /></label>
+					</div>
+					<div class="mpt-m-fila">
+						<span class="mpt-m-icono"><?php echo self::icono( 'correo' ); ?></span>
+						<label class="mpt-m-campo"><span>Correo electrónico<?php echo $req; ?></span><input type="email" name="correo" required maxlength="150" autocomplete="email" placeholder="Ej. juan@correo.com" /></label>
+					</div>
+					<div class="mpt-m-fila">
+						<span class="mpt-m-icono mpt-m-wa"><?php echo self::icono( 'whatsapp' ); ?></span>
+						<label class="mpt-m-campo mpt-m-pais"><span>País<?php echo $req; ?></span>
+							<span class="mpt-m-sel">
+								<img src="<?php echo esc_url( MPTP_URL . 'assets/img/paises/co.png' ); ?>" data-base="<?php echo esc_url( MPTP_URL . 'assets/img/paises/' ); ?>" alt="" width="28" height="21" />
+								<select name="pais" required autocomplete="off">
+									<?php foreach ( self::paises() as $k => $p ) : ?>
+										<option value="<?php echo esc_attr( $k ); ?>"<?php echo 'co' === $k ? ' selected' : ''; ?>><?php echo esc_html( $p[0] . ( $p[1] ? ' (+' . $p[1] . ')' : '' ) ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</span>
+						</label>
+						<label class="mpt-m-campo"><span>Teléfono o WhatsApp<?php echo $req; ?></span><input type="tel" name="telefono" required maxlength="30" autocomplete="tel-national" placeholder="Ej. 300 123 4567" /></label>
+					</div>
+					<div class="mpt-m-fila">
+						<span class="mpt-m-icono"><?php echo self::icono( 'finca' ); ?></span>
+						<label class="mpt-m-campo"><span>Empresa o finca</span><input type="text" name="empresa" maxlength="120" autocomplete="organization" placeholder="Ej. Finca La Esperanza" /></label>
+					</div>
+					<div class="mpt-m-fila">
+						<span class="mpt-m-icono"><?php echo self::icono( 'mensaje' ); ?></span>
+						<label class="mpt-m-campo"><span>Mensaje</span><textarea name="mensaje" rows="3" maxlength="1000" placeholder="Cuéntanos brevemente tu necesidad…"></textarea></label>
+					</div>
 					<label class="mpt-m-trampa" aria-hidden="true">No llenar<input type="text" name="mptp_web" tabindex="-1" autocomplete="off" /></label>
 					<div class="mpt-m-permiso">
-						<label><input type="checkbox" name="permiso" value="1" required /> <span><?php echo esc_html( $a['permiso'] ); ?> *</span></label>
+						<label><input type="checkbox" name="permiso" value="1" required /> <span><?php echo esc_html( $a['permiso'] ) . $req; ?></span></label>
 						<?php if ( $a['politica'] ) : ?>
 							<a href="<?php echo esc_url( $a['politica'] ); ?>" target="_blank" rel="noopener">Ver política de datos</a>
 						<?php endif; ?>
 					</div>
 					<p class="mpt-m-error" role="alert" hidden></p>
-					<button type="submit" class="mpt-m-enviar"><?php echo esc_html( $a['boton'] ); ?></button>
+					<button type="submit" class="mpt-m-enviar"><?php echo self::icono( 'enviar' ); ?><span><?php echo esc_html( $a['boton'] ); ?></span></button>
 				</form>
 				<div class="mpt-m-listo" role="status" tabindex="-1" hidden>
 					<p><?php echo nl2br( esc_html( $a['exito'] ) ); ?></p>
-					<button type="button" class="mpt-m-enviar" data-mpt-cerrar>Cerrar</button>
+					<button type="button" class="mpt-m-enviar" data-mpt-cerrar><span>Cerrar</span></button>
 				</div>
 			</div>
 		</dialog>
 		<?php
+		// phpcs:enable
 		return ob_get_clean();
 	}
 
@@ -167,7 +317,14 @@ final class MPTP_Prueba {
 			'empresa'  => $campo( 'empresa', 120 ),
 			'mensaje'  => $campo( 'mensaje', 1000, true ),
 			'plan'     => $campo( 'plan', 100 ),
+			'pais'     => '',
 		];
+		// La página en caché de la 1.6.0 no envía el país: el teléfono se guarda como venga.
+		$paises = self::paises();
+		$pais   = $campo( 'pais', 2 );
+		if ( isset( $paises[ $pais ] ) ) {
+			$d['pais'] = $paises[ $pais ][0];
+		}
 
 		if ( '' === $d['nombre'] ) {
 			wp_send_json_error( [ 'mensaje' => 'Escribe tu nombre.' ], 400 );
@@ -177,6 +334,9 @@ final class MPTP_Prueba {
 		}
 		if ( strlen( preg_replace( '/\D/', '', $d['telefono'] ) ) < 7 ) {
 			wp_send_json_error( [ 'mensaje' => 'Revisa tu teléfono: debe tener al menos 7 números.' ], 400 );
+		}
+		if ( '' !== $d['pais'] && '' !== $paises[ $pais ][1] && 0 !== strpos( $d['telefono'], '+' ) ) {
+			$d['telefono'] = '+' . $paises[ $pais ][1] . ' ' . $d['telefono'];
 		}
 		if ( ! $permiso ) {
 			wp_send_json_error( [ 'mensaje' => 'Para continuar debes autorizar el tratamiento de tus datos.' ], 400 );
@@ -200,7 +360,8 @@ final class MPTP_Prueba {
 			update_post_meta( $id, '_mptp_datos', wp_slash( $d ) );
 		}
 
-		$destinos = self::destinos();
+		$destinos = self::correos_del_plan( $campo( 'ref', 80 ) );
+		$destinos = $destinos ? $destinos : self::destinos();
 		$n        = self::enviar( $destinos, $d );
 		if ( $id ) {
 			update_post_meta( $id, '_mptp_envio', $n . '/' . count( $destinos ) );
@@ -220,6 +381,7 @@ final class MPTP_Prueba {
 			'Plan: ' . ( '' !== $d['plan'] ? $d['plan'] : '(sin nombre)' ),
 			'Nombre: ' . $d['nombre'],
 			'Correo: ' . $d['correo'],
+			'País: ' . ( '' !== $d['pais'] ? $d['pais'] : '-' ),
 			'Teléfono: ' . $d['telefono'],
 			'Empresa o finca: ' . ( '' !== $d['empresa'] ? $d['empresa'] : '-' ),
 			'Mensaje: ' . ( '' !== $d['mensaje'] ? $d['mensaje'] : '-' ),
@@ -263,23 +425,16 @@ final class MPTP_Prueba {
 		$txt     = function ( $k ) use ( $in ) {
 			return isset( $in[ $k ] ) && is_string( $in[ $k ] ) ? $in[ $k ] : '';
 		};
-		$correos = [];
-		$malos   = 0;
-		foreach ( preg_split( '/[\s,;]+/', $txt( 'correos' ), -1, PREG_SPLIT_NO_EMPTY ) as $c ) {
-			if ( is_email( $c ) && count( $correos ) < self::MAX_CORREO ) {
-				$correos[ strtolower( $c ) ] = $c;
-			} elseif ( ! isset( $correos[ strtolower( $c ) ] ) ) {
-				$malos++;
-			}
-		}
+		list( $correos, $malos ) = self::separar_correos( $txt( 'correos' ) );
 		update_option( self::OPCION, [
-			'correos'  => array_values( $correos ),
+			'correos'  => $correos,
 			'titulo'   => sanitize_text_field( $txt( 'titulo' ) ),
 			'texto'    => sanitize_textarea_field( $txt( 'texto' ) ),
 			'boton'    => sanitize_text_field( $txt( 'boton' ) ),
 			'exito'    => sanitize_textarea_field( $txt( 'exito' ) ),
 			'permiso'  => sanitize_text_field( $txt( 'permiso' ) ),
 			'politica' => esc_url_raw( trim( $txt( 'politica' ) ) ),
+			'logo'     => esc_url_raw( trim( $txt( 'logo' ) ) ),
 		], false );
 		self::volver( [ 'mptp-guardado' => 1, 'mptp-malos' => $malos ] );
 	}
@@ -294,6 +449,7 @@ final class MPTP_Prueba {
 			'empresa'  => '',
 			'mensaje'  => 'Este es un envío de prueba desde el panel de mp Tabla de Precios.',
 			'plan'     => 'Prueba',
+			'pais'     => '',
 		] );
 		self::volver( [ 'mptp-enviados' => $n, 'mptp-total' => count( $destinos ) ] );
 	}
@@ -347,7 +503,8 @@ final class MPTP_Prueba {
 						<th scope="row"><label for="mptp-correos">Correos</label></th>
 						<td>
 							<textarea id="mptp-correos" name="mptp[correos]" rows="5" class="large-text" placeholder="ventas@tusitio.com"><?php echo esc_textarea( implode( "\n", (array) $a['correos'] ) ); ?></textarea>
-							<p class="description">Uno por línea o separados por comas, hasta <?php echo (int) self::MAX_CORREO; ?>. Cada solicitud llega a todos. Los visitantes no ven estos correos.</p>
+							<p class="description">Uno por línea o separados por comas, hasta <?php echo (int) self::MAX_CORREO; ?>. Cada solicitud llega a todos. Los visitantes no ven estos correos. Si en Elementor escribes correos dentro del plan, se usan esos.</p>
+							<p><button type="submit" class="button button-primary" id="mptp-guardar-correos">Guardar correos</button></p>
 						</td>
 					</tr>
 					<?php
@@ -358,6 +515,7 @@ final class MPTP_Prueba {
 						'exito'    => [ 'Mensaje al terminar', 'area', '' ],
 						'permiso'  => [ 'Autorización de datos', 'text', 'La persona debe marcar esta casilla para enviar.' ],
 						'politica' => [ 'Enlace a la política de datos (opcional)', 'url', 'Si lo llenas, aparece «Ver política de datos» junto a la casilla.' ],
+						'logo'     => [ 'Logo del formulario (opcional)', 'url', 'Pega la dirección de una imagen de Medios. Vacío: se usa el logo de AcuiSoft Fish.' ],
 					];
 					foreach ( $campos as $k => $c ) :
 						?>
@@ -374,7 +532,7 @@ final class MPTP_Prueba {
 						</tr>
 					<?php endforeach; ?>
 				</table>
-				<?php submit_button( 'Guardar' ); ?>
+				<?php submit_button( 'Guardar todo' ); ?>
 			</form>
 			<form method="post" action="<?php echo esc_url( $post ); ?>">
 				<input type="hidden" name="action" value="mptp_prueba_probar" />
@@ -412,13 +570,13 @@ final class MPTP_Prueba {
 					<tbody>
 					<?php
 					foreach ( $q->posts as $s ) :
-						$d = wp_parse_args( (array) get_post_meta( $s->ID, '_mptp_datos', true ), [ 'nombre' => '', 'correo' => '', 'telefono' => '', 'empresa' => '', 'mensaje' => '', 'plan' => '' ] );
+						$d = wp_parse_args( (array) get_post_meta( $s->ID, '_mptp_datos', true ), [ 'nombre' => '', 'correo' => '', 'telefono' => '', 'empresa' => '', 'mensaje' => '', 'plan' => '', 'pais' => '' ] );
 						$e = explode( '/', (string) get_post_meta( $s->ID, '_mptp_envio', true ) . '/' );
 						?>
 						<tr>
 							<td><?php echo esc_html( get_the_date( 'd/m/Y H:i', $s ) ); ?></td>
 							<td><strong><?php echo esc_html( $d['nombre'] ); ?></strong><br><?php echo esc_html( $d['empresa'] ); ?></td>
-							<td><a href="<?php echo esc_url( 'mailto:' . $d['correo'] ); ?>"><?php echo esc_html( $d['correo'] ); ?></a><br><?php echo esc_html( $d['telefono'] ); ?></td>
+							<td><a href="<?php echo esc_url( 'mailto:' . $d['correo'] ); ?>"><?php echo esc_html( $d['correo'] ); ?></a><br><?php echo esc_html( $d['telefono'] ); ?><?php echo $d['pais'] ? '<br>' . esc_html( $d['pais'] ) : ''; ?></td>
 							<td><?php echo esc_html( $d['plan'] ); ?></td>
 							<td><?php echo nl2br( esc_html( $d['mensaje'] ) ); ?></td>
 							<td><span class="<?php echo '' !== $e[0] && $e[0] === $e[1] ? 'agf-ok' : 'agf-no'; ?>"><?php echo esc_html( (int) $e[0] . ' de ' . (int) $e[1] ); ?></span></td>
