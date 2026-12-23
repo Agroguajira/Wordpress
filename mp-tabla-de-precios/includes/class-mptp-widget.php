@@ -115,7 +115,7 @@ class MPTP_Widget extends Widget_Base {
 		] );
 		$r->add_control( 'button_action', [
 			'label'       => __( 'Al pulsar el botón', $d ),
-			'description' => __( 'Automático: abre el formulario si el plan no tiene ningún enlace y dice «gratis» o «prueba» en su nombre o en su botón.', $d ),
+			'description' => __( 'Automático: abre el formulario si el plan dice «gratis», «prueba» o «demo» en su nombre o en su botón.', $d ),
 			'type'        => Controls_Manager::SELECT,
 			'default'     => 'auto',
 			'options'     => [

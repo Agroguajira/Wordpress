@@ -40,6 +40,9 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq.mpq .mpq-pais svg { width: 13px; height: 13px; }
 .mpq.mpq .mpq-pais select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .mpq.mpq .mpq-pais:focus-within { border-color: var(--az); outline: 2px solid var(--az); }
+.mpq.mpq .mpq-nota { display: block; margin-top: 3px; color: #a31212; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.mpq.mpq .mpq-nota:has(button) { color: var(--ti); font-weight: 400; }
+.mpq.mpq .mpq-nota button { display: inline; min-height: 0; margin: 0; padding: 2px 0; border: 0; background: none; color: var(--az); font: inherit; font-weight: 700; letter-spacing: normal; text-decoration: underline; text-transform: none; overflow-wrap: anywhere; box-shadow: none; cursor: pointer; }
 .mpq.mpq .mpq-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .mpq.mpq input.mpq-mal, .mpq.mpq .mpq-suelta.mpq-mal { border-color: #c80000; background-color: #fff5f5; }
 
@@ -72,6 +75,7 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq.mpq .mpq-lleno img { width: auto; max-width: 110px; height: 84px; margin: 0; border: 1px solid #c3cde0; border-radius: 4px; object-fit: contain; }
 .mpq.mpq .mpq-lleno span { flex: 1; min-width: 0; color: #0b6b2b; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .mpq.mpq .mpq-cel { width: 100%; margin-top: 8px; }
+.mpq.mpq .mpq-pdf { display: none; align-self: center; min-height: 0; margin: 0; padding: 6px 10px; border: 0; background: none; color: var(--az); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: normal; text-decoration: underline; text-transform: none; box-shadow: none; cursor: pointer; }
 
 .mpq.mpq .mpq-permiso { display: flex; align-items: flex-start; gap: 9px; margin: 0; color: var(--ti); font-size: 13.5px; font-weight: 400; line-height: 1.35; cursor: pointer; }
 .mpq.mpq .mpq-permiso input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--az); }
@@ -89,6 +93,14 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq.mpq .mpq-listo p, .mpq.mpq .mpq-falla p { margin: 0 0 14px; }
 .mpq.mpq .mpq-listo b { overflow-wrap: anywhere; }
 [data-mpt-qr][aria-busy] { opacity: .7; cursor: progress; }
+
+/* prueba gratis: los mismos datos, sin QR ni captura */
+.mpq.mpq.mpq-demo { width: min(560px, calc(100vw - 24px)); }
+.mpq.mpq.mpq-demo .mpq-form { display: block; }
+.mpq.mpq.mpq-demo .mpq-plan { flex-wrap: nowrap; gap: 14px; }
+.mpq.mpq.mpq-demo .mpq-plan img { flex: none; width: auto; height: 40px; max-width: 110px; margin: 0; border-radius: 0; object-fit: contain; box-shadow: none; }
+.mpq.mpq.mpq-demo .mpq-plan p { color: #33405f; font-size: 14px; }
+.mpq.mpq.mpq-demo :is(.mpq-datos, .mpq-resto, .mpq-fin) { margin-right: 22px; }
 
 /* ventana para subir la captura desde el celular */
 .mpq.mpq .mpq-dos { width: min(430px, calc(100vw - 20px)); max-width: none; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); margin: auto; padding: 20px; overflow: auto; border: 0; border-radius: 18px; background: #fff; color: var(--ti); text-align: center; box-shadow: 0 24px 70px rgba(0, 0, 0, .5); }
@@ -111,6 +123,7 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq.mpq .mpq-bots .mpq-btn { flex: 1 1 auto; }
 
 @media (pointer: coarse) {
+	.mpq.mpq .mpq-suelta:not(:has(.mpq-vacio[hidden])) ~ .mpq-pdf { display: block; }
 	.mpq.mpq .mpq-btn, .mpq.mpq .mpq-dato .mpq-btn, .mpq.mpq .mpq-campo input, .mpq.mpq .mpq-campo select { height: 44px; }
 	.mpq.mpq .mpq-campo input, .mpq.mpq .mpq-campo select { font-size: 16px; }
 	.mpq.mpq .mpq-dato > div { padding: 4px 4px 4px 12px; }
@@ -121,10 +134,13 @@ html:has(.mpq[open]) { overflow: hidden; }
 	.mpq.mpq { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
 	.mpq.mpq .mpq-pc, .mpq.mpq .mpq-qr, .mpq.mpq .mpq-cel { display: none !important; }
 	.mpq.mpq p.mpq-mo { display: block !important; }
+	.mpq.mpq small.mpq-mo { display: block !important; }
 	.mpq.mpq b.mpq-mo { display: inline !important; }
 	.mpq.mpq .mpq-cab { padding-left: 16px; }
 	.mpq.mpq .mpq-form { display: flex; flex: 1; flex-direction: column; overflow: hidden; }
 	.mpq.mpq .mpq-plan { padding: 7px 16px; }
+	.mpq.mpq.mpq-demo .mpq-form { display: flex; }
+	.mpq.mpq.mpq-demo :is(.mpq-datos, .mpq-resto, .mpq-fin) { margin-right: 0; }
 	.mpq.mpq .mpq-plan span { order: 5; width: 100%; }
 	.mpq.mpq .mpq-plan output { font-size: 20px; }
 	.mpq.mpq .mpq-caja { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; padding: 10px 16px; overflow: auto; }
