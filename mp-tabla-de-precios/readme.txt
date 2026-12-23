@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.10.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,14 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.11.0 =
+* Formulario de pago más sencillo: cabe en la pantalla del computador, la tablet y el celular, con botones y cuadros del mismo tamaño.
+* El plan sale del botón que toca el cliente, con sus estanques, el regalo y el valor. En el formulario no se puede cambiar.
+* El Plan Profesional dice "Desde 6 meses" en el periodo mensual y no abre el pago.
+* La llave y el valor van en un solo cuadro, cada uno con su botón Copiar. En el celular se paga con la llave y el botón de enviar queda siempre a la vista.
+* Wompi queda escondido. Se muestra desde AcuiSuite, en Panel > Pagos en línea > Configuración de Wompi. Si AcuiSuite no responde, el botón abre el enlace de pago de siempre.
+* Créditos al pie. Va con AcuiSuite 1.5.128; con la 1.5.127 también recibe pagos.
 
 = 1.10.0 =
 * Pago con QR Bre-B en Estándar, Premium y Profesional: el botón abre un formulario con el plan y su valor ya puestos. El cliente no puede cambiar el valor.

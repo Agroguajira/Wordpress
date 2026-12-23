@@ -3,7 +3,6 @@
 	'use strict';
 
 	var MAX = 5 * 1048576;
-	var DE = { estandar: 'AcuiSoft Fish, hasta 6 estanques', premium: 'AcuiSoft Fish, hasta 12 estanques', profesional: 'Solo AcuiSuite, completa' };
 	var pedido = {}; // precios por dirección de AcuiSuite
 	var din = function (n) { return '$ ' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'); };
 
@@ -35,7 +34,7 @@
 	function muestra(d, parte) {
 		['form', 'listo', 'falla'].forEach(function (k) { d.querySelector('.mpq-' + k).hidden = k !== parte; });
 		if (!d.open) { if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); } }
-		d.querySelector('.mpq-caja').scrollTop = 0;
+		d.querySelector('.mpq-caja').scrollTop = 0; d.querySelector('.mpq-cred').hidden = parte !== 'form';
 	}
 	function cierra(d) { if (d.close) { d.close(); } else { d.removeAttribute('open'); } }
 
@@ -45,64 +44,39 @@
 		e.textContent = texto || '';
 		e.hidden = !texto;
 		d.querySelectorAll('.mpq-mal').forEach(function (x) { x.classList.remove('mpq-mal'); x.removeAttribute('aria-invalid'); });
-		(campos || []).forEach(function (x) { x.classList.add('mpq-mal'); if (x.matches('input')) { x.setAttribute('aria-invalid', 'true'); } });
-		if (campos && campos[0]) { campos[0].focus(); campos[0].scrollIntoView({ block: 'center' }); }
-		else if (texto) { e.scrollIntoView({ block: 'nearest' }); }
+		(campos || []).forEach(function (x) { x.classList.add('mpq-mal'); if (x.matches('[data-mpq-arch]')) { x.parentNode.classList.add('mpq-mal'); } if (x.matches('input')) { x.setAttribute('aria-invalid', 'true'); } });
+		if (campos && campos[0]) { campos[0].focus(); campos[0].scrollIntoView({ block: 'nearest' }); }
 	}
 
-	/* ---------- Plan, duración y valor ---------- */
-	function opcion(grupo, valor, titulo, texto, on) {
-		var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'), b = document.createElement('b'), m = document.createElement('small');
-		l.className = 'mpq-op';
-		i.type = 'radio'; i.name = grupo; i.value = valor; i.checked = on;
-		b.textContent = titulo; m.textContent = texto;
-		s.append(b, m); l.append(i, s);
-		return l;
-	}
-	function elegido(d) {
-		var f = d.querySelector('form'), p = (f.querySelector('[name=plan]:checked') || {}).value, m = +(f.querySelector('[name=meses]:checked') || {}).value;
-		return d.mpqPlanes.filter(function (x) { return x.plan === p && x.meses === m; })[0];
-	}
-	function pintaMeses(d, plan, meses) {
-		var L = d.mpqPlanes.filter(function (x) { return x.plan === plan; }), c = d.querySelector('[data-mpq-meses]');
-		var hay = L.some(function (x) { return x.meses === meses; });
-		c.textContent = '';
-		L.forEach(function (x, i) { c.append(opcion('meses', x.meses, x.tiempo, din(x.valor), hay ? x.meses === meses : i === 0)); });
-		pintaValor(d);
-	}
-	function pintaPlanes(d, plan, meses) {
-		var c = d.querySelector('[data-mpq-planes]'), ya = {};
-		if (!d.mpqPlanes.some(function (x) { return x.plan === plan; })) { plan = d.mpqPlanes[0].plan; }
-		c.textContent = '';
-		d.mpqPlanes.forEach(function (x) {
-			if (ya[x.plan]) { return; }
-			ya[x.plan] = 1;
-			c.append(opcion('plan', x.plan, x.nombre, DE[x.plan] || '', x.plan === plan));
-		});
-		pintaMeses(d, plan, meses);
-	}
-	/* el enlace de Wompi del mismo plan y duración: el de la tabla o el que está guardado en AcuiSuite */
-	function wompi(x) {
-		var b = [].slice.call(document.querySelectorAll('[data-mpt-qr="' + x.plan + '"][data-mpt-meses="' + x.meses + '"]')).filter(function (y) { return /^https:\/\/([a-z0-9-]+\.)*wompi\.co\//.test(y.href); })[0];
-		return b ? b.href : x.wompi;
-	}
-	function pintaValor(d) {
-		var x = elegido(d), w = x && wompi(x), o = d.querySelector('[data-mpq-otra]');
-		if (!x) { return; }
-		d.querySelector('[data-mpq-valor]').textContent = din(x.valor);
-		d.querySelector('[data-mpq-num]').setAttribute('data-mpq-copiar', x.valor);
+	/* ---------- Plan y valor: salen del botón que se tocó y no se cambian aquí ---------- */
+	function pinta(d, x) {
+		var n = x.estanques !== undefined ? x.estanques : ({ estandar: 6, premium: 12 })[x.plan] || 0;
+		var g = x.regalo !== undefined ? x.regalo : n && x.meses !== 1 ? (x.meses === 12 ? 'Completa' : 'Esencial') : '';
+		var q = function (k) { return d.querySelector('[data-mpq-' + k + ']'); }, num = q('num'), o = q('otra');
+		d.mpqX = x;
+		q('plan').textContent = 'Plan ' + x.nombre + ' · ' + x.tiempo;
+		q('est').textContent = n ? n + ' estanques' : 'AcuiSuite Completa';
+		q('regalo').hidden = !g; q('regalo').textContent = '🎁 AcuiSuite ' + g + ' de regalo';
+		q('valor').textContent = num.textContent = din(x.valor);
+		num.closest('div').querySelector('button').setAttribute('data-mpq-copiar', x.valor);
+		// una AcuiSuite anterior a la 1.5.128 siempre manda el enlace de Wompi: solo se ofrece si ella ya sabe esconderlo
+		var w = x.estanques !== undefined && x.wompi;
 		o.hidden = !w;
 		if (w) { o.querySelector('a').href = w; }
 	}
+
+	/* del país solo se ve el indicativo; la lista completa sale al tocarlo */
+	function pais(d) { var v = d.querySelector('[name=pais]').value; d.querySelector('.mpq-pais i').textContent = v ? '+' + v : 'Otro'; }
 
 	function abre(btn) {
 		var d = ventana(btn), href = btn.getAttribute('href') || '#';
 		if (!d || btn.getAttribute('aria-busy')) { return; }
 		btn.setAttribute('aria-busy', 'true');
 		precios(d.getAttribute('data-suite')).then(function (L) {
-			d.mpqPlanes = L;
+			var x = L.filter(function (y) { return y.plan === btn.getAttribute('data-mpt-qr') && y.meses === +btn.getAttribute('data-mpt-meses'); })[0];
+			if (!x) { throw new Error('sin precio'); }
 			error(d, '');
-			pintaPlanes(d, btn.getAttribute('data-mpt-qr'), +btn.getAttribute('data-mpt-meses'));
+			pinta(d, x); pais(d);
 			muestra(d, 'form');
 		}).catch(function () {
 			if (/^https?:/.test(href)) { location.href = href; } else { muestra(d, 'falla'); }
@@ -164,17 +138,6 @@
 		d.querySelector('.mpq-vacio').hidden = false; d.querySelector('.mpq-lleno').hidden = true; d.querySelector('[data-mpq-cel]').hidden = false;
 		d.querySelectorAll('input[type=file]').forEach(function (x) { x.value = ''; });
 	}
-	function pega(d) {
-		var no = function () { error(d, 'No encontramos una imagen copiada. Copia la captura e inténtalo otra vez, o selecciona el archivo.'); };
-		if (!navigator.clipboard || !navigator.clipboard.read) { error(d, 'Este navegador no deja pegar con el botón. Usa Ctrl + V o selecciona el archivo.'); return; }
-		navigator.clipboard.read().then(function (L) {
-			for (var i = 0; i < L.length; i++) {
-				var t = L[i].types.filter(function (x) { return /^image\//.test(x); })[0];
-				if (t) { return L[i].getType(t).then(function (b) { pon(d, b); }); }
-			}
-			no();
-		}).catch(no);
-	}
 
 	/* ---------- Subir la captura desde el celular, con un segundo QR ---------- */
 	function conQr(d) {
@@ -218,7 +181,7 @@
 					llama(suite, { action: 'qrLlega', t: p.t, s: p.s, listo: 1 }, 15000).catch(function () {});
 					puesto(d, j.data, /^data:application\/pdf/.test(j.data), 'Captura recibida del celular');
 					celCierra(d);
-					d.querySelector('.mpq-lleno').scrollIntoView({ block: 'center' });
+					d.querySelector('.mpq-lleno').scrollIntoView({ block: 'nearest' });
 				} else if (j.estado === 'espera') { celEspera(d, p); }
 				else { d.mpqPase = null; celFalla(c, 'El código se venció. Crea otro para subir la captura.'); }
 			}).catch(function () { if (d.mpqPase === p && c.open) { celEspera(d, p); } });
@@ -227,7 +190,7 @@
 
 	/* ---------- Enviar ---------- */
 	function envia(d) {
-		var f = d.querySelector('form'), b = f.querySelector('.mpq-enviar'), s = b.querySelector('span'), x = elegido(d);
+		var f = d.querySelector('form'), b = f.querySelector('.mpq-enviar'), s = b.querySelector('span'), x = d.mpqX;
 		var c = function (n) { return f.querySelector('[name=' + n + ']'); }, v = function (n) { return c(n).value.trim(); };
 		if (b.disabled || !x) { return; }
 		// sin captura o con datos faltantes no sigue: se dice y se marca todo lo que falta, de una vez
@@ -236,16 +199,17 @@
 		no(!v('correo') || !c('correo').checkValidity(), v('correo') ? 'un correo válido' : 'el correo', c('correo'));
 		no(v('tel').replace(/\D/g, '').length < 7, v('tel') ? 'el celular completo' : 'el celular', c('tel'));
 		no(!v('granja'), 'la granja o empresa', c('granja'));
-		no(!d.mpqComp, 'la captura del pago', d.querySelector('[data-mpq-suelta]'));
+		no(!d.mpqComp, 'la captura del pago', d.querySelector('[data-mpq-arch]'));
 		no(!c('permiso').checked, 'autorizar el uso de tus datos', c('permiso'));
-		if (falta.length) { return error(d, 'Para continuar falta: ' + falta.join(', ') + '.', campos); }
+		if (!v('nombre') && !v('correo') && !v('tel') && !v('granja')) { falta.splice(0, 4, 'tus datos'); }
+		if (falta.length) { return error(d, 'Falta: ' + falta.join(', ') + '.', campos); }
 		var antes = s.textContent, tel = v('tel'), pais = v('pais');
 		b.disabled = true; s.textContent = 'Enviando…'; error(d, '');
 		llama(d.getAttribute('data-suite'), { action: 'qrPide', plan: x.plan, meses: x.meses, valor: x.valor, nombre: v('nombre'), correo: v('correo'), tel: pais && tel.charAt(0) !== '+' ? '+' + pais + ' ' + tel : tel, granja: v('granja'), sitio: v('sitio'), permiso: 1, comprobante: d.mpqComp }, 90000).then(function (j) {
 			if (!j || !j.ok) { throw { m: (j && j.error) || '' }; }
 			d.querySelector('[data-mpq-correo]').textContent = v('correo');
 			d.querySelector('[data-mpq-ref]').textContent = j.ref;
-			f.reset(); quita(d);
+			f.reset(); pais(d); quita(d);
 			muestra(d, 'listo');
 			d.querySelector('.mpq-listo').focus();
 		}).catch(function (e) {
@@ -268,9 +232,7 @@
 		else if (q('cerrar')) { cierra(d); }
 		else if (q('copiar')) { copia(q('copiar')); }
 		else if (q('quitar')) { quita(d); }
-		else if (q('pegar')) { pega(d); }
-		else if (q('arch')) { d.querySelector('[data-mpq-' + q('arch').getAttribute('data-mpq-arch') + ']').click(); }
-		else if (q('ver')) { var on = d.classList.toggle('mpq-abre'); q('ver').setAttribute('aria-expanded', on); q('ver').textContent = on ? 'Ocultar el código QR' : 'Ver el código QR'; }
+		else if (q('arch')) { d.querySelector('input[type=file]').click(); }
 	});
 	document.addEventListener('keydown', function (e) {
 		if (e.key === ' ' && e.target.matches && e.target.matches('[data-mpt-qr]')) { e.preventDefault(); abre(e.target); }
@@ -284,8 +246,7 @@
 	document.addEventListener('change', function (e) {
 		var d = e.target.closest && e.target.closest('.mpq');
 		if (!d) { return; }
-		if (e.target.name === 'plan') { pintaMeses(d, e.target.value, +(d.querySelector('[name=meses]:checked') || {}).value); }
-		else if (e.target.name === 'meses') { pintaValor(d); }
+		if (e.target.name === 'pais') { pais(d); }
 		else if (e.target.type === 'file') { pon(d, e.target.files[0]); e.target.value = ''; }
 	});
 	document.addEventListener('submit', function (e) {
