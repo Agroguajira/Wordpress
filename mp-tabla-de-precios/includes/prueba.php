@@ -48,10 +48,10 @@ final class MPTP_Prueba {
 	public static function predeterminados() {
 		return [
 			'correos'  => [],
-			'titulo'   => 'Solicita tu prueba gratis',
-			'texto'    => 'Déjanos tus datos y te contactamos para activar tu período de prueba.',
+			'titulo'   => 'Prueba gratis de 7 días',
+			'texto'    => 'Acceso completo y hasta 6 estanques. Los 7 días empiezan cuando activemos tu cuenta.',
 			'boton'    => 'Enviar solicitud',
-			'exito'    => '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.',
+			'exito'    => 'Te avisaremos por correo cuando tu cuenta esté activa.',
 			'permiso'  => 'Autorizo el tratamiento de mis datos para gestionar esta solicitud.',
 			'politica' => '',
 			'logo'     => '',
@@ -67,13 +67,22 @@ final class MPTP_Prueba {
 				$o[ $k ] = $g[ $k ];
 			}
 		}
-		if ( 'Solicitar prueba' === $o['boton'] ) {
-			$o['boton'] = 'Enviar solicitud'; // Texto de fábrica de la 1.6.0.
+		// Textos de fábrica de versiones anteriores que quedaron guardados: se cambian por los de ahora.
+		$viejos = [
+			'boton'  => 'Solicitar prueba',
+			'titulo' => 'Solicita tu prueba gratis',
+			'texto'  => 'Déjanos tus datos y te contactamos para activar tu período de prueba.',
+			'exito'  => '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.',
+		];
+		foreach ( $viejos as $k => $v ) {
+			if ( $v === $o[ $k ] ) {
+				$o[ $k ] = self::predeterminados()[ $k ];
+			}
 		}
 		return $o;
 	}
 
-	/** Países del selector: código => [ nombre, indicativo ]. La bandera es assets/img/paises/{código}.png. */
+	/** Países del selector: código => [ nombre, indicativo ]. */
 	public static function paises() {
 		return [
 			'co' => [ 'Colombia', '57' ],
@@ -170,7 +179,8 @@ final class MPTP_Prueba {
 
 	/**
 	 * ¿El botón de este plan abre el formulario?
-	 * Automático: sí, cuando no tiene ningún enlace y el plan o el botón dicen «gratis» o «prueba».
+	 * Automático: sí, cuando el plan o el botón dicen «gratis», «prueba» o «demo». Si es un plan de pago
+	 * (Estándar, Premium o Profesional) que ya tiene enlace, no: su botón es para pagar.
 	 */
 	public static function aplica( $p ) {
 		$accion = isset( $p['button_action'] ) ? $p['button_action'] : 'auto';
@@ -180,109 +190,53 @@ final class MPTP_Prueba {
 		if ( 'link' === $accion ) {
 			return false;
 		}
-		foreach ( [ 'button_link', 'button_link_s', 'button_link_a' ] as $k ) {
-			if ( ! empty( $p[ $k ]['url'] ) ) {
-				return false;
+		$nombre = isset( $p['plan_name'] ) ? (string) $p['plan_name'] : '';
+		if ( ! empty( $p['button_link']['url'] ) && false !== strpos( $p['button_link']['url'], '/pago/prueba.html' ) ) {
+			return true; // La página de la prueba en AcuiSuite: aquí se abre como ventana.
+		}
+		if ( MPTP_QR::de_pago( $nombre ) ) {
+			foreach ( [ 'button_link', 'button_link_s', 'button_link_a' ] as $k ) {
+				if ( ! empty( $p[ $k ]['url'] ) ) {
+					return false;
+				}
 			}
 		}
-		$t = ( isset( $p['plan_name'] ) ? $p['plan_name'] : '' ) . ' ' . ( isset( $p['button_text'] ) ? $p['button_text'] : '' );
-		return (bool) preg_match( '/\b(gratis|prueba)\b/iu', $t );
+		return (bool) preg_match( '/\b(gratis|prueba|demo)\b/iu', $nombre . ' ' . ( isset( $p['button_text'] ) ? $p['button_text'] : '' ) );
 	}
 
 	/* ------------------------------------------------------------------
 	 * Ventana emergente
 	 * ------------------------------------------------------------------ */
 
-	private static function icono( $k ) {
-		$linea = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-		$i     = [
-			'persona'    => [ $linea, '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>' ],
-			'correo'     => [ $linea, '<path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>' ],
-			'finca'      => [ $linea, '<path d="M2 21h20M4 21V9l3-4 5-3 5 3 3 4v12"/><path d="M8 21v-8h8v8M8 13l8 8M16 13l-8 8"/><circle cx="12" cy="8" r="1.2"/>' ],
-			'mensaje'    => [ $linea, '<path d="M3 16.3a2 2 0 0 1 .1 1.2l-1.1 3.3a1 1 0 0 0 1.2 1.2l3.4-1a2 2 0 0 1 1.1.1 10 10 0 1 0-4.7-4.8"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>' ],
-			'calendario' => [ $linea, '<path d="M8 2v3M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/>' ],
-			'enviar'     => [ 'viewBox="0 0 24 24" fill="currentColor"', '<path d="M23 1 1 10.5l6.2 2.6zM23 1 8.6 14.2V22l3.6-5.2 5.6 3z"/>' ],
-			'whatsapp'   => [ 'viewBox="0 0 24 24" fill="currentColor"', '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>' ],
-		];
-		return '<svg ' . $i[ $k ][0] . ' aria-hidden="true" focusable="false">' . $i[ $k ][1] . '</svg>';
-	}
-
-	/** Título con las dos últimas palabras subrayadas, como en el diseño. */
-	private static function titulo_html( $t ) {
-		$p = preg_split( '/\s+/', trim( $t ) );
-		if ( count( $p ) < 3 ) {
-			return esc_html( $t );
-		}
-		$fin = array_splice( $p, -2 );
-		return esc_html( implode( ' ', $p ) ) . ' <span class="mpt-m-subraya">' . esc_html( implode( ' ', $fin ) ) . '</span>';
-	}
-
+	/** Va con el mismo diseño del pago con QR. La abre y la envía assets/js/mp-pago-qr.js. */
 	public static function ventana( $id ) {
 		$a    = self::ajustes();
 		$id   = 'mptp-prueba-' . sanitize_html_class( $id );
 		$logo = $a['logo'] ? $a['logo'] : MPTP_URL . 'assets/img/acuisoft-fish.png';
-		$req  = ' <b class="mpt-m-req" aria-hidden="true">*</b>';
-		// phpcs:disable WordPress.Security.EscapeOutput -- Íconos y marcas fijas de esta clase.
+		// phpcs:disable WordPress.Security.EscapeOutput -- Íconos y marcas fijas; los datos ya van escapados.
 		ob_start();
 		?>
-		<dialog class="mpt-modal" id="<?php echo esc_attr( $id ); ?>" aria-labelledby="<?php echo esc_attr( $id ); ?>-t">
-			<button type="button" class="mpt-m-x" data-mpt-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-			<div class="mpt-m-caja">
-				<div class="mpt-m-marca">
-					<img class="mpt-m-logo" src="<?php echo esc_url( $logo ); ?>" alt="" />
-					<span class="mpt-m-insignia"><?php echo self::icono( 'calendario' ); ?><span class="mpt-m-plan"></span></span>
+		<dialog class="mpq mpq-demo" id="<?php echo esc_attr( $id ); ?>" aria-labelledby="<?php echo esc_attr( $id ); ?>-t" data-suite="<?php echo esc_url( MPTP_QR::ajustes()['suite'] ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
+			<div class="mpq-cab"><h3 id="<?php echo esc_attr( $id ); ?>-t" tabindex="-1" autofocus><?php echo esc_html( $a['titulo'] ); ?></h3><button type="button" class="mpq-x" data-mpq-cerrar aria-label="Cerrar"><?php echo MPTP_QR::icono( 'cerrar' ); ?></button></div>
+			<form class="mpq-form" novalidate>
+				<div class="mpq-plan"><img src="<?php echo esc_url( $logo ); ?>" alt="" /><p><?php echo nl2br( esc_html( $a['texto'] ) ); ?></p></div>
+				<div class="mpq-caja">
+					<?php echo MPTP_QR::datos(); ?>
+					<div class="mpq-resto"><?php echo MPTP_QR::permiso( $a ); ?></div>
 				</div>
-				<h3 class="mpt-m-titulo" tabindex="-1" autofocus id="<?php echo esc_attr( $id ); ?>-t"><?php echo self::titulo_html( $a['titulo'] ); ?></h3>
-				<form class="mpt-m-form" method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
-					<p class="mpt-m-texto"><?php echo nl2br( esc_html( $a['texto'] ) ); ?></p>
-					<input type="hidden" name="action" value="mptp_prueba" />
-					<input type="hidden" name="plan" value="" />
-					<input type="hidden" name="ref" value="" />
-					<div class="mpt-m-fila">
-						<span class="mpt-m-icono"><?php echo self::icono( 'persona' ); ?></span>
-						<label class="mpt-m-campo"><span>Nombre completo<?php echo $req; ?></span><input type="text" name="nombre" required maxlength="100" autocomplete="name" placeholder="Ej. Juan Pérez" /></label>
-					</div>
-					<div class="mpt-m-fila">
-						<span class="mpt-m-icono"><?php echo self::icono( 'correo' ); ?></span>
-						<label class="mpt-m-campo"><span>Correo electrónico<?php echo $req; ?></span><input type="email" name="correo" required maxlength="150" autocomplete="email" placeholder="Ej. juan@correo.com" /></label>
-					</div>
-					<div class="mpt-m-fila">
-						<span class="mpt-m-icono mpt-m-wa"><?php echo self::icono( 'whatsapp' ); ?></span>
-						<label class="mpt-m-campo mpt-m-pais"><span>País<?php echo $req; ?></span>
-							<span class="mpt-m-sel">
-								<img src="<?php echo esc_url( MPTP_URL . 'assets/img/paises/co.png' ); ?>" data-base="<?php echo esc_url( MPTP_URL . 'assets/img/paises/' ); ?>" alt="" width="28" height="21" />
-								<select name="pais" required autocomplete="off">
-									<?php foreach ( self::paises() as $k => $p ) : ?>
-										<option value="<?php echo esc_attr( $k ); ?>"<?php echo 'co' === $k ? ' selected' : ''; ?>><?php echo esc_html( $p[0] . ( $p[1] ? ' (+' . $p[1] . ')' : '' ) ); ?></option>
-									<?php endforeach; ?>
-								</select>
-							</span>
-						</label>
-						<label class="mpt-m-campo"><span>Teléfono o WhatsApp<?php echo $req; ?></span><input type="tel" name="telefono" required maxlength="30" autocomplete="tel-national" placeholder="Ej. 300 123 4567" /></label>
-					</div>
-					<div class="mpt-m-fila">
-						<span class="mpt-m-icono"><?php echo self::icono( 'finca' ); ?></span>
-						<label class="mpt-m-campo"><span>Empresa o finca</span><input type="text" name="empresa" maxlength="120" autocomplete="organization" placeholder="Ej. Finca La Esperanza" /></label>
-					</div>
-					<div class="mpt-m-fila">
-						<span class="mpt-m-icono"><?php echo self::icono( 'mensaje' ); ?></span>
-						<label class="mpt-m-campo"><span>Mensaje</span><textarea name="mensaje" rows="3" maxlength="1000" placeholder="Cuéntanos brevemente tu necesidad…"></textarea></label>
-					</div>
-					<label class="mpt-m-trampa" aria-hidden="true">No llenar<input type="text" name="mptp_web" tabindex="-1" autocomplete="off" /></label>
-					<div class="mpt-m-permiso">
-						<label><input type="checkbox" name="permiso" value="1" required /> <span><?php echo esc_html( $a['permiso'] ) . $req; ?></span></label>
-						<?php if ( $a['politica'] ) : ?>
-							<a href="<?php echo esc_url( $a['politica'] ); ?>" target="_blank" rel="noopener">Ver política de datos</a>
-						<?php endif; ?>
-					</div>
-					<p class="mpt-m-error" role="alert" hidden></p>
-					<button type="submit" class="mpt-m-enviar"><?php echo self::icono( 'enviar' ); ?><span><?php echo esc_html( $a['boton'] ); ?></span></button>
-				</form>
-				<div class="mpt-m-listo" role="status" tabindex="-1" hidden>
-					<p><?php echo nl2br( esc_html( $a['exito'] ) ); ?></p>
-					<button type="button" class="mpt-m-enviar" data-mpt-cerrar><span>Cerrar</span></button>
+				<div class="mpq-fin">
+					<p class="mpq-error" role="alert" hidden></p>
+					<button type="submit" class="mpq-btn mpq-az mpq-enviar"><span><?php echo esc_html( $a['boton'] ); ?></span></button>
 				</div>
+			</form>
+			<div class="mpq-listo" role="status" tabindex="-1" hidden>
+				<?php echo MPTP_QR::icono( 'bien' ); ?>
+				<h4>Recibimos tu solicitud</h4>
+				<p><?php echo nl2br( esc_html( $a['exito'] ) ); ?></p>
+				<p><b data-mpq-correo></b></p>
+				<button type="button" class="mpq-btn mpq-az" data-mpq-cerrar>Cerrar</button>
 			</div>
+			<div class="mpq-cred">Desarrollado por <b>Agroindustriales de la Guajira</b><span class="mpq-pc"> · Todos los derechos reservados</span></div>
 		</dialog>
 		<?php
 		// phpcs:enable
@@ -315,11 +269,12 @@ final class MPTP_Prueba {
 			'correo'   => sanitize_email( $campo( 'correo', 150 ) ),
 			'telefono' => $campo( 'telefono', 30 ),
 			'empresa'  => $campo( 'empresa', 120 ),
+			'panel'    => $campo( 'panel', 2 ), // «si»: ya está en el Panel de AcuiSuite. «no»: AcuiSuite no respondió.
 			'mensaje'  => $campo( 'mensaje', 1000, true ),
 			'plan'     => $campo( 'plan', 100 ),
 			'pais'     => '',
 		];
-		// La página en caché de la 1.6.0 no envía el país: el teléfono se guarda como venga.
+		// El formulario ya manda el teléfono con su indicativo; una página en caché lo manda aparte, con el país.
 		$paises = self::paises();
 		$pais   = $campo( 'pais', 2 );
 		if ( isset( $paises[ $pais ] ) ) {
@@ -389,8 +344,16 @@ final class MPTP_Prueba {
 			'Fecha: ' . wp_date( 'd/m/Y H:i' ),
 			'Autorizó el tratamiento de sus datos: sí',
 			'',
-			'Al responder este correo le escribes directamente a la persona.',
 		];
+		$panel = isset( $d['panel'] ) ? $d['panel'] : '';
+		if ( 'si' === $panel ) {
+			array_push( $lineas, 'Actívala en AcuiSuite: Panel › Pagos en línea.', '' );
+		} elseif ( 'no' === $panel ) {
+			array_push( $lineas, 'OJO: AcuiSuite no respondió, así que esta solicitud NO está en el Panel. Solo quedó en este correo y en WordPress › mp Tabla de Precios › Prueba gratis.', '' );
+		}
+		$lineas = array_merge( $lineas, [
+			'Al responder este correo le escribes directamente a la persona.',
+		] );
 		$cab = [ 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $d['correo'] ];
 		$n   = 0;
 		foreach ( $destinos as $c ) {
@@ -478,6 +441,7 @@ final class MPTP_Prueba {
 		?>
 		<div class="agf-tarjeta">
 			<h2>Correos que reciben las solicitudes</h2>
+			<p>Cada solicitud llega a AcuiSuite, en <strong>Panel › Pagos en línea</strong>, como <strong>Por activar</strong>. A estos correos les llega además una copia.</p>
 			<?php
 			if ( isset( $_GET['mptp-guardado'] ) ) {
 				$aviso( 'success', 'Ajustes guardados.' );
@@ -510,7 +474,7 @@ final class MPTP_Prueba {
 					<?php
 					$campos = [
 						'titulo'   => [ 'Título del formulario', 'text', '' ],
-						'texto'    => [ 'Texto de introducción', 'area', '' ],
+						'texto'    => [ 'Texto de arriba', 'area', '' ],
 						'boton'    => [ 'Texto del botón de enviar', 'text', '' ],
 						'exito'    => [ 'Mensaje al terminar', 'area', '' ],
 						'permiso'  => [ 'Autorización de datos', 'text', 'La persona debe marcar esta casilla para enviar.' ],
@@ -543,7 +507,8 @@ final class MPTP_Prueba {
 
 		<div class="agf-tarjeta">
 			<h2>Qué botón abre el formulario</h2>
-			<p>El plan que no tiene ningún enlace y dice «gratis» o «prueba» en su nombre o en su botón lo abre solo. Para elegirlo tú, abre la tabla en Elementor, despliega el plan y usa <strong>Al pulsar el botón</strong>.</p>
+			<p>El plan que dice «gratis», «prueba» o «demo» en su nombre o en su botón lo abre solo, aunque tenga un enlace. Para elegirlo tú, abre la tabla en Elementor, despliega el plan y usa <strong>Al pulsar el botón</strong>.</p>
+			<p>¿Otro botón de la misma página? Ponle el enlace <code>#prueba-gratis</code> y abre este formulario.</p>
 		</div>
 
 		<div class="agf-tarjeta">
@@ -566,11 +531,11 @@ final class MPTP_Prueba {
 				<?php if ( $q->found_posts > self::MAX_LISTA ) : ?><p>Se muestran las <?php echo (int) self::MAX_LISTA; ?> más recientes.</p><?php endif; ?>
 				<div style="overflow-x:auto">
 				<table class="widefat striped">
-					<thead><tr><th>Fecha</th><th>Persona</th><th>Contacto</th><th>Plan</th><th>Mensaje</th><th>Correos</th><th></th></tr></thead>
+					<thead><tr><th>Fecha</th><th>Persona</th><th>Contacto</th><th>Plan</th><th>En el Panel de AcuiSuite</th><th>Correos</th><th></th></tr></thead>
 					<tbody>
 					<?php
 					foreach ( $q->posts as $s ) :
-						$d = wp_parse_args( (array) get_post_meta( $s->ID, '_mptp_datos', true ), [ 'nombre' => '', 'correo' => '', 'telefono' => '', 'empresa' => '', 'mensaje' => '', 'plan' => '', 'pais' => '' ] );
+						$d = wp_parse_args( (array) get_post_meta( $s->ID, '_mptp_datos', true ), [ 'nombre' => '', 'correo' => '', 'telefono' => '', 'empresa' => '', 'mensaje' => '', 'plan' => '', 'pais' => '', 'panel' => '' ] );
 						$e = explode( '/', (string) get_post_meta( $s->ID, '_mptp_envio', true ) . '/' );
 						?>
 						<tr>
@@ -578,7 +543,7 @@ final class MPTP_Prueba {
 							<td><strong><?php echo esc_html( $d['nombre'] ); ?></strong><br><?php echo esc_html( $d['empresa'] ); ?></td>
 							<td><a href="<?php echo esc_url( 'mailto:' . $d['correo'] ); ?>"><?php echo esc_html( $d['correo'] ); ?></a><br><?php echo esc_html( $d['telefono'] ); ?><?php echo $d['pais'] ? '<br>' . esc_html( $d['pais'] ) : ''; ?></td>
 							<td><?php echo esc_html( $d['plan'] ); ?></td>
-							<td><?php echo nl2br( esc_html( $d['mensaje'] ) ); ?></td>
+							<td><?php echo 'si' === $d['panel'] ? '<span class="agf-ok">Sí</span>' : ( 'no' === $d['panel'] ? '<span class="agf-no">No llegó: créala a mano</span>' : '-' ); ?><?php echo $d['mensaje'] ? '<br>' . nl2br( esc_html( $d['mensaje'] ) ) : ''; ?></td>
 							<td><span class="<?php echo '' !== $e[0] && $e[0] === $e[1] ? 'agf-ok' : 'agf-no'; ?>"><?php echo esc_html( (int) $e[0] . ' de ' . (int) $e[1] ); ?></span></td>
 							<td><a class="agf-no" href="<?php echo esc_url( wp_nonce_url( $post . '?action=mptp_prueba_borrar&id=' . $s->ID, 'mptp_prueba_borrar_' . $s->ID ) ); ?>" onclick="return confirm('¿Borrar esta solicitud? No se puede deshacer.');">Borrar</a></td>
 						</tr>

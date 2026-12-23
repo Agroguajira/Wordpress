@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,14 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.12.0 =
+* Corregido: al tocar "He realizado el pago" salía "No se pudo enviar" y se borraban los datos, aunque el pago sí había llegado a AcuiSuite. Ahora el aviso dice si falló la conexión o si el servidor no lo aceptó.
+* Prueba gratis: el botón abre una ventana sencilla, como la del pago, con nombre, correo, celular y granja obligatorios.
+* La solicitud llega a AcuiSuite, en Panel > Pagos en línea, como "Por activar". Los correos configurados reciben una copia. Si AcuiSuite no responde, la solicitud queda en WordPress y en el correo, con un aviso.
+* El plan que dice "gratis", "prueba" o "demo" abre el formulario aunque tenga un enlace. Otro botón de la misma página lo abre con el enlace #prueba-gratis.
+* El correo y el celular se revisan al salir del campo y al enviar: avisa si falta la @, si el celular no tiene los números de su país y si el correo parece mal escrito, como gmial.com.
+* Captura del pago desde el celular: el botón pide solo imágenes, para que Android muestre la galería. El PDF tiene su propio botón.
 
 = 1.11.0 =
 * Formulario de pago más sencillo: cabe en la pantalla del computador, la tablet y el celular, con botones y cuadros del mismo tamaño.

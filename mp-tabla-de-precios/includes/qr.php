@@ -48,7 +48,12 @@ final class MPTP_QR {
 		if ( isset( self::PLANES[ $e ] ) ) {
 			return $e;
 		}
-		$n = strtolower( remove_accents( isset( $p['plan_name'] ) ? (string) $p['plan_name'] : '' ) );
+		return self::de_pago( isset( $p['plan_name'] ) ? $p['plan_name'] : '' );
+	}
+
+	/** El plan de pago que dice ese nombre, o ''. */
+	public static function de_pago( $nombre ) {
+		$n = strtolower( remove_accents( (string) $nombre ) );
 		foreach ( self::PLANES as $k => $v ) {
 			if ( preg_match( '/\b' . $k . '\b/', $n ) ) {
 				return $k;
@@ -79,7 +84,7 @@ final class MPTP_QR {
 	 * Ventana
 	 * ------------------------------------------------------------------ */
 
-	private static function icono( $k ) {
+	public static function icono( $k ) {
 		$i = [
 			'celular'   => '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.500h2"/>',
 			'subir'     => '<path d="M12 16V4M7 8.5 12 4l5 4.500M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
@@ -91,13 +96,39 @@ final class MPTP_QR {
 		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $i[ $k ] . '</svg>';
 	}
 
+	private static function rotulo( $t ) {
+		return '<span class="mpq-rot">' . esc_html( $t ) . '</span>';
+	}
+
+	/** Los datos del cliente: los mismos en el pago y en la prueba gratis. */
+	public static function datos() {
+		ob_start();
+		?>
+		<div class="mpq-datos">
+			<label class="mpq-campo"><?php echo self::rotulo( 'Nombres' ); ?><input type="text" name="nombre" required maxlength="80" autocomplete="name" placeholder="Nombre y apellido" /></label>
+			<label class="mpq-campo"><?php echo self::rotulo( 'Correo electrónico' ); ?><input type="email" name="correo" required maxlength="150" autocomplete="email" placeholder="tu@correo.com" /></label>
+			<div class="mpq-campo"><?php echo self::rotulo( 'Celular' ); ?>
+				<div class="mpq-tel"><span class="mpq-pais"><i aria-hidden="true">+57</i><?php echo self::icono( 'baja' ); ?><select name="pais" aria-label="País"><?php foreach ( MPTP_Prueba::paises() as $p ) : ?><option value="<?php echo esc_attr( $p[1] ); ?>"><?php echo esc_html( ( $p[1] ? '+' . $p[1] . ' ' : '' ) . $p[0] ); ?></option><?php endforeach; ?></select></span><input type="tel" name="tel" required maxlength="20" autocomplete="tel-national" placeholder="300 123 4567" aria-label="Número de celular" /></div>
+			</div>
+			<label class="mpq-campo"><?php echo self::rotulo( 'Granja o empresa' ); ?><input type="text" name="granja" required maxlength="100" autocomplete="organization" placeholder="Nombre" /></label>
+			<label class="mpq-trampa" aria-hidden="true">No llenar<input type="text" name="sitio" tabindex="-1" autocomplete="off" /></label>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	public static function permiso( $a ) {
+		ob_start();
+		?>
+		<label class="mpq-permiso"><input type="checkbox" name="permiso" value="1" /> <span><?php echo esc_html( $a['permiso'] ); ?><?php if ( $a['politica'] ) : ?> <a href="<?php echo esc_url( $a['politica'] ); ?>" target="_blank" rel="noopener">Ver política de datos</a><?php endif; ?></span></label>
+		<?php
+		return ob_get_clean();
+	}
+
 	public static function ventana( $id ) {
 		$a   = self::ajustes();
 		$b   = MPTP_Prueba::ajustes();
 		$id  = 'mptp-qr-' . sanitize_html_class( $id );
-		$rot = function ( $t ) {
-			return '<span class="mpq-rot">' . esc_html( $t ) . '</span>';
-		};
 		$copia = function ( $t, $v, $extra ) {
 			return '<div><span>' . esc_html( $t ) . '<strong' . $extra . '>' . esc_html( $v ) . '</strong></span><button type="button" class="mpq-btn" data-mpq-copiar="' . esc_attr( $v ) . '" aria-label="' . esc_attr( 'Copiar ' . strtolower( $t ) ) . '">' . self::icono( 'copiar' ) . '<span>Copiar</span></button></div>';
 		};
@@ -110,15 +141,7 @@ final class MPTP_QR {
 			<form class="mpq-form" novalidate>
 				<div class="mpq-plan"><b data-mpq-plan></b><span><i data-mpq-est></i><em data-mpq-regalo></em></span><output data-mpq-valor></output></div>
 				<div class="mpq-caja">
-					<div class="mpq-datos">
-						<label class="mpq-campo"><?php echo $rot( 'Nombres' ); ?><input type="text" name="nombre" required maxlength="80" autocomplete="name" placeholder="Nombre y apellido" /></label>
-						<label class="mpq-campo"><?php echo $rot( 'Correo electrónico' ); ?><input type="email" name="correo" required maxlength="150" autocomplete="email" placeholder="tu@correo.com" /></label>
-						<div class="mpq-campo"><?php echo $rot( 'Celular' ); ?>
-							<div class="mpq-tel"><span class="mpq-pais"><i aria-hidden="true">+57</i><?php echo self::icono( 'baja' ); ?><select name="pais" aria-label="País"><?php foreach ( MPTP_Prueba::paises() as $p ) : ?><option value="<?php echo esc_attr( $p[1] ); ?>"><?php echo esc_html( ( $p[1] ? '+' . $p[1] . ' ' : '' ) . $p[0] ); ?></option><?php endforeach; ?></select></span><input type="tel" name="tel" required maxlength="20" autocomplete="tel-national" placeholder="300 123 4567" aria-label="Número de celular" /></div>
-						</div>
-						<label class="mpq-campo"><?php echo $rot( 'Granja o empresa' ); ?><input type="text" name="granja" required maxlength="100" autocomplete="organization" placeholder="Nombre" /></label>
-						<label class="mpq-trampa" aria-hidden="true">No llenar<input type="text" name="sitio" tabindex="-1" autocomplete="off" /></label>
-					</div>
+					<?php echo self::datos(); ?>
 					<div class="mpq-pago">
 						<p class="mpq-pc">Escanea el código y escribe el valor.</p><p class="mpq-mo">Paga con esta llave en la app de tu banco:</p>
 						<?php if ( $a['imagen'] ) : ?>
@@ -132,13 +155,14 @@ final class MPTP_QR {
 						<div class="mpq-comp">
 							<span class="mpq-rot mpq-pc">Captura del pago</span>
 							<div class="mpq-suelta" data-mpq-suelta>
-								<button type="button" class="mpq-vacio" data-mpq-arch><?php echo self::icono( 'subir' ); ?><span><b class="mpq-pc">Arrastra, pega o selecciona</b><b class="mpq-mo">Adjuntar la captura del pago</b><small>JPG, PNG o PDF. Máximo 5 MB.</small></span></button>
+								<button type="button" class="mpq-vacio" data-mpq-arch><?php echo self::icono( 'subir' ); ?><span><b class="mpq-pc">Arrastra, pega o selecciona</b><b class="mpq-mo">Adjuntar la captura del pago</b><small class="mpq-pc">JPG, PNG o PDF. Máximo 5 MB.</small><small class="mpq-mo">Desde tu galería de fotos</small></span></button>
 								<div class="mpq-lleno" hidden><img alt="Vista de la captura" /><span></span><button type="button" class="mpq-btn" data-mpq-quitar>Quitar</button></div>
 							</div>
 							<button type="button" class="mpq-btn mpq-cel" data-mpq-cel><?php echo self::icono( 'celular' ); ?><span>Subir desde el celular</span></button>
-							<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden />
+							<button type="button" class="mpq-pdf" data-mpq-pdf>¿Es un PDF? Tócalo aquí</button>
+							<input type="file" accept="image/*,application/pdf" data-mpq-ft hidden /><input type="file" accept="image/*" data-mpq-fi hidden /><input type="file" accept="application/pdf" data-mpq-fp hidden />
 						</div>
-						<label class="mpq-permiso"><input type="checkbox" name="permiso" value="1" /> <span><?php echo esc_html( $b['permiso'] ); ?><?php if ( $b['politica'] ) : ?> <a href="<?php echo esc_url( $b['politica'] ); ?>" target="_blank" rel="noopener">Ver política de datos</a><?php endif; ?></span></label>
+						<?php echo self::permiso( $b ); ?>
 					</div>
 				</div>
 				<div class="mpq-fin">
