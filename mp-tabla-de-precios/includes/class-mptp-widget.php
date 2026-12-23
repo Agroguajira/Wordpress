@@ -1269,15 +1269,19 @@ class MPTP_Widget extends Widget_Base {
 			} elseif ( '' !== $btn && '' !== ( $qr = MPTP_QR::plan( $p ) ) ) {
 				$con_qr = true;
 				echo $this->por_periodo( $variants, function ( $k ) use ( $p, $i, $btn, $show_sel, $name, $period, $qr ) { // phpcs:ignore WordPress.Security.EscapeOutput
+					$pe   = 'm' !== $k && ! empty( $p[ 'price_' . $k ] ) ? ( isset( $p[ 'period_' . $k ] ) ? $p[ 'period_' . $k ] : '' ) : ( 'm' === $k ? $period : '' );
+					$me   = MPTP_QR::meses( $k, $pe, $name );
+					if ( 'profesional' === $qr && 1 === $me ) { // el Profesional no se vende por meses
+						return '<div class="mpt-footer@C@"><span class="mpt-btn mpt-btn-off" aria-disabled="true">' . esc_html__( 'Desde 6 meses', 'mp-tabla-de-precios' ) . '</span></div>';
+					}
 					$link = $this->enlace_periodo( $p, $k, $show_sel )[0];
 					$key  = 'btn_' . $i . '_' . $k;
-					$pe   = 'm' !== $k && ! empty( $p[ 'price_' . $k ] ) ? ( isset( $p[ 'period_' . $k ] ) ? $p[ 'period_' . $k ] : '' ) : ( 'm' === $k ? $period : '' );
 					if ( ! empty( $link['url'] ) ) {
 						$this->add_link_attributes( $key, $link );
 					} else {
 						$this->add_render_attribute( $key, 'href', '#' );
 					}
-					$this->add_render_attribute( $key, [ 'class' => 'mpt-btn', 'role' => 'button', 'aria-haspopup' => 'dialog', 'data-mpt-qr' => $qr, 'data-mpt-meses' => MPTP_QR::meses( $k, $pe, $name ) ] );
+					$this->add_render_attribute( $key, [ 'class' => 'mpt-btn', 'role' => 'button', 'aria-haspopup' => 'dialog', 'data-mpt-qr' => $qr, 'data-mpt-meses' => $me ] );
 					return '<div class="mpt-footer@C@"><a ' . $this->get_render_attribute_string( $key ) . '>' . esc_html( $btn ) . '</a></div>';
 				} );
 			} elseif ( '' !== $btn ) {
