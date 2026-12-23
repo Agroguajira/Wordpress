@@ -37,11 +37,11 @@ class MPTP_Widget extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return [ 'mp-tabla-precios' ];
+		return [ 'mp-tabla-precios', 'mp-pago-qr' ];
 	}
 
 	public function get_script_depends() {
-		return [ 'mp-tabla-precios' ];
+		return [ 'mp-tabla-precios', 'mp-pago-qr' ];
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -138,6 +138,16 @@ class MPTP_Widget extends Widget_Base {
 			'raw'             => MPTP_Prueba::aviso_editor(),
 			'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 			'condition'       => [ 'button_action!' => 'link' ],
+		] );
+
+		$r->add_control( 'qr_plan', [
+			'label'       => __( 'Pago con QR Bre-B', $d ),
+			'description' => __( 'Automático: lo reconoce por el nombre del plan (Estándar, Premium o Profesional). El valor lo da AcuiSuite.', $d ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'auto',
+			'separator'   => 'before',
+			'options'     => [ 'auto' => __( 'Automático', $d ) ] + MPTP_QR::PLANES + [ 'no' => __( 'No usar: abrir el enlace', $d ) ],
+			'condition'   => [ 'button_action!' => 'form' ],
 		] );
 
 		$r->add_control( 'h_price', [
@@ -1103,6 +1113,7 @@ class MPTP_Widget extends Widget_Base {
 		}
 
 		$con_formulario = false;
+		$con_qr         = false;
 
 		echo '<div class="mpt-grid">';
 
@@ -1255,6 +1266,20 @@ class MPTP_Widget extends Widget_Base {
 					echo '<div class="mpt-aviso">Revisa los correos del formulario: hay alguno que no es válido o pasan de 10.</div>';
 				}
 				echo '</div>';
+			} elseif ( '' !== $btn && '' !== ( $qr = MPTP_QR::plan( $p ) ) ) {
+				$con_qr = true;
+				echo $this->por_periodo( $variants, function ( $k ) use ( $p, $i, $btn, $show_sel, $name, $period, $qr ) { // phpcs:ignore WordPress.Security.EscapeOutput
+					$link = $this->enlace_periodo( $p, $k, $show_sel )[0];
+					$key  = 'btn_' . $i . '_' . $k;
+					$pe   = 'm' !== $k && ! empty( $p[ 'price_' . $k ] ) ? ( isset( $p[ 'period_' . $k ] ) ? $p[ 'period_' . $k ] : '' ) : ( 'm' === $k ? $period : '' );
+					if ( ! empty( $link['url'] ) ) {
+						$this->add_link_attributes( $key, $link );
+					} else {
+						$this->add_render_attribute( $key, 'href', '#' );
+					}
+					$this->add_render_attribute( $key, [ 'class' => 'mpt-btn', 'role' => 'button', 'aria-haspopup' => 'dialog', 'data-mpt-qr' => $qr, 'data-mpt-meses' => MPTP_QR::meses( $k, $pe, $name ) ] );
+					return '<div class="mpt-footer@C@"><a ' . $this->get_render_attribute_string( $key ) . '>' . esc_html( $btn ) . '</a></div>';
+				} );
 			} elseif ( '' !== $btn ) {
 				echo $this->por_periodo( $variants, function ( $k ) use ( $p, $i, $btn, $show_sel, $edit, $labels ) { // phpcs:ignore WordPress.Security.EscapeOutput
 					list( $link, $falta ) = $this->enlace_periodo( $p, $k, $show_sel );
@@ -1280,6 +1305,9 @@ class MPTP_Widget extends Widget_Base {
 		echo '</div>'; // .mpt-grid
 		if ( $con_formulario ) {
 			echo MPTP_Prueba::ventana( $this->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		if ( $con_qr ) {
+			echo MPTP_QR::ventana( $this->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '</div>'; // .mpt-wrap
 	}

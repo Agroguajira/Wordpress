@@ -3,7 +3,7 @@
  * Plugin Name:       mp Tabla de Precios
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: tablas de precios con tantas columnas como quieras, colores por plan, selector de periodo (mensual, semestral y anual), efectos y muchas opciones de estilo.
- * Version:           1.9.0
+ * Version:           1.10.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPTP_VERSION', '1.9.0' );
+define( 'MPTP_VERSION', '1.10.0' );
 define( 'MPTP_FILE', __FILE__ );
 define( 'MPTP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPTP_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,7 @@ define( 'MPTP_URL', plugin_dir_url( __FILE__ ) );
 require_once MPTP_PATH . 'includes/familia.php';
 require_once MPTP_PATH . 'includes/panel.php';
 require_once MPTP_PATH . 'includes/prueba.php';
+require_once MPTP_PATH . 'includes/qr.php';
 MPTP_Familia::iniciar(
 	[
 		'archivo'     => MPTP_FILE,
@@ -40,6 +41,7 @@ MPTP_Familia::iniciar(
 		'inicio'      => 'mptp_panel_inicio',
 		'pestanas'    => [
 			'pagos'  => [ 'dashicons-money-alt', 'Enlaces de pago', 'mptp_panel_pagos' ],
+			'qr'     => [ 'dashicons-smartphone', 'Pago con QR', [ 'MPTP_QR', 'pestana' ] ],
 			'prueba' => [ 'dashicons-email-alt', 'Prueba gratis', [ 'MPTP_Prueba', 'pestana' ] ],
 		],
 	]
@@ -55,7 +57,7 @@ if ( is_admin() || wp_doing_ajax() ) {
 		'version'   => MPTP_VERSION,
 		'constante' => 'MPTP_VERSION',
 		'dominio'   => 'mp-tabla-de-precios',
-		'archivos'  => [ 'readme.txt', 'includes/class-mptp-widget.php', 'includes/mp-actualizar.php', 'includes/familia.php', 'includes/prueba.php', 'assets/css/mp-tabla-precios.css', 'assets/js/mp-tabla-precios.js' ],
+		'archivos'  => [ 'readme.txt', 'includes/class-mptp-widget.php', 'includes/mp-actualizar.php', 'includes/familia.php', 'includes/prueba.php', 'includes/qr.php', 'assets/css/mp-tabla-precios.css', 'assets/css/mp-pago-qr.css', 'assets/js/mp-tabla-precios.js', 'assets/js/mp-pago-qr.js', 'assets/js/qrcode.js' ],
 	] );
 }
 
@@ -109,10 +111,12 @@ final class MP_Tabla_Precios {
 
 	public function register_styles() {
 		wp_register_style( 'mp-tabla-precios', MPTP_URL . 'assets/css/mp-tabla-precios.css', [], MPTP_VERSION );
+		wp_register_style( 'mp-pago-qr', MPTP_URL . 'assets/css/mp-pago-qr.css', [], MPTP_VERSION );
 	}
 
 	public function register_scripts() {
 		wp_register_script( 'mp-tabla-precios', MPTP_URL . 'assets/js/mp-tabla-precios.js', [ 'jquery' ], MPTP_VERSION, true );
+		wp_register_script( 'mp-pago-qr', MPTP_URL . 'assets/js/mp-pago-qr.js', [], MPTP_VERSION, true );
 	}
 
 	public function register_widgets( $widgets_manager ) {

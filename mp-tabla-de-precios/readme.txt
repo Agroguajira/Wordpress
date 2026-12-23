@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -17,11 +17,21 @@ Características: una por línea; empieza con "-" para marcarla como no incluida
 Novedades 1.2.0: borde por plan y general, tipo de relleno (degradado / sólido / sin relleno); si se quitan los colores de un plan ya no se aplican colores predefinidos.
 Novedades 1.2.1: colores del botón independientes por plan (fondo, texto y hover).
 
-Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, Prueba gratis y Actualizaciones).
+Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, Pago con QR, Prueba gratis y Actualizaciones).
 
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.10.0 =
+* Pago con QR Bre-B en Estándar, Premium y Profesional: el botón abre un formulario con el plan y su valor ya puestos. El cliente no puede cambiar el valor.
+* Trae el QR oficial de Bancolombia, la llave para copiar, el valor para copiar y el comprobante (captura, foto o PDF, hasta 5 MB).
+* El pago llega a AcuiSuite, en Panel > Pagos en línea, como "Por verificar". Necesita AcuiSuite 1.5.127 o más nueva; mientras no esté instalada, los botones abren el enlace de pago de siempre.
+* Subir la captura desde el celular: un segundo código, aparte del de pago, abre una página sencilla en el celular y la captura aparece sola en el formulario del computador. Sirve una vez y vence a los 30 minutos.
+* Sin captura o con datos faltantes el formulario no sigue y señala todo lo que falta.
+* Incluye QR Code Generator for JavaScript, de Kazuhiko Arase (licencia MIT).
+* Wompi sigue como otra opción dentro del formulario.
+* Nueva pestaña "Pago con QR": encender o apagar, llave, imagen del QR y prueba de conexión.
 
 = 1.9.0 =
 * Título y etiqueta de cada plan: color y tamaño del título, y color del texto y del fondo de la etiqueta de arriba, plan por plan.
