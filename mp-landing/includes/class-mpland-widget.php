@@ -17,6 +17,9 @@ class MPLAND_Widget extends Widget_Base {
 	/** Evita que una plantilla con este mismo widget en su banner se llame a sí misma sin fin. */
 	private static $en_banner = false;
 
+	/** Verdadero si algún botón lleva a #prueba-gratis: entonces se agrega el formulario de mp Tabla de Precios. */
+	private $con_formulario = false;
+
 	public function get_name() {
 		return 'mp_landing';
 	}
@@ -485,7 +488,13 @@ class MPLAND_Widget extends Widget_Base {
 			'default'     => $items,
 		] );
 		$this->texto( $this, 'demo_boton', 'Texto del botón', 'Solicita una demostración', [ 'separator' => 'before' ] );
-		$this->enlace( $this, 'demo_link', 'Enlace del botón', '/#prueba-gratis', [ 'description' => 'Con #prueba-gratis abre el formulario de mp Tabla de Precios si su tabla está en esta misma página.' ] );
+		$this->enlace( $this, 'demo_link', 'Enlace del botón', '/#prueba-gratis', [ 'description' => 'Con #prueba-gratis abre aquí mismo el formulario de prueba gratis de mp Tabla de Precios. Ese plugin debe estar activo; la tabla no tiene que estar en esta página.' ] );
+		$this->add_control( 'demo_color', [
+			'label'   => 'Color del formulario',
+			'type'    => Controls_Manager::COLOR,
+			'default' => '#FB7316',
+			'global'  => [ 'active' => false ],
+		] );
 		$this->interruptor( $this, 'ben_peces', 'Mostrar los peces de adorno' );
 		$this->end_controls_section();
 	}
@@ -603,7 +612,30 @@ class MPLAND_Widget extends Widget_Base {
 			return '';
 		}
 		$this->add_link_attributes( $clave, $link );
+		if ( self::es_prueba( $link['url'] ) && self::hay_formulario() ) {
+			$this->con_formulario = true;
+			$this->add_render_attribute( $clave, 'data-mpt-prueba', 'mp Landing' ); // Así figura el origen en la solicitud.
+			$this->add_render_attribute( $clave, 'aria-haspopup', 'dialog' );
+		}
 		return $this->get_render_attribute_string( $clave );
+	}
+
+	private static function es_prueba( $url ) {
+		return is_string( $url ) && (bool) preg_match( '/#prueba-gratis$/', trim( $url ) );
+	}
+
+	/** ¿Está activo mp Tabla de Precios con su formulario de prueba gratis? */
+	private static function hay_formulario() {
+		return is_callable( [ 'MPTP_Prueba', 'ventana' ] ) && wp_script_is( 'mp-pago-qr', 'registered' );
+	}
+
+	/** El formulario de mp Tabla de Precios, con sus textos, correos y envío. Aquí solo se elige el color. */
+	private function sale_formulario( $s ) {
+		wp_enqueue_style( 'mp-pago-qr' );
+		wp_enqueue_script( 'mp-pago-qr' );
+		// Estas clases son las que lee mp-pago-qr.js para pintar la ventana.
+		echo '<div class="mpt-wrap" style="display:contents;--mpt-ventana:' . esc_attr( self::tono( $s, 'demo_color', '#FB7316' ) ) . '"><div class="mpt-grid" data-mpt-ventana="otro" style="display:none"></div>'
+			. \MPTP_Prueba::ventana( 'landing-' . $this->get_id() ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
 	private function boton( $texto, $link, $clave, $ajuste, $clase = '' ) {
@@ -677,6 +709,7 @@ class MPLAND_Widget extends Widget_Base {
 	/* ------------------------------------------------------------------ */
 	protected function render() {
 		$s      = $this->get_settings_for_display();
+		$this->con_formulario = false;
 		$clases = 'mpl';
 		$clases .= self::si( $s, 'letra_propia' ) ? ' mpl-noto' : '';
 		$clases .= self::si( $s, 'todo_ancho' ) ? ' mpl-todo' : '';
@@ -710,7 +743,11 @@ class MPLAND_Widget extends Widget_Base {
 		if ( self::si( $s, 'ver_beneficios' ) ) {
 			$this->sale_beneficios( $s );
 		}
-		echo '</div></div>';
+		echo '</div>';
+		if ( $this->con_formulario && ! self::editando() ) {
+			$this->sale_formulario( $s );
+		}
+		echo '</div>';
 	}
 
 	private function sale_banner( $s ) {
@@ -741,6 +778,9 @@ class MPLAND_Widget extends Widget_Base {
 				}
 				$at = $h ? $this->href( isset( $s['banner_link'] ) ? $s['banner_link'] : [], 'banner' ) : '';
 				$h  = $at ? '<a ' . $at . '>' . $h . '</a>' : $h;
+		}
+		if ( false !== strpos( (string) $h, '#prueba-gratis"' ) && self::hay_formulario() ) {
+			$this->con_formulario = true;
 		}
 		if ( '' !== trim( (string) $h ) ) {
 			echo '<div class="mpl-banner">' . $h . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -904,6 +944,9 @@ class MPLAND_Widget extends Widget_Base {
 			. $this->boton( self::v( $s, 'demo_boton' ), isset( $s['demo_link'] ) ? $s['demo_link'] : [], 'demo', 'demo_boton', 'mpl-demo' )
 			. ( self::si( $s, 'ben_peces' ) ? $peces : '' )
 			. '</div></div></section>';
+		if ( self::editando() && self::es_prueba( isset( $s['demo_link']['url'] ) ? $s['demo_link']['url'] : '' ) && ! self::hay_formulario() ) {
+			echo '<p class="mpl-aviso-ed">El botón de demostración no abrirá el formulario: activa el plugin mp Tabla de Precios. Los visitantes no ven este aviso.</p>';
+		}
 	}
 	// phpcs:enable
 }

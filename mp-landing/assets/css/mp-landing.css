@@ -165,6 +165,8 @@ body:has(.mpl-todo){overflow-x:clip}
 .mpl-peces{flex:none;width:112px;color:#6cc6ff;opacity:.55}
 .mpl .mpl-demo{min-height:52px;padding:11px 40px;border:2px solid #fff;border-radius:99px;font-size:clamp(17px,2cqi,22px);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.2)) var(--mpl-verde)}
 
+.mpl .mpl-aviso-ed{margin:0;padding:10px 16px;background:#fff4e0;color:#7a4300;text-align:center;font-size:14px}
+
 /* Tablet */
 @container mpl (max-width:900px){
 	.mpl-dif{grid-template-columns:1fr;gap:14px}
