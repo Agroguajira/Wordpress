@@ -10,8 +10,8 @@
  * Author URI:        https://agroindustrialesdelaguajira.com/
  * Text Domain:       mp-landing
  * Domain Path:       /languages
- * Elementor tested up to: 3.25.0
- * Elementor Pro tested up to: 3.25.0
+ * Elementor tested up to: 4.4.4
+ * Elementor Pro tested up to: 4.4.4
  * License:           GPL-2.0-or-later
  * Update URI:        https://github.com/Agroguajira/wordpress
  *
