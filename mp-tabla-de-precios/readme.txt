@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.13.0
+Stable tag: 1.14.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,11 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.14.0 =
+* Las ventanas de pago y de demo salen con el color del plan que toca el cliente: encabezado, botones, bordes y enlaces.
+* Nueva opción en Elementor: Estilo > Ventana de pago y de demo > Color de la ventana, con Color del plan, Azul original y Otro color.
+* Los colores claros, como el naranja y el verde, se oscurecen lo necesario para que se lea la letra blanca. El QR oficial no cambia.
 
 = 1.13.0 =
 * La demo de 7 días es de AcuiSuite: la ventana trae su logo y dice qué incluye, una granja de demostración con 6 estanques, 4 especies y alertas reales.

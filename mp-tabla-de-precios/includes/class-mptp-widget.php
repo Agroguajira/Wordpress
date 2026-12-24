@@ -887,6 +887,29 @@ class MPTP_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* ============ ESTILO: INSIGNIA ============ */
+		$this->start_controls_section( 'section_style_ventana', [
+			'label' => __( 'Ventana de pago y de demo', $d ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+		$this->add_control( 'ventana_color', [
+			'label'       => __( 'Color de la ventana', $d ),
+			'description' => __( 'Color del plan: toma el del título; si es gris o negro, el del borde, la etiqueta o el botón. Si es muy claro, se oscurece para que se lea la letra blanca. Se ve en la página publicada.', $d ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'plan',
+			'options'     => [
+				'plan' => __( 'Color del plan', $d ),
+				'azul' => __( 'Azul original', $d ),
+				'otro' => __( 'Otro color', $d ),
+			],
+		] );
+		$this->add_control( 'ventana_otro', [
+			'label'     => __( 'Otro color', $d ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mpt-wrap' => '--mpt-ventana: {{VALUE}};' ],
+			'condition' => [ 'ventana_color' => 'otro' ],
+		] );
+		$this->end_controls_section();
+
 		$this->start_controls_section( 'section_style_badge', [
 			'label' => __( 'Insignia', $d ),
 			'tab'   => Controls_Manager::TAB_STYLE,
@@ -1114,8 +1137,9 @@ class MPTP_Widget extends Widget_Base {
 
 		$con_formulario = false;
 		$con_qr         = false;
+		$ventana        = isset( $s['ventana_color'] ) && in_array( $s['ventana_color'], [ 'azul', 'otro' ], true ) ? $s['ventana_color'] : 'plan';
 
-		echo '<div class="mpt-grid">';
+		echo '<div class="mpt-grid" data-mpt-ventana="' . esc_attr( $ventana ) . '">';
 
 		foreach ( $plans as $i => $p ) {
 			if ( 'yes' !== ( isset( $p['show_plan'] ) ? $p['show_plan'] : 'yes' ) ) {

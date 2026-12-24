@@ -1,5 +1,5 @@
 /* MP tabla de precios — ventana de pago con QR Bre-B. La clase va doble para ganarle a los estilos del tema. */
-.mpq.mpq { --az: #0a4fc4; --ti: #0b1a4a; --su: #45506e; --bo: #8b9ab8; box-sizing: border-box; width: min(820px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: #fff; color: var(--ti); font-size: 15px; line-height: 1.4; text-align: left; box-shadow: 0 18px 50px rgba(0, 0, 0, .4); }
+.mpq.mpq { --az: #0a4fc4; --az-o: #083f9e; --az-1: #f6f9fe; --az-2: #e3eeff; --az-3: #dcebff; --ti: #0b1a4a; --su: #45506e; --bo: #8b9ab8; box-sizing: border-box; width: min(820px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: #fff; color: var(--ti); font-size: 15px; line-height: 1.4; text-align: left; box-shadow: 0 18px 50px rgba(0, 0, 0, .4); }
 .mpq.mpq[open] { display: flex; flex-direction: column; }
 .mpq::backdrop { background: rgba(6, 16, 40, .7); }
 html:has(.mpq[open]) { overflow: hidden; }
@@ -47,9 +47,9 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq.mpq input.mpq-mal, .mpq.mpq .mpq-suelta.mpq-mal { border-color: #c80000; background-color: #fff5f5; }
 
 .mpq.mpq .mpq-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: auto; height: 36px; min-width: 0; min-height: 0; margin: 0; padding: 0 14px; border: 1px solid var(--az); border-radius: 8px; background: #fff; color: var(--az); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: 0; text-decoration: none; text-transform: none; white-space: nowrap; box-shadow: none; cursor: pointer; }
-.mpq.mpq .mpq-btn:hover { background: #e3eeff; color: var(--az); }
+.mpq.mpq .mpq-btn:hover { background: var(--az-2); color: var(--az); }
 .mpq.mpq .mpq-btn.mpq-az { background: var(--az); color: #fff; }
-.mpq.mpq .mpq-btn.mpq-az:hover { background: #083f9e; color: #fff; }
+.mpq.mpq .mpq-btn.mpq-az:hover { background: var(--az-o); color: #fff; }
 .mpq.mpq .mpq-btn:disabled { opacity: .65; cursor: default; }
 .mpq.mpq :is(.mpq-btn, a, .mpq-vacio):focus-visible { outline: 3px solid var(--ti); outline-offset: 2px; }
 .mpq.mpq .mpq-x:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
@@ -57,7 +57,7 @@ html:has(.mpq[open]) { overflow: hidden; }
 /* el QR es un recorte de la imagen oficial de Bancolombia (1196 x 2131; el cuadro blanco va de 88,542 a 1107,1560) */
 .mpq.mpq .mpq-qr { display: block; width: 248px; height: 248px; max-width: none; margin: 8px 0 10px; border: 1px solid #d5deec; border-radius: 10px; background-color: #fff; object-fit: contain; box-shadow: none; }
 .mpq.mpq .mpq-of { --k: calc(248 / 1019); background: #fff url("../img/qr-bre-b.webp?v=1") calc(var(--k) * -88px) calc(var(--k) * -542px) / calc(var(--k) * 1196px) no-repeat; }
-.mpq.mpq .mpq-dato { border: 1px solid #c3cde0; border-radius: 10px; background: #f6f9fe; }
+.mpq.mpq .mpq-dato { border: 1px solid #c3cde0; border-radius: 10px; background: var(--az-1); }
 .mpq.mpq .mpq-dato > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px 7px 12px; }
 .mpq.mpq .mpq-dato > div + div { border-top: 1px solid #dbe3f0; }
 .mpq.mpq .mpq-dato > div > span { min-width: 0; color: var(--su); font-size: 12.5px; line-height: 1.25; }
@@ -66,7 +66,7 @@ html:has(.mpq[open]) { overflow: hidden; }
 
 .mpq.mpq .mpq-comp { display: flex; flex: 1; flex-direction: column; }
 .mpq.mpq .mpq-suelta { display: flex; flex: 1; min-height: 56px; border: 1.5px dashed var(--bo); border-radius: 8px; background: #fff; }
-.mpq.mpq .mpq-suelta.mpq-sobre { border-color: var(--az); background: #dcebff; }
+.mpq.mpq .mpq-suelta.mpq-sobre { border-color: var(--az); background: var(--az-3); }
 .mpq.mpq .mpq-vacio { display: flex; flex: 1; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 0; margin: 0; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: var(--az); font-family: inherit; font-size: 14px; font-weight: 400; line-height: 1.35; letter-spacing: normal; text-align: left; text-transform: none; box-shadow: none; cursor: pointer; }
 .mpq.mpq .mpq-vacio b { font-weight: 700; }
 .mpq.mpq .mpq-vacio small { display: block; color: #56617d; font-size: 12.5px; }
@@ -84,7 +84,7 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq.mpq .mpq-error { margin: 0 0 8px; color: #a31212; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .mpq.mpq .mpq-enviar { width: 100%; height: 40px; font-size: 15px; }
 .mpq.mpq .mpq-otra { margin: 8px 0 0; font-size: 13.5px; text-align: center; }
-.mpq.mpq .mpq-cred { flex: none; padding: 6px 12px; border-top: 1px solid #dbe3f0; background: #f6f9fe; color: #56617d; font-size: 12px; text-align: center; }
+.mpq.mpq .mpq-cred { flex: none; padding: 6px 12px; border-top: 1px solid #dbe3f0; background: var(--az-1); color: #56617d; font-size: 12px; text-align: center; }
 .mpq.mpq .mpq-cred b { font-weight: 600; }
 
 .mpq.mpq .mpq-listo, .mpq.mpq .mpq-falla { width: min(500px, 100%); margin: 0 auto; padding: 28px 22px; overflow: auto; font-size: 16px; text-align: center; outline: none; }
@@ -107,18 +107,18 @@ html:has(.mpq[open]) { overflow: hidden; }
 .mpq-dos::backdrop { background: rgba(6, 16, 40, .75); }
 .mpq.mpq .mpq-dos h4 { margin: 4px 48px 6px; padding: 0; color: var(--ti); font-size: 22px; font-weight: 800; line-height: 1.2; text-transform: none; outline: none; }
 .mpq.mpq .mpq-dos p { margin: 0 0 10px; }
-.mpq.mpq .mpq-dos .mpq-x { position: absolute; top: 10px; right: 10px; background: #e6eefb; color: var(--ti); }
+.mpq.mpq .mpq-dos .mpq-x { position: absolute; top: 10px; right: 10px; background: var(--az-2); color: var(--ti); }
 .mpq.mpq .mpq-dos .mpq-x:focus-visible { outline-color: var(--ti); }
 .mpq.mpq .mpq-ojo { display: inline-block; padding: 4px 14px; border-radius: 99px; background: #fff1cc; color: #5c3d00; font-weight: 700; }
 .mpq.mpq .mpq-cod { display: flex; align-items: center; justify-content: center; width: 230px; height: 230px; margin: 0 auto 8px; background: #fff; }
 .mpq.mpq .mpq-cod svg { width: 100%; height: 100%; }
 .mpq.mpq .mpq-dos ol { display: inline-block; margin: 0 0 10px; padding: 0 0 0 22px; text-align: left; }
 .mpq.mpq .mpq-dos li { margin: 0 0 3px; }
-.mpq.mpq .mpq-esp { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 10px; background: #eaf3ff; font-weight: 700; }
-.mpq.mpq .mpq-esp i { width: 18px; height: 18px; border: 3px solid #b5cdf3; border-top-color: var(--az); border-radius: 50%; animation: mpq-gira 1s linear infinite; }
+.mpq.mpq .mpq-esp { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 10px; background: var(--az-2); font-weight: 700; }
+.mpq.mpq .mpq-esp i { width: 18px; height: 18px; border: 3px solid var(--az-3); border-top-color: var(--az); border-radius: 50%; animation: mpq-gira 1s linear infinite; }
 @keyframes mpq-gira { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .mpq.mpq .mpq-esp i { animation: none; } }
-.mpq.mpq .mpq-dos .mpq-x:hover { background: #cfdef8; }
+.mpq.mpq .mpq-dos .mpq-x:hover { background: var(--az-3); }
 .mpq.mpq .mpq-bots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .mpq.mpq .mpq-bots .mpq-btn { flex: 1 1 auto; }
 
