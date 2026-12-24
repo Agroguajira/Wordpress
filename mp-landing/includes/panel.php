@@ -26,7 +26,8 @@ function mpland_panel_inicio() {
 			<li>Abre una página con Elementor.</li>
 			<li>Busca el widget <strong>«MP Landing»</strong> en la categoría <strong>MP Widgets</strong> y arrástralo. La página aparece completa, con los textos y las imágenes de AcuiSoft.</li>
 			<li>En <strong>Secciones visibles</strong> eliges qué partes se muestran.</li>
-			<li>En cada sección cambias textos, imágenes, botones y enlaces.</li>
+			<li>Para cambiar un texto, haz clic sobre él en la página y escribe. También está todo en el panel izquierdo, en la pestaña <strong>Contenido</strong>: textos, imágenes, íconos, listas, botones y enlaces.</li>
+			<li>La ventana de AcuiSuite del portátil se cambia en <strong>Contenido › Ventana de AcuiSuite</strong>. Si prefieres una captura, elige «Una imagen» en <strong>Soluciones principales › Pantalla del portátil</strong>.</li>
 			<li>En la pestaña <strong>Estilo</strong> del widget ajustas colores, letra, anchos y espacios.</li>
 		</ol>
 	</div>
