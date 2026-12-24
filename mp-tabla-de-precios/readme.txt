@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,12 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.13.0 =
+* La demo de 7 días es de AcuiSuite: la ventana trae su logo y dice qué incluye, una granja de demostración con 6 estanques, 4 especies y alertas reales.
+* Al enviarla, le dice al cliente que recibirá por correo la dirección, el usuario y la contraseña.
+* Los textos que ya habías cambiado en la pestaña Prueba gratis se conservan. Solo se cambian los de fábrica.
+* Va con AcuiSuite 1.5.130, donde se activa con un solo toque.
 
 = 1.12.0 =
 * Corregido: al tocar "He realizado el pago" salía "No se pudo enviar" y se borraban los datos, aunque el pago sí había llegado a AcuiSuite. Ahora el aviso dice si falló la conexión o si el servidor no lo aceptó.

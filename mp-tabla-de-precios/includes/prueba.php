@@ -48,10 +48,10 @@ final class MPTP_Prueba {
 	public static function predeterminados() {
 		return [
 			'correos'  => [],
-			'titulo'   => 'Prueba gratis de 7 días',
-			'texto'    => 'Acceso completo y hasta 6 estanques. Los 7 días empiezan cuando activemos tu cuenta.',
+			'titulo'   => 'Demo de AcuiSuite, 7 días gratis',
+			'texto'    => 'Acceso completo, con una granja de demostración lista para usar: 6 estanques, 4 especies y alertas reales.',
 			'boton'    => 'Enviar solicitud',
-			'exito'    => 'Te avisaremos por correo cuando tu cuenta esté activa.',
+			'exito'    => 'Al activar tu cuenta te enviamos por correo la dirección, el usuario y la contraseña.',
 			'permiso'  => 'Autorizo el tratamiento de mis datos para gestionar esta solicitud.',
 			'politica' => '',
 			'logo'     => '',
@@ -69,13 +69,13 @@ final class MPTP_Prueba {
 		}
 		// Textos de fábrica de versiones anteriores que quedaron guardados: se cambian por los de ahora.
 		$viejos = [
-			'boton'  => 'Solicitar prueba',
-			'titulo' => 'Solicita tu prueba gratis',
-			'texto'  => 'Déjanos tus datos y te contactamos para activar tu período de prueba.',
-			'exito'  => '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.',
+			'boton'  => [ 'Solicitar prueba' ],
+			'titulo' => [ 'Solicita tu prueba gratis', 'Prueba gratis de 7 días' ],
+			'texto'  => [ 'Déjanos tus datos y te contactamos para activar tu período de prueba.', 'Acceso completo y hasta 6 estanques. Los 7 días empiezan cuando activemos tu cuenta.' ],
+			'exito'  => [ '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.', 'Te avisaremos por correo cuando tu cuenta esté activa.' ],
 		];
 		foreach ( $viejos as $k => $v ) {
-			if ( $v === $o[ $k ] ) {
+			if ( in_array( $o[ $k ], $v, true ) ) {
 				$o[ $k ] = self::predeterminados()[ $k ];
 			}
 		}
@@ -212,7 +212,7 @@ final class MPTP_Prueba {
 	public static function ventana( $id ) {
 		$a    = self::ajustes();
 		$id   = 'mptp-prueba-' . sanitize_html_class( $id );
-		$logo = $a['logo'] ? $a['logo'] : MPTP_URL . 'assets/img/acuisoft-fish.png';
+		$logo = $a['logo'] ? $a['logo'] : MPTP_URL . 'assets/img/acuisuite.png';
 		// phpcs:disable WordPress.Security.EscapeOutput -- Íconos y marcas fijas; los datos ya van escapados.
 		ob_start();
 		?>
@@ -329,9 +329,9 @@ final class MPTP_Prueba {
 
 	/** Un correo por destinatario: si una dirección falla, las demás lo reciben. Devuelve cuántos aceptó el servidor. */
 	private static function enviar( $destinos, $d ) {
-		$asunto = 'Solicitud de prueba gratis: ' . $d['nombre'];
+		$asunto = 'Solicitud de la demo de AcuiSuite: ' . $d['nombre'];
 		$lineas = [
-			'Nueva solicitud de período de prueba desde ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '.',
+			'Nueva solicitud de la demo de 7 días desde ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '.',
 			'',
 			'Plan: ' . ( '' !== $d['plan'] ? $d['plan'] : '(sin nombre)' ),
 			'Nombre: ' . $d['nombre'],
@@ -479,7 +479,7 @@ final class MPTP_Prueba {
 						'exito'    => [ 'Mensaje al terminar', 'area', '' ],
 						'permiso'  => [ 'Autorización de datos', 'text', 'La persona debe marcar esta casilla para enviar.' ],
 						'politica' => [ 'Enlace a la política de datos (opcional)', 'url', 'Si lo llenas, aparece «Ver política de datos» junto a la casilla.' ],
-						'logo'     => [ 'Logo del formulario (opcional)', 'url', 'Pega la dirección de una imagen de Medios. Vacío: se usa el logo de AcuiSoft Fish.' ],
+						'logo'     => [ 'Logo del formulario (opcional)', 'url', 'Pega la dirección de una imagen de Medios. Vacío: se usa el logo de AcuiSuite.' ],
 					];
 					foreach ( $campos as $k => $c ) :
 						?>
