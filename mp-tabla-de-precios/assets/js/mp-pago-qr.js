@@ -51,7 +51,6 @@
 		var p = x.getImageData(0, 0, 1, 1).data; return p[3] > 200 ? [p[0], p[1], p[2]] : null;
 	}
 	function vivo(p) { return p && Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2]) > 50; } // gris, blanco y negro no cuentan como color del plan
-	function luz(p) { var l = p.map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; }
 	function delPlan(b) {
 		var p = b.closest('.mpt-plan'), L = [], css = function (s, k) { var e = s ? p.querySelector(s) : p; if (e) { L.push(getComputedStyle(e)[k]); } };
 		if (!p) { return null; }
@@ -65,8 +64,9 @@
 			if (modo === 'otro') { p = rgb(getComputedStyle(w).getPropertyValue('--mpt-ventana')); }
 			else if (modo === 'plan') { p = delPlan(btn.closest('.mpt-plan') ? btn : w.querySelector('[data-mpt-prueba]') || btn); }
 		} catch (e) { p = null; }
-		// la letra blanca se tiene que leer encima: se oscurece hasta llegar a un contraste de 4,5
-		for (var i = 0; p && i < 60 && 1.05 / (luz(p) + .05) < 4.6; i++) { p = p.map(function (v) { return Math.round(v * .97); }); }
+		// el color va exacto; solo se oscurece lo que se pida en Elementor
+		var o = p ? Math.min(40, Math.max(0, parseFloat(g.getAttribute('data-mpt-oscurecer')) || 0)) : 0;
+		if (o) { p = p.map(function (v) { return Math.round(v * (1 - o / 100)); }); }
 		var claro = function (n) { return 'rgb(' + p.map(function (v) { return Math.round(255 - (255 - v) * n); }).join(',') + ')'; };
 		var V = p ? { az: claro(1), 'az-o': 'rgb(' + p.map(function (v) { return Math.round(v * .82); }).join(',') + ')', 'az-1': claro(.04), 'az-2': claro(.11), 'az-3': claro(.17) } : {};
 		['az', 'az-o', 'az-1', 'az-2', 'az-3'].forEach(function (k) { if (V[k]) { d.style.setProperty('--' + k, V[k]); } else { d.style.removeProperty('--' + k); } });
