@@ -10,6 +10,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 | mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.5 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.5.zip`](dist/mp-chat-acuisoft-2.3.5.zip) |
 | mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.5 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.5.zip`](dist/mp-equipo-1.7.5.zip) |
 | mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.5 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.5.zip`](dist/mp-imagen-descripcion-1.5.5.zip) |
+| mp Landing (página de presentación para Elementor: espacio para banner, soluciones, tabla de diferencias, ecosistema y beneficios) | 1.0.0 | [`mp-landing/`](mp-landing/) | [`dist/mp-landing-1.0.0.zip`](dist/mp-landing-1.0.0.zip) |
 
 ## Instalar un plugin
 
@@ -31,7 +32,7 @@ Estándar para todos los plugins y aplicativos de este repositorio. Los archivos
 | AG a color | [`ag-color.svg`](marca/ag-color.svg) | Usos libres de marca. |
 | Logo propio de cada plugin | `marca/{plugin}-logo.svg` + PNG de 128 y 256 px | Cabecera del panel del plugin (64 px) e ícono en la pantalla de actualizaciones (`icons` 1x, 2x y svg). Misma pieza de rompecabezas de plugin, con el color y el símbolo de cada plugin. |
 
-Logos de plugin existentes (PNG de 512, 256 y 128 px): [mp Slider](marca/mp-slider-logo.png), [mp Tabla de Precios](marca/mp-tabla-de-precios-logo.png), [mp Categorías](marca/mp-categorias-logo.png), [mp Equipo](marca/mp-equipo-logo.png), [mp Imagen Descripción](marca/mp-imagen-descripcion-logo.png) y [AcuiSuite](marca/acuisuite-logo.svg). mp-Chat AcuiSoft aún no tiene logo propio (usa el de la familia). Logo general de la familia de plugins (con el texto «Plugins para WordPress»): [`plugins-ag-wordpress.png`](marca/plugins-ag-wordpress.png) (512, 256 y 128 px). En la barra lateral se usa solo la silueta AG (`ag-menu.svg`), porque a 20 px el texto no se lee. Los plugins con el kit de `herramientas/familia/` toman su logo de `marca/` al ejecutar `aplicar.py`. Cada plugin copia los archivos que usa a su propia carpeta (por ejemplo `assets/images/`), porque se instala por separado.
+Logos de plugin existentes (PNG de 512, 256 y 128 px): [mp Slider](marca/mp-slider-logo.png), [mp Tabla de Precios](marca/mp-tabla-de-precios-logo.png), [mp Categorías](marca/mp-categorias-logo.png), [mp Equipo](marca/mp-equipo-logo.png), [mp Imagen Descripción](marca/mp-imagen-descripcion-logo.png), [mp Landing](marca/mp-landing-logo.png) y [AcuiSuite](marca/acuisuite-logo.svg). mp-Chat AcuiSoft aún no tiene logo propio (usa el de la familia). Logo general de la familia de plugins (con el texto «Plugins para WordPress»): [`plugins-ag-wordpress.png`](marca/plugins-ag-wordpress.png) (512, 256 y 128 px). En la barra lateral se usa solo la silueta AG (`ag-menu.svg`), porque a 20 px el texto no se lee. Los plugins con el kit de `herramientas/familia/` toman su logo de `marca/` al ejecutar `aplicar.py`. Cada plugin copia los archivos que usa a su propia carpeta (por ejemplo `assets/images/`), porque se instala por separado.
 
 ## Actualizaciones automáticas
 
@@ -46,7 +47,7 @@ Para publicar una versión nueva: sube el número en `Version:` de `mp-slider/mp
 
 ### Kit común de la familia
 
-Los plugins mp Tabla de Precios, mp Categorías, mp-Chat AcuiSoft, mp Equipo y mp Imagen Descripción comparten el kit de `herramientas/familia/` (créditos con el logo de la familia AG + WordPress, actualizador desde GitHub, panel en pestañas, globo en el menú). Cada plugin lleva su copia en `includes/familia.php` y `assets/familia/`, con su propio prefijo de clase para que convivan en el mismo sitio.
+Los plugins mp Tabla de Precios, mp Categorías, mp-Chat AcuiSoft, mp Equipo, mp Imagen Descripción y mp Landing comparten el kit de `herramientas/familia/` (créditos con el logo de la familia AG + WordPress, actualizador desde GitHub, panel en pestañas, globo en el menú). Cada plugin lleva su copia en `includes/familia.php` y `assets/familia/`, con su propio prefijo de clase para que convivan en el mismo sitio.
 
 - Para cambiar el kit: edita `herramientas/familia/` y ejecuta `python3 herramientas/familia/aplicar.py`.
 - Para publicar una versión: sube `Version:` y la constante de versión del archivo principal, añade la entrada en el Changelog/Cambios de `readme.txt` y ejecuta `python3 herramientas/empaquetar-plugin.py <carpeta> <nombre-del-zip>` (por ejemplo `mi-equipo mp-equipo`). El script crea `dist/<nombre>-<versión>.zip` y conserva solo los 3 últimos de ese plugin. Sube todo en el mismo commit en `main`.

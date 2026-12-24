@@ -20,6 +20,7 @@ PLUGINS = {
     'mp-chat': 'MPCHAT',
     'mi-equipo': 'MPEQ',
     'mp-imagen-descripcion': 'MPID',
+    'mp-landing': 'MPLAND',
 }
 # carpeta del plugin: nombre de su logo en marca/
 LOGOS = {'mi-servicios': 'mp-categorias', 'mi-equipo': 'mp-equipo', 'mp-chat': 'acuiboot'}
