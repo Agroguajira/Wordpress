@@ -43,7 +43,8 @@ function mpland_panel_inicio() {
 	</div>
 	<div class="agf-tarjeta">
 		<h2>Botón «Solicita una demostración»</h2>
-		<p>Trae el enlace <code>/#prueba-gratis</code>. Si la página también tiene la tabla de <strong>mp Tabla de Precios</strong>, el botón abre su formulario de prueba gratis. Si no la tiene, lleva a la página de inicio. Puedes cambiar el enlace en <strong>Contenido › Beneficios y demostración</strong>.</p>
+		<p>Con el enlace <code>#prueba-gratis</code>, el botón abre en la misma página el formulario de prueba gratis de <strong>mp Tabla de Precios</strong>. Ese plugin debe estar activo, pero la tabla no tiene que estar en la página. También sirve en los demás botones de la landing.</p>
+		<p>El enlace y el color del formulario se cambian en <strong>Contenido › Beneficios y demostración</strong>. Los textos y los correos que reciben las solicitudes, en <strong>mp Tabla de Precios › Prueba gratis</strong>.</p>
 	</div>
 	<?php
 }

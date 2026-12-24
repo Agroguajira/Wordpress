@@ -10,7 +10,7 @@ Plugins para WordPress y Elementor desarrollados por **Agroindustriales de la Gu
 | mp-Chat AcuiSoft (AcuiBoot, el chat de AcuiSoft Fish y AcuiSuite para WordPress) | 2.3.5 | [`mp-chat/`](mp-chat/) | [`dist/mp-chat-acuisoft-2.3.5.zip`](dist/mp-chat-acuisoft-2.3.5.zip) |
 | mp Equipo (miembros del equipo con shortcode `[equipo]` y widget de Elementor) | 1.7.5 | [`mi-equipo/`](mi-equipo/) | [`dist/mp-equipo-1.7.5.zip`](dist/mp-equipo-1.7.5.zip) |
 | mp Imagen Descripción (imágenes con título y descripción para Elementor: mosaico, cuadrícula, carrusel…) | 1.5.5 | [`mp-imagen-descripcion/`](mp-imagen-descripcion/) | [`dist/mp-imagen-descripcion-1.5.5.zip`](dist/mp-imagen-descripcion-1.5.5.zip) |
-| mp Landing (página de presentación para Elementor: espacio para banner, soluciones, tabla de diferencias, ecosistema y beneficios) | 1.1.0 | [`mp-landing/`](mp-landing/) | [`dist/mp-landing-1.1.0.zip`](dist/mp-landing-1.1.0.zip) |
+| mp Landing (página de presentación para Elementor: espacio para banner, soluciones, tabla de diferencias, ecosistema y beneficios) | 1.2.0 | [`mp-landing/`](mp-landing/) | [`dist/mp-landing-1.2.0.zip`](dist/mp-landing-1.2.0.zip) |
 
 ## Instalar un plugin
 

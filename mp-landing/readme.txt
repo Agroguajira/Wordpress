@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -15,6 +15,10 @@ Panel: menú lateral "Plugins AG" > "mp Landing" (pestañas Inicio y Actualizaci
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-landing-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.2.0 =
+* El botón "Solicita una demostración" abre el formulario de prueba gratis de mp Tabla de Precios aunque la tabla no esté en la misma página. Sirve en cualquier botón de la landing con el enlace #prueba-gratis.
+* El color del formulario se elige en el widget (naranja, como en la tabla).
 
 = 1.1.0 =
 * Los textos se editan con un clic sobre la página, dentro del editor de Elementor, además del panel izquierdo.
