@@ -893,7 +893,7 @@ class MPTP_Widget extends Widget_Base {
 		] );
 		$this->add_control( 'ventana_color', [
 			'label'       => __( 'Color de la ventana', $d ),
-			'description' => __( 'Color del plan: toma el del título; si es gris o negro, el del borde, la etiqueta o el botón. Si es muy claro, se oscurece para que se lea la letra blanca. Se ve en la página publicada.', $d ),
+			'description' => __( 'Color del plan: usa el mismo código de color del título; si es gris o negro, el del borde, la etiqueta o el botón. Se ve en la página publicada.', $d ),
 			'type'        => Controls_Manager::SELECT,
 			'default'     => 'plan',
 			'options'     => [
@@ -907,6 +907,15 @@ class MPTP_Widget extends Widget_Base {
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => [ '{{WRAPPER}} .mpt-wrap' => '--mpt-ventana: {{VALUE}};' ],
 			'condition' => [ 'ventana_color' => 'otro' ],
+		] );
+		$this->add_control( 'ventana_oscurecer', [
+			'label'       => __( 'Oscurecer (%)', $d ),
+			'description' => __( 'En 0 queda el color exacto. Súbalo si la letra blanca no se lee bien.', $d ),
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ '%' ],
+			'range'       => [ '%' => [ 'min' => 0, 'max' => 40, 'step' => 1 ] ],
+			'default'     => [ 'unit' => '%', 'size' => 0 ],
+			'condition'   => [ 'ventana_color!' => 'azul' ],
 		] );
 		$this->end_controls_section();
 
@@ -1138,8 +1147,9 @@ class MPTP_Widget extends Widget_Base {
 		$con_formulario = false;
 		$con_qr         = false;
 		$ventana        = isset( $s['ventana_color'] ) && in_array( $s['ventana_color'], [ 'azul', 'otro' ], true ) ? $s['ventana_color'] : 'plan';
+		$oscurecer      = isset( $s['ventana_oscurecer']['size'] ) ? max( 0, min( 40, (int) $s['ventana_oscurecer']['size'] ) ) : 0;
 
-		echo '<div class="mpt-grid" data-mpt-ventana="' . esc_attr( $ventana ) . '">';
+		echo '<div class="mpt-grid" data-mpt-ventana="' . esc_attr( $ventana ) . '" data-mpt-oscurecer="' . esc_attr( $oscurecer ) . '">';
 
 		foreach ( $plans as $i => $p ) {
 			if ( 'yes' !== ( isset( $p['show_plan'] ) ? $p['show_plan'] : 'yes' ) ) {

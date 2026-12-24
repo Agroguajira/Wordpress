@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.14.0
+Stable tag: 1.14.1
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -22,6 +22,10 @@ Panel: menú lateral "mp Tabla de Precios" (pestañas Inicio, Enlaces de pago, P
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-tabla-de-precios-versión.zip en Plugins > Actualizar plugins MP o en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.14.1 =
+* Las ventanas de pago y de demo usan el mismo código de color del plan, sin oscurecerlo.
+* Nueva opción en Elementor: Estilo > Ventana de pago y de demo > Oscurecer, de 0 a 40 %. Viene en 0.
 
 = 1.14.0 =
 * Las ventanas de pago y de demo salen con el color del plan que toca el cliente: encabezado, botones, bordes y enlaces.

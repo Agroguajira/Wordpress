@@ -3,7 +3,7 @@
  * Plugin Name:       mp Tabla de Precios
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: tablas de precios con tantas columnas como quieras, colores por plan, selector de periodo (mensual, semestral y anual), efectos y muchas opciones de estilo.
- * Version:           1.14.0
+ * Version:           1.14.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPTP_VERSION', '1.14.0' );
+define( 'MPTP_VERSION', '1.14.1' );
 define( 'MPTP_FILE', __FILE__ );
 define( 'MPTP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPTP_URL', plugin_dir_url( __FILE__ ) );
