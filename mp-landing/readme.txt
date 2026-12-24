@@ -2,7 +2,7 @@
 Contributors: Agroindustriales de la Guajira
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 
 Requiere: Elementor 3.5+ | PHP 7.4+
@@ -15,6 +15,11 @@ Panel: menú lateral "Plugins AG" > "mp Landing" (pestañas Inicio y Actualizaci
 Actualizar: las versiones nuevas se detectan solas desde GitHub (Agroguajira/wordpress). En el panel, pestaña Actualizaciones, pulsa "Actualizar a la versión X" o activa "Actualizar automáticamente". También puedes subir el zip mp-landing-versión.zip en Plugins > Añadir nuevo > Subir plugin.
 
 == Changelog ==
+
+= 1.1.0 =
+* Los textos se editan con un clic sobre la página, dentro del editor de Elementor, además del panel izquierdo.
+* La pantalla de AcuiSuite del portátil ya no es una imagen: es una ventana con logo, saludo, herramientas, íconos, botones, pie y mascota editables.
+* Cada portátil puede llevar una captura propia, la ventana editable o quitarse.
 
 = 1.0.0 =
 * Primera versión: widget "MP Landing" para Elementor con siete secciones que se activan o se quitan por separado.

@@ -53,6 +53,7 @@ class MPLAND_Widget extends Widget_Base {
 		$this->controles_secciones();
 		$this->controles_banner();
 		$this->controles_soluciones();
+		$this->controles_ventana();
 		$this->controles_diferencia();
 		$this->controles_para_quien();
 		$this->controles_asistente();
@@ -216,7 +217,19 @@ class MPLAND_Widget extends Widget_Base {
 		$this->imagen( $r, 'logo', 'Logo' );
 		$this->nombre( $r );
 		$this->texto( $r, 'lema', 'Lema' );
-		$this->imagen( $r, 'pantalla', 'Imagen de la pantalla del portátil' );
+		$r->add_control( 'pantalla_tipo', [
+			'label'       => 'Pantalla del portátil',
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'imagen',
+			'options'     => [
+				'imagen'  => 'Una imagen (captura)',
+				'ventana' => 'Ventana de AcuiSuite, editable',
+				'nada'    => 'Sin portátil',
+			],
+			'label_block' => true,
+			'description' => 'La ventana de AcuiSuite se edita en la sección «Ventana de AcuiSuite».',
+		] );
+		$this->imagen( $r, 'pantalla', 'Imagen de la pantalla', '', [ 'condition' => [ 'pantalla_tipo' => 'imagen' ] ] );
 		$this->parrafo( $r, 'lista', 'Características (una por línea)', '', [ 'rows' => 6 ] );
 		$this->texto( $r, 'boton', 'Texto del botón' );
 		$this->enlace( $r, 'link', 'Enlace del botón' );
@@ -233,7 +246,7 @@ class MPLAND_Widget extends Widget_Base {
 					'nombre2'    => 'Suite',
 					'registrada' => 'yes',
 					'lema'       => 'Suite de herramientas para profesionales',
-					'pantalla'   => [ 'url' => self::img( 'pantalla-acuisuite.webp' ) ],
+					'pantalla_tipo' => 'ventana',
 					'lista'      => "Presupuestos y proyecciones\nCálculo de volúmenes\nRegistro de visitas técnicas\nEvaluación de calidad del agua\nCálculos de alimentación (Feed)\nFormulación de dietas",
 					'boton'      => 'Conocer AcuiSuite',
 					'link'       => [ 'url' => 'https://acuisoft.com/herramientas/' ],
@@ -252,6 +265,47 @@ class MPLAND_Widget extends Widget_Base {
 				],
 			],
 		] );
+		$this->end_controls_section();
+	}
+
+	/** La ventana de AcuiSuite del portátil: no es una foto, cada texto, ícono y botón se edita. */
+	private function controles_ventana() {
+		$this->start_controls_section( 's_ventana', [ 'label' => 'Ventana de AcuiSuite (portátil)', 'condition' => [ 'ver_soluciones' => 'yes' ] ] );
+		$this->imagen( $this, 'ven_logo', 'Logo', 'acuisuite.png' );
+		$this->texto( $this, 'ven_nombre1', 'Nombre, primera parte', 'Acui' );
+		$this->texto( $this, 'ven_nombre2', 'Nombre, segunda parte (en color)', 'Suite' );
+		$this->texto( $this, 'ven_lema', 'Lema', 'Suite de herramientas para la gestión acuícola' );
+		$this->interruptor( $this, 'ven_botones', 'Mostrar los botones de arriba' );
+		$this->texto( $this, 'ven_usuario', 'Nombre del usuario', 'Agroguajira' );
+		$this->texto( $this, 'ven_saludo', 'Saludo', 'Hola,' );
+		$this->texto( $this, 'ven_rol', 'Texto después del nombre', '· Super usuario' );
+		$this->imagen( $this, 'ven_foto', 'Foto del usuario', 'acuisuite.png' );
+		$r = new Repeater();
+		$this->imagen( $r, 'icono', 'Ícono' );
+		$this->texto( $r, 'titulo', 'Título' );
+		$this->parrafo( $r, 'texto', 'Descripción' );
+		$this->texto( $r, 'boton', 'Texto del botón', 'Abrir' );
+		$this->enlace( $r, 'link', 'Enlace (opcional)' );
+		$mod = [];
+		foreach ( [
+			[ 'presupuesto', 'Presupuesto y Proyección', 'Realiza presupuestos y proyecciones de tus cultivos.' ],
+			[ 'visita', 'Visita', 'Registra y gestiona las visitas técnicas a las unidades de cultivo.' ],
+			[ 'feed', 'Feed', 'Formula y calcula el alimento balanceado para tus cultivos.' ],
+			[ 'volumen', 'Volumen', 'Calcula el volumen de agua en estanques circulares, rectangulares y artesanales.' ],
+			[ 'monitoreo', 'Monitoreo', 'Evalúa la calidad del agua de cada estanque y sigue su evolución en el tiempo.' ],
+			[ 'formula', 'Fórmula', 'Calcula y formula embutidos de pescado (chorizo, salchicha, nuggets, entre otros).' ],
+		] as $m ) {
+			$mod[] = [ 'icono' => [ 'url' => self::img( 'acuisuite/' . $m[0] . '.webp' ) ], 'titulo' => $m[1], 'texto' => $m[2], 'boton' => 'Abrir' ];
+		}
+		$this->add_control( 'modulos', [
+			'label'       => 'Herramientas',
+			'type'        => Controls_Manager::REPEATER,
+			'fields'      => $r->get_controls(),
+			'title_field' => '{{{ titulo }}}',
+			'default'     => $mod,
+		] );
+		$this->texto( $this, 'ven_pie', 'Pie', '© AcuiSuite 2026 · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados' );
+		$this->imagen( $this, 'ven_mascota', 'Imagen de la esquina', 'acuiboot.webp' );
 		$this->end_controls_section();
 	}
 
@@ -552,27 +606,53 @@ class MPLAND_Widget extends Widget_Base {
 		return $this->get_render_attribute_string( $clave );
 	}
 
-	private function boton( $texto, $link, $clave, $clase = '' ) {
+	private function boton( $texto, $link, $clave, $ajuste, $clase = '' ) {
 		$at = $this->href( $link, $clave );
 		if ( '' === trim( (string) $texto ) || ! $at ) {
 			return '';
 		}
-		return '<a class="mpl-btn ' . esc_attr( $clase ) . '" ' . $at . '>' . esc_html( $texto ) . '<svg class="mpl-flecha" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+		return '<a class="mpl-btn ' . esc_attr( $clase ) . '" ' . $at . '>' . $this->ed( $ajuste, $texto ) . '<svg class="mpl-flecha" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
 	}
 
-	/** Nombre en dos colores. */
-	private static function marca( $a, $en_linea = false ) {
+	/** Texto con formato mínimo: al editar sobre la página pueden llegar saltos o negritas. */
+	private static function txt( $x ) {
+		return wp_kses( (string) $x, [ 'br' => [], 'b' => [], 'strong' => [], 'i' => [], 'em' => [], 'u' => [] ] );
+	}
+
+	/** Texto que en el editor de Elementor se cambia haciendo clic sobre él. $clave: ajuste, o [ lista, índice, campo ]. */
+	private function ed( $clave, $x, $tag = 'span', $clase = '' ) {
+		if ( '' === trim( (string) $x ) ) {
+			return '';
+		}
+		$at = $clase ? ' class="' . esc_attr( $clase ) . '"' : '';
+		if ( self::editando() ) {
+			$k = is_array( $clave ) ? $this->get_repeater_setting_key( $clave[2], $clave[0], $clave[1] ) : $clave;
+			if ( $clase ) {
+				$this->add_render_attribute( $k, 'class', $clase );
+			}
+			$this->add_inline_editing_attributes( $k, 'none' );
+			$at = ' ' . $this->get_render_attribute_string( $k );
+		}
+		return '<' . $tag . $at . '>' . self::txt( $x ) . '</' . $tag . '>';
+	}
+
+	/** Nombre en dos colores, editable sobre la página. */
+	private function marca_ed( $a, $lista, $i ) {
 		$n1 = self::v( $a, 'nombre1' );
 		$n2 = self::v( $a, 'nombre2' );
 		$r  = self::si( $a, 'registrada' ) ? '<sup>®</sup>' : '';
-		$h  = esc_html( $n1 );
-		if ( '' !== trim( $n2 ) ) {
-			$salto = ! $en_linea && self::si( $a, 'dos_lineas' );
-			$h    .= ( $salto ? '<br>' : ( ' ' === $n2[0] ? ' ' : '' ) ) . '<span>' . esc_html( trim( $n2 ) ) . $r . '</span>';
-		} else {
-			$h .= $r;
+		$h  = $this->ed( [ $lista, $i, 'nombre1' ], $n1 );
+		if ( '' === trim( $n2 ) ) {
+			return $h . $r;
 		}
-		return $h;
+		return $h . ( self::si( $a, 'dos_lineas' ) ? '<br>' : '' ) . '<span class="mpl-n2">' . $this->ed( [ $lista, $i, 'nombre2' ], $n2 ) . $r . '</span>';
+	}
+
+	/** Nombre en dos colores, en una línea y sin edición directa (se repite en la tabla). */
+	private static function marca( $a ) {
+		$n2 = self::v( $a, 'nombre2' );
+		$r  = self::si( $a, 'registrada' ) ? '<sup>®</sup>' : '';
+		return self::txt( self::v( $a, 'nombre1' ) ) . ( '' !== trim( $n2 ) ? '<span class="mpl-n2">' . self::txt( $n2 ) . $r . '</span>' : $r );
 	}
 
 	private static function puntos( $texto ) {
@@ -580,12 +660,13 @@ class MPLAND_Widget extends Widget_Base {
 		foreach ( preg_split( '/\R/u', (string) $texto ) as $l ) {
 			$l = trim( $l );
 			if ( '' !== $l ) {
-				$h .= '<li>' . esc_html( $l ) . '</li>';
+				$h .= '<li>' . self::txt( $l ) . '</li>';
 			}
 		}
 		return $h ? '<ul class="mpl-lista">' . $h . '</ul>' : '';
 	}
 
+	/** Verdadero solo dentro del editor de Elementor. */
 	private static function editando() {
 		$e = \Elementor\Plugin::$instance;
 		return $e && isset( $e->editor ) && $e->editor->is_edit_mode();
@@ -673,21 +754,64 @@ class MPLAND_Widget extends Widget_Base {
 	private function sale_soluciones( $s ) {
 		echo '<section class="mpl-sec">';
 		if ( '' !== self::v( $s, 'sol_titulo' ) ) {
-			echo '<h2 class="mpl-h mpl-rayas">' . esc_html( $s['sol_titulo'] ) . '</h2>';
+			echo '<h2 class="mpl-h mpl-rayas">' . $this->ed( 'sol_titulo', $s['sol_titulo'] ) . '</h2>';
 		}
 		echo '<div class="mpl-soluciones">';
 		foreach ( self::lista_de( $s, 'soluciones' ) as $i => $x ) {
-			$pantalla = self::foto( isset( $x['pantalla'] ) ? $x['pantalla'] : [], 'mpl-pantalla', 'Pantalla de ' . trim( self::v( $x, 'nombre1' ) . self::v( $x, 'nombre2' ) ) );
+			$pantalla = $this->pantalla( $s, $x );
 			$lema     = self::v( $x, 'lema' );
 			echo '<article class="mpl-sol"><header class="mpl-sol-cab">'
-				. '<div class="mpl-sol-id">' . self::foto( isset( $x['logo'] ) ? $x['logo'] : [], 'mpl-logo', '' ) . '<h3 class="mpl-marca">' . self::marca( $x ) . '</h3></div>'
-				. ( '' !== $lema ? '<p class="mpl-lema">' . esc_html( $lema ) . '</p>' : '' ) . '</header>'
+				. '<div class="mpl-sol-id">' . self::foto( isset( $x['logo'] ) ? $x['logo'] : [], 'mpl-logo', '' ) . '<h3 class="mpl-marca">' . $this->marca_ed( $x, 'soluciones', $i ) . '</h3></div>'
+				. $this->ed( [ 'soluciones', $i, 'lema' ], $lema, 'p', 'mpl-lema' ) . '</header>'
 				. ( $pantalla ? '<div class="mpl-portatil"><div class="mpl-tapa">' . $pantalla . '</div><div class="mpl-base"></div></div>' : '' )
 				. self::puntos( self::v( $x, 'lista' ) )
-				. $this->boton( self::v( $x, 'boton' ), isset( $x['link'] ) ? $x['link'] : [], 'sol' . $i )
+				. $this->boton( self::v( $x, 'boton' ), isset( $x['link'] ) ? $x['link'] : [], 'sol' . $i, [ 'soluciones', $i, 'boton' ] )
 				. '</article>';
 		}
 		echo '</div></section>';
+	}
+
+	/** Lo que va dentro del portátil: una imagen o la ventana editable. */
+	private function pantalla( $s, $x ) {
+		$tipo = self::v( $x, 'pantalla_tipo' );
+		$img  = isset( $x['pantalla'] ) && is_array( $x['pantalla'] ) ? $x['pantalla'] : [];
+		if ( 'nada' === $tipo ) {
+			return '';
+		}
+		// Las páginas hechas con la 1.0.0 guardaron la imagen de muestra: ahora es la ventana editable.
+		if ( 'ventana' === $tipo || ( ! empty( $img['url'] ) && 'pantalla-acuisuite.webp' === wp_basename( $img['url'] ) ) ) {
+			return $this->ventana( $s );
+		}
+		return self::foto( $img, 'mpl-pantalla', 'Pantalla de ' . wp_strip_all_tags( trim( self::v( $x, 'nombre1' ) . self::v( $x, 'nombre2' ) ) ) );
+	}
+
+	private function ventana( $s ) {
+		$g = function ( $k ) use ( $s ) {
+			return isset( $s[ $k ] ) ? $s[ $k ] : [];
+		};
+		$logo = self::foto( $g( 'ven_logo' ), 'mpl-v-logo', '' );
+		$h    = '<div class="mpl-ventana"><div class="mpl-v"><div class="mpl-v-cab">' . ( $logo ? '<span class="mpl-v-caja">' . $logo . '</span>' : '' )
+			. '<div class="mpl-v-id"><div class="mpl-v-nom">' . $this->ed( 'ven_nombre1', self::v( $s, 'ven_nombre1' ) ) . $this->ed( 'ven_nombre2', self::v( $s, 'ven_nombre2' ), 'span', 'mpl-v-n2' ) . '</div>'
+			. $this->ed( 'ven_lema', self::v( $s, 'ven_lema' ), 'div', 'mpl-v-lema' ) . '</div>';
+		if ( self::si( $s, 'ven_botones' ) ) {
+			$h .= '<div class="mpl-v-bot" aria-hidden="true">';
+			foreach ( [ 'uso', 'productividad', 'reloj', 'soporte', 'engranaje' ] as $ic ) {
+				$h .= '<span>' . MPLAND_Iconos::svg( $ic ) . '</span>';
+			}
+			$h .= '</div>';
+		}
+		$h .= '<svg class="mpl-v-ola" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#1fa9f2" d="M0 0h1200v8C900 0 760 36 560 38S200 12 0 14z"/><path fill="#0b2a63" d="M0 0h1200v1C900-6 760 28 560 30S200 4 0 4z"/></svg></div>';
+		$h .= '<div class="mpl-v-hola">' . self::foto( $g( 'ven_foto' ), 'mpl-v-foto', '' ) . '<span>' . $this->ed( 'ven_saludo', self::v( $s, 'ven_saludo' ) ) . ' ' . $this->ed( 'ven_usuario', self::v( $s, 'ven_usuario' ), 'strong' ) . ' ' . $this->ed( 'ven_rol', self::v( $s, 'ven_rol' ) ) . '</span></div><div class="mpl-v-mod">';
+		foreach ( self::lista_de( $s, 'modulos' ) as $i => $m ) {
+			$btn = $this->ed( [ 'modulos', $i, 'boton' ], self::v( $m, 'boton' ) );
+			$at  = $this->href( isset( $m['link'] ) ? $m['link'] : [], 'mod' . $i );
+			$tag = $at ? 'a' : 'span';
+			$h  .= '<div class="mpl-v-m"><div class="mpl-v-ic">' . self::foto( isset( $m['icono'] ) ? $m['icono'] : [], '', '' ) . '</div><div class="mpl-v-t">'
+				. $this->ed( [ 'modulos', $i, 'titulo' ], self::v( $m, 'titulo' ), 'div', 'mpl-v-tit' )
+				. $this->ed( [ 'modulos', $i, 'texto' ], self::v( $m, 'texto' ), 'div', 'mpl-v-p' )
+				. ( $btn ? '<' . $tag . ' ' . $at . ' class="mpl-v-btn">' . $btn . ' →</' . $tag . '>' : '' ) . '</div></div>';
+		}
+		return $h . '</div>' . $this->ed( 'ven_pie', self::v( $s, 'ven_pie' ), 'div', 'mpl-v-pie' ) . self::foto( $g( 'ven_mascota' ), 'mpl-v-masc', '' ) . '</div></div>';
 	}
 
 	private function sale_diferencia( $s ) {
@@ -696,18 +820,18 @@ class MPLAND_Widget extends Widget_Base {
 		$corto = [];
 		for ( $i = 0; $i < 2; $i++ ) {
 			$x       = isset( $sol[ $i ] ) ? $sol[ $i ] : [];
-			$corto[] = self::marca( $x, true );
+			$corto[] = self::marca( $x );
 			$cab    .= '<th scope="col" role="columnheader"><span class="mpl-col">' . self::foto( isset( $x['logo'] ) ? $x['logo'] : [], 'mpl-logo', '' ) . '<span class="mpl-marca">' . $corto[ $i ] . '</span></span></th>';
 		}
 		echo '<section class="mpl-sec mpl-dif"><div class="mpl-dif-txt">'
-			. ( '' !== self::v( $s, 'dif_titulo' ) ? '<h2 class="mpl-h">' . esc_html( $s['dif_titulo'] ) . '</h2>' : '' )
-			. ( '' !== self::v( $s, 'dif_texto' ) ? '<p class="mpl-p">' . esc_html( $s['dif_texto'] ) . '</p>' : '' )
-			. '</div><table class="mpl-tabla" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">' . esc_html( self::v( $s, 'dif_cabeza' ) ) . '</th>' . $cab . '</tr></thead><tbody role="rowgroup">';
-		foreach ( self::lista_de( $s, 'filas' ) as $f ) {
+			. $this->ed( 'dif_titulo', self::v( $s, 'dif_titulo' ), 'h2', 'mpl-h' )
+			. $this->ed( 'dif_texto', self::v( $s, 'dif_texto' ), 'p', 'mpl-p' )
+			. '</div><table class="mpl-tabla" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">' . $this->ed( 'dif_cabeza', self::v( $s, 'dif_cabeza' ) ) . '</th>' . $cab . '</tr></thead><tbody role="rowgroup">';
+		foreach ( self::lista_de( $s, 'filas' ) as $i => $f ) {
 			$ic = MPLAND_Iconos::svg( self::v( $f, 'icono' ) );
-			echo '<tr role="row"><th scope="row" role="rowheader"><span class="mpl-fila">' . ( $ic ? '<span class="mpl-cuadro">' . $ic . '</span>' : '' ) . esc_html( self::v( $f, 'nombre' ) ) . '</span></th>'
-				. '<td role="cell"><span class="mpl-marca mpl-mini" aria-hidden="true">' . $corto[0] . '</span>' . esc_html( self::v( $f, 'col1' ) ) . '</td>'
-				. '<td role="cell"><span class="mpl-marca mpl-mini" aria-hidden="true">' . $corto[1] . '</span>' . esc_html( self::v( $f, 'col2' ) ) . '</td></tr>';
+			echo '<tr role="row"><th scope="row" role="rowheader"><span class="mpl-fila">' . ( $ic ? '<span class="mpl-cuadro">' . $ic . '</span>' : '' ) . $this->ed( [ 'filas', $i, 'nombre' ], self::v( $f, 'nombre' ) ) . '</span></th>'
+				. '<td role="cell"><span class="mpl-marca mpl-mini" aria-hidden="true">' . $corto[0] . '</span>' . $this->ed( [ 'filas', $i, 'col1' ], self::v( $f, 'col1' ) ) . '</td>'
+				. '<td role="cell"><span class="mpl-marca mpl-mini" aria-hidden="true">' . $corto[1] . '</span>' . $this->ed( [ 'filas', $i, 'col2' ], self::v( $f, 'col2' ) ) . '</td></tr>';
 		}
 		echo '</tbody></table></section>';
 	}
@@ -715,14 +839,14 @@ class MPLAND_Widget extends Widget_Base {
 	private function sale_para_quien( $s ) {
 		echo '<section class="mpl-pq">';
 		if ( '' !== self::v( $s, 'pq_titulo' ) ) {
-			echo '<h2 class="mpl-pq-tit">' . esc_html( $s['pq_titulo'] ) . '</h2>';
+			echo $this->ed( 'pq_titulo', $s['pq_titulo'], 'h2', 'mpl-pq-tit' );
 		}
 		echo '<div class="mpl-pq-caja">';
-		foreach ( self::lista_de( $s, 'publicos' ) as $x ) {
+		foreach ( self::lista_de( $s, 'publicos' ) as $i => $x ) {
 			$ic = MPLAND_Iconos::svg( self::v( $x, 'icono' ) );
 			echo '<div class="mpl-pq-col"><div class="mpl-pq-cab">' . ( $ic ? '<span class="mpl-persona">' . $ic . '</span>' : '' )
-				. '<div><h3 class="mpl-marca">' . self::marca( $x ) . '</h3>'
-				. ( '' !== self::v( $x, 'subtitulo' ) ? '<p class="mpl-sub">' . esc_html( $x['subtitulo'] ) . '</p>' : '' )
+				. '<div><h3 class="mpl-marca">' . $this->marca_ed( $x, 'publicos', $i ) . '</h3>'
+				. $this->ed( [ 'publicos', $i, 'subtitulo' ], self::v( $x, 'subtitulo' ), 'p', 'mpl-sub' )
 				. '</div></div>' . self::puntos( self::v( $x, 'lista' ) ) . '</div>';
 		}
 		echo '</div></section>';
@@ -732,10 +856,10 @@ class MPLAND_Widget extends Widget_Base {
 		$sub = self::v( $s, 'asi_subtitulo' );
 		$txt = self::v( $s, 'asi_texto' );
 		echo '<section class="mpl-asi">' . self::foto( isset( $s['asi_img'] ) ? $s['asi_img'] : [], 'mpl-asi-img', '' )
-			. '<div class="mpl-asi-txt"><h2 class="mpl-marca">' . esc_html( self::v( $s, 'asi_nombre' ) ) . ( self::si( $s, 'asi_registrada' ) ? '<sup>®</sup>' : '' ) . '</h2>'
-			. ( '' !== $sub ? '<p class="mpl-sub">' . esc_html( $sub ) . '</p>' : '' )
-			. ( '' !== $txt ? '<p class="mpl-p">' . esc_html( $txt ) . '</p>' : '' )
-			. $this->boton( self::v( $s, 'asi_boton' ), isset( $s['asi_link'] ) ? $s['asi_link'] : [], 'asi' )
+			. '<div class="mpl-asi-txt"><h2 class="mpl-marca">' . $this->ed( 'asi_nombre', self::v( $s, 'asi_nombre' ) ) . ( self::si( $s, 'asi_registrada' ) ? '<sup>®</sup>' : '' ) . '</h2>'
+			. $this->ed( 'asi_subtitulo', $sub, 'p', 'mpl-sub' )
+			. $this->ed( 'asi_texto', $txt, 'p', 'mpl-p' )
+			. $this->boton( self::v( $s, 'asi_boton' ), isset( $s['asi_link'] ) ? $s['asi_link'] : [], 'asi', 'asi_boton' )
 			. '</div></section>';
 	}
 
@@ -744,10 +868,10 @@ class MPLAND_Widget extends Widget_Base {
 		$t2 = self::v( $s, 'eco_titulo2' );
 		echo '<section class="mpl-sec">';
 		if ( '' !== $t1 . $t2 ) {
-			echo '<h2 class="mpl-h mpl-rayas"><span class="mpl-h-in">' . esc_html( $t1 ) . ( '' !== $t2 ? ' <em>' . esc_html( $t2 ) . ( self::si( $s, 'eco_registrada' ) ? '<sup>®</sup>' : '' ) . '</em>' : '' ) . '</span></h2>';
+			echo '<h2 class="mpl-h mpl-rayas"><span class="mpl-h-in">' . $this->ed( 'eco_titulo1', $t1 ) . ( '' !== $t2 ? ' <em>' . $this->ed( 'eco_titulo2', $t2 ) . ( self::si( $s, 'eco_registrada' ) ? '<sup>®</sup>' : '' ) . '</em>' : '' ) . '</span></h2>';
 		}
 		if ( '' !== self::v( $s, 'eco_texto' ) ) {
-			echo '<p class="mpl-p mpl-eco-p">' . esc_html( $s['eco_texto'] ) . '</p>';
+			echo $this->ed( 'eco_texto', $s['eco_texto'], 'p', 'mpl-p mpl-eco-p' );
 		}
 		echo '<div class="mpl-eco">';
 		foreach ( self::lista_de( $s, 'productos' ) as $i => $x ) {
@@ -758,9 +882,9 @@ class MPLAND_Widget extends Widget_Base {
 			$at   = $this->href( isset( $x['link'] ) ? $x['link'] : [], 'eco' . $i );
 			$tag  = $at ? 'a' : 'div';
 			echo '<' . $tag . ' ' . $at . ' class="mpl-card' . ( $foto ? ' con-foto' : '' ) . ( '' !== $avi ? ' con-aviso' : '' ) . '" style="--c:' . esc_attr( self::tono( $x, 'color', '#0B63E5' ) ) . ';--f:' . esc_attr( self::tono( $x, 'fondo', '#CFE6FC' ) ) . '">'
-				. '<div class="mpl-card-cab">' . $logo . ( $ic ? '<span class="mpl-bola">' . $ic . '</span>' : '' ) . '<h3 class="mpl-marca">' . self::marca( $x ) . '</h3></div>'
-				. '<p class="mpl-p">' . esc_html( self::v( $x, 'texto' ) ) . '</p>' . $foto
-				. ( '' !== $avi ? '<span class="mpl-aviso">' . esc_html( $avi ) . '</span>' : '' )
+				. '<div class="mpl-card-cab">' . $logo . ( $ic ? '<span class="mpl-bola">' . $ic . '</span>' : '' ) . '<h3 class="mpl-marca">' . $this->marca_ed( $x, 'productos', $i ) . '</h3></div>'
+				. $this->ed( [ 'productos', $i, 'texto' ], self::v( $x, 'texto' ), 'p', 'mpl-p' ) . $foto
+				. $this->ed( [ 'productos', $i, 'aviso' ], $avi, 'span', 'mpl-aviso' )
 				. '</' . $tag . '>';
 		}
 		echo '</div></section>';
@@ -771,13 +895,13 @@ class MPLAND_Widget extends Widget_Base {
 		$pez  = '<path d="M2 12c8-12 26-13 36-3l9-7c-2 7-2 11 0 18l-9-7C28 24 10 23 2 12z"/>';
 		$peces = '<svg class="mpl-peces" viewBox="0 0 120 60" fill="currentColor" aria-hidden="true"><g transform="translate(62 2) rotate(-6 24 12)">' . $pez . '</g><g transform="translate(4 32) rotate(5 24 12)">' . $pez . '</g></svg>';
 		echo '<section class="mpl-ben"><svg class="mpl-ola mpl-ola1" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 22C160-6 330 4 520 22s380 26 680-14v52H0z"/><path class="b" d="M0 34C170 0 340 14 540 32s380 18 660-10v38H0z"/></svg><div class="mpl-ben-in">';
-		echo '<h2 class="mpl-h">' . esc_html( self::v( $s, 'ben_titulo1' ) ) . ( '' !== $t2 ? ' <em>' . esc_html( $t2 ) . '</em>' : '' ) . '</h2><ul class="mpl-ben-lista">';
-		foreach ( self::lista_de( $s, 'beneficios' ) as $x ) {
-			echo '<li><span class="mpl-ben-ic" style="color:' . esc_attr( self::tono( $x, 'color', '#FFFFFF' ) ) . '">' . MPLAND_Iconos::svg( self::v( $x, 'icono' ) ) . '</span>' . esc_html( self::v( $x, 'texto' ) ) . '</li>';
+		echo '<h2 class="mpl-h">' . $this->ed( 'ben_titulo1', self::v( $s, 'ben_titulo1' ) ) . ( '' !== $t2 ? ' ' . $this->ed( 'ben_titulo2', $t2, 'em' ) : '' ) . '</h2><ul class="mpl-ben-lista">';
+		foreach ( self::lista_de( $s, 'beneficios' ) as $i => $x ) {
+			echo '<li><span class="mpl-ben-ic" style="color:' . esc_attr( self::tono( $x, 'color', '#FFFFFF' ) ) . '">' . MPLAND_Iconos::svg( self::v( $x, 'icono' ) ) . '</span>' . $this->ed( [ 'beneficios', $i, 'texto' ], self::v( $x, 'texto' ) ) . '</li>';
 		}
 		echo '</ul></div><div class="mpl-mar"><svg class="mpl-ola mpl-ola2" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 20C140-8 300 6 470 30s400 26 730-16v46H0z"/><path class="b" d="M0 34C160 4 300 18 480 40s420 12 720-22v42H0z"/></svg><div class="mpl-mar-in">'
 			. ( self::si( $s, 'ben_peces' ) ? $peces : '' )
-			. $this->boton( self::v( $s, 'demo_boton' ), isset( $s['demo_link'] ) ? $s['demo_link'] : [], 'demo', 'mpl-demo' )
+			. $this->boton( self::v( $s, 'demo_boton' ), isset( $s['demo_link'] ) ? $s['demo_link'] : [], 'demo', 'demo_boton', 'mpl-demo' )
 			. ( self::si( $s, 'ben_peces' ) ? $peces : '' )
 			. '</div></div></section>';
 	}

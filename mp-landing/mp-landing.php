@@ -3,15 +3,15 @@
  * Plugin Name:       mp Landing
  * Plugin URI:        https://github.com/Agroguajira/wordpress
  * Description:       Widget para Elementor: página de presentación por secciones (espacio para banner, soluciones, tabla de diferencias, para quién es, asistente, ecosistema y beneficios), con textos, imágenes, colores y enlaces editables.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
  * Author URI:        https://agroindustrialesdelaguajira.com/
  * Text Domain:       mp-landing
  * Domain Path:       /languages
- * Elementor tested up to: 3.25.0
- * Elementor Pro tested up to: 3.25.0
+ * Elementor tested up to: 4.4.4
+ * Elementor Pro tested up to: 4.4.4
  * License:           GPL-2.0-or-later
  * Update URI:        https://github.com/Agroguajira/wordpress
  *
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPLAND_VERSION', '1.0.0' );
+define( 'MPLAND_VERSION', '1.1.0' );
 define( 'MPLAND_FILE', __FILE__ );
 define( 'MPLAND_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MPLAND_URL', plugin_dir_url( __FILE__ ) );
