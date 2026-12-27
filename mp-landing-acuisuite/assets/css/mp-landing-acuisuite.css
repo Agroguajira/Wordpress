@@ -1,0 +1,163 @@
+/* © mp Landing AcuiSuite · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
+   Las medidas responden al ancho del propio widget (container queries), no solo al de la pantalla. */
+@font-face{font-family:"MPAS Noto Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/noto-sans-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"MPAS Noto Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/noto-sans-latin-wght-italic.woff2) format("woff2")}
+
+.mpas{--mpas-marino:#0a1650;--mpas-texto:#1b2a5c;--mpas-azul:#0b63e5;--mpas-boton:#0a56c4;--mpas-oscuro:#062c74;--mpas-celeste:#1e9bf0;--mpas-claro:#d3e8fc;--mpas-verde:#23851a;--mpas-ancho:1180px;--mpas-aire:72px;--mpas-margen:20px;--mpas-radio:18px;
+	color:var(--mpas-texto)}
+.mpas-cuerpo{container:mpas/inline-size;font-size:16px;font-weight:400;line-height:1.4;text-align:left}
+.mpas-noto .mpas-cuerpo{font-family:"MPAS Noto Sans","Noto Sans",system-ui,sans-serif}
+.mpas-cuerpo *,.mpas-cuerpo *::before,.mpas-cuerpo *::after{box-sizing:border-box}
+.mpas-cuerpo :is(h2,h3,.mpas-p,.mpas-card-n,.mpas-lema,ul,ol,li){margin:0;padding:0}
+.mpas-cuerpo :is(h2,h3,.mpas-marca,.mpas-btn){font-family:inherit}
+.mpas-sec{max-width:calc(var(--mpas-ancho) + 2*var(--mpas-margen));margin:0 auto;padding:calc(var(--mpas-aire)/2) var(--mpas-margen)}
+.mpas-cuerpo svg{display:block}
+.mpas-svg{width:100%;height:100%}
+.mpas-cuerpo sup{font-size:.45em;line-height:0;vertical-align:baseline;position:relative;top:-.95em;font-weight:600;font-style:normal;margin-left:.08em}
+
+/* A todo el ancho de la pantalla */
+.mpas-todo :is(.mpas-por,.mpas-ben){width:100vw;margin-left:calc(50% - 50vw)}
+body:has(.mpas-todo){overflow-x:clip}
+
+/* Dentro de un contenedor de Elementor, sin esto el navegador reserva alto de más en celular */
+.elementor-widget-mp_landing_acuisuite{width:100%}
+
+/* Títulos y textos */
+.mpas .mpas-h1{color:var(--mpas-marino);font-size:clamp(31px,4.1cqi,50px);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.mpas .mpas-h{color:var(--mpas-marino);font-size:clamp(25px,3cqi,36px);font-weight:800;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.mpas-cuerpo .mpas-p{font-size:17px;line-height:1.5;text-wrap:pretty}
+.mpas .mpas-marca{color:var(--mpas-marino);font-style:italic;font-weight:800;line-height:1.02;letter-spacing:-.02em;font-size:clamp(30px,3.1cqi,38px)}
+.mpas-marca .mpas-n2{color:var(--mpas-azul)}
+.mpas-cab{max-width:680px;margin-bottom:28px}
+.mpas-cab .mpas-p{margin-top:8px}
+.mpas-cuerpo [id]{scroll-margin-top:90px}
+
+/* Lista con vistos */
+.mpas .mpas-lista{list-style:none;display:grid;gap:7px}
+.mpas .mpas-lista li{position:relative;padding-left:30px;line-height:1.35;list-style:none}
+.mpas-lista li::before{content:"";position:absolute;left:0;top:.68em;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--mpas-verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.500 10.500l3 3 6-6.500' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
+
+/* Botones */
+.mpas .mpas-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:9px 34px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.14)) var(--mpas-boton);color:#fff;font-size:17px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 3px 8px rgba(6,44,116,.28);transition:filter .2s,transform .2s}
+.mpas .mpas-btn:hover{filter:brightness(1.1);transform:translateY(-1px);color:#fff}
+.mpas-cuerpo a:focus-visible{outline:3px solid var(--mpas-celeste);outline-offset:3px}
+.mpas-flecha{width:8px;height:13px;flex:none}
+
+.mpas .mpas-btn2{background:#fff;color:var(--mpas-boton);box-shadow:inset 0 0 0 2px var(--mpas-boton)}
+.mpas .mpas-btn2:hover{color:var(--mpas-boton);filter:none;background:#eef6fe}
+.mpas .mpas-demo{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.12)) var(--mpas-verde)}
+
+/* Portada */
+.mpas-por{position:relative;background:linear-gradient(115deg,var(--mpas-claro),#f3f9ff 55%,var(--mpas-claro))}
+.mpas-por-in{max-width:calc(var(--mpas-ancho) + 2*var(--mpas-margen));margin:0 auto;padding:clamp(28px,4.500cqi,56px) var(--mpas-margen) 24px;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(24px,3.500cqi,44px);align-items:center}
+.mpas-solo{grid-template-columns:minmax(0,1fr)!important}
+.mpas-por-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:22px}
+.mpas .mpas-logo{display:block;width:auto;height:58px;max-width:none}
+.mpas .mpas-lema{flex:1 1 150px;max-width:12.500em;color:var(--mpas-marino);font-weight:700;font-size:15px;line-height:1.25;border-left:2px solid var(--mpas-celeste);padding:3px 0 3px 14px;margin-left:4px}
+.mpas-por .mpas-p{margin-top:16px;max-width:34em}
+.mpas-botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mpas-botones .mpas-btn{padding:11px 24px;min-height:50px}
+.mpas-ola0{height:clamp(26px,4.500cqi,54px)}
+.mpas-ola0 .a{fill:var(--mpas-celeste)}
+.mpas-ola0 .b{fill:#fff}
+.mpas-portatil{width:100%;margin:0;filter:drop-shadow(0 8px 8px rgba(6,44,116,.18))}
+.mpas-tapa{width:90%;margin:0 auto;padding:2.2% 2.200% 2.600%;background:#0b0d12;border-radius:16px 16px 0 0;box-shadow:inset 0 0 0 2px #2c3038}
+.mpas .mpas-pantalla{display:block;width:100%;height:auto;aspect-ratio:1280/758;object-fit:cover;object-position:top;border-radius:3px}
+.mpas-base{position:relative;height:13px;background:linear-gradient(180deg,#e9ecf0,#aeb4bd 45%,#7d838d);border-radius:2px 2px 14px 14px}
+.mpas-base::after{content:"";position:absolute;left:50%;top:0;width:15%;height:5px;transform:translateX(-50%);background:#959ba5;border-radius:0 0 8px 8px}
+/* Ventana de AcuiSuite dentro del portátil: 1em = 1 % de su ancho, así crece y se encoge completa */
+.mpas-ventana{container:mpasv/inline-size;border-radius:3px;overflow:hidden}
+.mpas-v{position:relative;display:flex;flex-direction:column;font-size:1cqi;aspect-ratio:1280/758;overflow:hidden;background:#e8eefa;color:#0b1f4d;line-height:1.3;text-align:left}
+.mpas .mpas-v img{margin:0;max-width:none}
+.mpas-v-cab{position:relative;display:flex;align-items:center;gap:1.8em;height:9.400em;padding:0 4em;background:#0b2a63;color:#fff;flex:none}
+.mpas-v-ola{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:2.400em}
+.mpas-v-caja{flex:none;width:6.200em;height:6.200em;padding:.7em;border-radius:1.400em;background:#fff}
+.mpas .mpas-v-logo{width:100%;height:100%;object-fit:contain;display:block}
+.mpas-v-nom{font-size:3.200em;line-height:1.1;font-style:italic;font-weight:800}
+.mpas-v-n2{color:#3fc8ff}
+.mpas-v-lema{font-size:1.500em}
+.mpas-v-bot{margin-left:auto;display:flex;gap:.9em}
+.mpas-v-bot span{width:3.600em;height:3.600em;padding:.7em;border:.12em solid rgba(255,255,255,.45);border-radius:1em;background:rgba(255,255,255,.1)}
+.mpas-v-hola{display:flex;align-items:center;gap:.8em;margin:3.700em 4em 1em;font-size:1em}
+.mpas-v-hola>span{font-size:1.600em}
+.mpas .mpas-v-foto{width:2.800em;height:2.800em;border-radius:50%;object-fit:cover}
+.mpas-v-mod{display:grid;grid-template-columns:repeat(3,1fr);gap:1.500em;padding:0 4em}
+.mpas-v-m{display:grid;grid-template-columns:32% 1fr;min-height:15.500em;border:.1em solid #bcd8f6;border-radius:1.600em;background:linear-gradient(0deg,#a9d3f8 0,#a9d3f8 1.200em,transparent 1.200em),linear-gradient(135deg,#fff,#eaf3fe);box-shadow:0 .4em 1.200em rgba(11,42,99,.14);overflow:hidden}
+.mpas-v-ic{display:flex;align-items:center;justify-content:center;padding:0 .8em 1.200em;border-right:.1em solid #d6e4f5}
+.mpas .mpas-v-ic img{width:100%;height:auto;max-height:9em;object-fit:contain}
+.mpas-v-t{display:flex;flex-direction:column;align-items:flex-start;padding:1.200em 1.200em 1.700em 1.300em}
+.mpas-v-tit{font-size:2.150em;line-height:1.1;font-weight:700}
+.mpas-v-p{font-size:1.250em;line-height:1.3;margin:.3em 0 .6em}
+.mpas .mpas-v-btn{margin:auto auto 0;font-size:1.300em;font-weight:700;line-height:1.2;padding:.5em 1.700em;border-radius:99px;background:linear-gradient(#1f74ee,#0a4fc8);color:#fff;text-decoration:none;white-space:nowrap}
+.mpas-v-pie{margin:auto 9em 1.200em;font-size:1.200em;text-align:center;color:#50608a}
+.mpas .mpas-v-masc{position:absolute;right:1.200em;bottom:.8em;width:auto;height:8.500em}
+
+.mpas .mpas-v-btn:hover{filter:brightness(1.12);color:#fff}
+
+/* Herramientas */
+.mpas-her{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mpas .mpas-card{display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:var(--mpas-radio);background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.35)) var(--mpas-claro);color:var(--mpas-texto);text-decoration:none;transition:box-shadow .2s}
+.mpas a.mpas-card:hover,.mpas .mpas-card:target{box-shadow:0 0 0 3px var(--mpas-celeste)}
+.mpas-card-ic{height:92px}
+.mpas .mpas-card-ic img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain}
+.mpas .mpas-card-n{color:var(--mpas-boton);font-size:15px;font-weight:700}
+.mpas .mpas-card-t{color:var(--mpas-marino);font-size:21px;font-weight:700;line-height:1.2;margin:2px 0 6px}
+.mpas-card .mpas-p,.mpas-pasos .mpas-p{font-size:16px}
+
+/* Para quién es + asistente */
+.mpas-duo{display:grid;grid-template-columns:58fr 42fr;gap:18px}
+.mpas-pq,.mpas-asi{display:flex;align-items:center;gap:clamp(18px,2.500cqi,32px);padding:clamp(20px,2.600cqi,32px);border-radius:var(--mpas-radio)}
+.mpas-pq{background:var(--mpas-oscuro);color:#fff;align-items:flex-start}
+.mpas .mpas-pq .mpas-h{color:#fff;margin-bottom:18px;font-size:clamp(23px,2.500cqi,30px)}
+.mpas-persona{flex:none;width:84px;height:84px;color:#6cc6ff}
+.mpas-persona .mpas-svg{stroke-width:1.2}
+.mpas .mpas-pq .mpas-lista li{font-size:17px}
+.mpas-asi{background:var(--mpas-claro)}
+.mpas .mpas-asi-img{flex:none;width:38%;max-width:180px;height:auto;object-fit:contain}
+.mpas .mpas-asi .mpas-h{font-size:clamp(23px,2.500cqi,30px);margin-bottom:10px}
+.mpas-asi .mpas-btn{margin-top:16px;padding-inline:22px}
+
+/* Cómo empezar */
+.mpas .mpas-pasos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px 30px;counter-reset:none}
+.mpas-pasos li{position:relative;list-style:none}
+.mpas-num{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:14px;border-radius:50%;background:var(--mpas-boton);color:#fff;font-size:21px;font-weight:800}
+.mpas-pasos li:not(:last-child)::after{content:"";position:absolute;top:22px;left:60px;right:-16px;height:2px;background:var(--mpas-celeste);opacity:.5}
+
+/* Franja de demostración */
+.mpas-ben{position:relative;margin-top:calc(var(--mpas-aire)/2);color:#fff}
+.mpas-ola{width:100%;height:clamp(26px,4.500cqi,54px);margin-bottom:-1px}
+.mpas-ola1 .a{fill:var(--mpas-celeste)}
+.mpas-ola1 .b{fill:var(--mpas-oscuro)}
+.mpas-ben-in{background:var(--mpas-oscuro);display:flex;align-items:center;justify-content:center;gap:clamp(20px,6cqi,80px);padding:18px var(--mpas-margen) 48px;text-align:center}
+.mpas .mpas-ben .mpas-h{color:#fff}
+.mpas-ben .mpas-p{margin:8px 0 22px}
+.mpas-ben .mpas-btn{min-height:54px;padding:12px 32px;font-size:19px}
+.mpas-peces{flex:none;width:112px;color:#6cc6ff;opacity:.55}
+.mpas-peces:last-child{transform:scaleX(-1)}
+
+.mpas .mpas-aviso-ed{margin:0;padding:10px 16px;background:#fff4e0;color:#7a4300;text-align:center;font-size:14px}
+
+/* Tablet */
+@container mpas (max-width:900px){
+	.mpas-por-in{grid-template-columns:minmax(0,1fr)}
+	.mpas-her{grid-template-columns:repeat(2,minmax(0,1fr))}
+	.mpas-duo{grid-template-columns:minmax(0,1fr)}
+}
+/* Celular */
+@container mpas (max-width:600px){
+	.mpas-botones .mpas-btn{flex:1 1 100%}
+	.mpas-tapa{width:94%;border-radius:10px 10px 0 0}
+	.mpas-base{height:9px}
+	.mpas-her{grid-template-columns:minmax(0,1fr);gap:12px}
+	.mpas .mpas-card{flex-direction:row;align-items:flex-start;padding:18px 16px}
+	.mpas-card-ic{flex:none;width:72px;height:auto}
+	.mpas .mpas-card-ic img{width:100%;height:auto}
+	.mpas .mpas-card-t{font-size:19px}
+	.mpas-pq{flex-direction:column;gap:12px}
+	.mpas-persona{width:60px;height:60px}
+	.mpas .mpas-pasos li{padding-left:62px;min-height:46px}
+	.mpas-num{position:absolute;left:0;top:0}
+	.mpas .mpas-pasos li:not(:last-child)::after{left:22px;right:auto;top:54px;bottom:-18px;width:2px;height:auto}
+	.mpas .mpas-peces{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mpas .mpas-btn,.mpas .mpas-card{transition:none;transform:none}}
