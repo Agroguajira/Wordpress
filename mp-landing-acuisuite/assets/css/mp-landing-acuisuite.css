@@ -118,7 +118,7 @@ body:has(.mpas-todo){overflow-x:clip}
 .mpas-asi .mpas-btn{margin-top:16px;padding-inline:22px}
 
 /* Cómo empezar */
-.mpas .mpas-pasos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px 30px;counter-reset:none}
+.mpas .mpas-pasos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px 30px}
 .mpas-pasos li{position:relative;list-style:none}
 .mpas-num{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:14px;border-radius:50%;background:var(--mpas-boton);color:#fff;font-size:21px;font-weight:800}
 .mpas-pasos li:not(:last-child)::after{content:"";position:absolute;top:22px;left:60px;right:-16px;height:2px;background:var(--mpas-celeste);opacity:.5}

@@ -530,7 +530,7 @@ class MPLAS_Widget extends Widget_Base {
 			. '</div></div>'
 			. ( $pantalla ? '<div class="mpas-portatil"><div class="mpas-tapa">' . $pantalla . '</div><div class="mpas-base"></div></div>' : '' )
 			. '</div><svg class="mpas-ola mpas-ola0" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 26C180 58 360 50 600 30s420-24 600 4v26H0z"/><path class="b" d="M0 34C180 64 360 56 600 37s420-22 600 6v17H0z"/></svg></section>';
-		if ( self::editando() && self::es_prueba( isset( $s['por_link']['url'] ) ? $s['por_link']['url'] : '' ) && ! self::hay_formulario() ) {
+		if ( self::editando() && self::es_prueba( isset( $s['por_link']['url'] ) ? $s['por_link']['url'] : '' ) && ! is_callable( [ 'MPTP_Prueba', 'ventana' ] ) ) {
 			echo '<p class="mpas-aviso-ed">El botón de prueba gratis no abrirá el formulario: activa el plugin mp Tabla de Precios. Los visitantes no ven este aviso.</p>';
 		}
 	}
