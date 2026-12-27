@@ -2,7 +2,7 @@
 /**
  * Widget «MP Landing AcuiSuite» para Elementor.
  *
- * © mp Landing AcuiSuite · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
+ * © mp Landing AcuiSoft · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,6 +16,19 @@ class MPLAS_Widget extends Widget_Base {
 
 	/** Verdadero si algún botón lleva a #prueba-gratis: entonces se agrega el formulario de mp Tabla de Precios. */
 	private $con_formulario = false;
+
+	/**
+	 * Valores de fábrica que cambian en las páginas de otros productos: [ ajuste => valor ].
+	 * Aquí vacío: los de AcuiSuite están escritos en cada control.
+	 */
+	protected function fabrica() {
+		return [];
+	}
+
+	/** ¿La página usa la ventana editable de AcuiSuite en el portátil? */
+	protected function con_ventana() {
+		return true;
+	}
 
 	public function get_name() {
 		return 'mp_landing_acuisuite';
@@ -38,7 +51,7 @@ class MPLAS_Widget extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return [ 'mp-landing-acuisuite' ];
+		return [ 'mp-landing-acuisoft' ];
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -47,7 +60,9 @@ class MPLAS_Widget extends Widget_Base {
 	protected function register_controls() {
 		$this->controles_secciones();
 		$this->controles_portada();
-		$this->controles_ventana();
+		if ( $this->con_ventana() ) {
+			$this->controles_ventana();
+		}
 		$this->controles_herramientas();
 		$this->controles_para_quien();
 		$this->controles_asistente();
@@ -56,11 +71,17 @@ class MPLAS_Widget extends Widget_Base {
 		$this->controles_estilo();
 	}
 
+	/** Valor de fábrica de un ajuste, o el de otra página si fabrica() lo cambia. */
+	private function de_fabrica( $id, $valor ) {
+		$f = $this->fabrica();
+		return isset( $f[ $id ] ) ? $f[ $id ] : $valor;
+	}
+
 	private function texto( $donde, $id, $label, $default = '', $extra = [] ) {
 		$donde->add_control( $id, $extra + [
 			'label'       => $label,
 			'type'        => Controls_Manager::TEXT,
-			'default'     => $default,
+			'default'     => $donde === $this ? $this->de_fabrica( $id, $default ) : $default,
 			'label_block' => true,
 			'dynamic'     => [ 'active' => true ],
 		] );
@@ -71,12 +92,13 @@ class MPLAS_Widget extends Widget_Base {
 			'label'   => $label,
 			'type'    => Controls_Manager::TEXTAREA,
 			'rows'    => 3,
-			'default' => $default,
+			'default' => $donde === $this ? $this->de_fabrica( $id, $default ) : $default,
 			'dynamic' => [ 'active' => true ],
 		] );
 	}
 
 	private function imagen( $donde, $id, $label, $archivo = '', $extra = [] ) {
+		$archivo = $donde === $this ? $this->de_fabrica( $id, $archivo ) : $archivo;
 		$donde->add_control( $id, $extra + [
 			'label'   => $label,
 			'type'    => Controls_Manager::MEDIA,
@@ -86,6 +108,7 @@ class MPLAS_Widget extends Widget_Base {
 	}
 
 	private function enlace( $donde, $id, $label, $url = '', $extra = [] ) {
+		$url = $donde === $this ? $this->de_fabrica( $id, $url ) : $url;
 		$donde->add_control( $id, $extra + [
 			'label'       => $label,
 			'type'        => Controls_Manager::URL,
@@ -99,7 +122,7 @@ class MPLAS_Widget extends Widget_Base {
 		$donde->add_control( $id, $extra + [
 			'label'   => $label,
 			'type'    => Controls_Manager::SELECT,
-			'default' => $default,
+			'default' => $donde === $this ? $this->de_fabrica( $id, $default ) : $default,
 			'options' => [ '' => 'Ninguno' ] + MPLAS_Iconos::opciones(),
 		] );
 	}
@@ -108,7 +131,7 @@ class MPLAS_Widget extends Widget_Base {
 		$donde->add_control( $id, $extra + [
 			'label'   => $label,
 			'type'    => Controls_Manager::SWITCHER,
-			'default' => $default,
+			'default' => $donde === $this ? $this->de_fabrica( $id, $default ) : $default,
 		] );
 	}
 
@@ -143,11 +166,10 @@ class MPLAS_Widget extends Widget_Base {
 		$this->add_control( 'por_pantalla', [
 			'label'       => 'Pantalla del portátil',
 			'type'        => Controls_Manager::SELECT,
-			'default'     => 'ventana',
-			'options'     => [
-				'ventana' => 'Ventana de AcuiSuite, editable',
-				'imagen'  => 'Una imagen (captura)',
-				'nada'    => 'Sin portátil',
+			'default'     => $this->con_ventana() ? 'ventana' : 'imagen',
+			'options'     => ( $this->con_ventana() ? [ 'ventana' => 'Ventana de AcuiSuite, editable' ] : [] ) + [
+				'imagen' => 'Una imagen (captura)',
+				'nada'   => 'Sin portátil',
 			],
 			'label_block' => true,
 			'separator'   => 'before',
@@ -202,7 +224,8 @@ class MPLAS_Widget extends Widget_Base {
 		$this->texto( $this, 'her_titulo', 'Título', 'Qué puedes hacer con AcuiSuite' );
 		$this->parrafo( $this, 'her_texto', 'Texto', 'Cada herramienta resuelve una parte de tu asesoría.' );
 		$r = new Repeater();
-		$this->imagen( $r, 'icono', 'Ícono' );
+		$this->imagen( $r, 'icono', 'Imagen' );
+		$this->icono( $r, 'simbolo', 'Ícono (si no hay imagen)' );
 		$this->texto( $r, 'titulo', 'Título' );
 		$this->parrafo( $r, 'texto', 'Descripción' );
 		$this->texto( $r, 'nombre', 'Nombre de la herramienta' );
@@ -223,8 +246,8 @@ class MPLAS_Widget extends Widget_Base {
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $r->get_controls(),
 			'title_field' => '{{{ nombre }}}',
-			'description' => 'Los botones «Abrir» del portátil llevan a cada una por su orden: #herramienta-1, #herramienta-2…',
-			'default'     => $items,
+			'description' => 'Para llevar a una con un enlace, usa su orden: #herramienta-1, #herramienta-2…',
+			'default'     => $this->de_fabrica( 'herramientas', $items ),
 		] );
 		$this->end_controls_section();
 	}
@@ -234,6 +257,7 @@ class MPLAS_Widget extends Widget_Base {
 		$this->icono( $this, 'pq_icono', 'Ícono', 'asesor' );
 		$this->texto( $this, 'pq_titulo', 'Título', 'Hecha para asesores y profesionales' );
 		$this->parrafo( $this, 'pq_lista', 'Lista (un punto por línea)', "Consultores acuícolas\nExtensionistas y técnicos\nFormuladores de dietas\nEvaluadores de proyectos\nEquipos de asistencia técnica", [ 'rows' => 6 ] );
+		$this->imagen( $this, 'pq_foto', 'Foto (opcional)' );
 		$this->end_controls_section();
 	}
 
@@ -258,11 +282,11 @@ class MPLAS_Widget extends Widget_Base {
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $r->get_controls(),
 			'title_field' => '{{{ titulo }}}',
-			'default'     => [
+			'default'     => $this->de_fabrica( 'pasos', [
 				[ 'titulo' => 'Pide tu prueba', 'texto' => 'Llena el formulario con tus datos de contacto.' ],
 				[ 'titulo' => 'Recibe tu acceso', 'texto' => 'Al activar tu cuenta te enviamos por correo la dirección, el usuario y la contraseña.' ],
 				[ 'titulo' => 'Explora con datos listos', 'texto' => 'Encuentras una granja de demostración con 6 estanques, 4 especies y alertas reales.' ],
-			],
+			] ),
 		] );
 		$this->end_controls_section();
 	}
@@ -348,7 +372,7 @@ class MPLAS_Widget extends Widget_Base {
 	/* ------------------------------------------------------------------ */
 	/*  AYUDAS                                                            */
 	/* ------------------------------------------------------------------ */
-	private static function img( $archivo ) {
+	protected static function img( $archivo ) {
 		return MPLAS_URL . 'assets/img/' . $archivo;
 	}
 
@@ -514,7 +538,7 @@ class MPLAS_Widget extends Widget_Base {
 	// phpcs:disable WordPress.Security.EscapeOutput
 	private function sale_portada( $s ) {
 		$tipo     = self::v( $s, 'por_pantalla' );
-		$pantalla = 'ventana' === $tipo ? $this->ventana( $s ) : ( 'imagen' === $tipo ? self::foto( isset( $s['por_img'] ) ? $s['por_img'] : [], 'mpas-pantalla', 'Pantalla de AcuiSuite', true ) : '' );
+		$pantalla = 'ventana' === $tipo ? $this->ventana( $s ) : ( 'imagen' === $tipo ? self::foto( isset( $s['por_img'] ) ? $s['por_img'] : [], 'mpas-pantalla', 'Pantalla de ' . wp_strip_all_tags( self::v( $s, 'por_nombre1' ) . self::v( $s, 'por_nombre2' ) ), true ) : '' );
 		$n1       = $this->ed( 'por_nombre1', self::v( $s, 'por_nombre1' ) );
 		$n2       = $this->ed( 'por_nombre2', self::v( $s, 'por_nombre2' ) );
 		$r        = self::si( $s, 'por_registrada' ) ? '<sup>®</sup>' : '';
@@ -568,9 +592,12 @@ class MPLAS_Widget extends Widget_Base {
 		echo '<section class="mpas-sec" id="herramientas"><header class="mpas-cab">' . $this->ed( 'her_titulo', self::v( $s, 'her_titulo' ), 'h2', 'mpas-h' )
 			. $this->ed( 'her_texto', self::v( $s, 'her_texto' ), 'p', 'mpas-p' ) . '</header><div class="mpas-her">';
 		foreach ( self::lista_de( $s, 'herramientas' ) as $i => $x ) {
+			$img = self::foto( isset( $x['icono'] ) ? $x['icono'] : [], '', '' );
+			$ic  = $img ? '' : MPLAS_Iconos::svg( self::v( $x, 'simbolo' ) );
+			$img = $img ? '<div class="mpas-card-ic">' . $img . '</div>' : ( $ic ? '<div class="mpas-card-s">' . $ic . '</div>' : '' );
 			$at  = $this->href( isset( $x['link'] ) ? $x['link'] : [], 'her' . $i );
 			$tag = $at ? 'a' : 'div';
-			echo '<' . $tag . ' ' . $at . ' class="mpas-card" id="herramienta-' . (int) ( $i + 1 ) . '"><div class="mpas-card-ic">' . self::foto( isset( $x['icono'] ) ? $x['icono'] : [], '', '' ) . '</div><div>'
+			echo '<' . $tag . ' ' . $at . ' class="mpas-card" id="herramienta-' . (int) ( $i + 1 ) . '">' . $img . '<div>'
 				. $this->ed( [ 'herramientas', $i, 'nombre' ], self::v( $x, 'nombre' ), 'p', 'mpas-card-n' )
 				. $this->ed( [ 'herramientas', $i, 'titulo' ], self::v( $x, 'titulo' ), 'h3', 'mpas-card-t' )
 				. $this->ed( [ 'herramientas', $i, 'texto' ], self::v( $x, 'texto' ), 'p', 'mpas-p' ) . '</div></' . $tag . '>';
@@ -581,7 +608,7 @@ class MPLAS_Widget extends Widget_Base {
 	private function sale_para_quien( $s ) {
 		$ic = MPLAS_Iconos::svg( self::v( $s, 'pq_icono' ) );
 		echo '<section class="mpas-pq">' . ( $ic ? '<span class="mpas-persona">' . $ic . '</span>' : '' ) . '<div>'
-			. $this->ed( 'pq_titulo', self::v( $s, 'pq_titulo' ), 'h2', 'mpas-h' ) . self::puntos( self::v( $s, 'pq_lista' ) ) . '</div></section>';
+			. $this->ed( 'pq_titulo', self::v( $s, 'pq_titulo' ), 'h2', 'mpas-h' ) . self::puntos( self::v( $s, 'pq_lista' ) ) . '</div>' . self::foto( isset( $s['pq_foto'] ) ? $s['pq_foto'] : [], 'mpas-pq-foto', '' ) . '</section>';
 	}
 
 	private function sale_asistente( $s ) {

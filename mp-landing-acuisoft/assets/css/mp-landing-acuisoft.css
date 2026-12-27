@@ -1,4 +1,4 @@
-/* © mp Landing AcuiSuite · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
+/* © mp Landing AcuiSoft · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
    Las medidas responden al ancho del propio widget (container queries), no solo al de la pantalla. */
 @font-face{font-family:"MPAS Noto Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/noto-sans-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"MPAS Noto Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/noto-sans-latin-wght-italic.woff2) format("woff2")}
@@ -20,7 +20,7 @@
 body:has(.mpas-todo){overflow-x:clip}
 
 /* Dentro de un contenedor de Elementor, sin esto el navegador reserva alto de más en celular */
-.elementor-widget-mp_landing_acuisuite{width:100%}
+[class*="elementor-widget-mp_landing_acui"]{width:100%}
 
 /* Títulos y textos */
 .mpas .mpas-h1{color:var(--mpas-marino);font-size:clamp(31px,4.1cqi,50px);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
@@ -104,6 +104,9 @@ body:has(.mpas-todo){overflow-x:clip}
 .mpas .mpas-card-t{color:var(--mpas-marino);font-size:21px;font-weight:700;line-height:1.2;margin:2px 0 6px}
 .mpas-card .mpas-p,.mpas-pasos .mpas-p{font-size:16px}
 
+/* Íconos de las tarjetas sin imagen */
+.mpas-card-s{flex:none;width:72px;height:72px;padding:15px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.14)) var(--mpas-boton);color:#fff}
+
 /* Para quién es + asistente */
 .mpas-duo{display:grid;grid-template-columns:58fr 42fr;gap:18px}
 .mpas-pq,.mpas-asi{display:flex;align-items:center;gap:clamp(18px,2.500cqi,32px);padding:clamp(20px,2.600cqi,32px);border-radius:var(--mpas-radio)}
@@ -112,6 +115,9 @@ body:has(.mpas-todo){overflow-x:clip}
 .mpas-persona{flex:none;width:84px;height:84px;color:#6cc6ff}
 .mpas-persona .mpas-svg{stroke-width:1.2}
 .mpas .mpas-pq .mpas-lista li{font-size:17px}
+.mpas-pq{position:relative;overflow:hidden}
+.mpas .mpas-pq .mpas-pq-foto{align-self:center;flex:0 1 270px;min-width:0;max-width:44%;height:auto;margin:auto 0 auto auto}
+.mpas-pq:has(.mpas-pq-foto) .mpas-persona{display:none}
 .mpas-asi{background:var(--mpas-claro)}
 .mpas .mpas-asi-img{flex:none;width:38%;max-width:180px;height:auto;object-fit:contain}
 .mpas .mpas-asi .mpas-h{font-size:clamp(23px,2.500cqi,30px);margin-bottom:10px}
@@ -155,6 +161,8 @@ body:has(.mpas-todo){overflow-x:clip}
 	.mpas .mpas-card-t{font-size:19px}
 	.mpas-pq{flex-direction:column;gap:12px}
 	.mpas-persona{width:60px;height:60px}
+	.mpas .mpas-pq .mpas-pq-foto{max-width:78%;flex:none;width:260px;margin-top:-6px}
+	.mpas-card-s{width:60px;height:60px;padding:12px;border-radius:15px}
 	.mpas .mpas-pasos li{padding-left:62px;min-height:46px}
 	.mpas-num{position:absolute;left:0;top:0}
 	.mpas .mpas-pasos li:not(:last-child)::after{left:22px;right:auto;top:54px;bottom:-18px;width:2px;height:auto}

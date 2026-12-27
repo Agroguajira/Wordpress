@@ -1,21 +1,21 @@
 <?php
 /**
- * Plugin Name:       mp Landing AcuiSuite
+ * Plugin Name:       mp Landing AcuiSoft
  * Plugin URI:        https://github.com/Agroguajira/wordpress
- * Description:       Widget para Elementor: página de presentación de AcuiSuite (portada con la ventana del programa, herramientas, para quién es, asistente, cómo empezar y demostración), con textos, imágenes, colores y enlaces editables.
+ * Description:       Dos widgets para Elementor: la página de presentación de AcuiSuite y la de AcuiSoft Fish (portada, herramientas o funciones, para quién es, asistente, cómo empezar y franja final), con textos, imágenes, colores y enlaces editables.
  * Version:           1.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Agroindustriales de la Guajira
  * Author URI:        https://agroindustrialesdelaguajira.com/
- * Text Domain:       mp-landing-acuisuite
+ * Text Domain:       mp-landing-acuisoft
  * Domain Path:       /languages
  * Elementor tested up to: 4.4.4
  * Elementor Pro tested up to: 4.4.4
  * License:           GPL-2.0-or-later
  * Update URI:        https://github.com/Agroguajira/wordpress
  *
- * © mp Landing AcuiSuite · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
+ * © mp Landing AcuiSoft · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -32,16 +32,16 @@ MPLAS_Familia::iniciar(
 	[
 		'archivo'     => MPLAS_FILE,
 		'version'     => MPLAS_VERSION,
-		'nombre'      => 'mp Landing AcuiSuite',
-		'zip'         => 'mp-landing-acuisuite',
-		'pagina'      => 'mp-landing-acuisuite',
+		'nombre'      => 'mp Landing AcuiSoft',
+		'zip'         => 'mp-landing-acuisoft',
+		'pagina'      => 'mp-landing-acuisoft',
 		'posicion'    => 58.46,
-		'descripcion' => 'Página de presentación de AcuiSuite para Elementor: portada, herramientas, para quién es, cómo empezar y demostración, con todo editable.',
+		'descripcion' => 'Páginas de presentación de AcuiSuite y de AcuiSoft Fish para Elementor, con todo editable.',
 		'inicio'      => 'mplas_panel_inicio',
 	]
 );
 
-final class MP_Landing_AcuiSuite {
+final class MP_Landing_AcuiSoft {
 
 	const MIN_ELEMENTOR = '3.5.0';
 	const MIN_PHP       = '7.4';
@@ -60,7 +60,7 @@ final class MP_Landing_AcuiSuite {
 	}
 
 	public function init() {
-		load_plugin_textdomain( 'mp-landing-acuisuite', false, dirname( plugin_basename( MPLAS_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'mp-landing-acuisoft', false, dirname( plugin_basename( MPLAS_FILE ) ) . '/languages' );
 
 		if ( ! did_action( 'elementor/loaded' ) ) {
 			add_action( 'admin_notices', [ $this, 'notice_missing_elementor' ] );
@@ -84,28 +84,30 @@ final class MP_Landing_AcuiSuite {
 		$elements_manager->add_category(
 			'mp-widgets',
 			[
-				'title' => __( 'MP Widgets', 'mp-landing-acuisuite' ),
+				'title' => __( 'MP Widgets', 'mp-landing-acuisoft' ),
 				'icon'  => 'eicon-image-box',
 			]
 		);
 	}
 
 	public function register_styles() {
-		wp_register_style( 'mp-landing-acuisuite', MPLAS_URL . 'assets/css/mp-landing-acuisuite.css', [], MPLAS_VERSION );
+		wp_register_style( 'mp-landing-acuisoft', MPLAS_URL . 'assets/css/mp-landing-acuisoft.css', [], MPLAS_VERSION );
 	}
 
 	public function register_widgets( $widgets_manager ) {
 		require_once MPLAS_PATH . 'includes/iconos.php';
 		require_once MPLAS_PATH . 'includes/class-mplas-widget.php';
+		require_once MPLAS_PATH . 'includes/class-mplas-fish-widget.php';
 		$widgets_manager->register( new \MPLAS_Widget() );
+		$widgets_manager->register( new \MPLAS_Fish_Widget() );
 	}
 
 	public function notice_missing_elementor() {
 		$this->notice(
 			sprintf(
 				/* translators: 1: plugin name, 2: Elementor */
-				esc_html__( '"%1$s" requiere que %2$s esté instalado y activado.', 'mp-landing-acuisuite' ),
-				'<strong>mp Landing AcuiSuite</strong>',
+				esc_html__( '"%1$s" requiere que %2$s esté instalado y activado.', 'mp-landing-acuisoft' ),
+				'<strong>mp Landing AcuiSoft</strong>',
 				'<strong>Elementor</strong>'
 			)
 		);
@@ -114,8 +116,8 @@ final class MP_Landing_AcuiSuite {
 	public function notice_elementor_version() {
 		$this->notice(
 			sprintf(
-				esc_html__( '"%1$s" requiere Elementor versión %2$s o superior.', 'mp-landing-acuisuite' ),
-				'<strong>mp Landing AcuiSuite</strong>',
+				esc_html__( '"%1$s" requiere Elementor versión %2$s o superior.', 'mp-landing-acuisoft' ),
+				'<strong>mp Landing AcuiSoft</strong>',
 				self::MIN_ELEMENTOR
 			)
 		);
@@ -124,8 +126,8 @@ final class MP_Landing_AcuiSuite {
 	public function notice_php_version() {
 		$this->notice(
 			sprintf(
-				esc_html__( '"%1$s" requiere PHP %2$s o superior.', 'mp-landing-acuisuite' ),
-				'<strong>mp Landing AcuiSuite</strong>',
+				esc_html__( '"%1$s" requiere PHP %2$s o superior.', 'mp-landing-acuisoft' ),
+				'<strong>mp Landing AcuiSoft</strong>',
 				self::MIN_PHP
 			)
 		);
@@ -136,4 +138,4 @@ final class MP_Landing_AcuiSuite {
 	}
 }
 
-MP_Landing_AcuiSuite::instance();
+MP_Landing_AcuiSoft::instance();

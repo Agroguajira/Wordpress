@@ -2,7 +2,7 @@
 /**
  * Íconos SVG del widget. Base: Tabler Icons (licencia MIT, https://tabler.io/icons) y dibujos propios.
  *
- * © mp Landing AcuiSuite · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
+ * © mp Landing AcuiSoft · Desarrollado por Agroindustriales de la Guajira · Todos los derechos reservados.
  */
 
 defined( 'ABSPATH' ) || exit;
